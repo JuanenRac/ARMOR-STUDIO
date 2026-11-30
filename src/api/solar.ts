@@ -40,6 +40,10 @@ export async function solarHistory(origin: string, node: string, device: string,
 export type FullCharges = { batteries: Array<{ id: string; charges: Array<{ ended_ms: number; minutes: number; mean_gap_mv: number; max_gap_mv: number }> }> };
 export const readFullCharges = (origin: string) => userCall<FullCharges>(origin, "GET", "/api/v1/solar/full-charges");
 
+/** What the reader of an inverter's Wi-Fi dongle is doing (off, not listening and why, listening), with the listed dongles and the last address it refused. */
+export type DongleStatus = { state: "off" | "not_listening" | "listening"; reason: string; listen?: string; dongles: Array<{ address: string; device: string; connected: boolean; ready: boolean; heard_s_ago?: number }>; refused?: { address: string; seconds_ago: number } };
+export const readSolarDongle = (origin: string) => userCall<DongleStatus>(origin, "GET", "/api/v1/solar/dongle");
+
 /** How battery alarms call for attention and which batteries are silenced (kept by the server). */
 export type NoticesState = { settings: { mode?: "once" | "classic"; forget_after_h?: number; cell_min_plausible_v?: number; cell_max_plausible_v?: number }; silenced: Array<{ id: string; since: string; by: string }> };
 export const readBatteryNotices = (origin: string) => userCall<NoticesState>(origin, "GET", "/api/v1/solar/battery-notices");
