@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The Solar menu says what the reader of an inverter's Wi-Fi dongle is doing:** off, listening and waiting for the dongle (which has to be pointed at the server by hand), connected, or why it does not listen (no file, a file refused, the port unavailable), and the last address it refused. Until now a dongle that never called left nothing on the screen. In the eight languages.
+
 ## [0.8.3.4] - Stack, inverter and charge figures, time left and the Wi-Fi dongle switch
 
 - **How long the battery bank has left:** hours and minutes until it is full or empty at the current of now, marked as an estimate and not said while it rests or when a battery does not give its charge.

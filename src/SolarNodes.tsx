@@ -4,8 +4,9 @@
  * with the role of the equipment - what is read. A node is known by what it reads: it appears once equipment is declared for it or has reported.
  * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
  */
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { Translate } from "./components/camera";
+import { readSolarDongle, type DongleStatus } from "./api/solar";
 import type { SolarDeviceView, SolarRegistration } from "./solarModel";
 import type { NetworkOverview } from "./networkModel";
 import { NodeToolsBar, NodeToolsFooter, panelFromNetwork, useNodeTools } from "./views/NodeTools";
@@ -39,6 +40,29 @@ export function summariseNodes(devices: readonly SolarDeviceView[], registration
   }));
 }
 
+/** Why nothing arrives from an inverter's Wi-Fi dongle: the reader of the server says whether it is off, has no file, listens and waits, or has a dongle connected. */
+export function dongleLine(t: Translate, status: DongleStatus): string {
+  if (status.state === "off") return t("dongleOff");
+  if (status.state === "not_listening") return t(status.reason === "no_file" ? "dongleNoFile" : status.reason === "cannot_listen" ? "dongleCannotListen" : "dongleFileBad");
+  const connected = status.dongles.filter(item => item.connected);
+  const listening = `${t("dongleListening")} ${status.listen ?? ""}`.trim();
+  if (connected.length === 0) return `${listening}. ${t("dongleWaiting")}`;
+  return `${listening}. ${t("dongleConnected")} ${connected.map(item => `${item.device} (${item.address}${item.ready ? "" : "…"})`).join(", ")}`;
+}
+
+function DongleStatusLine({ t, origin }: { t: Translate; origin: string }) {
+  const [status, setStatus] = useState<DongleStatus | null>(null);
+  useEffect(() => {
+    let alive = true;
+    const look = (): void => { readSolarDongle(origin).then(answer => { if (alive) setStatus(answer); }).catch(() => { if (alive) setStatus(null); }); };
+    look();
+    const timer = window.setInterval(look, 15000);
+    return () => { alive = false; window.clearInterval(timer); };
+  }, [origin]);
+  if (!status) return null;
+  return <p className="muted small solar-dongle"><strong>{t("dongleTitle")}:</strong> {dongleLine(t, status)}{status.refused ? ` ${t("dongleRefused")} ${status.refused.address}` : ""}</p>;
+}
+
 const since = (ms: number, now: number): string => {
   const s = Math.max(0, Math.round((now - ms) / 1000));
   return s < 90 ? `${s} s` : s < 5400 ? `${Math.round(s / 60)} min` : `${Math.round(s / 3600)} h`;
@@ -61,6 +85,7 @@ export function SolarNodes({ t, origin, isAdmin = false, network = null, devices
         <NodeToolsBar t={t} tools={tools} id={node.id} panel={panelFromNetwork(network, node.id)} silent={node.state === "stale" || node.state === "waiting"} />
       </article>)}
     </div>}
+    <DongleStatusLine t={t} origin={origin} />
     <NodeToolsFooter t={t} tools={tools} />
   </section>;
 }
