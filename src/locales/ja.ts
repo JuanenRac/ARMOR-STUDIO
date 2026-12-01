@@ -1369,7 +1369,6 @@ const catalogue: Record<string, string> = {
 "sold_t_battery": "蓄電容量（公称）",
 "sold_disclaimer": "この図面は記録と表示のみで、機器には何も書き込みません。チェックは作図の補助であり、メーカーの説明書と施工者の判断が優先します。",
 "sold_old_server": "太陽光設計に未対応のサーバーは図面を保存しません。更新するまでこのブラウザーに保持されます。",
-"designers_nav": "設計ツール",
 "solLinkTitle": "太陽光設備の図面",
 "solLinkText": "太陽光設計ではパネル、インバーター、蓄電池、ノードを描き、ここの読み取り値と紐付けてライブ表示します。",
 "solLinkButton": "太陽光設計を開く",

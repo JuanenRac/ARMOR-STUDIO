@@ -1369,7 +1369,6 @@ const catalogue: Record<string, string> = {
 "sold_t_battery": "电池能量（标称）",
 "sold_disclaimer": "本图只用于记录和显示，不向任何设备写入。检查仅辅助绘图，以厂家手册和安装人员的判断为准。",
 "sold_old_server": "不支持光伏设计器的旧服务器不会保存此图：在服务器更新前仅保存在本浏览器。",
-"designers_nav": "设计器",
 "solLinkTitle": "光伏系统图",
 "solLinkText": "光伏设计器绘制组件、逆变器、电池和节点，与此处读取的数据关联并实时显示。",
 "solLinkButton": "打开光伏设计器",

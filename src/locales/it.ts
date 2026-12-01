@@ -1350,7 +1350,6 @@ const catalogue: Record<string, string> = {
 "sold_t_battery": "Energia batterie (nominale)",
 "sold_disclaimer": "Questo disegno documenta e mostra soltanto: non scrive su alcun apparecchio. I controlli aiutano a disegnare; fanno fede i manuali dei produttori e un installatore.",
 "sold_old_server": "Un server precedente al progettista solare non conserva questo disegno: resta in questo browser fino all'aggiornamento.",
-"designers_nav": "Progettisti",
 "solLinkTitle": "Il disegno dell'impianto solare",
 "solLinkText": "Il progettista solare disegna pannelli, inverter, batterie e nodi, li collega alle letture di qui e le mostra in diretta.",
 "solLinkButton": "Apri il progettista solare",

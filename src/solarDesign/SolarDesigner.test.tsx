@@ -2,7 +2,6 @@
 import { act, createElement, useState } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { DESIGNER_VIEWS, DesignerSwitch } from "../components/DesignerSwitch";
 import { locales, text, type Locale } from "../i18n";
 import type { SolarDeviceView } from "../solarModel";
 import { SolarDesigner } from "../SolarDesigner";
@@ -231,17 +230,5 @@ describe("the Estimate tab inside the designer", () => {
     await page.view.click(side.querySelector('[data-block="bank"] .sd-item'));
     expect(page.view.host.querySelector(".ed-side h4")!.textContent).toContain("Rack LiFePO4 battery");
     await page.view.unmount();
-  });
-});
-
-describe("the strip over the designers", () => {
-  it("names the five designers, marks the one shown and goes to another", async () => {
-    const gone = vi.fn();
-    const view = await mount(createElement(DesignerSwitch, { current: "solarDesigner", open: gone, t }));
-    expect(view.host.querySelectorAll("button")).toHaveLength(DESIGNER_VIEWS.length);
-    expect(view.host.querySelector('[aria-current="page"]')!.textContent).toBe("Solar Designer");
-    await view.click(view.host.querySelector('[data-view="electricalDesigner"]'));
-    expect(gone).toHaveBeenCalledWith("electricalDesigner");
-    await view.unmount();
   });
 });
