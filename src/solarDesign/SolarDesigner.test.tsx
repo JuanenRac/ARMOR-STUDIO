@@ -222,6 +222,18 @@ describe("the Solar Designer", () => {
   });
 });
 
+describe("the Estimate tab inside the designer", () => {
+  it("opens beside the properties and takes the person to the element chosen there", async () => {
+    const page = await open(examplePreset(t));
+    await page.view.click(page.view.host.querySelector('[data-tab="estimate"]'));
+    const side = page.view.host.querySelector(".ed-side")!;
+    expect(side.textContent).toContain("It is not a measurement");
+    await page.view.click(side.querySelector('[data-block="bank"] .sd-item'));
+    expect(page.view.host.querySelector(".ed-side h4")!.textContent).toContain("Rack LiFePO4 battery");
+    await page.view.unmount();
+  });
+});
+
 describe("the strip over the designers", () => {
   it("names the five designers, marks the one shown and goes to another", async () => {
     const gone = vi.fn();

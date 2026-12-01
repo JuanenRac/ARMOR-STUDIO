@@ -16,6 +16,16 @@
 .solar-designer .sd-links { display: flex; flex-direction: column; gap: .3rem; margin-top: .3rem; }
 .solar-designer .sd-links button { padding: .4rem .5rem; border-radius: 8px; border: 1px solid #1d4b56; background: #0b1c25; color: #c6dde3; cursor: pointer; text-align: left; font-size: .76rem; }
 .solar-designer .sd-links button:hover { border-color: #00b8cc; color: #fff; }
+.solar-designer .sd-warning { margin: 0; padding: .45rem .6rem; border-radius: 8px; border: 1px solid #6b5a1f; background: #1c1706; color: #fbbf24; font-size: .76rem; line-height: 1.35; }
+.solar-designer .sd-findings { margin: 0; padding-left: 1rem; color: #fbbf24; font-size: .76rem; line-height: 1.35; }
+.solar-designer .sd-block { display: flex; flex-direction: column; gap: .35rem; border-top: 1px solid #1d4b56; padding-top: .5rem; }
+.solar-designer .sd-block h4 { margin: 0; }
+.solar-designer .sd-block dl { margin: 0; display: grid; gap: .15rem; }
+.solar-designer .sd-block dl div { display: flex; justify-content: space-between; gap: .6rem; font-size: .76rem; }
+.solar-designer .sd-block dt { color: #8fb3bc; }
+.solar-designer .sd-block dd { margin: 0; color: #eaf8fb; text-align: right; font-family: "DM Mono", ui-monospace, Consolas, monospace; }
+.solar-designer .sd-item { padding: .3rem .5rem; border-radius: 8px; border: 1px solid #1d4b56; background: #0b1c25; color: #c6dde3; cursor: pointer; text-align: left; font-size: .74rem; }
+.solar-designer .sd-load { border: 1px solid #1d4b56; border-radius: 8px; padding: .4rem; display: flex; flex-direction: column; gap: .3rem; margin: 0; min-width: 0; }
 .designer-switch { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; margin-bottom: .6rem; }
 .designer-switch button { padding: .3rem .7rem; border: 1px solid #1d4b56; border-radius: 999px; background: #0b1c25; color: #c6dde3; font-size: .76rem; cursor: pointer; }
 .designer-switch button:hover { border-color: #00b8cc; color: #fff; }
