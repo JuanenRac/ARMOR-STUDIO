@@ -3,7 +3,7 @@
  * words and the history of the power and of the battery. Read-only.
  * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
  */
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { readEnergyAlarms, saveEnergyAlarms, solarEnergy, solarHistory, type EnergyAlarmSettings } from "../api";
 import type { Translate } from "../components/camera";
 import { usePolled } from "../hooks";
@@ -11,21 +11,25 @@ import { EnergyBars, FlowDiagram, Gauge, InverterLogo, LineChart, SOLAR_COLOURS 
 import { displayName, makerText, flowsOf, formatEnergy, formatPower, humanize, levelTone, niceScale, ratingRows, type SolarCatalog, type SolarDeviceView, type SolarInverterReading, type SolarRegistration, type SolarTotals } from "../solarModel";
 import { SolarEquipment } from "../SolarEquipment";
 import { SolarNodes } from "../SolarNodes";
+import { DesignerLink } from "../components/DesignerLink";
 import type { NetworkOverview } from "../networkModel";
 import "./solar.css";
 import "./batteries.css";
 import { ExamplesBar } from "./ExamplesBar";
 import { hasInverterExtras, InverterExtrasCards } from "../SolarExtras";
 
-type Props = { t: Translate; origin: string; devices: SolarDeviceView[]; waiting: SolarRegistration[]; catalog: SolarCatalog | null; reload: () => void; totals: SolarTotals | null; now: number; unreachable: boolean; network?: NetworkOverview | null; isAdmin?: boolean };
+type Props = { t: Translate; origin: string; devices: SolarDeviceView[]; waiting: SolarRegistration[]; catalog: SolarCatalog | null; reload: () => void; totals: SolarTotals | null; now: number; unreachable: boolean; network?: NetworkOverview | null; isAdmin?: boolean;
+  /** The equipment (`node/device`) another screen asked to see; a new object asks again. */
+  focus?: { key: string } | null; openSolarDesigner?: () => void };
 type Inverter = SolarDeviceView & { reading: SolarInverterReading };
 const RANGES = [{ minutes: 60, key: "solarRange1" }, { minutes: 360, key: "solarRange6" }, { minutes: 1440, key: "solarRange24" }, { minutes: 10_080, key: "solarRange7" }, { minutes: 43_200, key: "solarRange30" }] as const;
 const TONE = { ok: SOLAR_COLOURS.battery, warn: SOLAR_COLOURS.pv, bad: SOLAR_COLOURS.bad } as const;
 
-export function InvertersView({ t, origin, devices, totals, now, unreachable, waiting, catalog, reload, network, isAdmin = false }: Props) {
+export function InvertersView({ t, origin, devices, totals, now, unreachable, waiting, catalog, reload, network, isAdmin = false, focus = null, openSolarDesigner }: Props) {
   const inverters = useMemo(() => devices.filter((d): d is Inverter => d.kind === "inverter"), [devices]);
   const registrations = useMemo(() => [...inverters.flatMap(d => (d.registered ? [d.registered] : [])), ...waiting.filter(item => item.kind === "inverter")], [inverters, waiting]);
-  const [chosen, setChosen] = useState("");
+  const [chosen, setChosen] = useState(focus?.key ?? "");
+  useEffect(() => { if (focus) setChosen(focus.key); }, [focus]);
   const [minutes, setMinutes] = useState<number>(60);
   const current = inverters.find(item => `${item.node_id}/${item.device}` === chosen) ?? inverters[0];
   const history = usePolled(() => (current ? solarHistory(origin, current.node_id, current.device, minutes) : Promise.resolve(null)), 15_000, `${current?.node_id}/${current?.device}/${minutes}/${origin}`);
@@ -45,6 +49,7 @@ export function InvertersView({ t, origin, devices, totals, now, unreachable, wa
     <details className="bat-section" open={inverters.length === 0}>
       <summary><b>{t("bat_nodes_equipment")}</b><span className="muted">{nodeCount} {t("bat_nodes_word")} · {registrations.length} {t("bat_equipment_word")}</span></summary>
       <div className="bat-section-body">
+        {openSolarDesigner && <DesignerLink title={t("solLinkTitle")} text={t("solLinkText")} button={t("solLinkButton")} open={openSolarDesigner} />}
         <SolarNodes t={t} origin={origin} isAdmin={isAdmin} network={network} devices={devices} registrations={[...devices.flatMap(d => (d.registered ? [d.registered] : [])), ...waiting]} now={now} />
         <SolarEquipment kind="inverter" network={network} t={t} origin={origin} catalog={catalog} registrations={registrations} reporting={inverters} reload={reload} />
       </div>

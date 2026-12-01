@@ -8,14 +8,16 @@ export async function saveSite(origin: string, revision: number, site: Record<st
   if (!response.ok) throw new ApiError(response.status, "site_save_failed");
   return { revision: (await response.json() as { revision: number }).revision };
 }
-/** The versions the server keeps of each of the four designs (site, electrical, network, alarm: what it had before the changes), to be taken back from. */
-export type DesignKind = "site" | "electrical" | "network" | "alarm";
+/** The versions the server keeps of each of the five designs (site, electrical, network, alarm, solar: what it had before the changes), to be taken back from. */
+export type DesignKind = "site" | "electrical" | "network" | "alarm" | "solar";
 export type DesignVersion = { id: string; revision: number; saved_at: string; updated_by: string | null; counts: Record<string, number> };
-const DESIGN_ROUTE: Record<DesignKind, string> = { site: "/api/v1/site", electrical: "/api/v1/electrical/design", network: "/api/v1/network/design", alarm: "/api/v1/alarm/design" };
+const DESIGN_ROUTE: Record<DesignKind, string> = { site: "/api/v1/site", electrical: "/api/v1/electrical/design", network: "/api/v1/network/design", alarm: "/api/v1/alarm/design", solar: "/api/v1/solar/design" };
+/** The name of the document inside the answer of each design. */
+const fieldOf = (kind: DesignKind): string => (kind === "alarm" || kind === "solar" ? `${kind}_design` : kind);
 /** The design as the server holds it now (the other side of a comparison with a kept version). */
 export async function readCurrentDesign(origin: string, kind: DesignKind): Promise<Record<string, unknown> | null> {
   const document = await userCall<Record<string, unknown>>(origin, "GET", DESIGN_ROUTE[kind]);
-  const design = document[kind === "alarm" ? "alarm_design" : kind];
+  const design = document[fieldOf(kind)];
   return typeof design === "object" && design !== null ? design as Record<string, unknown> : null;
 }
 export const listDesignVersions = (origin: string, kind: DesignKind) => userCall<{ versions: DesignVersion[] }>(origin, "GET", `${DESIGN_ROUTE[kind]}/versions`);
@@ -31,7 +33,7 @@ export async function deleteDesignVersions(origin: string, kind: DesignKind): Pr
 }
 export async function readDesignVersion(origin: string, kind: DesignKind, id: string): Promise<Record<string, unknown> | null> {
   const document = await userCall<Record<string, unknown>>(origin, "GET", `${DESIGN_ROUTE[kind]}/versions/${encodeURIComponent(id)}`);
-  const design = document[kind === "alarm" ? "alarm_design" : kind];
+  const design = document[fieldOf(kind)];
   return typeof design === "object" && design !== null ? design as Record<string, unknown> : null;
 }
 export type ElectricalDocument = { revision: number; updated_at: string | null; updated_by: string | null; electrical: Record<string, unknown> | null };
@@ -44,6 +46,15 @@ export async function saveElectrical(origin: string, revision: number, electrica
   return { revision: (await response.json() as { revision: number }).revision };
 }
 // ---- the local network, as the ARMOR-NETWORK nodes see it -------------------------------------------------------------------------------
+export type SolarDesignDocument = { revision: number; updated_at: string | null; updated_by: string | null; solar_design: Record<string, unknown> | null };
+export const readSolarDesign = (origin: string) => userCall<SolarDesignDocument>(origin, "GET", "/api/v1/solar/design");
+/** Save the solar drawing. A 409 (someone saved first) comes back as `conflict` with their version. */
+export async function saveSolarDesign(origin: string, revision: number, solarDesign: Record<string, unknown>): Promise<{ revision: number } | { conflict: SolarDesignDocument }> {
+  const response = await timedFetch(endpoint(origin, "/api/v1/solar/design"), { method: "PUT", headers: { Accept: "application/json", "Content-Type": "application/json" }, ...localSession, body: JSON.stringify({ revision, solar_design: solarDesign }) });
+  if (response.status === 409) return { conflict: (await response.json() as { current: SolarDesignDocument }).current };
+  if (!response.ok) throw new ApiError(response.status, "solar_design_save_failed");
+  return { revision: (await response.json() as { revision: number }).revision };
+}
 export type NetworkDocument = { revision: number; updated_at: string | null; updated_by: string | null; network: Record<string, unknown> | null };
 export type AlarmDesignDocument = { revision: number; updated_at: string | null; updated_by: string | null; alarm_design: Record<string, unknown> | null };
 export const readAlarmDesign = (origin: string) => userCall<AlarmDesignDocument>(origin, "GET", "/api/v1/alarm/design");

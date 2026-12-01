@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ApiError } from "./transport";
-import { deleteDesignVersion, deleteDesignVersions, listDesignVersions, readAlarmDesign, readDesignVersion, readElectrical, readNetworkDesign, readSite, saveAlarmDesign, saveElectrical, saveNetworkDesign, saveSite, type DesignKind } from "./designs";
+import { deleteDesignVersion, deleteDesignVersions, listDesignVersions, readAlarmDesign, readDesignVersion, readElectrical, readNetworkDesign, readSite, readSolarDesign, saveSolarDesign, saveAlarmDesign, saveElectrical, saveNetworkDesign, saveSite, type DesignKind } from "./designs";
 
 type Seen = { url: string; method: string; body: string | null; credentials: RequestCredentials | undefined };
 const seen: Seen[] = [];
@@ -20,7 +20,7 @@ beforeEach(() => {
 });
 afterEach(() => vi.unstubAllGlobals());
 
-const ROUTES: Record<DesignKind, string> = { site: "/api/v1/site", electrical: "/api/v1/electrical/design", network: "/api/v1/network/design", alarm: "/api/v1/alarm/design" };
+const ROUTES: Record<DesignKind, string> = { site: "/api/v1/site", electrical: "/api/v1/electrical/design", network: "/api/v1/network/design", alarm: "/api/v1/alarm/design", solar: "/api/v1/solar/design" };
 
 describe("saving a drawing", () => {
   const cases = [
@@ -28,6 +28,7 @@ describe("saving a drawing", () => {
     ["electrical", saveElectrical, "electrical", "/api/v1/electrical/design"],
     ["network", saveNetworkDesign, "network", "/api/v1/network/design"],
     ["alarm", saveAlarmDesign, "alarm_design", "/api/v1/alarm/design"],
+    ["solar", saveSolarDesign, "solar_design", "/api/v1/solar/design"],
   ] as const;
 
   it.each(cases)("%s: sends the revision it read with the drawing, with the session cookie, and returns the new revision", async (_name, save, field, route) => {
@@ -52,7 +53,7 @@ describe("saving a drawing", () => {
   });
 
   it("names the failure after the drawing", async () => {
-    for (const [save, code] of [[saveSite, "site_save_failed"], [saveElectrical, "electrical_save_failed"], [saveNetworkDesign, "network_save_failed"], [saveAlarmDesign, "alarm_design_save_failed"]] as const) {
+    for (const [save, code] of [[saveSite, "site_save_failed"], [saveElectrical, "electrical_save_failed"], [saveNetworkDesign, "network_save_failed"], [saveAlarmDesign, "alarm_design_save_failed"], [saveSolarDesign, "solar_design_save_failed"]] as const) {
       answers.push(json(500, {}));
       await expect(save(ORIGIN, 1, {})).rejects.toMatchObject({ code });
     }
@@ -61,7 +62,7 @@ describe("saving a drawing", () => {
 
 describe("reading a drawing", () => {
   it("reads each one from its own route", async () => {
-    for (const [read, route] of [[readSite, "/api/v1/site"], [readElectrical, "/api/v1/electrical/design"], [readNetworkDesign, "/api/v1/network/design"], [readAlarmDesign, "/api/v1/alarm/design"]] as const) {
+    for (const [read, route] of [[readSite, "/api/v1/site"], [readElectrical, "/api/v1/electrical/design"], [readNetworkDesign, "/api/v1/network/design"], [readAlarmDesign, "/api/v1/alarm/design"], [readSolarDesign, "/api/v1/solar/design"]] as const) {
       answers.push(json(200, { revision: 0 }));
       expect(await read(ORIGIN)).toEqual({ revision: 0 });
       expect(seen.at(-1)).toMatchObject({ url: `http://armor.local:8080${route}`, method: "GET" });

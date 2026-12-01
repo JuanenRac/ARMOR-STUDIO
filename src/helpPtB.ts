@@ -108,4 +108,9 @@ O desenho, os desenhos de alarme, elétrico e de rede e as preferências do seu 
 Cada pergunta - apagar uma câmara, um utilizador, uma gravação ou um dispositivo, esquecer um nó, comutar um circuito - faz-se numa janela da própria página, para que o navegador nunca a possa silenciar. Permita as notificações do navegador para ouvir e ver um novo alarme crítico mesmo com o Studio noutro separador.
 
 Se algo não responde, verifique a ligação ao servidor (o estado na barra de baixo) e o ecrã Sistema. Uma mensagem a vermelho diz o que falhou e porquê.`],
+  solarDesigner: ["Desenhador solar", `Desenhe a instalação solar: os painéis e as suas strings, inversores híbridos, isolados e de ligação à rede (também vários em paralelo), reguladores MPPT, baterias em bastidor, próprias e de chumbo, os nós solares, o ecrã solar, o servidor, proteções, barramentos e consumos. «Carregar o exemplo» traz uma pequena instalação para começar.
+
+Escolha um elemento e clique no desenho; depois una as portas com a ferramenta Cabo: os painéis a portas de painéis, as baterias a portas de bateria e os cabos de dados entre um nó e os equipamentos que ele lê. Um cabo escolhido passa por onde quiser: arraste o meio de um troço para acrescentar um ponto, arraste os pontos, faça duplo clique para retirar um ou volte ao percurso automático. Os pontos ficam guardados com o desenho e podem ser anulados.
+
+Associe um inversor ou uma bateria ao equipamento do servidor para ver no desenho a leitura, o estado e os alarmes abertos, e salte para os gráficos, os alarmes ou os outros desenhadores onde aparece o mesmo nó. «Desenhar os equipamentos do servidor» acrescenta o que está declarado e falta. As verificações avisam de strings com tensão a mais, baterias de outra tensão e inversores mal postos em paralelo. É um desenho: nada aqui escreve em nenhum equipamento.`],
 };

@@ -6,6 +6,7 @@
 import { forgetNodeHealth } from "../api";
 import { askConfirm } from "../askConfirm";
 import type { Translate } from "../components/camera";
+import { DesignerLink } from "../components/DesignerLink";
 import { MenuLogo } from "../menuLogos";
 import type { NetworkOverview } from "../networkModel";
 import { fillAll } from "../nodeHealthModel";
@@ -13,7 +14,7 @@ import { NodeCard } from "./NodeHealth";
 import { NodeToolsBar, NodeToolsFooter, panelFromNetwork, useNodeTools } from "./NodeTools";
 import "./node-health.css";
 
-export function ScreenView({ t, origin, isAdmin, network = null }: { t: Translate; origin: string; isAdmin: boolean; network?: NetworkOverview | null }) {
+export function ScreenView({ t, origin, isAdmin, network = null, openSolarDesigner }: { t: Translate; origin: string; isAdmin: boolean; network?: NetworkOverview | null; openSolarDesigner?: () => void }) {
   const tools = useNodeTools(origin, isAdmin);
   const data = tools.health.data;
   const screens = (data?.nodes ?? []).filter(node => node.family === "hmi");
@@ -25,6 +26,7 @@ export function ScreenView({ t, origin, isAdmin, network = null }: { t: Translat
       <div className="solar-title"><p className="eyebrow">{t("navHouse")}</p><h2>{t("hmi")}</h2><span className="muted">{t("scr_help")}</span></div>
       {screens.length > 0 && <div className="solar-totals"><div className="solar-tile"><small>{fillAll(t("scr_count"), answering, screens.length)}</small><b>{answering}/{screens.length}</b></div></div>}
     </header>
+    {openSolarDesigner && <DesignerLink title={t("solLinkTitle")} text={t("solLinkText")} button={t("solLinkButton")} open={openSolarDesigner} />}
     {tools.health.failed && !data && <p className="solar-notice bad">{t("nh_unreachable")}</p>}
     {data && screens.length === 0 && <div className="nh-empty"><h4>{t("scr_none")}</h4><p className="muted">{t("scr_none_help")}</p></div>}
     <div className="nh-grid">
