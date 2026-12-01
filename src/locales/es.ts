@@ -2014,6 +2014,7 @@ const catalogue: Record<string, string> = {
 "dongleWaiting": "Ningún pincho ha llamado todavía: hay que apuntarlo a este servidor a mano.",
 "dongleConnected": "Conectado:",
 "dongleRefused": "Se rechazó una conexión, no está en la lista de pinchos:",
+"solarCellBalancing": "balanceando",
 "solarNodesNone": "Aún no hay ningún nodo: aparece aquí cuando declaras un equipo para él o envía una lectura.",
 "solarNodeInverters": "inversor(es)",
 "solarNodeBatteries": "pila(s) de baterías",

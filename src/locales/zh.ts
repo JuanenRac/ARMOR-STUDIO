@@ -2032,6 +2032,7 @@ const catalogue: Record<string, string> = {
 "dongleWaiting": "还没有采集器连接：必须手动把它指向此服务器。",
 "dongleConnected": "已连接：",
 "dongleRefused": "有一个连接被拒绝，它不在采集器列表中：",
+"solarCellBalancing": "均衡中",
 "solarNodesNone": "还没有节点：为它声明设备或它发送读数后会显示在这里。",
 "solarNodeInverters": "逆变器",
 "solarNodeBatteries": "电池组",

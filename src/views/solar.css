@@ -158,3 +158,5 @@
 .solar-events { width: 100%; border-collapse: collapse; font-size: .78rem; }
 .solar-events th, .solar-events td { text-align: left; padding: .3rem .5rem; border-bottom: 1px solid rgba(120, 190, 200, .18); white-space: nowrap; }
 .solar-events-repeated { display: flex; gap: .4rem; flex-wrap: wrap; margin: .3rem 0; }
+.sl-cell.balancing { outline: 2px dashed #f5b942; outline-offset: -2px; }
+.sl-cell-bal { color: #f5b942; }

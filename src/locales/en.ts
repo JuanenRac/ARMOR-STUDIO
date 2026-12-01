@@ -2036,6 +2036,7 @@ const catalogue: Record<string, string> = {
 "dongleWaiting": "No dongle has called yet: it must be pointed at this server by hand.",
 "dongleConnected": "Connected:",
 "dongleRefused": "A connection was refused, it is not in the list of dongles:",
+"solarCellBalancing": "balancing",
 "solarNodesNone": "No node yet: a node shows here once you declare equipment for it or it sends a reading.",
 "solarNodeInverters": "inverter(s)",
 "solarNodeBatteries": "battery stack(s)",
