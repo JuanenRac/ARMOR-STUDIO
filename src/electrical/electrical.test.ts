@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { electricalCatalogues } from "../electricalText";
 import { ampacity, analyse, type Issue } from "./analysis";
-import { CATEGORY_ORDER, EMPTY_DESIGN, KINDS, designBounds, kindDef, portPosition, wireHandle, wirePath, type Design, type PortRef } from "./model";
-import { addElement, addFrame, bendWire, canConnect, cleanProp, connect, duplicateElement, moveElement, removeElement, setBinding, setProp, setState, updateWire } from "./ops";
+import { CATEGORY_ORDER, EMPTY_DESIGN, KINDS, designBounds, kindDef, portPosition, wirePath, type Design, type PortRef, wireEnds } from "./model";
+import { addElement, addFrame, canConnect, cleanProp, connect, duplicateElement, moveElement, removeElement, setBinding, setProp, setState, updateWire, nudgeElements, setWirePoints } from "./ops";
+import { pointsFromBend } from "../cable/wire";
 import { emptyDesign, housePreset } from "./presets";
 import { applyElectricalDoc, buildElectricalDoc, electricalKey, parseElectricalDoc } from "./sync";
 
@@ -119,36 +120,33 @@ describe("editing", () => {
     expect(designBounds(design)!.minX).toBe(0);
     expect(designBounds(emptyDesign())).toBeUndefined();
   });
-  it("lets the middle segment of a wire be moved, keeps right angles, and gives the route back when asked", () => {
+  it("gives a wire as many points as wanted, keeps them in the file and turns an old bend into points", () => {
     const base = build([["grid"], ["mcb"]], [[0, "out", 1, "in"]]);
-    const apart = moveElement(base, base.elements[1].id, 300, 100);
-    const wire = apart.wires[0];
-    const handle = wireHandle(apart, wire)!;
-    expect(handle.axis).toBe("x");                               // both ports face sideways: the middle segment is vertical and slides sideways
-    expect(wirePath(apart, wire).some(point => point.x === handle.x)).toBe(true);
-    const moved = bendWire(apart, wire.id, 233);
-    expect(moved.wires[0].bend).toBe(230);                       // snapped to a fine grid
-    const points = wirePath(moved, moved.wires[0]);
-    expect(points.some(point => point.x === 230)).toBe(true);
-    for (let index = 1; index < points.length; index += 1) expect(points[index].x === points[index - 1].x || points[index].y === points[index - 1].y).toBe(true);
-    expect(wireHandle(moved, moved.wires[0])!.x).toBe(230);
-    expect(bendWire(moved, wire.id, undefined).wires[0].bend).toBeUndefined();   // the route is the program's again
-    expect(bendWire(moved, wire.id, Number.NaN).wires[0].bend).toBeUndefined();
-    expect(bendWire(moved, "nothing", 10)).toEqual(moved);
-    // it survives the file: saved, read back, and a bad value is dropped
-    const back = parseElectricalDoc(JSON.parse(JSON.stringify(buildElectricalDoc(moved))))!;
-    expect(back.wires[0].bend).toBe(230);
-    const spoiled = JSON.parse(JSON.stringify(buildElectricalDoc(moved)));
-    spoiled.wires[0].bend = "far";
-    expect(parseElectricalDoc(spoiled)!.wires[0].bend).toBeUndefined();
-    spoiled.wires[0].bend = 1e9;
-    expect(parseElectricalDoc(spoiled)!.wires[0].bend).toBeUndefined();
-  });
-  it("has no free segment to move on a wire that turns once", () => {
-    const base = build([["grid"], ["load"]], [[0, "out", 1, "in"]]);
-    const placed = moveElement(base, base.elements[1].id, 200, 200);
-    const handle = wireHandle(placed, placed.wires[0]);
-    expect(handle === undefined || handle.axis === "x" || handle.axis === "y").toBe(true);
+    const design = moveElement(base, base.elements[1].id, 300, 100);
+    const wire = design.wires[0];
+    const bent = setWirePoints(design, wire.id, [{ x: 150, y: 40 }, { x: 250, y: 260 }, { x: 330, y: 260 }]);
+    expect(wirePath(bent, bent.wires[0]).slice(2, 5)).toEqual(bent.wires[0].points);
+    expect(parseElectricalDoc(JSON.parse(JSON.stringify(buildElectricalDoc(bent))))).toEqual(bent);
+    expect(setWirePoints(bent, wire.id, undefined).wires[0].points).toBeUndefined();
+    expect(setWirePoints(bent, "nothing", [{ x: 1, y: 1 }])).toEqual(bent);
+    // a drawing saved with one `bend` keeps its route: its two corners become points
+    const old = JSON.parse(JSON.stringify(buildElectricalDoc(design)));
+    old.wires[0].bend = 230;
+    const read = parseElectricalDoc(old)!;
+    const ends = wireEnds(read, read.wires[0])!;
+    expect(read.wires[0].points).toEqual(pointsFromBend(ends, 230));
+    expect(read.wires[0]).not.toHaveProperty("bend");
+    // and while the route is no more than that, it is still written for a Studio that only knows `bend`
+    expect((buildElectricalDoc(read).wires as Array<{ bend?: number }>)[0].bend).toBe(pointsFromBend(ends, 230) ? 230 : undefined);
+    expect((buildElectricalDoc(bent).wires as Array<{ bend?: number }>)[0].bend).toBeUndefined();
+    old.wires[0].bend = "far";
+    expect(parseElectricalDoc(old)!.wires[0].points).toBeUndefined();
+    old.wires[0].bend = 1e9;
+    expect(parseElectricalDoc(old)!.wires[0].points).toBeUndefined();
+    // a cable between two elements moved together keeps its shape
+    expect(nudgeElements(bent, bent.elements.map(element => element.id), 20, 10).wires[0].points![0]).toEqual({ x: 170, y: 50 });
+    expect(nudgeElements(bent, [bent.elements[0].id], 20, 10).wires[0].points).toEqual(bent.wires[0].points);
+    expect(designBounds(setWirePoints(design, wire.id, [{ x: -900, y: 900 }]))).toMatchObject({ minX: -900, maxY: 900 });
   });
 });
 

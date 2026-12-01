@@ -4,8 +4,9 @@
  * different media are dropped. Kept apart from React so it is unit-tested.
  * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
  */
+import { documentWires, storedPoints } from "../cable/wire";
 import { FRAME_COLOURS, type FrameColour } from "../electrical/model";
-import { kindDef, portOf, type Design, type Element, type Frame, type PortRef, type Props, type Wire } from "./model";
+import { kindDef, portOf, wireEnds, type Design, type Element, type Frame, type PortRef, type Props, type Wire } from "./model";
 import { cleanProp, LIMITS } from "./ops";
 
 export const NETWORK_SCHEMA = "armor-studio/network/1";
@@ -15,7 +16,7 @@ const isRecord = (value: unknown): value is Record<string, unknown> => typeof va
 const finite = (value: unknown): value is number => typeof value === "number" && Number.isFinite(value);
 const coordinate = (value: unknown): number | undefined => finite(value) ? Math.min(100000, Math.max(-100000, Math.round(value * 100) / 100)) : undefined;
 
-export const buildNetworkDoc = (design: Design): Record<string, unknown> => ({ schema: NETWORK_SCHEMA, elements: design.elements, wires: design.wires, frames: design.frames });
+export const buildNetworkDoc = (design: Design): Record<string, unknown> => ({ schema: NETWORK_SCHEMA, elements: design.elements, wires: documentWires(design.wires, wire => wireEnds(design, wire)), frames: design.frames });
 
 /** A stable text of the design, to tell whether it changed since it was last saved. */
 export const networkKey = (design: Design): string => JSON.stringify(buildNetworkDoc(design), (_key, value: unknown) =>
@@ -61,7 +62,8 @@ export function parseNetworkDoc(document: unknown): Design | undefined {
     if (finite(raw.length_m) && raw.length_m >= 0 && raw.length_m <= 5000) wire.length_m = raw.length_m;
     if (finite(raw.vlan) && raw.vlan >= 1 && raw.vlan <= 4094) wire.vlan = Math.round(raw.vlan);
     if (typeof raw.label === "string" && raw.label) wire.label = raw.label.slice(0, 40);
-    if (finite(raw.bend) && Math.abs(raw.bend) <= 100000) wire.bend = raw.bend;
+    const points = storedPoints(wireEnds({ elements }, wire), raw);
+    if (points) wire.points = points;
     wires.push(wire); wireIds.add(raw.id);
   }
   const frames: Frame[] = [], frameIds = new Set<string>();
