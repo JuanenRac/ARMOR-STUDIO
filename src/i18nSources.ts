@@ -31,6 +31,7 @@ import { electricalCatalogues } from "./electricalText";
 import { solarDesignerCatalogues, SOLAR_DESIGNER_PT } from "./solarDesignerText";
 import { solarEstimateCatalogues, SOLAR_ESTIMATE_PT } from "./solarEstimateText";
 import { energyHistoryCatalogues, ENERGY_HISTORY_PT } from "./energyHistoryText";
+import { energyInstallationCatalogues, ENERGY_INSTALLATION_PT } from "./energyInstallationText";
 import { networkCatalogues } from "./networkText";
 import { alarmDesignerCatalogues } from "./alarmDesignerText";
 import { maintenanceCatalogues } from "./maintenanceText";
@@ -310,8 +311,8 @@ export const sourceCatalogues: Record<Locale, Catalogue> = { en, es, de, fr, it,
 // Phrases the site designer and the viewport left in English in Japanese and Chinese.
 Object.assign(sourceCatalogues.ja, { stopRecording: "停止", view2d: "2Dプラン", view3d: "3Dビュー", toolRoof: "屋根", toolPath: "小道", toolRoad: "道路", objectWidth: "幅", objectDepth: "奥行き", roofSlope: "勾配", roofShed: "片流れ", roofGable: "切妻", roofFlat: "陸屋根", resetView: "リセット" });
 Object.assign(sourceCatalogues.zh, { view2d: "2D 平面图", view3d: "3D 视图", toolRoof: "屋顶", toolPath: "小路", toolRoad: "道路", objectWidth: "宽度", objectDepth: "深度", roofSlope: "坡度", roofShed: "单坡", roofGable: "双坡", roofFlat: "平屋顶", resetView: "重置" });
-for (const [code, catalogue] of Object.entries({ en, es, de, fr, it, ja, zh })) Object.assign(catalogue, energyHistoryCatalogues[code as keyof Omit<typeof energyHistoryCatalogues, "pt">]);
-Object.assign(pt, PT_CATALOGUE, ptHelpCatalogue(), ptMenuTourCatalogue(), SECURITY_PT, PANIC_PHRASE_PT, ALARM_AUDIO_PT, COVERAGE_PT, SOLAR_DESIGNER_PT, SOLAR_ESTIMATE_PT, ENERGY_HISTORY_PT);
+for (const [code, catalogue] of Object.entries({ en, es, de, fr, it, ja, zh })) Object.assign(catalogue, energyHistoryCatalogues[code as keyof Omit<typeof energyHistoryCatalogues, "pt">], energyInstallationCatalogues[code as keyof Omit<typeof energyInstallationCatalogues, "pt">]);
+Object.assign(pt, PT_CATALOGUE, ptHelpCatalogue(), ptMenuTourCatalogue(), SECURITY_PT, PANIC_PHRASE_PT, ALARM_AUDIO_PT, COVERAGE_PT, SOLAR_DESIGNER_PT, SOLAR_ESTIMATE_PT, ENERGY_INSTALLATION_PT, ENERGY_HISTORY_PT);
 
 /** The prefix of the keys of the hover hints inside the catalogues (see hoverHints.ts). */
 export const HINT_PREFIX = "hint~";

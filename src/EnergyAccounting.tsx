@@ -4,7 +4,7 @@
  * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
  */
 import { useState } from "react";
-import { readEnergyCsv, readEnergyHistory, readEnergySubjects, type EnergyQuestion } from "./api";
+import { readEnergyCsv, readEnergyHistory, readEnergySubjects, readEnergyTopology, type EnergyQuestion } from "./api";
 import type { EnergyHistoryAnswer } from "./api/contract/armor-rest";
 import { downloadText } from "./download";
 import {
@@ -29,12 +29,14 @@ export function EnergyAccounting({ t, origin, kind }: Props) {
 
 function EnergyPanel({ t, origin, kind }: Props) {
   const subjects = usePolled(() => readEnergySubjects(origin), 60_000, origin);
+  // an older server has no installation to declare: the sources are still offered
+  const installation = usePolled(() => readEnergyTopology(origin), 60_000, origin);
   const [chosen, setChosen] = useState("");
   const [range, setRange] = useState<EnergyRange>("24h");
   const [step, setStep] = useState<EnergyStep>("1h");
   const [compare, setCompare] = useState(false);
   const [saveFailed, setSaveFailed] = useState(false);
-  const choices = subjectChoices(kind, subjects.data?.subjects ?? []);
+  const choices = subjectChoices(kind, subjects.data?.subjects ?? [], installation.data?.topology);
   const choice = choices.find(item => item.value === chosen) ?? choices[0];
   const span = ENERGY_RANGES.find(item => item.id === range)!.ms;
   const question = (): EnergyQuestion => ({ kind: choice!.kind, subject: choice!.subject, step, from: Date.now() - span, compare });
@@ -42,7 +44,7 @@ function EnergyPanel({ t, origin, kind }: Props) {
   const answer = history.data;
   const save = () => {
     setSaveFailed(false);
-    readEnergyCsv(origin, question()).then(text => downloadText(`energy-${choice!.kind}-${choice!.subject.replace(/\//g, "-")}-${step}.csv`, text, "text/csv"), () => setSaveFailed(true));
+    readEnergyCsv(origin, question()).then(text => downloadText(`energy-${choice!.kind}-${choice!.subject.replace(/\//g, "-").replace("@", "")}-${step}.csv`, text, "text/csv"), () => setSaveFailed(true));
   };
 
   if (subjects.failed && !subjects.data) return <p className="solar-notice">{t("ehx_unavailable")}</p>;
@@ -52,7 +54,8 @@ function EnergyPanel({ t, origin, kind }: Props) {
     <div className="energy-choices">
       <label>{t("ehx_what")}<select value={choice.value} onChange={event => setChosen(event.target.value)}>
         {choices.map(item => <option key={item.value} value={item.value}>
-          {item.subject === "total" ? t(`ehx_total_${item.kind}`) : `${item.kind === "grid" ? `${t("ehx_meter")} ` : ""}${item.name ? `${item.name} · ` : ""}${item.subject}`}
+          {item.subject === "total" ? t(`ehx_total_${item.kind}`) : item.subject === "@unassigned" ? t("ehx_unassigned")
+            : item.subject.startsWith("@") ? `${t(item.kind === "battery" ? "ehx_group" : "ehx_machine")} ${item.name}` : `${item.kind === "grid" ? `${t("ehx_meter")} ` : ""}${item.name ? `${item.name} · ` : ""}${item.subject}`}
         </option>)}
       </select></label>
       <label>{t("ehx_range")}<select value={range} onChange={event => { const next = event.target.value as EnergyRange; setRange(next); setStep(ENERGY_RANGES.find(item => item.id === next)!.step); }}>
