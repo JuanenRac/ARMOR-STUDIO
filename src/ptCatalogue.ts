@@ -1638,6 +1638,8 @@ export const PT_CATALOGUE: Record<string, string> = {
  "sm_help": "O que o computador onde corre o servidor está a fazer agora, como um gestor de tarefas: é amostrado a cada dois segundos e guardam-se os últimos cinco minutos.",
  "sm_cpu": "Processador",
  "sm_cores": "núcleos",
+ "sm_core": "Núcleo",
+ "sm_max": "máx",
  "sm_load": "carga",
  "sm_memory": "Memória (RAM)",
  "sm_swap": "Swap",

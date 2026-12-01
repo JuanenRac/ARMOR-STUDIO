@@ -34,6 +34,23 @@ describe("the monitor of the machine", () => {
     await hot.unmount();
   });
 
+  it("says what the machine is and gives every core its own load and speed, and nothing when the machine does not say", async () => {
+    const cpu = { percent: 12, cores: 2, load: [0.1, 0.1, 0.1] as [number, number, number], mhz: 2400, model: "Raspberry Pi Compute Module 5 Rev 1.0", core_name: "Cortex-A76", max_mhz: 2400,
+      per_core: [{ id: 0, percent: 25, mhz: 2400, max_mhz: 2400 }, { id: 1, percent: null }] };
+    fakeServer({ "GET /api/v1/system/metrics": metrics({ cpu }) });
+    const view = await mount(createElement(MachineMonitor, { t, origin: O }));
+    expect(view.host.textContent).toContain("Raspberry Pi Compute Module 5 Rev 1.0");
+    expect(view.host.textContent).toContain("Cortex-A76");
+    expect(view.host.querySelectorAll(".machine-cores li").length).toBe(2);
+    expect(view.host.querySelector(".machine-cores li")?.textContent).toContain("25 %");
+    expect(view.host.querySelector(".machine-cores li")?.textContent).toContain("2400 MHz");
+    await view.unmount();
+    fakeServer({ "GET /api/v1/system/metrics": metrics() });
+    const plain = await mount(createElement(MachineMonitor, { t, origin: O }));
+    expect(plain.host.querySelector(".machine-cpu")).toBeNull();
+    await plain.unmount();
+  });
+
   it("copes with a machine that reports no temperature, no processor load, no history and no disk", async () => {
     fakeServer({ "GET /api/v1/system/metrics": metrics({ temperatures: [], cpu: { percent: null, cores: 1, load: [0, 0, 0] }, history: [], disks: [], network: [], memory: { total: 0, used: 0, available: 0, swap_total: 0, swap_used: 0 } }) });
     const view = await mount(createElement(MachineMonitor, { t, origin: O }));

@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The System menu says what the machine is and shows every core:** under the tiles of the machine, the model of the board or the processor and the kind of core (a Compute Module 5 says Cortex-A76) and one line per core with its own load bar and its current speed in MHz (and the highest it may reach); nothing is drawn when the server does not say it. It needs the server that reads cpufreq: until then the speed was missing on an ARM board. In the eight languages.
+
 - **The button that silences a battery has the style of the rest of the Solar menu:** the rounded button of its tabs (dark, with a light border), lit when the battery is silenced, with the same hover and keyboard focus; the buttons of the list of silenced batteries and of the note of the day follow it.
 
 - **The cells a BMS is balancing are marked on the bars of a module:** a dashed outline and a mark on the number of each cell the battery says it is balancing (`cells_balancing`); nothing is marked when the battery does not say which. In the eight languages.

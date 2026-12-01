@@ -51,6 +51,17 @@ export function MachineMonitor({ t, origin }: { t: Translate; origin: string }) 
       <div><small>{t("sm_temperature")}</small><strong className={hottest !== null && hottest >= 80 ? "hot" : hottest !== null && hottest >= 70 ? "warm" : ""}>{hottest === null ? "—" : `${hottest} °C`}</strong><em>{metrics.temperatures.length} {t("sm_temperatures").toLowerCase()}</em></div>
       <div><small>{t("sm_network")}</small><strong>{formatBps(rx)}</strong><em>↑ {formatBps(tx)}</em></div>
     </div>
+    {(metrics.cpu.model || (metrics.cpu.per_core && metrics.cpu.per_core.length > 0)) && <div className="machine-cpu" aria-label={t("sm_cpu")}>
+      {metrics.cpu.model && <p className="hint">{metrics.cpu.model}{metrics.cpu.core_name ? ` · ${metrics.cpu.core_name}` : ""}{metrics.cpu.max_mhz ? ` · ${t("sm_max")} ${metrics.cpu.max_mhz} MHz` : ""}</p>}
+      {metrics.cpu.per_core && metrics.cpu.per_core.length > 0 && <ul className="machine-cores">
+        {metrics.cpu.per_core.map(core => <li key={core.id}>
+          <span>{t("sm_core")} {core.id}</span>
+          <span className="machine-core-bar"><i style={{ width: `${Math.min(100, Math.max(0, core.percent ?? 0))}%` }} /></span>
+          <b>{core.percent === null ? "—" : `${core.percent} %`}</b>
+          <em>{core.mhz ? `${core.mhz} MHz` : "—"}</em>
+        </li>)}
+      </ul>}
+    </div>}
     <div className="machine-charts">
       <LiveChart title={`${t("sm_cpu")} (${t("sm_last5")})`} values={history.map(point => point.cpu)} unit="%" colour="#22d3ee" max={100} empty={empty} />
       <LiveChart title={t("sm_memory")} values={history.map(point => point.memory)} unit="%" colour="#a78bfa" max={100} empty={empty} />
