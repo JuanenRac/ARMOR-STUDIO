@@ -1358,7 +1358,6 @@ const catalogue: Record<string, string> = {
 "sold_t_battery": "Energía en baterías (nominal)",
 "sold_disclaimer": "Este dibujo solo documenta y muestra: no escribe nada en ningún equipo. Las comprobaciones ayudan al dibujar; mandan los manuales del fabricante y un instalador.",
 "sold_old_server": "Un servidor anterior al diseñador solar no guarda este dibujo: se queda en este navegador hasta actualizar el servidor.",
-"designers_nav": "Diseñadores",
 "solLinkTitle": "El dibujo de la instalación solar",
 "solLinkText": "El diseñador solar dibuja placas, inversores, baterías y nodos, los ata a lo que se lee aquí y lo muestra en directo.",
 "solLinkButton": "Abrir el diseñador solar",

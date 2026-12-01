@@ -65,7 +65,6 @@ import { useElectricalSync } from "./electrical/useElectricalSync";
 import { EMPTY_DESIGN as EMPTY_SOLAR_DESIGN, type Design as SolarDesign } from "./solarDesign/model";
 import { applySolarDoc } from "./solarDesign/sync";
 import { solarAdapter, useSolarSync } from "./solarDesign/useSolarSync";
-import { DESIGNER_VIEWS, DesignerSwitch } from "./components/DesignerSwitch";
 import { EMPTY_DESIGN as EMPTY_ALARM_DESIGN, type Design as AlarmDesign } from "./alarm/model";
 import { applyAlarmDoc } from "./alarm/sync";
 import { useAlarmDesignSync } from "./alarm/useAlarmDesignSync";
@@ -451,7 +450,6 @@ function StudioConsole({ origin, setOrigin, onSignOut }: { origin: string; setOr
       <p className="ux-sr" role="status" aria-live="polite" data-testid="view-announcement">{t("ux_now_showing").replace("{0}", t(view))}</p>
       <TopBar view={view} revision={state.revision} mode={state.mode} armingMode={modesOn ? state.arming_mode : undefined} demo={connectionState === "demo"} siteStatus={siteSync.status} fullScreen={fullScreen} isFullScreen={fullscreen.active} openAbout={() => setAboutOpen(true)} openHelp={() => setHelpOpen(true)} toggleMode={toggleMode} readOnly={cannotToggle} checkPerimeter={() => setCheckOpen(true)} remote={remoteConnection} t={t} />
       {modesOn && state.panel_sync && <PanelSyncNote t={t} sync={state.panel_sync} />}
-      {DESIGNER_VIEWS.includes(view) && <DesignerSwitch current={view} open={setView} t={t} />}
       {viewsToDraw(VIEW_ORDER, view, visitedViews.current).map(shown => {
         // a hidden menu keeps the last thing it was given (the same element: React does not draw it again every second); it is refreshed when it is shown
         if (shown === view) shownPanels.current.set(shown, panels[shown]);

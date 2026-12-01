@@ -1373,7 +1373,6 @@ const catalogue: Record<string, string> = {
 "sold_t_battery": "Battery energy (nominal)",
 "sold_disclaimer": "This drawing only documents and shows: it writes nothing to any equipment. The checks help while drawing; the makers' manuals and an installer decide.",
 "sold_old_server": "A server from before the Solar Designer does not keep this drawing: it stays in this browser until the server is updated.",
-"designers_nav": "Designers",
 "solLinkTitle": "The drawing of the solar installation",
 "solLinkText": "The Solar Designer draws the panels, inverters, batteries and nodes, ties them to what is read here and shows it live.",
 "solLinkButton": "Open the Solar Designer",

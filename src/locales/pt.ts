@@ -6376,7 +6376,6 @@ const catalogue: Record<string, string> = {
 "sold_t_battery": "Energia em baterias (nominal)",
 "sold_disclaimer": "Este desenho só documenta e mostra: não escreve nada em nenhum equipamento. As verificações ajudam a desenhar; mandam os manuais do fabricante e um instalador.",
 "sold_old_server": "Um servidor anterior ao desenhador solar não guarda este desenho: fica neste navegador até o servidor ser atualizado.",
-"designers_nav": "Desenhadores",
 "solLinkTitle": "O desenho da instalação solar",
 "solLinkText": "O desenhador solar desenha painéis, inversores, baterias e nós, associa-os ao que se lê aqui e mostra-o em direto.",
 "solLinkButton": "Abrir o desenhador solar",

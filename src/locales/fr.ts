@@ -1343,7 +1343,6 @@ const catalogue: Record<string, string> = {
 "sold_t_battery": "Énergie des batteries (nominale)",
 "sold_disclaimer": "Ce dessin documente et affiche seulement : il n'écrit dans aucun équipement. Les contrôles aident à dessiner ; les notices des fabricants et un installateur font foi.",
 "sold_old_server": "Un serveur antérieur au concepteur solaire ne garde pas ce dessin : il reste dans ce navigateur jusqu'à la mise à jour.",
-"designers_nav": "Concepteurs",
 "solLinkTitle": "Le dessin de l'installation solaire",
 "solLinkText": "Le concepteur solaire dessine panneaux, onduleurs, batteries et nœuds, les lie à ce qui est lu ici et l'affiche en direct.",
 "solLinkButton": "Ouvrir le concepteur solaire",

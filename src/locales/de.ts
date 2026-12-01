@@ -1334,7 +1334,6 @@ const catalogue: Record<string, string> = {
 "sold_t_battery": "Batterieenergie (nominal)",
 "sold_disclaimer": "Diese Zeichnung dokumentiert und zeigt nur: Sie schreibt auf kein Gerät. Die Prüfungen helfen beim Zeichnen; maßgeblich sind die Herstellerhandbücher und eine Fachkraft.",
 "sold_old_server": "Ein Server ohne Solarplaner speichert diese Zeichnung nicht: Sie bleibt bis zur Aktualisierung in diesem Browser.",
-"designers_nav": "Planer",
 "solLinkTitle": "Die Zeichnung der Solaranlage",
 "solLinkText": "Der Solarplaner zeichnet Module, Wechselrichter, Batterien und Knoten, verknüpft sie mit den hiesigen Werten und zeigt sie live.",
 "solLinkButton": "Solarplaner öffnen",
