@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **A development dependency with a known flaw is updated:** `cross-spawn` (a tool of the build, never part of the console) goes from 7.0.6 to 7.1.2, which fixes a command injection when a batch file is spawned on Windows.
+
 ## [0.8.3.6] - Cells balancing marked, the cores of the machine, movable wires in the designers and a style fix
 
 - **The wires of the alarm and network designers can be moved too:** choose a wire and drag the handle on the middle segment of its route, as in the electrical designer; double-click the handle to give the route back to the program. The place is saved with the design.
