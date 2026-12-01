@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.8.3.8] - Solar Designer with the sun of the site and savings, and cables with several turns
+
 - **No strip of buttons over the designers:** the five designers are reached from the side menu only.
 - **Cables with several turns in the electrical, alarm and network designers:** as in the Solar Designer, drag the middle of a stretch to add a point, drag a point to move it, double click it or press Delete to remove it, and "Automatic route" gives the route back to the program. A route saved with the earlier single movable segment is turned into points when the drawing is read; while a route is still no more than that, it is also written the earlier way. A Studio of an earlier version that opens a drawing with other routes draws them by itself, and the points are lost if it saves that drawing.
 - **The Solar Designer's estimate uses the sun of the site:** with a place chosen in the Weather menu, the sun hours of the average day and of the worst month are worked out from three years of Open-Meteo's past radiation on a horizontal surface; without a place or without data the shipped values are used, and the screen says which. A figure typed in a drawing still wins. The page's security policy allows one more address, `archive-api.open-meteo.com`.
