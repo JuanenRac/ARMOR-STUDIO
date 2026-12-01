@@ -12,11 +12,11 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, typ
 import { FRAME_COLOURS, type FrameColour } from "./electrical/model";
 import { analyse, type Issue } from "./network/analysis";
 import {
-  CATEGORY_COLOUR, CATEGORY_ORDER, GRID, KINDS, MEDIUM_COLOUR, designBounds, kindDef, kindsIn, portOf, portPosition, portsOf, rotationOf, sizeOf, snap, summaryOf, wirePath,
+  CATEGORY_COLOUR, CATEGORY_ORDER, GRID, KINDS, MEDIUM_COLOUR, designBounds, kindDef, kindsIn, portOf, portPosition, portsOf, rotationOf, sizeOf, snap, summaryOf, wireHandle, wirePath,
   type Design, type Element, type Frame, type PortDef, type PortRef, type PropDef, type Wire,
 } from "./network/model";
 import {
-  addElement, addFrame, canConnect, connect, duplicateElement, elementsInFrame, moveElement, nudgeElements, removeElement, removeFrame, removeWire, renameElement,
+  addElement, addFrame, bendWire, canConnect, connect, duplicateElement, elementsInFrame, moveElement, nudgeElements, removeElement, removeFrame, removeWire, renameElement,
   fillFromDevice, replaceKind, rotateElement, setBinding, setProp, updateFrame, updateWire, type ConnectError,
 } from "./network/ops";
 import { drawFound, emptyDesign, housePreset } from "./network/presets";
@@ -60,7 +60,7 @@ export function NetworkDesigner({ t, design, setDesign, status, overview, camera
   const designRef = useRef(design), viewRef = useRef(view);
   designRef.current = design; viewRef.current = view;
   const past = useRef<Design[]>([]), future = useRef<Design[]>([]), lastKey = useRef<{ key: string; at: number } | null>(null);
-  const drag = useRef<null | { type: "element" | "frame" | "resize" | "pan"; id: string; start: Point; origin: Point; before: Design; moved: boolean; carried?: string[] }>(null);
+  const drag = useRef<null | { type: "element" | "frame" | "resize" | "pan" | "bend"; id: string; start: Point; origin: Point; before: Design; moved: boolean; carried?: string[] }>(null);
   const fitted = useRef(false);
   const label = (kind: string) => t(`ndk_${kind}`);
 
@@ -218,6 +218,9 @@ export function NetworkDesigner({ t, design, setDesign, status, overview, camera
         const nx = snap(gesture.origin.x + dx), ny = snap(gesture.origin.y + dy);
         next = updateFrame(nudgeElements(gesture.before, gesture.carried ?? [], nx - frame.x, ny - frame.y), gesture.id, { x: nx, y: ny });
       }
+    } else if (gesture.type === "bend") {
+      const wire = gesture.before.wires.find(item => item.id === gesture.id), handle = wire ? wireHandle(gesture.before, wire) : undefined;
+      if (handle) next = bendWire(gesture.before, gesture.id, handle.axis === "x" ? gesture.origin.x + dx : gesture.origin.y + dy);
     } else next = updateFrame(gesture.before, gesture.id, { w: gesture.origin.x + dx, h: gesture.origin.y + dy });
     designRef.current = next;
     setDesign(next);
@@ -366,6 +369,7 @@ export function NetworkDesigner({ t, design, setDesign, status, overview, camera
     if (points.length < 2) return null;
     const medium = wireMedium(wire), colour = MEDIUM_COLOUR[medium], chosen = selection?.kind === "wire" && selection.id === wire.id;
     const path = points.map((point, index) => `${index ? "L" : "M"}${point.x} ${point.y}`).join(" ");
+    const handle = chosen ? wireHandle(design, wire) : undefined;
     let best = 0;
     for (let index = 1; index < points.length - 1; index += 1) if (Math.hypot(points[index + 1].x - points[index].x, points[index + 1].y - points[index].y) > Math.hypot(points[best + 1].x - points[best].x, points[best + 1].y - points[best].y)) best = index;
     const middle = { x: (points[best].x + points[best + 1].x) / 2, y: (points[best].y + points[best + 1].y) / 2 };
@@ -373,6 +377,12 @@ export function NetworkDesigner({ t, design, setDesign, status, overview, camera
     return <g key={wire.id}>
       <path d={path} fill="none" stroke={colour} strokeWidth={chosen ? 4 : medium === "eth" ? 2.6 : 1.8} strokeDasharray={medium === "wifi" ? "3 5" : medium === "wan" ? "10 4" : undefined} strokeLinejoin="round" strokeLinecap="round" opacity={chosen ? 1 : 0.9} />
       {chosen && <path d={path} fill="none" stroke={colour} strokeWidth={9} opacity={0.18} strokeLinejoin="round" />}
+      {chosen && handle && <g data-testid={`wire-handle-${wire.id}`} style={{ cursor: handle.axis === "x" ? "ew-resize" : "ns-resize" }}
+        onPointerDown={event => { if (event.button !== 0) return; event.stopPropagation(); const point = toWorld(event); drag.current = { type: "bend", id: wire.id, start: point, origin: { x: handle.x, y: handle.y }, before: designRef.current, moved: false }; svgRef.current?.setPointerCapture?.(event.pointerId); }}
+        onDoubleClick={event => { event.stopPropagation(); commit(bendWire(designRef.current, wire.id, undefined)); }}>
+        <rect x={handle.x - 7} y={handle.y - 7} width={14} height={14} rx={3} fill="#060d13" stroke={colour} strokeWidth={2} />
+        <path d={handle.axis === "x" ? `M${handle.x - 3} ${handle.y} L${handle.x + 3} ${handle.y}` : `M${handle.x} ${handle.y - 3} L${handle.x} ${handle.y + 3}`} stroke={colour} strokeWidth={2} />
+      </g>}
       <path d={path} fill="none" stroke="transparent" strokeWidth={14} style={{ cursor: "pointer" }} onPointerDown={event => { if (event.button !== 0) return; event.stopPropagation(); setSelection({ kind: "wire", id: wire.id }); setPanel("properties"); }} />
       {text && <text x={middle.x} y={middle.y - 5} textAnchor="middle" fontSize={9} fill={colour} fontFamily='"DM Mono", ui-monospace, Consolas, monospace' stroke="#060d13" strokeWidth={3} paintOrder="stroke">{text}</text>}
     </g>;

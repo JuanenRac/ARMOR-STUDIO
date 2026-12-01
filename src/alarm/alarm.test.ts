@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { ALARM_DESIGNER_KEYS } from "../alarmDesignerText";
 import type { AlarmNodeView } from "../api";
 import { analyse } from "./analysis";
-import { KINDS, LOOPS, kindDef, portOf } from "./model";
-import { addElement, canConnect, connect, removeElement, replaceKind, setBinding, setProp } from "./ops";
+import { KINDS, LOOPS, kindDef, portOf, wireHandle, wirePath } from "./model";
+import { addElement, bendWire, canConnect, connect, removeElement, replaceKind, setBinding, setProp } from "./ops";
 import { drawPanels, emptyDesign, guessSensorKind, housePreset } from "./presets";
 import { buildAlarmDoc, parseAlarmDoc } from "./sync";
 
@@ -45,6 +45,30 @@ describe("operations", () => {
     expect(canConnect(second.design, { element: second.id, port: "loop" }, { element: central.id, port: "loop1" })).toBe("busy");
     expect(canConnect(second.design, { element: siren.id, port: "out" }, { element: central.id, port: "siren" })).toBeUndefined();
     expect(removeElement(design, door.id).wires).toHaveLength(0);
+  });
+  it("lets the middle segment of a wire be moved, saved and given back", () => {
+    let design = emptyDesign();
+    const door = addElement(design, "door-contact", 0, 0)!; design = door.design;
+    const central = addElement(design, "central", 400, 120)!; design = central.design;
+    const joined = connect(design, { element: door.id, port: "loop" }, { element: central.id, port: "loop1" });
+    if (!joined.ok) throw new Error("should join");
+    const wire = joined.design.wires[0];
+    const handle = wireHandle(joined.design, wire);
+    if (handle) {
+      const moved = bendWire(joined.design, wire.id, handle.axis === "x" ? 233 : 237);
+      expect(moved.wires[0].bend).toBe(handle.axis === "x" ? 230 : 240);
+      const points = wirePath(moved, moved.wires[0]);
+      expect(points.some(point => (handle.axis === "x" ? point.x : point.y) === moved.wires[0].bend)).toBe(true);
+      for (let index = 1; index < points.length; index += 1) expect(points[index].x === points[index - 1].x || points[index].y === points[index - 1].y).toBe(true);
+      expect(bendWire(moved, wire.id, undefined).wires[0].bend).toBeUndefined();
+    }
+    expect(bendWire(joined.design, wire.id, Number.NaN).wires[0].bend).toBeUndefined();
+    const doc = JSON.parse(JSON.stringify(buildAlarmDoc({ ...joined.design, wires: [{ ...wire, bend: 230 }] })));
+    expect(parseAlarmDoc(doc)!.wires[0].bend).toBe(230);
+    doc.wires[0].bend = "far";
+    expect(parseAlarmDoc(doc)!.wires[0].bend).toBeUndefined();
+    doc.wires[0].bend = 1e9;
+    expect(parseAlarmDoc(doc)!.wires[0].bend).toBeUndefined();
   });
   it("keeps a property inside what it allows, and a link only when the new kind still has the port", () => {
     let design = emptyDesign();

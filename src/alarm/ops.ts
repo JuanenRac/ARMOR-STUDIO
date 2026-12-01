@@ -138,6 +138,16 @@ export function connect(design: Design, from: PortRef, to: PortRef): { ok: true;
   return { ok: true, design: { ...design, wires: [...design.wires, wire] }, id };
 }
 
+/** Moves the middle segment of a wire to `value` (snapped to a fine grid), or gives the route back to the program when `value` is undefined. */
+export function bendWire(design: Design, id: string, value: number | undefined): Design {
+  return { ...design, wires: design.wires.map(wire => {
+    if (wire.id !== id) return wire;
+    const { bend: _old, ...rest } = wire;
+    void _old;
+    return value === undefined || !Number.isFinite(value) ? rest : { ...rest, bend: Math.round(Math.max(-100000, Math.min(100000, value)) / 10) * 10 };
+  }) };
+}
+
 export function removeWire(design: Design, id: string): Design { return { ...design, wires: design.wires.filter(wire => wire.id !== id) }; }
 
 export function updateWire(design: Design, id: string, patch: { length_m?: number | null; label?: string }): Design {
