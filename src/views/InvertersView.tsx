@@ -17,6 +17,7 @@ import "./solar.css";
 import "./batteries.css";
 import { ExamplesBar } from "./ExamplesBar";
 import { hasInverterExtras, InverterExtrasCards } from "../SolarExtras";
+import { EnergyAccounting } from "../EnergyAccounting";
 
 type Props = { t: Translate; origin: string; devices: SolarDeviceView[]; waiting: SolarRegistration[]; catalog: SolarCatalog | null; reload: () => void; totals: SolarTotals | null; now: number; unreachable: boolean; network?: NetworkOverview | null; isAdmin?: boolean;
   /** The equipment (`node/device`) another screen asked to see; a new object asks again. */
@@ -60,7 +61,7 @@ export function InvertersView({ t, origin, devices, totals, now, unreachable, wa
       {current && <InverterPanel t={t} inverter={current} now={now} history={history.data?.samples ?? []} minutes={minutes} setMinutes={setMinutes} />}
       <details className="bat-section">
         <summary><b>{t("bat_energy_alarms")}</b></summary>
-        <div className="bat-section-body"><EnergyCard t={t} origin={origin} kind="inverter" /><EnergyAlarmsCard t={t} origin={origin} /></div>
+        <div className="bat-section-body"><EnergyCard t={t} origin={origin} kind="inverter" /><EnergyAccounting t={t} origin={origin} kind="inverter" /><EnergyAlarmsCard t={t} origin={origin} /></div>
       </details>
     </>}
   </div>;

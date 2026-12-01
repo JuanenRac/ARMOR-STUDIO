@@ -23,6 +23,7 @@ import {
 } from "../solarModel";
 import { SolarEquipment } from "../SolarEquipment";
 import { EnergyAlarmsCard, EnergyCard } from "./InvertersView";
+import { EnergyAccounting } from "../EnergyAccounting";
 import { SolarNodes } from "../SolarNodes";
 import { DesignerLink } from "../components/DesignerLink";
 import type { NetworkOverview } from "../networkModel";
@@ -96,7 +97,7 @@ export function BatteriesView({ t, origin, devices, totals, now, unreachable, wa
       <BatteryNoticesCard t={t} notices={notices} />
       <details className="bat-section">
         <summary><b>{t("bat_energy_alarms")}</b></summary>
-        <div className="bat-section-body"><EnergyCard t={t} origin={origin} kind="battery" /><EnergyAlarmsCard t={t} origin={origin} /></div>
+        <div className="bat-section-body"><EnergyCard t={t} origin={origin} kind="battery" /><EnergyAccounting t={t} origin={origin} kind="battery" /><EnergyAlarmsCard t={t} origin={origin} /></div>
       </details>
     </>}
   </div>;

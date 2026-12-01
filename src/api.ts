@@ -15,6 +15,7 @@ export * from "./api/devices";
 export * from "./api/alarms";
 export * from "./api/designs";
 export * from "./api/electrical";
+export * from "./api/energy";
 export * from "./api/alarmNodes";
 export * from "./api/nodeHealth";
 export * from "./api/nodeControl";
