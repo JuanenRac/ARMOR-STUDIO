@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The Solar Designer's estimate uses the sun of the site:** with a place chosen in the Weather menu, the sun hours of the average day and of the worst month are worked out from three years of Open-Meteo's past radiation on a horizontal surface; without a place or without data the shipped values are used, and the screen says which. A figure typed in a drawing still wins. The page's security policy allows one more address, `archive-api.open-meteo.com`.
+- **Savings and calibration:** the Estimate tab shows what a year of the panels would be worth in euros (consumption not bought and surplus sold, month by month when the sun of the site is known) and can be calibrated with a measured daily production or with the inverter production the energy accounting recorded. The prices and the calibration are assumptions of each drawing, with their shipped values in the same file as the rest. It says it is an estimate, not a bill.
+- **Third-party touch panels can be drawn:** an element for a panel of another maker (a Cerbo GX, for instance), with its network and data cables; it is only a drawing and is never tied to equipment.
+
 ## [0.8.3.7] - Solar Designer with estimates, energy accounting and installation, and movable wires
 
 - **Energy installation in the Batteries and Inverters menus:** declare the battery groups, the inverters each one works with and the paths each inverter is heard by; assign the sources that are unassigned, see what moved, was replaced or is silent, compare what the inverters say of their battery with their groups, and download a copy of the whole energy history. The energy accounting can be asked by group, by inverter and for what is unassigned.

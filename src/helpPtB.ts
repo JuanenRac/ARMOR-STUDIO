@@ -114,5 +114,7 @@ Escolha um elemento e clique no desenho; depois una as portas com a ferramenta C
 
 Associe um inversor ou uma bateria ao equipamento do servidor para ver no desenho a leitura, o estado e os alarmes abertos, e salte para os gráficos, os alarmes ou os outros desenhadores onde aparece o mesmo nó. «Desenhar os equipamentos do servidor» acrescenta o que está declarado e falta. As verificações avisam de strings com tensão a mais, baterias de outra tensão e inversores mal postos em paralelo. É um desenho: nada aqui escreve em nenhum equipamento.
 
-O separador Estimativa calcula a energia útil do banco de baterias, o consumo das cargas que declara (potência e horas por dia), a produção esperada dos painéis e quanto duraria o banco, com todos os pressupostos à vista e editáveis. É uma estimativa, não uma medição.`],
+O separador Estimativa calcula a energia útil do banco de baterias, o consumo das cargas que declara (potência e horas por dia), a produção esperada dos painéis e quanto duraria o banco, com todos os pressupostos à vista e editáveis. É uma estimativa, não uma medição.
+
+O separador Estimativa tira as horas de sol do mês médio e do pior mês da meteorologia passada do local escolhido no menu Meteorologia e diz que valores usa; os que escrever ficam guardados com o desenho. Estima também a poupança anual em euros (os preços estão nos pressupostos) e pode ser calibrado com um valor medido ou com a produção registada pela contabilidade de energia. Pode desenhar um painel tátil de terceiros (um Cerbo GX, por exemplo); é só desenho.`],
 };

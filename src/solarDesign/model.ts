@@ -77,6 +77,8 @@ const BASE_KINDS: readonly KindDef[] = [
   // ---- control ----
   { kind: "solar-node", category: "control", w: 152, h: 72, ports: [port("net", "net", "left", 0.5), port("s1", "comm", "bottom", 0.2, { multi: true }), port("s2", "comm", "bottom", 0.4, { multi: true }), port("s3", "comm", "bottom", 0.6, { multi: true }), port("s4", "comm", "bottom", 0.8, { multi: true })], props: [text("node_id", 64), choice("variant", ["s3-wifi", "s3-eth"])], defaults: { node_id: "", variant: "s3-wifi" }, node: "solar" },
   { kind: "solar-screen", category: "control", w: 128, h: 80, ports: [port("net", "net", "left", 0.5)], props: [text("node_id", 64)], defaults: { node_id: "" }, node: "screen" },
+  // a touch panel of another maker (a Cerbo GX, for instance): only a drawing, never tied to a node or to equipment of the server
+  { kind: "panel-third", category: "control", w: 128, h: 80, ports: [port("net", "net", "left", 0.5), port("com", "comm", "bottom", 0.5, { multi: true })], props: [], defaults: {} },
   { kind: "server", category: "control", w: 128, h: 72, ports: [port("net", "net", "right", 0.5, { multi: true })], props: [], defaults: {} },
   // ---- protection and distribution ----
   { kind: "pv-isolator", category: "protection", w: 80, h: 56, ports: series("pv"), props: [rating()], defaults: { rating_a: 0 }, through: true },

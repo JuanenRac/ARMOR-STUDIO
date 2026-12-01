@@ -35,6 +35,8 @@ import "./solarDesign/solar-designer.css";
 
 type Props = {
   t: (key: string) => string;
+  /** The server, asked for the place of the weather and for the recorded energy (without it the estimate uses the shipped sun hours). */
+  origin?: string;
   design: Design; setDesign: (next: Design) => void; status: SyncStatus;
   solarDevices: SolarDeviceView[]; solarWaiting: SolarRegistration[];
   /** The health the nodes report (the solar nodes and the wall screens among them). */
@@ -64,7 +66,7 @@ const LINK_NAMES: Record<string, string> = { ...CONNECTION_LABEL, ethernet: "Eth
 const TONE_COLOUR = { on: "#34d399", stale: "#fbbf24", off: "#94a3b8", alarm: "#f87171" } as const;
 const format = (template: string, args: ReadonlyArray<string | number>): string => template.replace(/\{(\d+)\}/g, (_match, index: string) => String(args[Number(index)] ?? ""));
 
-export function SolarDesigner({ t, design, setDesign, status, solarDevices, solarWaiting, health = [], alarms = [], roofItems = [], others = {}, open, openVersions }: Props) {
+export function SolarDesigner({ t, origin, design, setDesign, status, solarDevices, solarWaiting, health = [], alarms = [], roofItems = [], others = {}, open, openVersions }: Props) {
   const [tool, setTool] = useState<Tool>("select");
   const [place, setPlace] = useState<string | null>(null);
   const [selection, setSelection] = useState<Selection>(null);
@@ -624,7 +626,7 @@ export function SolarDesigner({ t, design, setDesign, status, solarDevices, sola
           <button type="button" role="tab" aria-selected={panel === "checks"} className={panel === "checks" ? "on" : ""} onClick={() => setPanel("checks")}>{t("elChecks")} <b className={errors ? "bad" : warnings ? "warn" : ""}>{analysis.issues.length}</b></button>
           <button type="button" role="tab" data-tab="estimate" aria-selected={panel === "estimate"} className={panel === "estimate" ? "on" : ""} onClick={() => setPanel("estimate")}>{t("soles_tab")}</button>
         </div>
-        {panel === "estimate" ? <EstimatePanel t={t} design={design} commit={commit} pick={id => { select({ kind: "element", id }); setPanel("properties"); }} />
+        {panel === "estimate" ? <EstimatePanel t={t} origin={origin} design={design} commit={commit} pick={id => { select({ kind: "element", id }); setPanel("properties"); }} />
           : panel === "properties" ? (selectedElement ? elementPanel(selectedElement) : selectedWire ? wirePanel(selectedWire) : selectedFrame ? framePanel(selectedFrame) : totalsPanel())
           : <div className="ed-issues">{analysis.issues.length === 0 ? <p className="ed-note">{t("elNoIssues")}</p> : analysis.issues.map((issue, index) => <button type="button" key={`${issue.code}-${index}`} className={`ed-issue ${issue.level}`} onClick={() => focusIssue(issue)}><i />{issueText(issue)}</button>)}<p className="ed-note">{t("sold_disclaimer")}</p></div>}
         <datalist id="solar-node-ids">{[...new Set([...known.map(item => item.node), ...health.filter(item => item.family === "solar" || item.family === "hmi").map(item => item.node_id)])].sort().map(id => <option key={id} value={id} />)}</datalist>

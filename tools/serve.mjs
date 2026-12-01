@@ -78,7 +78,7 @@ const TYPES = {
 
 // The only third parties the console talks to are the ones of the Weather menu (see src/weather/api.ts, which lists the same addresses and is checked against these): Open-Meteo for the
 // forecast, RainViewer for the rain radar, EUMETSAT for the satellite image of the clouds and the tiles of the base map. The menu asks nothing until the person turns it on.
-export const WEATHER_CONNECT = ["https://api.open-meteo.com", "https://geocoding-api.open-meteo.com", "https://air-quality-api.open-meteo.com", "https://api.rainviewer.com"];
+export const WEATHER_CONNECT = ["https://api.open-meteo.com", "https://geocoding-api.open-meteo.com", "https://air-quality-api.open-meteo.com", "https://archive-api.open-meteo.com", "https://api.rainviewer.com"];
 export const WEATHER_IMAGES = ["https://tilecache.rainviewer.com", "https://view.eumetsat.int", "https://server.arcgisonline.com"];
 
 // The console only talks to the configured server(s) and shows camera frames from them.

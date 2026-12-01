@@ -15,11 +15,25 @@ export type Assumptions = Record<AssumptionKey, number>;
 
 const within = (def: AssumptionDef, value: number): number => Math.min(def.max, Math.max(def.min, value));
 
-/** The assumptions of a drawing: what the person changed, kept inside its limits, over the shipped values. */
-export function assumptionsOf(design: Design): Assumptions {
+/** The sun of the place of the installation, in peak sun hours a day: the year, its worst month and each month (January first). */
+export type SiteSun = { average: number; low: number; months: number[] };
+/** Where the value of an assumption comes from: typed in this drawing, the weather of the site, or the shipped file. */
+export type AssumptionSource = "design" | "site" | "default";
+const SITE_KEYS: Partial<Record<AssumptionKey, "average" | "low">> = { sun_hours: "average", sun_hours_low: "low" };
+const own = (design: Design, key: AssumptionKey): number | undefined => {
+  const value = design.assumptions?.[key];
+  return typeof value === "number" && Number.isFinite(value) ? value : undefined;
+};
+
+export function sourceOf(design: Design, key: AssumptionKey, site?: SiteSun): AssumptionSource {
+  return own(design, key) !== undefined ? "design" : site && SITE_KEYS[key] ? "site" : "default";
+}
+
+/** The assumptions of a drawing: what the person changed, over the sun of the site where it is known, over the shipped values; all kept inside their limits. */
+export function assumptionsOf(design: Design, site?: SiteSun): Assumptions {
   return Object.fromEntries(ASSUMPTION_KEYS.map(key => {
-    const own = design.assumptions?.[key];
-    return [key, typeof own === "number" && Number.isFinite(own) ? within(ASSUMPTIONS[key], own) : ASSUMPTIONS[key].value];
+    const typed = own(design, key), fromSite = site && SITE_KEYS[key];
+    return [key, typed !== undefined ? within(ASSUMPTIONS[key], typed) : fromSite ? within(ASSUMPTIONS[key], Math.round(site[fromSite] * 100) / 100) : ASSUMPTIONS[key].value];
   })) as Assumptions;
 }
 
@@ -58,6 +72,8 @@ export type Estimate = {
   autonomy: { noSunDays: number | null; lowSunDays: number | null; coveredInLow: boolean; rechargeDays: number | null };
   /** What would cover the declared consumption: the nominal energy of the bank for the wanted days without sun, and the panel power. */
   needed: { bankWh: number; pvAverageW: number | null; pvLowW: number | null };
+  /** What a year of the panels would be worth: consumption not bought and surplus sold; null without consumption or panels. `monthly`: month by month with the sun of the site. */
+  savings: { yearEur: number; coveredKwh: number; surplusKwh: number; monthly: boolean } | null;
   findings: Finding[];
 };
 
@@ -69,8 +85,10 @@ const chemistryOf = (element: Element): Chemistry => {
 };
 const sum = <T>(items: readonly T[], of: (item: T) => number): number => items.reduce((total, item) => total + of(item), 0);
 
-export function estimate(design: Design): Estimate {
-  const assumptions = assumptionsOf(design);
+const MONTH_DAYS = [31, 28.25, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+
+export function estimate(design: Design, site?: SiteSun): Estimate {
+  const assumptions = assumptionsOf(design, site);
   const part = (percent: number): number => percent / 100;
   const dod: Record<Chemistry, number> = { lifepo4: part(assumptions.dod_lifepo4), nmc: part(assumptions.dod_nmc), lead: part(assumptions.dod_lead) };
   const nameOf = (element: Element) => element.name || element.id;
@@ -99,7 +117,7 @@ export function estimate(design: Design): Estimate {
   const cRate = peakAmps !== null && bank.ah ? peakAmps / bank.ah : null;
 
   const peakW = sum(design.elements.filter(element => element.kind === "pv-array"), arrayPeakW);
-  const pvEfficiency = part(assumptions.pv_efficiency), chargeEfficiency = part(assumptions.charge_efficiency);
+  const pvEfficiency = part(assumptions.pv_efficiency) * part(assumptions.calibration), chargeEfficiency = part(assumptions.charge_efficiency);
   const pv = { peakW, dayWh: peakW * assumptions.sun_hours * pvEfficiency, lowDayWh: peakW * assumptions.sun_hours_low * pvEfficiency };
   const needFromPvWh = fromBatteryDayWh / chargeEfficiency;
   const balance = { averageWh: pv.dayWh - needFromPvWh, lowWh: pv.lowDayWh - needFromPvWh };
@@ -113,6 +131,20 @@ export function estimate(design: Design): Estimate {
   const usedDod = nominalWh > 0 ? usableWh / nominalWh : dod.lifepo4;
   const perPanelWatt = (sunHours: number): number | null => (sunHours * pvEfficiency > 0 ? needFromPvWh / (sunHours * pvEfficiency) : null);
   const needed = { bankWh: fromBatteryDayWh * assumptions.autonomy_days / usedDod, pvAverageW: perPanelWatt(assumptions.sun_hours), pvLowW: perPanelWatt(assumptions.sun_hours_low) };
+
+  // month by month only while the average sun is the one of the site: a figure typed in the drawing stands for the whole year
+  const monthly = Boolean(site) && sourceOf(design, "sun_hours", site) === "site";
+  const periods = monthly ? site!.months.map((sunHours, index) => ({ sunHours, days: MONTH_DAYS[index] })) : [{ sunHours: assumptions.sun_hours, days: 365 }];
+  let savings: Estimate["savings"] = null;
+  if (consumes && peakW > 0) {
+    let coveredWh = 0, surplusWh = 0;
+    for (const period of periods) {
+      const madeWh = peakW * period.sunHours * pvEfficiency;
+      coveredWh += (acDayWh + dcDayWh) * Math.min(1, madeWh / needFromPvWh) * period.days;
+      surplusWh += Math.max(0, madeWh - needFromPvWh) * period.days;
+    }
+    savings = { yearEur: (coveredWh * assumptions.price_buy + surplusWh * assumptions.price_export) / 1000, coveredKwh: coveredWh / 1000, surplusKwh: surplusWh / 1000, monthly };
+  }
 
   const findings: Finding[] = [];
   if (!consumes) findings.push({ code: "no_load", args: [] });
@@ -128,6 +160,6 @@ export function estimate(design: Design): Estimate {
   return {
     assumptions, banks, bank, loads,
     load: { acDayWh, dcDayWh, fromBatteryDayWh, connectedW: acW + dcW, expectedPeakW, inverterW, peakAmps, cRate },
-    pv, balance, autonomy: { noSunDays, lowSunDays, coveredInLow, rechargeDays }, needed, findings,
+    pv, balance, autonomy: { noSunDays, lowSunDays, coveredInLow, rechargeDays }, needed, savings, findings,
   };
 }

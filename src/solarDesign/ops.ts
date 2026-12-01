@@ -70,14 +70,14 @@ export type ConnectError = "unknown_port" | "same_element" | "domain" | "comm_pa
 
 const samePort = (a: PortRef, b: PortRef): boolean => a.element === b.element && a.port === b.port;
 
-/** A data cable joins a node to a piece of equipment, an inverter to a battery (the link of its management system) or two batteries; never two nodes or two inverters. */
+/** A data cable joins a node or a third-party panel to a piece of equipment, an inverter to a battery (the link of its management system) or two batteries; never two nodes or two inverters. */
 function commPair(a: Element, b: Element): boolean {
-  const role = (element: Element): "node" | "converter" | "battery" | "other" => {
+  const role = (element: Element): "node" | "panel" | "converter" | "battery" | "other" => {
     const def = kindDef(element.kind);
-    return def?.node ? "node" : def?.category === "conversion" ? "converter" : def?.category === "storage" ? "battery" : "other";
+    return def?.node ? "node" : element.kind === "panel-third" ? "panel" : def?.category === "conversion" ? "converter" : def?.category === "storage" ? "battery" : "other";
   };
   const pair = [role(a), role(b)].sort().join("+");
-  return pair === "converter+node" || pair === "battery+node" || pair === "battery+converter" || pair === "battery+battery";
+  return pair === "converter+node" || pair === "battery+node" || pair === "battery+converter" || pair === "battery+battery" || pair === "converter+panel" || pair === "battery+panel";
 }
 
 /** Can these two ports be joined? The reason when they cannot. */
