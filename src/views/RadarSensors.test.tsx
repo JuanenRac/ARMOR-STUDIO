@@ -19,7 +19,7 @@ describe("the radars of the design", () => {
     root = createRoot(host);
     const t = (key: string) => text("en", key);
     await act(async () => {
-      root!.render(createElement(RadarSensors, { t, sensors: [INITIAL_SENSORS[0], INITIAL_SENSORS[1]], dimensions: INITIAL_DIMENSIONS, nodes: [], rules: null, targetsBySensor: {}, setSensors: () => undefined, openZones: () => undefined, openDesigner: () => undefined }));
+      root!.render(createElement(RadarSensors, { t, sensors: [INITIAL_SENSORS[0], INITIAL_SENSORS[1]], dimensions: INITIAL_DIMENSIONS, nodes: [], rules: null, targetsBySensor: {}, setSensors: () => undefined, openZones: () => undefined }));
     });
     const summaries = [...host.querySelectorAll<HTMLElement>(".rs-summary")];
     expect(summaries.length).toBe(2);

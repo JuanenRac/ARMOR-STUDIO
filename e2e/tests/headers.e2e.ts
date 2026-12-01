@@ -18,7 +18,7 @@ async function introductions(page: Page): Promise<Intro[]> {
     for (const element of document.querySelectorAll(".main-stage p, .main-stage .muted")) {
       const text = (element.textContent ?? "").trim();
       const box = element.getBoundingClientRect();
-      if (text.length < 60 || box.width === 0 || box.top > 330 || box.width < window.innerWidth * 0.5 || element.closest(".nav-card, li, table, .log, pre, .designer-link")) continue;
+      if (text.length < 60 || box.width === 0 || box.top > 330 || box.width < window.innerWidth * 0.5 || element.closest(".nav-card, li, table, .log, pre")) continue;
       found.push({ text: text.slice(0, 70), lines: Math.round(box.height / (parseFloat(getComputedStyle(element).lineHeight) || 20)) });
     }
     return found;

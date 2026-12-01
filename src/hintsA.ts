@@ -87,6 +87,5 @@ export const hintsA: Record<string, Hint> = {
   clearFilters: ["Removes every filter and shows everything again.", "Quita todos los filtros y vuelve a mostrar todo.", "Entfernt alle Filter und zeigt wieder alles.", "Retire tous les filtres et affiche de nouveau tout.", "Rimuove tutti i filtri e mostra di nuovo tutto.", "すべてのフィルターを解除して全件を表示します。", "清除所有筛选并重新显示全部。"],
   returnConsole: ["Goes back to the console.", "Vuelve a la consola.", "Zurück zur Konsole.", "Retour à la console.", "Torna alla console.", "コンソールに戻ります。", "返回控制台。"],
   openMonitor: ["Opens the camera monitor.", "Abre el monitor de cámaras.", "Öffnet den Kameramonitor.", "Ouvre le moniteur de caméras.", "Apre il monitor delle telecamere.", "カメラモニターを開きます。", "打开摄像头监视器。"],
-  openDesigner: ["Opens the site designer.", "Abre el diseñador del sitio.", "Öffnet den Standort-Designer.", "Ouvre le concepteur de site.", "Apre la progettazione del sito.", "サイトデザイナーを開きます。", "打开场地设计器。"],
   openHistory: ["Opens the history.", "Abre el historial.", "Öffnet den Verlauf.", "Ouvre l'historique.", "Apre la cronologia.", "履歴を開きます。", "打开历史。"],
 };

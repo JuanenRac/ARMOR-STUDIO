@@ -20,7 +20,6 @@ import type { NodeState } from "../types";
 import type { Translate } from "../components/camera";
 import "./radar-map.css";
 import { MenuTitle } from "../menuLogos";
-import { DesignerLink } from "../components/DesignerLink";
 import { NodeFinder } from "../NodeFinder";
 import { SiteLive3D } from "../components/SiteLive3D";
 import { MapModeToggle, useMapMode } from "../components/MapModeToggle";
@@ -31,7 +30,7 @@ type Props = {
   nodes: NodeState[]; model: SiteModel; dimensions: Dimensions; origin: string;
   /** An administrator can configure the nodes, give them orders and forget them. */ isAdmin?: boolean;
   /** The devices of the system, for the 3D view of the site. */ devices?: StudioDevice[];
-  forget: (id: string) => void; openDesigner: () => void; openZones: () => void; setSensors: (next: Sensor[]) => void; t: Translate;
+  forget: (id: string) => void; openZones: () => void; setSensors: (next: Sensor[]) => void; t: Translate;
   /** What the network node has found, to look for radar nodes on the network. */
   network?: NetworkOverview | null;
 };
@@ -59,7 +58,7 @@ function useLiveNodes(origin: string, fallback: NodeState[]): NodeState[] {
 
 export { panelUrl };
 
-export function RadarView({ nodes: consoleNodes, model, dimensions, origin, forget, openDesigner, openZones, setSensors, t, network = null, isAdmin = false, devices = [] }: Props) {
+export function RadarView({ nodes: consoleNodes, model, dimensions, origin, forget, openZones, setSensors, t, network = null, isAdmin = false, devices = [] }: Props) {
   const nodes = useLiveNodes(origin, consoleNodes);
   const tools = useNodeTools(origin, isAdmin);
   const [mapMode, setMapMode] = useMapMode("armor-studio-radar-map");
@@ -118,7 +117,6 @@ export function RadarView({ nodes: consoleNodes, model, dimensions, origin, forg
         <div className="radar-map-stats"><MapModeToggle t={t} mode={mapMode} onChange={setMapMode} /><span><b>{placed.length}</b> {t("targetsLive")}</span><span><b>{counted}</b> {t("legendCounted").toLowerCase()}</span></div>
       </header>
       <p className="muted">{t("radarMapHelp")}</p>
-      <DesignerLink title={t("dlRadarTitle")} text={t("dlRadarText")} button={t("dlSiteButton")} open={openDesigner} />
       {mapMode === "3d" && <div className="radar-map radar-map-3d"><SiteLive3D t={t} model={model} dimensions={dimensions} devices={devices} nodes={nodes} /></div>}
       <div ref={box} className="radar-map" style={mapMode === "3d" ? { display: "none" } : undefined} onWheel={event => { event.preventDefault(); const rect = box.current!.getBoundingClientRect(); zoom(event.deltaY < 0 ? 1.15 : 1 / 1.15, event.clientX - rect.left, event.clientY - rect.top); }}
         onPointerDown={event => { drag.current = { x: event.clientX, y: event.clientY, vx: current.x, vy: current.y }; event.currentTarget.setPointerCapture(event.pointerId); }}
@@ -180,7 +178,7 @@ export function RadarView({ nodes: consoleNodes, model, dimensions, origin, forg
     <div className="radar-side" data-tour="radar-side">
       <p className="muted small radar-role">{t("radarNodeRole")}</p>
       <ViewTabs tabs={[["radars", t("radarsOfDesign")], ["nodes", t("activeRadarNodes")], ["perimeter", t("pm_tab")]]} active={side} onChange={setSide} />
-      {side === "radars" && <RadarSensors t={t} sensors={model.sensors} dimensions={dimensions} nodes={nodes} rules={rules} targetsBySensor={targetsBySensor} setSensors={setSensors} openZones={openZones} openDesigner={openDesigner} />}
+      {side === "radars" && <RadarSensors t={t} sensors={model.sensors} dimensions={dimensions} nodes={nodes} rules={rules} targetsBySensor={targetsBySensor} setSensors={setSensors} openZones={openZones} />}
       {side === "nodes" && <article className="stack-card">
         <p className="eyebrow">{t("radarFusion")}</p><h3>{t("activeRadarNodes")}</h3>
         {nodes.map(node => <div className="node-row" key={node.node_id}>

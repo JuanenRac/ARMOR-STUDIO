@@ -138,7 +138,7 @@ describe("the menus render with data in every language", () => {
     inverterParallel: t => createElement(InvertersView, { t, origin: "http://x", devices: solarDevicesParallel, waiting: [], catalog: solarCatalog, reload: noop, totals: solarTotals, now: NOW, unreachable: false }),
     batteries: t => createElement(BatteriesView, { t, origin: "http://x", devices: solarDevices, waiting: solarWaiting, catalog: solarCatalog, reload: noop, totals: solarTotals, now: NOW, unreachable: false }),
     system: t => createElement(SystemView, { t, origin: "http://x", isAdmin: true }),
-    radarSensors: t => createElement(RadarSensors, { t, sensors: [{ ...INITIAL_SENSORS[0], node: "north", channel: 1 }, INITIAL_SENSORS[1]], dimensions: INITIAL_DIMENSIONS, nodes, rules: { dwell_ms: 2000, zones: [] }, targetsBySensor: { "sensor-01": 2 }, setSensors: noop, openZones: noop, openDesigner: noop }),
+    radarSensors: t => createElement(RadarSensors, { t, sensors: [{ ...INITIAL_SENSORS[0], node: "north", channel: 1 }, INITIAL_SENSORS[1]], dimensions: INITIAL_DIMENSIONS, nodes, rules: { dwell_ms: 2000, zones: [] }, targetsBySensor: { "sensor-01": 2 }, setSensors: noop, openZones: noop}),
   };
   for (const [name, build] of Object.entries(views)) {
     it(`${name} shows its content and leaves no phrase untranslated`, () => {
