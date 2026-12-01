@@ -160,3 +160,16 @@
 .solar-events-repeated { display: flex; gap: .4rem; flex-wrap: wrap; margin: .3rem 0; }
 .sl-cell.balancing { outline: 2px dashed #f5b942; outline-offset: -2px; }
 .sl-cell-bal { color: #f5b942; }
+
+/* the energy accounting */
+.energy-choices { display: flex; flex-wrap: wrap; gap: .6rem; align-items: end; margin: .6rem 0; }
+.energy-choices label { display: flex; flex-direction: column; gap: .2rem; font-size: .8rem; min-width: 0; }
+.energy-choices select { max-width: 100%; }
+.energy-choices label.energy-check { flex-direction: row; align-items: center; gap: .4rem; }
+.energy-bars { display: block; width: 100%; height: 180px; }
+.energy-legend { display: flex; flex-wrap: wrap; gap: .8rem; }
+.energy-legend i { display: inline-block; width: .7rem; height: .7rem; margin-right: .3rem; border-radius: 2px; }
+.energy-table { width: 100%; border-collapse: collapse; font-size: .82rem; }
+.energy-table th, .energy-table td { padding: .25rem .4rem; border-bottom: 1px solid #193341; text-align: left; vertical-align: top; }
+.energy-partial td { opacity: .6; }
+.energy-periods { overflow-x: auto; margin-top: .6rem; }

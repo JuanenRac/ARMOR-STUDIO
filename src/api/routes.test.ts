@@ -139,6 +139,8 @@ const rows: Row[] = [
   ["solarHistory", () => api.solarHistory(O, "n 1", "d/1", 30), "GET", "/api/v1/solar/history?node=n+1&device=d%2F1&minutes=30"],
   ["batteryHistory", () => api.batteryHistory(O, "n 1", "d/1", 2, 30), "GET", "/api/v1/solar/history?node=n+1&device=d%2F1&minutes=30&module=2"],
   ["solarEnergy", () => api.solarEnergy(O, 14), "GET", "/api/v1/solar/energy?days=14"],
+  ["readEnergySubjects", () => api.readEnergySubjects(O), "GET", "/api/v1/energy/subjects"],
+  ["readEnergyHistory", () => api.readEnergyHistory(O, { kind: "battery", subject: "n/d", step: "1h", from: 5, compare: true }), "GET", "/api/v1/energy/history?kind=battery&subject=n%2Fd&step=1h&from=5&compare=1"],
   ["saveEnergyAlarms", () => api.saveEnergyAlarms(O, {}), "PUT", "/api/v1/solar/alarms", {}],
   ["readConnection", () => api.readConnection(O), "GET", "/api/v1/system/connection"],
   ["saveConnection", () => api.saveConnection(O, { port: 9000 }), "PUT", "/api/v1/system/connection", { port: 9000 }],
