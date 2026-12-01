@@ -4,14 +4,12 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.8.3.6] - Cells balancing marked, the cores of the machine, movable wires in the designers and a style fix
+
 - **The wires of the alarm and network designers can be moved too:** choose a wire and drag the handle on the middle segment of its route, as in the electrical designer; double-click the handle to give the route back to the program. The place is saved with the design.
-
 - **A wire of the electrical designer can be moved:** choose a wire and a handle appears on the middle segment of its route; drag it sideways or up and down as you like (the route keeps its right angles), double-click the handle to give the route back to the program. The place is saved with the design and undone with the rest. A wire that turns once has no free segment to move.
-
 - **The System menu says what the machine is and shows every core:** under the tiles of the machine, the model of the board or the processor and the kind of core (a Compute Module 5 says Cortex-A76) and one line per core with its own load bar and its current speed in MHz (and the highest it may reach); nothing is drawn when the server does not say it. It needs the server that reads cpufreq: until then the speed was missing on an ARM board. In the eight languages.
-
 - **The button that silences a battery has the style of the rest of the Solar menu:** the rounded button of its tabs (dark, with a light border), lit when the battery is silenced, with the same hover and keyboard focus; the buttons of the list of silenced batteries and of the note of the day follow it.
-
 - **The cells a BMS is balancing are marked on the bars of a module:** a dashed outline and a mark on the number of each cell the battery says it is balancing (`cells_balancing`); nothing is marked when the battery does not say which. In the eight languages.
 
 ## [0.8.3.5] - The Solar menu says what the Wi-Fi dongle reader is doing
