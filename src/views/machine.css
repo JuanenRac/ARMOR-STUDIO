@@ -18,3 +18,4 @@
 .machine-core-bar { height: .5rem; border-radius: 999px; background: #0a1a23; border: 1px solid #193341; overflow: hidden; }
 .machine-core-bar i { display: block; height: 100%; background: #22d3ee; }
 .machine-cores em { font-style: normal; color: #9bb4c0; text-align: right; }
+.live-chart .live-axis { display: flex; justify-content: space-between; font-size: .68rem; color: #7fa9b0; }

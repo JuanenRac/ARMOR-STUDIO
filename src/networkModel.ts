@@ -120,20 +120,39 @@ export function eventTone(event: NetworkEvent): "good" | "warn" | "bad" | "info"
   }
 }
 
-/** The points of a line chart: `values` scaled into `width` by `height` (y grows downwards); a gap (undefined) breaks the line. Returns the path of the line and the range it used. */
-export function linePath(values: ReadonlyArray<number | undefined>, width: number, height: number, floor?: number, ceiling?: number): { d: string; min: number; max: number } {
+/**
+ * The points of a line chart: `values` scaled into `width` by `height` (y grows downwards); a gap (undefined) breaks the line. With `times` (one instant in milliseconds per value) the
+ * points sit where their time puts them along the width, and a stretch with no samples (a node that was silent) breaks the line instead of being drawn across; without it they are spread evenly.
+ * Returns the path of the line and the range it used.
+ */
+export function linePath(values: ReadonlyArray<number | undefined>, width: number, height: number, floor?: number, ceiling?: number, times?: ReadonlyArray<number | undefined>): { d: string; min: number; max: number } {
   const known = values.filter((value): value is number => value !== undefined && Number.isFinite(value));
   if (known.length === 0) return { d: "", min: 0, max: 0 };
   const min = floor ?? Math.min(...known), max = Math.max(ceiling ?? Math.max(...known), min + 1e-9);
   const step = values.length > 1 ? width / (values.length - 1) : 0;
+  const instants = times && times.length === values.length && times.every(time => time !== undefined && Number.isFinite(time)) ? times as readonly number[] : null;
+  const first = instants ? instants[0]! : 0, span = instants ? instants[instants.length - 1]! - first : 0;
+  const timed = instants !== null && span > 0;
+  const gaps = timed ? instants.slice(1).map((time, index) => time - instants[index]!).sort((a, b) => a - b) : [];
+  const widest = gaps.length ? Math.max(gaps[Math.floor(gaps.length / 2)]! * 3, 1) : 0;
   let d = "", pen = false;
   values.forEach((value, index) => {
     if (value === undefined || !Number.isFinite(value)) { pen = false; return; }
-    const x = values.length > 1 ? index * step : width / 2, y = height - ((value - min) / (max - min)) * height;
+    const x = timed ? ((instants[index]! - first) / span) * width : values.length > 1 ? index * step : width / 2, y = height - ((value - min) / (max - min)) * height;
+    if (timed && index > 0 && instants[index]! - instants[index - 1]! > widest) pen = false;
     d += `${pen ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)} `;
     pen = true;
   });
   return { d: d.trim(), min, max };
+}
+
+/** How far back the first sample of a chart is, as the left end of its time axis: seconds under two minutes, minutes above ("-45 s", "-5 min"); empty when the instants are not known. */
+export function axisStart(times: ReadonlyArray<number | undefined> | undefined): string {
+  if (!times || times.length < 2) return "";
+  const first = times[0], last = times[times.length - 1];
+  if (first === undefined || last === undefined || !Number.isFinite(first) || !Number.isFinite(last) || last <= first) return "";
+  const seconds = Math.round((last - first) / 1000);
+  return seconds < 120 ? `−${seconds} s` : `−${Math.round(seconds / 60)} min`;
 }
 
 /** The most recent value of a series, ignoring gaps. */
