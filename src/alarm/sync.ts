@@ -62,6 +62,7 @@ export function parseAlarmDoc(document: unknown): Design | undefined {
     const wire: Wire = { id: raw.id, from, to };
     if (finite(raw.length_m) && raw.length_m >= 0 && raw.length_m <= 5000) wire.length_m = raw.length_m;
     if (typeof raw.label === "string" && raw.label) wire.label = raw.label.slice(0, 40);
+    if (finite(raw.bend) && Math.abs(raw.bend) <= 100000) wire.bend = raw.bend;
     wires.push(wire); wireIds.add(raw.id);
   }
   const frames: Frame[] = [], frameIds = new Set<string>();

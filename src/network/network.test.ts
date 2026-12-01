@@ -6,8 +6,8 @@ import {
   sortByAddress, type NetworkDevice, type NetworkEvent,
 } from "../networkModel";
 import { analyse, inNetwork, isCidr, isIp } from "./analysis";
-import { KINDS, kindDef, portOf, portPosition, portsOf, sizeOf, wirePath, type Design } from "./model";
-import { addElement, addFrame, canConnect, connect, duplicateElement, elementsInFrame, moveElement, removeElement, removeFrame, fillFromDevice, replaceKind, rotateElement, setBinding, setProp, updateFrame, updateWire } from "./ops";
+import { KINDS, kindDef, portOf, portPosition, portsOf, sizeOf, wireHandle, wirePath, type Design } from "./model";
+import { addElement, addFrame, bendWire, canConnect, connect, duplicateElement, elementsInFrame, moveElement, removeElement, removeFrame, fillFromDevice, replaceKind, rotateElement, setBinding, setProp, updateFrame, updateWire } from "./ops";
 import { drawFound, emptyDesign, housePreset, isWireless } from "./presets";
 import { applyNetworkDoc, buildNetworkDoc, networkKey, parseNetworkDoc } from "./sync";
 
@@ -174,6 +174,31 @@ describe("the Network Designer's model", () => {
     expect(path[path.length - 1]).toEqual(portPosition(link.design.elements[1], "up"));
     expect(path.length).toBeGreaterThanOrEqual(4);
     expect(portOf(link.design.elements[0], "lan1")?.medium).toBe("eth");
+  });
+  it("lets the middle segment of a link be moved, saved and given back", () => {
+    let design = emptyDesign();
+    const a = addElement(design, "router", 0, 0)!; design = a.design;
+    const s = addElement(design, "switch", 400, 120)!; design = s.design;
+    const link = connect(design, { element: a.id, port: "lan1" }, { element: s.id, port: "up" });
+    if (!link.ok) throw new Error("should join");
+    const wire = link.design.wires[0];
+    const handle = wireHandle(link.design, wire);
+    if (handle) {
+      const moved = bendWire(link.design, wire.id, handle.axis === "x" ? 233 : 237);
+      expect(moved.wires[0].bend).toBe(handle.axis === "x" ? 230 : 240);               // snapped to a fine grid
+      const points = wirePath(moved, moved.wires[0]);
+      expect(points.some(point => (handle.axis === "x" ? point.x : point.y) === moved.wires[0].bend)).toBe(true);
+      for (let index = 1; index < points.length; index += 1) expect(points[index].x === points[index - 1].x || points[index].y === points[index - 1].y).toBe(true);
+      expect(parseNetworkDoc(JSON.parse(JSON.stringify(buildNetworkDoc(moved))))!.wires[0].bend).toBe(moved.wires[0].bend);
+      expect(bendWire(moved, wire.id, undefined).wires[0].bend).toBeUndefined();
+    }
+    expect(bendWire(link.design, wire.id, Number.NaN).wires[0].bend).toBeUndefined();
+    const spoiled = JSON.parse(JSON.stringify(buildNetworkDoc({ ...link.design, wires: [{ ...wire, bend: 230 }] })));
+    expect(parseNetworkDoc(spoiled)!.wires[0].bend).toBe(230);
+    spoiled.wires[0].bend = "far";
+    expect(parseNetworkDoc(spoiled)!.wires[0].bend).toBeUndefined();
+    spoiled.wires[0].bend = 1e9;
+    expect(parseNetworkDoc(spoiled)!.wires[0].bend).toBeUndefined();
   });
 });
 

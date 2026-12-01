@@ -108,7 +108,7 @@ export const kindsIn = (category: Category): KindDef[] => KINDS.filter(def => de
 export type Binding = { node?: string; zone?: string };
 /** `rot` turns the element clockwise by a quarter turn each: 0, 90, 180 or 270 degrees. */
 export type Element = { id: string; kind: string; x: number; y: number; name: string; props: Props; bind?: Binding; rot?: number };
-export type Wire = { id: string; from: PortRef; to: PortRef; length_m?: number; label?: string };
+export type Wire = { id: string; from: PortRef; to: PortRef; length_m?: number; label?: string; bend?: number };
 export type Design = { elements: Element[]; wires: Wire[]; frames: Frame[] };
 export const EMPTY_DESIGN: Design = { elements: [], wires: [], frames: [] };
 
@@ -158,8 +158,9 @@ export function wirePath(design: Design, wire: Wire): Array<{ x: number; y: numb
   const stub = 16, out = (p: { x: number; y: number }, side: Side) => side === "left" ? { x: p.x - stub, y: p.y } : side === "right" ? { x: p.x + stub, y: p.y } : side === "top" ? { x: p.x, y: p.y - stub } : { x: p.x, y: p.y + stub };
   const oa = out(pa, sa), ob = out(pb, sb), horizontal = (side: Side) => side === "left" || side === "right";
   const points: Array<{ x: number; y: number }> = [pa, oa];
-  if (horizontal(sa) && horizontal(sb)) { const mx = snap((oa.x + ob.x) / 2, 10); points.push({ x: mx, y: oa.y }, { x: mx, y: ob.y }); }
-  else if (!horizontal(sa) && !horizontal(sb)) { const my = snap((oa.y + ob.y) / 2, 10); points.push({ x: oa.x, y: my }, { x: ob.x, y: my }); }
+  const bent = typeof wire.bend === "number" && Number.isFinite(wire.bend) ? wire.bend : undefined;   // where the person put the middle segment
+  if (horizontal(sa) && horizontal(sb)) { const mx = bent ?? snap((oa.x + ob.x) / 2, 10); points.push({ x: mx, y: oa.y }, { x: mx, y: ob.y }); }
+  else if (!horizontal(sa) && !horizontal(sb)) { const my = bent ?? snap((oa.y + ob.y) / 2, 10); points.push({ x: oa.x, y: my }, { x: ob.x, y: my }); }
   else if (horizontal(sa)) points.push({ x: ob.x, y: oa.y });
   else points.push({ x: oa.x, y: ob.y });
   points.push(ob, pb);
@@ -188,3 +189,18 @@ export function summaryOf(element: Element): string {
 }
 
 export const ELEMENT_LIMIT = 400;
+
+/** The handle that moves the middle segment of a wire: where it is and which way it slides ('x' moves a vertical segment sideways, 'y' a horizontal one up and down). Undefined when the route has no free segment (a wire that turns once). */
+export function wireHandle(design: Design, wire: Wire): { x: number; y: number; axis: "x" | "y" } | undefined {
+  const a = design.elements.find(element => element.id === wire.from.element), b = design.elements.find(element => element.id === wire.to.element);
+  if (!a || !b) return undefined;
+  const sa = portOf(a, wire.from.port)?.side, sb = portOf(b, wire.to.port)?.side;
+  if (!sa || !sb) return undefined;
+  const sideways = (side: Side) => side === "left" || side === "right";
+  if (sideways(sa) !== sideways(sb)) return undefined;
+  const points = wirePath(design, wire);
+  if (points.length < 4) return undefined;
+  const first = points[2], second = points[3];
+  if (sideways(sa)) return first.x === second.x ? { x: first.x, y: (first.y + second.y) / 2, axis: "x" } : undefined;
+  return first.y === second.y ? { x: (first.x + second.x) / 2, y: first.y, axis: "y" } : undefined;
+}
