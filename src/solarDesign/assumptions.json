@@ -1,0 +1,13 @@
+{
+  "sun_hours": { "value": 4.5, "min": 0, "max": 12, "step": 0.1, "unit": "h" },
+  "sun_hours_low": { "value": 2, "min": 0, "max": 12, "step": 0.1, "unit": "h" },
+  "pv_efficiency": { "value": 75, "min": 30, "max": 100, "step": 1, "unit": "%" },
+  "charge_efficiency": { "value": 95, "min": 50, "max": 100, "step": 1, "unit": "%" },
+  "inverter_efficiency": { "value": 92, "min": 50, "max": 100, "step": 1, "unit": "%" },
+  "dod_lifepo4": { "value": 80, "min": 10, "max": 100, "step": 1, "unit": "%" },
+  "dod_nmc": { "value": 80, "min": 10, "max": 100, "step": 1, "unit": "%" },
+  "dod_lead": { "value": 50, "min": 10, "max": 100, "step": 1, "unit": "%" },
+  "simultaneity": { "value": 60, "min": 0, "max": 100, "step": 1, "unit": "%" },
+  "autonomy_days": { "value": 1, "min": 0, "max": 30, "step": 0.5, "unit": "d" },
+  "c_rate_max": { "value": 0.5, "min": 0.05, "max": 5, "step": 0.05, "unit": "C" }
+}

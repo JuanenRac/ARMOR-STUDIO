@@ -112,5 +112,7 @@ Se algo não responde, verifique a ligação ao servidor (o estado na barra de b
 
 Escolha um elemento e clique no desenho; depois una as portas com a ferramenta Cabo: os painéis a portas de painéis, as baterias a portas de bateria e os cabos de dados entre um nó e os equipamentos que ele lê. Um cabo escolhido passa por onde quiser: arraste o meio de um troço para acrescentar um ponto, arraste os pontos, faça duplo clique para retirar um ou volte ao percurso automático. Os pontos ficam guardados com o desenho e podem ser anulados.
 
-Associe um inversor ou uma bateria ao equipamento do servidor para ver no desenho a leitura, o estado e os alarmes abertos, e salte para os gráficos, os alarmes ou os outros desenhadores onde aparece o mesmo nó. «Desenhar os equipamentos do servidor» acrescenta o que está declarado e falta. As verificações avisam de strings com tensão a mais, baterias de outra tensão e inversores mal postos em paralelo. É um desenho: nada aqui escreve em nenhum equipamento.`],
+Associe um inversor ou uma bateria ao equipamento do servidor para ver no desenho a leitura, o estado e os alarmes abertos, e salte para os gráficos, os alarmes ou os outros desenhadores onde aparece o mesmo nó. «Desenhar os equipamentos do servidor» acrescenta o que está declarado e falta. As verificações avisam de strings com tensão a mais, baterias de outra tensão e inversores mal postos em paralelo. É um desenho: nada aqui escreve em nenhum equipamento.
+
+O separador Estimativa calcula a energia útil do banco de baterias, o consumo das cargas que declara (potência e horas por dia), a produção esperada dos painéis e quanto duraria o banco, com todos os pressupostos à vista e editáveis. É uma estimativa, não uma medição.`],
 };
