@@ -41,7 +41,9 @@ As verificações avisam de um sensor que ninguém escuta, mais laços unidos do
 
 Separador Modos (todos o leem, os administradores guardam): quando o servidor oferece os modos de armar, o painel lateral tem um terceiro separador, Modos. Ausente defende tudo e só se podem ajustar os seus atrasos. Para Em casa e Noite, assinala o que cada um defende: zonas inteiras (os locais dos seus dispositivos), sensores avulso, nós de radar e câmaras. Os dois começam sem nada, e armar um sem nada atribuído pede confirmação e não defende nada. Cada modo tem o seu próprio atraso de saída e de entrada, e um modo pode fazer um sensor esperar pelo atraso de entrada. Fumo, gás, inundação, pânico e sabotagem vigiam em todos os modos. O Horário muda o modo sozinho a uma hora do dia, nos dias que escolher (hora do servidor): nunca desarma, e só funciona enquanto a opção de horário estiver ativada em Configuração > Segurança. «Guardar os modos» guarda tudo de uma vez; se alguém alterou os modos entretanto, são recarregados e verifica e guarda outra vez. Editar não arma nada.
 
-Cabos com várias dobras: escolha um cabo e arraste o meio de um troço para acrescentar um ponto, arraste um ponto para o mover, faça duplo clique nele (ou prima Delete) para o retirar, e «Percurso automático» devolve o traçado ao programa. Os pontos são guardados com o desenho.`],
+Cabos com várias dobras: escolha um cabo e arraste o meio de um troço para acrescentar um ponto, arraste um ponto para o mover, faça duplo clique nele (ou prima Delete) para o retirar, e «Percurso automático» devolve o traçado ao programa. Os pontos são guardados com o desenho.
+
+Com o teclado: Tab percorre os cabos e os elementos do desenho e Enter escolhe um; as setas movem o elemento escolhido ou o ponto de cabo focado (com Shift, mais longe), Delete retira-o e Escape a meio de um arrasto repõe tudo.`],
   electricalDesigner: ["Desenhador elétrico", `Desenhe a instalação elétrica como um esquema: a rede, os quadros, os disjuntores, os contadores, os painéis solares, os inversores, as baterias, as cargas e os fios entre eles. «Carregar o exemplo» traz uma casa com solar para começar.
 
 Escolha um elemento na paleta e clique no desenho para o colocar (Shift continua a colocar, Esc cancela). Com a ferramenta Fio, clique numa porta e depois noutra para as unir; um fio tem uma etiqueta, um comprimento em metros e uma secção em milímetros quadrados, que as verificações usam. A ferramenta Moldura desenha uma moldura à volta dos elementos de um quadro. Selecionar move e edita; o inspetor à direita mostra as propriedades da seleção, incluindo se um interruptor está desenhado aberto ou fechado.
@@ -50,14 +52,18 @@ A lista «Verificações» revê o desenho e reporta erros e avisos. É uma ajud
 
 Exportar JSON guarda o desenho, Exportar SVG cria uma imagem que pode imprimir, Importar JSON carrega um, e Novo desenho começa um vazio. O desenho fica guardado no servidor.
 
-Cabos com várias dobras: escolha um cabo e arraste o meio de um troço para acrescentar um ponto, arraste um ponto para o mover, faça duplo clique nele (ou prima Delete) para o retirar, e «Percurso automático» devolve o traçado ao programa. Os pontos são guardados com o desenho.`],
+Cabos com várias dobras: escolha um cabo e arraste o meio de um troço para acrescentar um ponto, arraste um ponto para o mover, faça duplo clique nele (ou prima Delete) para o retirar, e «Percurso automático» devolve o traçado ao programa. Os pontos são guardados com o desenho.
+
+Com o teclado: Tab percorre os cabos e os elementos do desenho e Enter escolhe um; as setas movem o elemento escolhido ou o ponto de cabo focado (com Shift, mais longe), Delete retira-o e Escape a meio de um arrasto repõe tudo.`],
   networkDesigner: ["Desenhador de rede", `Desenhe a rede da casa ou do local: router, comutadores, pontos de acesso, câmaras, nós, computadores e os cabos entre eles. «Casa típica» carrega um exemplo.
 
 Escolha um dispositivo na caixa de ferramentas e clique para o colocar; Rodar (R) roda-o; «Substituir por outro dispositivo» troca-o e mantém os seus cabos. A ferramenta Ligação une dois dispositivos: clique num e depois no outro. Uma ligação pode ter uma velocidade em Mbit/s e uma VLAN, que as verificações usam; avisam de coisas como uma câmara numa ligação lenta ou um cabo que não acaba em lado nenhum. É uma ajuda para rever o desenho.
 
 O desenho pode ligar-se à realidade: «Desenhar o que foi encontrado» põe na planta os dispositivos que o nó de rede descobriu; um dispositivo desenhado pode associar-se ao dispositivo real encontrado, e uma câmara desenhada a uma câmara do menu Câmaras. Ficheiros: exportar e importar o desenho como JSON. O desenho fica guardado no servidor.
 
-Cabos com várias dobras: escolha um cabo e arraste o meio de um troço para acrescentar um ponto, arraste um ponto para o mover, faça duplo clique nele (ou prima Delete) para o retirar, e «Percurso automático» devolve o traçado ao programa. Os pontos são guardados com o desenho.`],
+Cabos com várias dobras: escolha um cabo e arraste o meio de um troço para acrescentar um ponto, arraste um ponto para o mover, faça duplo clique nele (ou prima Delete) para o retirar, e «Percurso automático» devolve o traçado ao programa. Os pontos são guardados com o desenho.
+
+Com o teclado: Tab percorre os cabos e os elementos do desenho e Enter escolhe um; as setas movem o elemento escolhido ou o ponto de cabo focado (com Shift, mais longe), Delete retira-o e Escape a meio de um arrasto repõe tudo.`],
   system: ["Sistema", `A saúde do servidor. Os cartões mostram o que guarda (nós, câmaras, dispositivos, alarmes, automatizações, utilizadores, eventos), o seu armazenamento (disco usado e livre), as suas ligações (o broker MQTT, se responde), o programa de vídeo em direto (FFmpeg) que transforma as emissões das câmaras em imagens em direto, o webhook de alarme, e a memória, o processador e a temperatura da máquina.
 
 O registo de auditoria lista as ações realizadas no sistema - quem o armou, quem mudou uma definição, o que foi negado ou falhou - com o utilizador e o alvo. Filtre-o por ação, utilizador ou alvo, ou mostre só o que foi negado ou falhou. É onde se olha quando se quer saber quem fez algo.
@@ -122,5 +128,7 @@ Associe um inversor ou uma bateria ao equipamento do servidor para ver no desenh
 
 O separador Estimativa calcula a energia útil do banco de baterias, o consumo das cargas que declara (potência e horas por dia), a produção esperada dos painéis e quanto duraria o banco, com todos os pressupostos à vista e editáveis. É uma estimativa, não uma medição.
 
-O separador Estimativa tira as horas de sol do mês médio e do pior mês da meteorologia passada do local escolhido no menu Meteorologia e diz que valores usa; os que escrever ficam guardados com o desenho. Estima também a poupança anual em euros (os preços estão nos pressupostos) e pode ser calibrado com um valor medido ou com a produção registada pela contabilidade de energia. Pode desenhar um painel tátil de terceiros (um Cerbo GX, por exemplo); é só desenho.`],
+O separador Estimativa tira as horas de sol do mês médio e do pior mês da meteorologia passada do local escolhido no menu Meteorologia e diz que valores usa; os que escrever ficam guardados com o desenho. Estima também a poupança anual em euros (os preços estão nos pressupostos) e pode ser calibrado com um valor medido ou com a produção registada pela contabilidade de energia. Pode desenhar um painel tátil de terceiros (um Cerbo GX, por exemplo); é só desenho.
+
+Com o teclado: Tab percorre os cabos e os elementos do desenho e Enter escolhe um; as setas movem o elemento escolhido ou o ponto de cabo focado (com Shift, mais longe), Delete retira-o e Escape a meio de um arrasto repõe tudo.`],
 };

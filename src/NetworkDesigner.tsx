@@ -260,7 +260,12 @@ export function NetworkDesigner({ t, design, setDesign, status, overview, camera
       const key = event.key.toLowerCase();
       if ((event.ctrlKey || event.metaKey) && key === "z") { event.preventDefault(); if (event.shiftKey) redo(); else undo(); return; }
       if ((event.ctrlKey || event.metaKey) && key === "y") { event.preventDefault(); redo(); return; }
-      if (key === "escape") { cancel(); return; }
+      if (key === "escape") {
+        const gesture = drag.current;
+        // Escape in the middle of a drag puts things back where they were
+        if (gesture?.moved && gesture.type !== "pan") { drag.current = null; designRef.current = gesture.before; setDesign(gesture.before); setActivePoint(null); return; }
+        cancel(); return;
+      }
       if (key === "v") { setTool("select"); setWireFrom(null); return; }
       if (key === "w") { setTool("wire"); setPlace(null); return; }
       const move = viewKey(event);
@@ -388,7 +393,8 @@ export function NetworkDesigner({ t, design, setDesign, status, overview, camera
   const renderWire = (wire: Wire): ReactNode => {
     const medium = wireMedium(wire), colour = MEDIUM_COLOUR[medium], chosen = selection?.kind === "wire" && selection.id === wire.id;
     const text = [wire.label, wire.vlan !== undefined ? `VLAN ${wire.vlan}` : "", wire.speed_mbps !== undefined ? (wire.speed_mbps >= 1000 ? `${wire.speed_mbps / 1000} Gbit/s` : `${wire.speed_mbps} Mbit/s`) : ""].filter(Boolean).join(" · ");
-    return <CableLine key={wire.id} testId={`network-${wire.id}`} route={wirePath(design, wire)} colour={colour} chosen={chosen} text={text} width={medium === "eth" ? 2.6 : 1.8} dash={medium === "wifi" ? "3 5" : medium === "wan" ? "10 4" : undefined}
+    const endName = (id: string) => { const element = design.elements.find(item => item.id === id); return element ? element.name || label(element.kind) : "?"; };
+    return <CableLine key={wire.id} label={`${t("sold_wire")}: ${endName(wire.from.element)} → ${endName(wire.to.element)}`} testId={`network-${wire.id}`} route={wirePath(design, wire)} colour={colour} chosen={chosen} text={text} width={medium === "eth" ? 2.6 : 1.8} dash={medium === "wifi" ? "3 5" : medium === "wan" ? "10 4" : undefined}
       onPick={() => { setSelection({ kind: "wire", id: wire.id }); setActivePoint(null); setPanel("properties"); }} />;
   };
   const renderHandles = (): ReactNode => {
@@ -398,6 +404,10 @@ export function NetworkDesigner({ t, design, setDesign, status, overview, camera
       onGrab={(event, handle) => {
         setActivePoint(handle.kind === "point" ? { wire: wire.id, index: handle.index } : null);
         drag.current = { type: "cable", id: wire.id, start: toWorld(event), origin: { x: handle.x, y: handle.y }, before: designRef.current, moved: false, handle, ends };
+      }}
+      onNudge={(handle, dx, dy) => {
+        commit(setWirePoints(designRef.current, wire.id, dragCable(ends.from, ends.to, wire.points, handle, { x: handle.x + dx, y: handle.y + dy })), `cable:${wire.id}:${handle.index}`);
+        setActivePoint({ wire: wire.id, index: handle.index });
       }}
       onRemove={index => removePoint(wire.id, index)} />;
   };
@@ -410,7 +420,9 @@ export function NetworkDesigner({ t, design, setDesign, status, overview, camera
     const { w: boxW, h: boxH } = sizeOf(element);
     const chosen = selection?.kind === "element" && selection.id === element.id;
     const fullName = element.name || label(element.kind), name = fullName.length > 17 ? `${fullName.slice(0, 16)}…` : fullName, summary = summaryOf(element);
-    return <g key={element.id} transform={`translate(${element.x} ${element.y})`} style={{ cursor: "grab" }} onPointerDown={event => onElementDown(event, element)}>
+    return <g key={element.id} transform={`translate(${element.x} ${element.y})`} style={{ cursor: "grab" }} onPointerDown={event => onElementDown(event, element)}
+      tabIndex={0} role="button" aria-label={element.name || label(element.kind)} aria-current={selection?.kind === "element" && selection.id === element.id ? true : undefined}
+      onKeyDown={event => { if (event.key !== "Enter" && event.key !== " ") return; event.preventDefault(); event.stopPropagation(); setSelection({ kind: "element", id: element.id }); setPanel("properties"); }}>
       <ElementBody kind={element.kind} selected={chosen} tone={toneOf.get(element.id)} live={liveOf(element)} rot={rotationOf(element)} />
       <text x={boxW / 2} y={boxH + 13} textAnchor="middle" fontSize={11} fontWeight={700} fill="#e2eef2" fontFamily='"Space Grotesk", "Segoe UI", system-ui, sans-serif' stroke="#060d13" strokeWidth={3} paintOrder="stroke">{name}<title>{fullName}</title></text>
       {chosen && <g data-editor="rotate" style={{ cursor: "pointer" }} onPointerDown={event => { event.stopPropagation(); commit(rotateElement(designRef.current, element.id)); }}><circle cx={boxW / 2} cy={-14} r={10} fill="#0b2530" stroke="#00e5ff" strokeWidth={1.5} /><text x={boxW / 2} y={-9.5} textAnchor="middle" fontSize={13} fill="#00e5ff">↻<title>{t("nd_rotate")}</title></text></g>}
@@ -513,7 +525,7 @@ export function NetworkDesigner({ t, design, setDesign, status, overview, camera
     setPanel("properties");
   };
 
-  const paletteItem = (kind: string): ReactNode => <button key={kind} className={`ed-item ${place === kind ? "on" : ""}`} draggable onDragStart={event => { event.dataTransfer.setData("text/armor-kind", kind); event.dataTransfer.effectAllowed = "copy"; }}
+  const paletteItem = (kind: string): ReactNode => <button key={kind} aria-pressed={place === kind} className={`ed-item ${place === kind ? "on" : ""}`} draggable onDragStart={event => { event.dataTransfer.setData("text/armor-kind", kind); event.dataTransfer.effectAllowed = "copy"; }}
     onClick={() => { setPlace(current => current === kind ? null : kind); setTool("select"); setWireFrom(null); say(t("elPlaceHint")); }} title={label(kind)}><KindSwatch kind={kind} size={30} /><span>{label(kind)}</span></button>;
 
   return <section className="electrical-designer network-designer">
@@ -532,8 +544,8 @@ export function NetworkDesigner({ t, design, setDesign, status, overview, camera
       <div className="ed-main">
         <div className="ed-toolbar" role="toolbar" data-tour="nd-toolbar">
           <div className="ed-group" role="group" aria-label={t("nd_group_edit")}>
-            <button className={tool === "select" && !place ? "on" : ""} onClick={() => { setTool("select"); setPlace(null); setWireFrom(null); }} title={`${t("elToolSelect")} (V)`} aria-label={t("elToolSelect")}>↖</button>
-            <button className={tool === "wire" ? "on" : ""} onClick={() => { setTool("wire"); setPlace(null); say(t("elWiringHint")); }} title={`${t("nd_tool_link")} (W)`} aria-label={t("nd_tool_link")}>⌁</button>
+            <button aria-pressed={tool === "select" && !place} className={tool === "select" && !place ? "on" : ""} onClick={() => { setTool("select"); setPlace(null); setWireFrom(null); }} title={`${t("elToolSelect")} (V)`} aria-label={t("elToolSelect")}>↖</button>
+            <button aria-pressed={tool === "wire"} className={tool === "wire" ? "on" : ""} onClick={() => { setTool("wire"); setPlace(null); say(t("elWiringHint")); }} title={`${t("nd_tool_link")} (W)`} aria-label={t("nd_tool_link")}>⌁</button>
             <button onClick={() => { const added = addFrame(designRef.current, snap((-view.x + 80) / view.k), snap((-view.y + 80) / view.k)); if (added) { commit(added.design); setSelection({ kind: "frame", id: added.id }); } }} title={t("elToolFrame")} aria-label={t("elToolFrame")}>▭</button>
             <button onClick={undo} disabled={!past.current.length} title={`${t("elUndo")} (Ctrl+Z)`} aria-label={t("elUndo")}>↶</button>
             <button onClick={redo} disabled={!future.current.length} title={`${t("elRedo")} (Ctrl+Y)`} aria-label={t("elRedo")}>↷</button>

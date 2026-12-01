@@ -2526,7 +2526,7 @@ export const PT_CATALOGUE: Record<string, string> = {
  "elSaving": "A guardar…",
  "elOffline": "Servidor inalcançável: guardado só neste navegador",
  "elConflict": "Outra pessoa guardou primeiro o desenho elétrico: a sua versão está agora no ecrã.",
- "elKeys": "V selecionar · W fio · Del apagar · Ctrl+Z anular · setas deslocam ligeiramente · Ctrl+D duplicar · F ajustar · + − zoom · Esc cancelar · roda zoom · arraste o espaço vazio para deslocar",
+ "elKeys": "V selecionar · W fio · Tab percorrer · Enter escolher · Del apagar · Ctrl+Z anular · setas deslocam ligeiramente · Ctrl+D duplicar · F ajustar · + − zoom · Esc cancelar · roda zoom · arraste o espaço vazio para deslocar",
  "elWiringHint": "Clique noutra porta para terminar o fio (Esc cancela).",
  "elPlaceHint": "Clique no desenho para o colocar (Shift continua a colocar, Esc cancela).",
  "elDisclaimer": "As verificações são uma ajuda para rever o desenho, não substituem a regulamentação nem um instalador.",
