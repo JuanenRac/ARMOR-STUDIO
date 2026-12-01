@@ -3,7 +3,7 @@
  * above the line, what it took below it). A figure nobody reported stays a dash: it is never drawn nor written as zero.
  * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
  */
-import type { EnergyBucket, EnergyHistoryAnswer, EnergySubject } from "./api/contract/armor-rest";
+import type { EnergyBucket, EnergyHistoryAnswer, EnergySubject, EnergyTopology } from "./api/contract/armor-rest";
 
 export type EnergyKind = EnergySubject["kind"];
 export type EnergyStep = EnergyHistoryAnswer["step"];
@@ -84,12 +84,17 @@ export function periodLabel(start: string, step: EnergyStep): string {
   return date.toLocaleString(undefined, { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
 }
 
-/** The choices of the selector for a menu: the total of each kind and every subject. The batteries menu shows batteries; the inverters menu inverters and grid meters. */
-export function subjectChoices(menu: "battery" | "inverter", subjects: readonly EnergySubject[]): Array<{ value: string; kind: EnergyKind; subject: string; name?: string }> {
+/**
+ * The choices of the selector for a menu: the total of each kind, the groups or inverters of the declared installation (with what nobody owns) and every source. The batteries menu shows
+ * batteries; the inverters menu inverters and grid meters.
+ */
+export function subjectChoices(menu: "battery" | "inverter", subjects: readonly EnergySubject[], topology?: EnergyTopology): Array<{ value: string; kind: EnergyKind; subject: string; name?: string }> {
   const kinds: EnergyKind[] = menu === "battery" ? ["battery"] : ["inverter", "grid"];
   return kinds.flatMap(kind => {
     const own = subjects.filter(item => item.kind === kind);
     if (own.length === 0) return [];
-    return [{ value: `${kind}:total`, kind, subject: "total" }, ...own.map(item => ({ value: `${kind}:${item.id}`, kind, subject: item.id, ...(item.name ? { name: item.name } : {}) }))];
+    const places = kind === "battery" ? topology?.groups ?? [] : kind === "inverter" ? topology?.inverters ?? [] : [];
+    const declared = places.length === 0 ? [] : [...places.map(item => ({ value: `${kind}:@${item.id}`, kind, subject: `@${item.id}`, name: item.name })), { value: `${kind}:@unassigned`, kind, subject: "@unassigned" }];
+    return [{ value: `${kind}:total`, kind, subject: "total" }, ...declared, ...own.map(item => ({ value: `${kind}:${item.id}`, kind, subject: item.id, ...(item.name ? { name: item.name } : {}) }))];
   });
 }

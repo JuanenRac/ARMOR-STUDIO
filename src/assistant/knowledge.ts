@@ -10,8 +10,9 @@ import { topics_1 } from "./topics/topics1";
 import { topics_2 } from "./topics/topics2";
 import { topics_3 } from "./topics/topics3";
 import { topics_4 } from "./topics/topics4";
+import { topics_5 } from "./topics/topics5";
 
 export type Eight = readonly [string, string, string, string, string, string, string, string];
 export type Topic = { id: string; view: View; tour?: boolean; kw: Eight; q: Eight; a: Eight };
 
-export const TOPICS: readonly Topic[] = [...topics_1, ...topics_2, ...topics_3, ...topics_4];
+export const TOPICS: readonly Topic[] = [...topics_1, ...topics_2, ...topics_3, ...topics_4, ...topics_5];

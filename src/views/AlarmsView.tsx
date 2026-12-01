@@ -33,13 +33,14 @@ export function AlarmSource({ alarm, devices, cameraNames }: { alarm: Alarm; dev
 }
 
 /** The order the facts are told in; anything else a node sends follows. */
-const FACT_ORDER = ["device", "ip", "mac", "vendor", "hostname", "kind", "os", "online", "open_ports", "port", "risky", "opened_at", "first_seen", "mac_now", "mac_before", "what_happened",
+const FACT_ORDER = ["device", "ip", "mac", "vendor", "hostname", "kind", "os", "online", "open_ports", "port", "module", "cell", "balancing_minutes", "risky", "opened_at", "first_seen", "mac_now", "mac_before", "what_happened",
   "latency_ms", "loss_percent", "failing", "router_answers", "since", "router", "interface", "node"];
 
 export function factValue(key: string, value: string | number | boolean, t: Translate): string {
   if (typeof value === "boolean") return t(value ? "alarmYes" : "alarmNo");
   if (key === "latency_ms") return `${value} ms`;
   if (key === "loss_percent") return `${value} %`;
+  if (key === "balancing_minutes") return `${value} min`;
   if ((key === "since" || key === "first_seen" || key === "opened_at") && typeof value === "string") { const date = new Date(value); return Number.isNaN(date.getTime()) ? value : date.toLocaleString(); }
   return String(value);
 }
