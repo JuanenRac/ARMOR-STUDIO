@@ -12,7 +12,15 @@ export type Alarm = {
 };
 /** Where an alarm can come from: the same closed list as the server and the contract. */
 export type AlarmSourceType = "node" | "camera" | "device" | "solar" | "electrical" | "network" | "alarm";
-export const listAlarms = (origin: string) => userCall<{ active: Alarm[]; recent: Alarm[] }>(origin, "GET", "/api/v1/alarms");
+/** A fault of a battery's electronics is never discreet: it is announced, shown in the notice at the top and counted like any other alarm. */
+export const heardAlarm = (alarm: Alarm): Alarm => {
+  if (alarm.code !== "solar_battery_fault" || !alarm.quiet) return alarm;
+  const { quiet: _quiet, ...heard } = alarm;
+  return heard;
+};
+const heardList = (list: Alarm[]): Alarm[] => (Array.isArray(list) ? list.map(heardAlarm) : list);
+export const listAlarms = (origin: string) => userCall<{ active: Alarm[]; recent: Alarm[] }>(origin, "GET", "/api/v1/alarms")
+  .then(reply => ({ ...reply, active: heardList(reply.active), recent: heardList(reply.recent) }));
 export const acknowledgeAlarm = (origin: string, id: string) => userCall<Alarm>(origin, "POST", `/api/v1/alarms/${encodeURIComponent(id)}/acknowledge`);
 /** Says an alarm was a false alarm (the default), or takes the mark back (`null`). Administrators and operators; the summary of a day counts it. */
 export const markFalseAlarm = (origin: string, id: string, value: boolean | null = true) => userCall<Alarm>(origin, "POST", `/api/v1/alarms/${encodeURIComponent(id)}/false-alarm`, { false_alarm: value });

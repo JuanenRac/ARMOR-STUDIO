@@ -9,7 +9,6 @@ import { useMemo, useState } from "react";
 import { listElectricalEnergy, commandDevice, electricalElements, electricalHistory, type ElectricalElement } from "../api";
 import { KindIcon } from "../deviceKinds";
 import { MenuLogo } from "../menuLogos";
-import { DesignerLink } from "../components/DesignerLink";
 import { usePolled } from "../hooks";
 import { LineChart, SOLAR_COLOURS } from "../solarGraphics";
 import type { ElectricalChannelReading, ElectricalNodeReading, ElectricalReadings, ElectricalSwitchReading } from "../api";
@@ -23,7 +22,7 @@ import "./solar.css";
 import "./electrical-live.css";
 import { NodeToolsBar, NodeToolsFooter, panelFromNetwork, useNodeTools, type NodeTools } from "./NodeTools";
 
-type Props = { openDevices?: () => void; t: Translate; origin: string; readings: ElectricalReadings | null; unreachable: boolean; design: Design; openDesigner: () => void; network?: NetworkOverview | null; now: number; isAdmin?: boolean; openSolarDesigner?: () => void };
+type Props = { openDevices?: () => void; t: Translate; origin: string; readings: ElectricalReadings | null; unreachable: boolean; design: Design; network?: NetworkOverview | null; now: number; isAdmin?: boolean };
 
 const number = (value: number | undefined, digits: number, unit: string): string => (typeof value === "number" && Number.isFinite(value) ? `${value.toFixed(digits)} ${unit}` : "–");
 const ago = (iso: string, now: number): string => {
@@ -55,7 +54,7 @@ function ElectricalEnergyCard({ t, origin }: { t: Props["t"]; origin: string }) 
   </article>;
 }
 
-export function ElectricalView({ openDevices, t, origin, readings, unreachable, design, openDesigner, network = null, now, isAdmin = false, openSolarDesigner }: Props) {
+export function ElectricalView({ openDevices, t, origin, readings, unreachable, design, network = null, now, isAdmin = false }: Props) {
   const nodes = readings?.nodes ?? [];
   const drawn = useMemo(() => drawnNodeIds(design), [design]);
   const totals = readings?.totals;
@@ -77,8 +76,6 @@ export function ElectricalView({ openDevices, t, origin, readings, unreachable, 
     <details className="bat-section" open={nodes.length === 0}>
       <summary><b>{t("bat_nodes_equipment")}</b><span className="muted">{nodes.length} {t("bat_nodes_word")}</span></summary>
       <div className="bat-section-body">
-        <DesignerLink title={t("elLiveRole")} text={t("elLiveRoleText")} button={t("elLiveOpenDesigner")} open={openDesigner} />
-        {openSolarDesigner && <DesignerLink title={t("solLinkTitle")} text={t("solLinkText")} button={t("solLinkButton")} open={openSolarDesigner} />}
         <NodeFinder t={t} origin={origin} network={network} wantKind="electrical" knownIds={nodes.map(node => node.node_id)} />
       </div>
     </details>

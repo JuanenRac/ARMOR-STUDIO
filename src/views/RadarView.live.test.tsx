@@ -35,7 +35,7 @@ const status = (nodes: NodeState[]) => ({ mode: "armed", revision: 1, updated_at
 const rules = { schema: 1, dwell_ms: 1000, zones: [{ id: "z", name: "Door", action: "ignore", x_min_mm: -500, x_max_mm: 500, y_min_mm: 0, y_max_mm: 1000 }] };
 const props = (extra: Record<string, unknown> = {}) => ({
   nodes: [node("radar1"), node("radar2", { alert_level: "high" }), node("radar3", { online: false })], model: model(), dimensions: INITIAL_DIMENSIONS, origin: O, isAdmin: true, devices: [],
-  forget: vi.fn(), openDesigner: vi.fn(), openZones: vi.fn(), setSensors: vi.fn(), t, ...extra,
+  forget: vi.fn(), openZones: vi.fn(), setSensors: vi.fn(), t, ...extra,
 });
 const routes = (nodes: NodeState[], extra: Record<string, unknown> = {}) => ({ "GET /api/v1/status": status(nodes), "GET /api/v1/rules": rules, "GET /api/v1/info": { service: "armor-server", contract: "0.7.0" }, "GET /api/v1/node-health": { nodes: [] }, ...extra });
 
@@ -123,12 +123,10 @@ describe("the radar view, run for real", () => {
     await view.unmount();
   });
 
-  it("goes to the designer, to the zones, and uses every control of the radar list once", async () => {
+  it("goes to the zones and uses every control of the radar list once", async () => {
     fakeServer(routes([node("radar1")]));
     const open = props();
     const view = await mount(createElement(RadarView, open));
-    await view.click(byText(view.host, t("dlSiteButton")));
-    expect(open.openDesigner).toHaveBeenCalled();
     expect(await pokeAll(view.host.querySelector(".radar-side") as HTMLElement)).toBeGreaterThan(0);
     await view.unmount();
   });

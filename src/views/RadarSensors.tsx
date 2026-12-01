@@ -16,7 +16,7 @@ import "./radar-sensors.css";
 
 type Props = {
   t: Translate; sensors: Sensor[]; dimensions: Dimensions; nodes: NodeState[]; rules: Rules | null; targetsBySensor: Record<string, number>;
-  setSensors: (next: Sensor[]) => void; openZones: () => void; openDesigner: () => void;
+  setSensors: (next: Sensor[]) => void; openZones: () => void;
 };
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
@@ -26,7 +26,7 @@ function Field({ label, unit, value, min, max, step, onChange }: { label: string
   return <label className="rs-field">{label}<span><input type="number" min={min} max={max} step={step} value={Number.isFinite(value) ? value : 0} onChange={event => { const next = Number(event.target.value); if (event.target.value !== "" && Number.isFinite(next)) onChange(clamp(next, min, max)); }} />{unit && <em>{unit}</em>}</span></label>;
 }
 
-export function RadarSensors({ t, sensors, dimensions, nodes, rules, targetsBySensor, setSensors, openZones, openDesigner }: Props) {
+export function RadarSensors({ t, sensors, dimensions, nodes, rules, targetsBySensor, setSensors, openZones }: Props) {
   const [open, setOpen] = useState("");   // every radar starts folded: the person opens the one they want
   const [wizard, setWizard] = useState<{ name: string; node: string; heading: number; kind: Sensor["kind"] } | null>(null);
   const patch = (id: string, change: Partial<Sensor>) => setSensors(sensors.map(sensor => sensor.id === id ? { ...sensor, ...change } : sensor));
@@ -91,7 +91,6 @@ export function RadarSensors({ t, sensors, dimensions, nodes, rules, targetsBySe
           <p className="muted small">{t("radarRated")} {radarView(sensor).rangeM} m, ±{radarView(sensor).halfAngleDeg}°. {t("radarMountNote")}</p>
           <div className="rs-actions">
             <button onClick={openZones}>{t("ignoreZonesOf")} ({zonesOf(sensor)})</button>
-            <button onClick={openDesigner}>{t("openDesigner")}</button>
             <button className="danger-button" onClick={() => remove(sensor)}>{t("deleteSensor")}</button>
           </div>
         </div>}

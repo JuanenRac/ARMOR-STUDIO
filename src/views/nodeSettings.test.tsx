@@ -78,7 +78,7 @@ describe("the settings of a node", () => {
   });
 
   it("puts the button in the toolbar only for an administrator who knows where the panel is", async () => {
-    const base: ToolbarProps = { t, origin: "http://srv", id: "hmi-1", panel: { ip: "192.168.0.50", port: 80 }, silent: false, registered: true, editAddress: () => undefined, settings: () => undefined, health: null, isAdmin: true, detailsOpen: false, toggleDetails: () => undefined, control: () => undefined, forget: () => undefined };
+    const base: ToolbarProps = { t, id: "hmi-1", panel: { ip: "192.168.0.50", port: 80 }, silent: false, editAddress: () => undefined, settings: () => undefined, health: null, isAdmin: true, detailsOpen: false, toggleDetails: () => undefined, control: () => undefined, forget: () => undefined };
     const view = await mount(createElement(NodeToolbar, base));
     expect([...view.querySelectorAll(".nt-btn")].map(item => item.getAttribute("aria-label"))).toContain(t("ns_open"));
     await act(async () => { root!.render(createElement(NodeToolbar, { ...base, isAdmin: false })); });

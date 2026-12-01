@@ -3,7 +3,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createElement } from "react";
 import { freshAlarms } from "./alerts/useAlarmAnnouncer";
-import type { Alarm } from "./api";
+import { listAlarms, type Alarm } from "./api";
 import { BatteryNoticesCard, DayCellsNote, SilenceButton, useBatteryNotices } from "./BatteryNotices";
 import { text } from "./i18n";
 import { alarmsToShow } from "./kiosk/kioskModel";
@@ -19,6 +19,15 @@ describe("discreet battery alarms", () => {
     const list = [alarm("a", "new"), alarm("b", "known"), alarm("c", "silenced"), alarm("d")];
     expect(freshAlarms(new Set(), list).fresh.map(item => item.id)).toEqual(["d"]);
     expect(alarmsToShow(list).map(item => item.id)).toEqual(["d"]);
+  });
+
+  it("do not include a fault of the battery's electronics, which is announced and counted even when the battery is silenced", async () => {
+    const fault = (id: string, quiet: Alarm["quiet"]): Alarm => ({ ...alarm(id, quiet), code: "solar_battery_fault" });
+    fakeServer({ "GET /api/v1/alarms": { active: [fault("f1", "known"), fault("f2", "silenced"), alarm("b", "known")], recent: [fault("f3", "new")] } });
+    const reply = await listAlarms(O);
+    expect(reply.active.map(item => item.quiet)).toEqual([undefined, undefined, "known"]);
+    expect(reply.recent[0]!.quiet).toBeUndefined();
+    expect(freshAlarms(new Set(), reply.active).fresh.map(item => item.id)).toEqual(["f1", "f2"]);
   });
 
   it("the card, the silence button and the note of the day talk to the server", async () => {

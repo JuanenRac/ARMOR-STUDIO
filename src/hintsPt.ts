@@ -83,7 +83,6 @@ export const hintsPt: Record<string, string> = {
  "clearFilters": "Remove todos os filtros e volta a mostrar tudo.",
  "returnConsole": "Volta à consola.",
  "openMonitor": "Abre o monitor de câmaras.",
- "openDesigner": "Abre o desenhador do local.",
  "openHistory": "Abre o histórico.",
  "addDevice": "Adiciona um sensor, ficha ou outro dispositivo que reporta ao A.R.M.O.R.",
  "editDevice": "Muda o nome, o lugar e a ligação deste dispositivo.",

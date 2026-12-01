@@ -4,6 +4,9 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The panel of a node opens straight at its address** in another tab, never under the origin of the server: the button that opened it through the server is gone. From outside the house, connect with the VPN first.
+- **The designers are reached from the side menu:** the cards and buttons that opened a designer from the Inverters, Batteries, Electrical, Screen, Network, Radar, Cameras and Alarm panels screens are gone.
+- **A fault of the electronics of a battery now counts** in the notice at the top and in the alarm counter, and is announced like any other alarm.
 - **Cables can be routed from the keyboard:** in the electrical, alarm, network and Solar designers, Tab reaches a cable (Enter chooses it) and each handle of the chosen cable; the arrows move a point (Shift moves it four steps), Enter on a middle handle makes a point that takes the focus, and Delete removes it.
 - **The elements of a drawing can be chosen from the keyboard:** Tab reaches each element of the four schematic designers and Enter chooses it, so the arrows, Delete and Ctrl+D act on it without a mouse. What the keyboard is on is outlined, and screen readers hear the name of each element, cable and handle.
 - **Escape undoes a drag in progress:** pressing it while an element, a frame or a cable point is being dragged puts it back where it was.

@@ -18,7 +18,7 @@ const draw = async (props: Partial<ToolbarProps>) => {
   host = document.createElement("div");
   document.body.appendChild(host);
   root = createRoot(host);
-  const full: ToolbarProps = { t, origin: "http://srv:8080", id: "r1", panel: { ip: "192.168.0.220", port: 80 }, silent: false, registered: true, editAddress: () => undefined, health, isAdmin: true, detailsOpen: false, toggleDetails: () => undefined, control: () => undefined, forget: () => undefined, ...props };
+  const full: ToolbarProps = { t, id: "r1", panel: { ip: "192.168.0.220", port: 80 }, silent: false, editAddress: () => undefined, health, isAdmin: true, detailsOpen: false, toggleDetails: () => undefined, control: () => undefined, forget: () => undefined, ...props };
   await act(async () => { root!.render(createElement(NodeToolbar, full)); });
   return host;
 };
@@ -28,17 +28,17 @@ describe("the icon buttons of a field node", () => {
   beforeEach(() => { (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true; });
   afterEach(async () => { await act(async () => { root?.unmount(); }); host?.remove(); root = null; host = null; });
 
-  it("offers the panel, the configuration through the server, the details and the orders of a running node to an administrator", async () => {
+  it("offers the panel at its own address, the details and the orders of a running node to an administrator", async () => {
     const view = await draw({});
     const links = [...view.querySelectorAll("a.nt-btn")].map(item => item.getAttribute("href"));
-    expect(links).toEqual(["http://192.168.0.220/", "http://srv:8080/api/v1/nodes/r1/panel/"]);
+    expect(links).toEqual(["http://192.168.0.220/"]);
     const names = labels(view);
     for (const key of ["nh_details", "nc_op_pause", "nc_op_standby", "nc_op_restart", "nc_op_identify", "nc_op_diagnostics"]) expect(names).toContain(t(key));
     expect(names).toContain(t("rn_edit_address"));
     expect(view.querySelectorAll(".nt-btn svg").length).toBe(names.length);
   });
 
-  it("gives no orders and no configuration to someone who is not an administrator, and only forgets a node that is silent", async () => {
+  it("gives no orders and no address change to someone who is not an administrator, and only forgets a node that is silent", async () => {
     const plain = await draw({ isAdmin: false });
     expect(labels(plain)).toEqual([t("rn_open_direct"), t("nh_details")]);
     await act(async () => { root?.unmount(); });
@@ -58,37 +58,12 @@ describe("the icon buttons of a field node", () => {
     expect(forget).toHaveBeenCalledTimes(1);
   });
 
-  it("asks for the address of the panel instead of linking to a panel the server does not know", async () => {
-    const editAddress = vi.fn();
-    const view = await draw({ registered: false, editAddress });
-    expect(view.querySelectorAll("a.nt-btn").length).toBe(1);   // only the direct panel: the one through the server is not a link until the address is registered
-    await act(async () => { (view.querySelector(`[aria-label="${t("rn_configure_register")}"]`) as HTMLElement).click(); });
-    await act(async () => { (view.querySelector(`[aria-label="${t("rn_edit_address")}"]`) as HTMLElement).click(); });
-    expect(editAddress).toHaveBeenCalledTimes(2);
-  });
-
-  it("opens the panel through the server with a ticket, in a tab opened inside the click, and says why when the server refuses", async () => {
-    const tab = { opener: {} as unknown, location: { href: "" }, close: vi.fn() };
-    const open = vi.spyOn(window, "open").mockReturnValue(tab as unknown as Window);
-    const answers = [new Response(JSON.stringify({ url: "http://srv:8081/enter/abc", origin: "http://srv:8081", expires_in_s: 30 }), { status: 201, headers: { "Content-Type": "application/json" } }),
-      new Response(JSON.stringify({ error: "could not", code: "panel_origin_unavailable" }), { status: 503, headers: { "Content-Type": "application/json" } })];
-    const calls: Array<{ url: string; method: string }> = [];
-    vi.stubGlobal("fetch", vi.fn(async (url: string, init: RequestInit = {}) => { calls.push({ url, method: init.method ?? "GET" }); return answers.shift()!; }));
-    try {
-      const view = await draw({});
-      const link = view.querySelector(`a[aria-label="${t("rn_configure")}"]`) as HTMLElement;
-      expect(link.getAttribute("href")).toBe("http://srv:8080/api/v1/nodes/r1/panel/");
-      await act(async () => { link.click(); });
-      expect(calls).toEqual([{ url: "http://srv:8080/api/v1/admin/node-panels/r1/ticket", method: "POST" }]);
-      expect(open).toHaveBeenCalledWith("about:blank", "_blank");
-      expect(tab.location.href).toBe("http://srv:8081/enter/abc");
-      expect(tab.opener).toBeNull();
-      expect(view.querySelector(".nt-refused")).toBeNull();
-      // the server cannot open the second origin: the tab is closed and the person is told
-      await act(async () => { link.click(); });
-      expect(tab.close).toHaveBeenCalledTimes(1);
-      expect(view.querySelector(".nt-refused")?.textContent?.length).toBeGreaterThan(0);
-    } finally { vi.unstubAllGlobals(); open.mockRestore(); }
+  it("opens a registered HTTPS panel straight at its address, never through the server", async () => {
+    const view = await draw({ panel: { ip: "192.168.0.220", port: 443, scheme: "https" } });
+    const link = view.querySelector("a.nt-btn") as HTMLAnchorElement;
+    expect(link.getAttribute("href")).toBe("https://192.168.0.220/");
+    expect(link.getAttribute("target")).toBe("_blank");
+    expect(link.getAttribute("rel")).toBe("noopener noreferrer");
   });
 
   it("lets an administrator forget a node that still answers", async () => {
