@@ -2478,6 +2478,8 @@ const catalogue: Record<string, string> = {
 "sm_help": "What the computer the server runs on is doing right now, like a task manager: it is sampled every two seconds and the last five minutes are kept.",
 "sm_cpu": "Processor",
 "sm_cores": "cores",
+"sm_core": "Core",
+"sm_max": "max",
 "sm_load": "load",
 "sm_memory": "Memory (RAM)",
 "sm_swap": "Swap",

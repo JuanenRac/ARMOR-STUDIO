@@ -2470,6 +2470,8 @@ const catalogue: Record<string, string> = {
 "sm_help": "类似任务管理器，显示服务器所在计算机当前的运行情况：每两秒采样一次，保留最近五分钟。",
 "sm_cpu": "处理器",
 "sm_cores": "核心",
+"sm_core": "核心",
+"sm_max": "最高",
 "sm_load": "负载",
 "sm_memory": "内存（RAM）",
 "sm_swap": "交换分区",

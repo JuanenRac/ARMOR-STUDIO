@@ -2470,6 +2470,8 @@ const catalogue: Record<string, string> = {
 "sm_help": "サーバーが動作しているコンピューターの現在の状態をタスクマネージャーのように表示します。2秒ごとに測定し、直近5分を保持します。",
 "sm_cpu": "プロセッサー",
 "sm_cores": "コア",
+"sm_core": "コア",
+"sm_max": "最大",
 "sm_load": "負荷",
 "sm_memory": "メモリー（RAM）",
 "sm_swap": "スワップ",

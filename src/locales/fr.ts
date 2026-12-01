@@ -2426,6 +2426,7 @@ const catalogue: Record<string, string> = {
 "sm_help": "Ce que fait en ce moment l'ordinateur où tourne le serveur, comme un gestionnaire de tâches : mesuré toutes les deux secondes, les cinq dernières minutes sont gardées.",
 "sm_cpu": "Processeur",
 "sm_cores": "cœurs",
+"sm_core": "Cœur",
 "sm_load": "charge",
 "sm_memory": "Mémoire (RAM)",
 "sm_temperature": "Température",
