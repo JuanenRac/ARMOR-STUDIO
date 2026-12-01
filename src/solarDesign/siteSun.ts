@@ -11,7 +11,6 @@ import { parsePlace, type Place } from "../weather/model";
 import type { SiteSun } from "./simulate";
 
 const WEATHER_KEY = "armor-studio-weather-v1";
-const CACHE_KEY = "armor-studio-sun-v1";
 const YEARS = 3;
 /** A month with fewer days of data than this is not trusted, and then neither is the year. */
 const MONTH_MIN_DAYS = 20;
@@ -19,6 +18,9 @@ const MONTH_MIN_DAYS = 20;
 export type SunState =
   | { status: "off" | "loading" | "no_place" | "error" }
   | { status: "ok"; sun: SiteSun; place: string; firstYear: number; lastYear: number };
+
+/** What was already read, kept only while the page is open: the key holds the coordinates of the home, which are not written down. */
+const read = new Map<string, SiteSun>();
 
 const record = (value: unknown): Record<string, unknown> => (typeof value === "object" && value !== null && !Array.isArray(value) ? value as Record<string, unknown> : {});
 
@@ -61,13 +63,10 @@ export async function weatherPlaceOf(origin: string): Promise<Place | null> {
 
 async function sunOfPlace(place: Place, firstYear: number, lastYear: number, signal: AbortSignal): Promise<SiteSun | undefined> {
   const key = `${place.latitude},${place.longitude},${firstYear}-${lastYear}`;
-  try {
-    const cached = record(JSON.parse(window.localStorage.getItem(CACHE_KEY) ?? "null"));
-    const sun = cached.key === key ? siteSunOf(cached.months) : undefined;
-    if (sun) return sun;
-  } catch { /* read again */ }
+  const kept = read.get(key);
+  if (kept) return kept;
   const sun = parseRadiation(await getJson(radiationUrl(place, firstYear, lastYear), signal, 20000));
-  if (sun) { try { window.localStorage.setItem(CACHE_KEY, JSON.stringify({ key, months: sun.months })); } catch { /* asked again next time */ } }
+  if (sun) read.set(key, sun);
   return sun;
 }
 

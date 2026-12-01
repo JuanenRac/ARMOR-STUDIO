@@ -138,6 +138,7 @@ describe("the Estimate tab with a server", () => {
     const view = await show(house(), next => { changed = next; });
     expect(view.host.querySelector('[data-sun="sun_hours"]')!.getAttribute("data-source")).toBe("site");
     expect(view.host.textContent).toContain("from the weather of There");
+    expect(window.localStorage.length).toBe(0);
     await view.click(view.host.querySelector('[data-action="calibrate-record"]'));
     await settle();
     expect(changed!.assumptions!.calibration).toBe(75);
