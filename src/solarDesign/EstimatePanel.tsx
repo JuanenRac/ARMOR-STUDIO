@@ -1,14 +1,21 @@
 /**
  * The Estimate tab of the Solar Designer: the battery bank, the declared consumption and its load, what the panels are expected to make, how long the bank lasts and what would cover
- * the consumption, with every assumption in view and editable. It is an estimate, said as such at the top; the arithmetic is in simulate.ts.
+ * the consumption, what a year of the panels would be worth and how the estimate is calibrated, with every assumption in view and editable. The sun hours are the ones of the weather of
+ * the site where they can be read, and the screen says which are used. It is an estimate, said as such at the top; the arithmetic is in simulate.ts.
  * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
  */
+import { useRef, useState } from "react";
+import { readEnergyHistory } from "../api";
+import { calibrationFromRecord, calibrationFromTyped, type Calibration } from "./calibrate";
 import { numberProp, type Design } from "./model";
 import { setProp } from "./ops";
-import { ASSUMPTION_KEYS, ASSUMPTIONS, estimate, resetAssumptions, setAssumption, type Finding } from "./simulate";
+import { ASSUMPTION_KEYS, ASSUMPTIONS, estimate, resetAssumptions, setAssumption, sourceOf, type AssumptionKey, type Finding } from "./simulate";
+import { useSiteSun } from "./siteSun";
 
 type Props = {
   t: (key: string) => string;
+  /** The server: the place of the weather and the recorded energy are asked of it; without it the shipped sun hours are used. */
+  origin?: string;
   design: Design;
   /** A change of the drawing (an assumption, or the power or hours of a load); `key` joins quick repeats into one undo step. */
   commit: (next: Design, key?: string) => void;
@@ -22,8 +29,35 @@ const kwh = (wh: number): string => `${(wh / 1000).toFixed(Math.abs(wh) >= 10000
 const watts = (value: number): string => `${Math.round(value)} W`;
 const peakPower = (value: number | null): string => (value === null ? "–" : `${(value / 1000).toFixed(2)} kWp`);
 
-export function EstimatePanel({ t, design, commit, pick }: Props) {
-  const result = estimate(design);
+const DAY_MS = 86_400_000;
+
+export function EstimatePanel({ t, origin, design, commit, pick }: Props) {
+  const weather = useSiteSun(origin);
+  const site = weather.status === "ok" ? weather.sun : undefined;
+  const result = estimate(design, site);
+  const latest = useRef(design);
+  latest.current = design;
+  const [measured, setMeasured] = useState("");
+  const [calibrationNote, setCalibrationNote] = useState("");
+  const [reading, setReading] = useState(false);
+  const sourceText = (key: AssumptionKey): string => {
+    const source = sourceOf(design, key, site);
+    return source === "site" && weather.status === "ok" ? format(t("soles_src_site"), [weather.place, weather.firstYear, weather.lastYear]) : t(`soles_src_${source}`);
+  };
+  const calibrate = (found: Calibration) => {
+    if (!found.ok) { setCalibrationNote(t(`soles_cal_${found.reason}`)); return; }
+    setCalibrationNote(format(t(found.days ? "soles_cal_done_record" : "soles_cal_done_typed"), [found.percent, found.days]));
+    commit(setAssumption(latest.current, "calibration", found.percent));
+  };
+  const fromRecord = async () => {
+    if (origin === undefined) return;
+    setReading(true);
+    try {
+      const answer = await readEnergyHistory(origin, { kind: "inverter", subject: "total", step: "24h", from: Date.now() - 365 * DAY_MS });
+      calibrate(calibrationFromRecord(latest.current, answer.buckets, site));
+    } catch { setCalibrationNote(t("soles_cal_no_record")); }
+    setReading(false);
+  };
   const days = (value: number | null): string => (value === null ? "–" : format(t("soles_days"), [round(value), Math.round(value * 24)]));
   const rows = (list: ReadonlyArray<readonly [string, string]>) => <dl>{list.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl>;
   const finding = (item: Finding): string => format(t(`soles_f_${item.code}`), item.args);
@@ -65,6 +99,11 @@ export function EstimatePanel({ t, design, commit, pick }: Props) {
         [t("soles_pv_peak"), peakPower(result.pv.peakW)], [t("soles_pv_average"), kwh(result.pv.dayWh)], [t("soles_pv_low"), kwh(result.pv.lowDayWh)],
         [t("soles_balance_average"), kwh(result.balance.averageWh)], [t("soles_balance_low"), kwh(result.balance.lowWh)],
       ])}
+      {(["sun_hours", "sun_hours_low"] as const).map(key => <p className="ed-note" key={key} data-sun={key} data-source={sourceOf(design, key, site)}>{t(`soles_a_${key}`)}: {result.assumptions[key]} h · {sourceText(key)}</p>)}
+      {(weather.status === "loading" || weather.status === "no_place" || weather.status === "error") && <p className="ed-note" data-weather={weather.status}>{t(`soles_sun_${weather.status}`)}</p>}
+      {site && <p className="ed-note">{t("soles_sun_note")}</p>}
+      {site && (sourceOf(design, "sun_hours", site) === "design" || sourceOf(design, "sun_hours_low", site) === "design") && <button type="button" data-action="use-site-sun"
+        onClick={() => commit(setAssumption(setAssumption(design, "sun_hours", undefined), "sun_hours_low", undefined))}>{t("soles_sun_use_site")}</button>}
     </section>
 
     <section className="sd-block" data-block="autonomy">
@@ -79,6 +118,24 @@ export function EstimatePanel({ t, design, commit, pick }: Props) {
       {rows([
         [format(t("soles_needed_bank"), [result.assumptions.autonomy_days]), kwh(result.needed.bankWh)], [t("soles_needed_average"), peakPower(result.needed.pvAverageW)], [t("soles_needed_low"), peakPower(result.needed.pvLowW)],
       ])}
+    </section>
+
+    <section className="sd-block" data-block="savings">
+      <h4>{t("soles_savings")}</h4>
+      {result.savings ? <>
+        {rows([[t("soles_savings_year"), `${Math.round(result.savings.yearEur)} €`], [t("soles_savings_covered"), kwh(result.savings.coveredKwh * 1000)], [t("soles_savings_surplus"), kwh(result.savings.surplusKwh * 1000)]])}
+        <p className="ed-note">{t(result.savings.monthly ? "soles_savings_monthly" : "soles_savings_average")}</p>
+      </> : <p className="ed-note">{t("soles_savings_none")}</p>}
+      <p className="ed-note">{t("soles_savings_note")}</p>
+    </section>
+
+    <section className="sd-block" data-block="calibration">
+      <h4>{t("soles_cal")}</h4>
+      <p className="ed-note">{t("soles_cal_note")}</p>
+      <label>{t("soles_cal_measured")}<input type="number" name="measured_day_kwh" min={0} max={10000} step={0.1} value={measured} onChange={event => setMeasured(event.target.value)} /></label>
+      <button type="button" data-action="calibrate-typed" disabled={!(Number(measured) > 0)} onClick={() => calibrate(calibrationFromTyped(design, Number(measured), site))}>{t("soles_cal_apply")}</button>
+      {origin !== undefined && <button type="button" data-action="calibrate-record" disabled={reading} onClick={() => void fromRecord()}>{t(reading ? "soles_cal_reading" : "soles_cal_recorded")}</button>}
+      {calibrationNote && <p className="ed-note" role="status">{calibrationNote}</p>}
     </section>
 
     <section className="sd-block" data-block="assumptions">

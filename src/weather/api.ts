@@ -1,5 +1,5 @@
 /**
- * What the Weather menu asks of the Internet, and of whom: Open-Meteo (the forecast, the air quality and pollen, and the search of a place by name; no key, the data is CC BY 4.0), RainViewer (the
+ * What the Weather menu asks of the Internet, and of whom: Open-Meteo (the forecast, the air quality and pollen, the search of a place by name, and the past radiation the Solar Designer's estimate reads; no key, the data is CC BY 4.0), RainViewer (the
  * rain radar of the last two hours) and EUMETSAT (the infrared image of the clouds from the Meteosat satellite), plus the tiles of Esri's base map. Nothing is asked until the person turns the
  * menu on, and what leaves is only the coordinates of the place they chose. The addresses are listed in one place so that the page's security policy allows exactly these.
  * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
@@ -9,12 +9,13 @@ import { parseAirQuality, parseForecast, parsePlaces, parseRadarFrames, type Air
 export const FORECAST_API = "https://api.open-meteo.com";
 export const GEOCODING_API = "https://geocoding-api.open-meteo.com";
 export const AIR_QUALITY_API = "https://air-quality-api.open-meteo.com";
+export const ARCHIVE_API = "https://archive-api.open-meteo.com";
 export const RADAR_API = "https://api.rainviewer.com";
 export const RADAR_TILES = "https://tilecache.rainviewer.com";
 export const SATELLITE_WMS = "https://view.eumetsat.int";
 export const BASE_MAP_TILES = "https://server.arcgisonline.com";
 /** What the security policy of the page has to allow for this menu: the origins it may talk to (connect) and the ones it may take images from (img). */
-export const WEATHER_ORIGINS = { connect: [FORECAST_API, GEOCODING_API, AIR_QUALITY_API, RADAR_API], img: [RADAR_TILES, SATELLITE_WMS, BASE_MAP_TILES] } as const;
+export const WEATHER_ORIGINS = { connect: [FORECAST_API, GEOCODING_API, AIR_QUALITY_API, ARCHIVE_API, RADAR_API], img: [RADAR_TILES, SATELLITE_WMS, BASE_MAP_TILES] } as const;
 
 const CURRENT = "temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,rain,showers,snowfall,weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m";
 const HOURLY = "temperature_2m,apparent_temperature,precipitation_probability,precipitation,snowfall,weather_code,cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high,visibility,wind_speed_10m,wind_gusts_10m,wind_direction_10m,relative_humidity_2m,dew_point_2m,pressure_msl,uv_index,cape,freezing_level_height,is_day";
@@ -26,6 +27,9 @@ export const forecastUrl = (place: Place): string =>
   `${FORECAST_API}/v1/forecast?${coords(place)}&timezone=auto&forecast_days=10&forecast_minutely_15=8&wind_speed_unit=kmh&current=${CURRENT}&minutely_15=precipitation&hourly=${HOURLY}&daily=${DAILY}`;
 export const airQualityUrl = (place: Place): string => `${AIR_QUALITY_API}/v1/air-quality?${coords(place)}&timezone=auto&current=${AIR}`;
 export const geocodingUrl = (query: string, language: string): string => `${GEOCODING_API}/v1/search?name=${encodeURIComponent(query.trim().slice(0, 80))}&count=8&language=${encodeURIComponent(language)}&format=json`;
+/** The solar radiation on a horizontal surface, day by day, of whole past years. */
+export const radiationUrl = (place: Pick<Place, "latitude" | "longitude">, firstYear: number, lastYear: number): string =>
+  `${ARCHIVE_API}/v1/archive?latitude=${place.latitude}&longitude=${place.longitude}&start_date=${firstYear}-01-01&end_date=${lastYear}-12-31&daily=shortwave_radiation_sum&timezone=auto`;
 export const RADAR_INDEX = `${RADAR_API}/public/weather-maps.json`;
 
 /** The tiles of one radar frame, in the form Leaflet takes: 256 pixel tiles, colour scheme 2, smoothed, with snow coloured. */

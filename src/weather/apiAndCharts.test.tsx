@@ -2,7 +2,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
-  airQualityUrl, BASE_MAP_TEMPLATE, forecastUrl, geocodingUrl, getJson, LABELS_TEMPLATE, loadAirQuality, loadForecast, loadRadarFrames, RADAR_INDEX, radarTileTemplate, satelliteImageUrl, searchPlaces, WEATHER_ORIGINS,
+  airQualityUrl, BASE_MAP_TEMPLATE, forecastUrl, geocodingUrl, getJson, LABELS_TEMPLATE, loadAirQuality, loadForecast, loadRadarFrames, RADAR_INDEX, radiationUrl, radarTileTemplate, satelliteImageUrl, searchPlaces, WEATHER_ORIGINS,
 } from "./api";
 import { axisFor, BarChart, CloudChart, LineChart, niceStep, WindArrow } from "./charts";
 import type { Place } from "./model";
@@ -30,7 +30,7 @@ describe("the addresses the Weather menu asks, in one place", () => {
   it("allow exactly the origins that are listed, and every address belongs to one of them", () => {
     const allowed = [...WEATHER_ORIGINS.connect, ...WEATHER_ORIGINS.img];
     for (const address of [forecastUrl(place), airQualityUrl(place), geocodingUrl("a", "en"), RADAR_INDEX, radarTileTemplate("https://tilecache.rainviewer.com", { time: 1, path: "/v2/radar/1" } as never), BASE_MAP_TEMPLATE, LABELS_TEMPLATE,
-      satelliteImageUrl({ south: 1, west: 2, north: 3, east: 4 }, 100, 50)]) {
+      satelliteImageUrl({ south: 1, west: 2, north: 3, east: 4 }, 100, 50), radiationUrl(place, 2023, 2025)]) {
       expect(allowed.some(origin => address.startsWith(origin)), address).toBe(true);
     }
   });

@@ -22,7 +22,7 @@ Studio is a browser console for ARMOR-SERVER. This is what it holds, what it sen
 ## What the page may load
 
 * The static host and the container's nginx send the same headers on every file: `Content-Security-Policy` (own origin, the configured server, and the weather services), `frame-ancestors 'none'`, `nosniff`, `no-referrer`, `Cross-Origin-Opener-Policy: same-origin` and a restrictive `Permissions-Policy`.
-* The only third parties are the services of the Weather menu (Open-Meteo, RainViewer, EUMETSAT, ArcGIS); they are asked only when the account has a place saved.
+* The only third parties are the services of the Weather menu (Open-Meteo, RainViewer, EUMETSAT, ArcGIS); they are asked only when the account has a place saved. The estimate of the Solar Designer reads Open-Meteo's past radiation under the same condition.
 
 ## In the container
 
