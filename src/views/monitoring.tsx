@@ -31,7 +31,6 @@ export function OverviewView({ nodes, cameras, setView, t }: { nodes: NodeState[
       <article className="stack-card">
         <p className="eyebrow">{t("operationalQueue")}</p><h2>{t("overview")}</h2>
         <button className="primary" onClick={() => setView("cameras")}>{t("openMonitor")}</button>
-        <button onClick={() => setView("siteDesigner")}>{t("editInstallation")}</button>
         <button onClick={() => setView("configuration")}>{t("configureConnections")}</button>
       </article>
     </section>
