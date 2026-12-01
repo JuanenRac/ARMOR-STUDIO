@@ -22,14 +22,14 @@
   <img src="https://img.shields.io/badge/Language-TypeScript-3178c6.svg" alt="Langage">
   <img src="https://img.shields.io/badge/UI-React%2019-61dafb.svg" alt="UI">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Langues">
-  <img src="https://img.shields.io/badge/Tests-2060%20passing-2ea44f.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-2072%20passing-2ea44f.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.8.3.8-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-established-2EA44F.svg" alt="Maturité">
 </p>
 
 ---
 
-**Vérification d'honnêteté - ce qui fonctionne aujourd'hui :** Studio dialogue avec [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) et est couvert par 2060 tests unitaires (lecture des réglages, fusion des caméras, arithmétique des graphiques solaires, géométrie et vérifications des concepteurs, annonceur d'alarmes, dictionnaire de l'assistant, chaque menu rendu dans les huit langues, hôte statique) et par des tests dans un navigateur. Il fonctionne en usage quotidien contre le banc de test CM5 avec le vrai serveur, de vraies caméras IP et un nœud radar sur sa carte ; les images de l'Aide sont faites avec des données d'exemple. Ce qui n'a **pas** été prouvé : la vidéo en direct et le PTZ avec toutes les caméras possibles, les menus solaire, électrique, centrales d'alarme et panneau tactile avec du vrai matériel (seul le nœud radar existe) et une revue formelle d'accessibilité ou d'utilisabilité. Tant que le serveur est injoignable, Studio affiche des données de démonstration et le dit dans la barre supérieure.
+**Vérification d'honnêteté - ce qui fonctionne aujourd'hui :** Studio dialogue avec [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) et est couvert par 2072 tests unitaires (lecture des réglages, fusion des caméras, arithmétique des graphiques solaires, géométrie et vérifications des concepteurs, annonceur d'alarmes, dictionnaire de l'assistant, chaque menu rendu dans les huit langues, hôte statique) et par des tests dans un navigateur. Il fonctionne en usage quotidien contre le banc de test CM5 avec le vrai serveur, de vraies caméras IP et un nœud radar sur sa carte ; les images de l'Aide sont faites avec des données d'exemple. Ce qui n'a **pas** été prouvé : la vidéo en direct et le PTZ avec toutes les caméras possibles, les menus solaire, électrique, centrales d'alarme et panneau tactile avec du vrai matériel (seul le nœud radar existe) et une revue formelle d'accessibilité ou d'utilisabilité. Tant que le serveur est injoignable, Studio affiche des données de démonstration et le dit dans la barre supérieure.
 
 ---
 
@@ -41,7 +41,7 @@
 | Maturité | Établi |
 | Rôle | Console d'exploitation et de conception de la famille |
 | Technologie | React 19, TypeScript, Vite, Three.js, Leaflet |
-| Tests | 2060 (`npm test`, Vitest) et tests navigateur (Playwright) |
+| Tests | 2072 (`npm test`, Vitest) et tests navigateur (Playwright) |
 | Contrat | Ne parle qu'à ARMOR-SERVER (HTTP `/api/v1/*` avec session HttpOnly, WebSocket `/api/v1/events`) |
 | Écoute sur | `127.0.0.1:5178` (`tools/serve.mjs`) |
 | Fonctionne sur | Un navigateur ; les fichiers sont servis par `tools/serve.mjs` ou par le nginx du conteneur |
@@ -59,7 +59,7 @@ Chaque ligne est une partie de ce dépôt et le feu dit où elle en est aujourd'
 | Domaine | État | Ce que cela veut dire ici |
 |---|---|---|
 | Logiciel | 🟢 | La console tourne au quotidien contre le vrai serveur du banc d'essai CM5. |
-| Tests | 🟢 | 2060 tests unitaires réussissent (`npm test`) et les tests de navigateur s'exécutent : réglages, fusion des caméras, graphiques solaires, géométrie et contrôles des concepteurs, annonceur d'alarmes, dictionnaire de l'assistant et chaque menu dans les huit langues. |
+| Tests | 🟢 | 2072 tests unitaires réussissent (`npm test`) et les tests de navigateur s'exécutent : réglages, fusion des caméras, graphiques solaires, géométrie et contrôles des concepteurs, annonceur d'alarmes, dictionnaire de l'assistant et chaque menu dans les huit langues. |
 | Interface | 🟡 | La vidéo en direct et le PTZ ne sont pas prouvés avec toutes les caméras possibles, il n'y a pas eu de revue formelle d'accessibilité ou d'utilisabilité, et les images de l'aide sont faites avec des données d'exemple. |
 | Matériel | 🟠 | Il est utilisé chaque jour avec le vrai serveur, de vraies caméras IP et un vrai nœud radar ; les menus solaire, électrique, de centrale d'alarme et de panneau tactile attendent de vrais nœuds. |
 | Sécurité | 🟠 | Les sessions, les rôles et le refus des identifiants de caméra dans les adresses sont couverts par des tests ; il n'y a pas eu de revue indépendante. |
@@ -115,7 +115,7 @@ Studio est la fenêtre de l'opérateur sur tout le système. Il ne parle jamais 
 |---|---|---|
 | ARMOR-SERVER | HTTP, WebSocket et MJPEG avec la session HttpOnly | tout : état, ordres, conceptions, caméras |
 | Le panneau propre de chaque nœud | un lien, via le proxy du serveur | la seule exception à « ne parle jamais à un nœud » |
-| Services météo | Open-Meteo, RainViewer, EUMETSAT, ArcGIS | seulement le menu Météo, seulement avec un lieu enregistré |
+| Services météo | Open-Meteo, RainViewer, EUMETSAT, ArcGIS | le menu Météo et l'estimation solaire, seulement avec un lieu enregistré |
 | ARMOR-DEVOPS | installe la pile sur le banc d'essai CM5 | déploiement |
 
 ## 🏛️ Architecture
@@ -216,7 +216,7 @@ Capturées sur un banc d'essai avec des données d'exemple fictives et sans inst
 | Ordres dangereux vers les nœuds | Administrateurs seulement ; le nom du nœud (ou RESTART, PAUSE, STANDBY pour tous) est retapé et le mot de passe redemandé ; il n'y a pas d'ordre d'effacement, de réinitialisation d'usine ni d'extinction |
 | Rôles | Administrateur, opérateur, lecteur (regarde seulement) et panneau mural (son compte ne peut pas utiliser Studio) ; les `capabilities` de la session décident de l'affichage et le serveur revérifie |
 
-**Seul le menu Météo atteint d'autres services.** Les polices sont locales et rien d'autre ne demande quoi que ce soit à un tiers. Le menu Météo, et seulement pour un compte ayant un lieu enregistré, charge Open-Meteo (prévisions, géocodage, qualité de l'air), RainViewer (radar), EUMETSAT (nuages) et ArcGIS (tuiles de carte). La recherche d'un lieu envoie à Open-Meteo le texte saisi lorsque vous cliquez sur Rechercher, même avant d'avoir enregistré un lieu. L'hôte statique envoie `Content-Security-Policy: default-src 'self'` limitée au serveur configuré et à ces services, `frame-ancestors 'none'`, `nosniff` et `no-referrer`.
+**Seule la météo atteint d'autres services.** Les polices sont locales et rien d'autre ne demande quoi que ce soit à un tiers. Le menu Météo, et seulement pour un compte ayant un lieu enregistré, charge Open-Meteo (prévisions, géocodage, qualité de l'air), RainViewer (radar), EUMETSAT (nuages) et ArcGIS (tuiles de carte). L'estimation du Concepteur solaire, elle aussi seulement avec un lieu enregistré, lit le rayonnement solaire passé d'Open-Meteo. La recherche d'un lieu envoie à Open-Meteo le texte saisi lorsque vous cliquez sur Rechercher, même avant d'avoir enregistré un lieu. L'hôte statique envoie `Content-Security-Policy: default-src 'self'` limitée au serveur configuré et à ces services, `frame-ancestors 'none'`, `nosniff` et `no-referrer`.
 
 **Interrupteurs.** *Configuration > Sécurité* a une commande pour chacune des 69 protections qu'ARMOR-SERVER laisse régler à un administrateur (PIN de désarmement, coupure par la voix, signature de la conception d'alarme, flux de zones, tunnel des caméras, identifiants réseau, alerte de connexion depuis un nouveau pays, mise de côté des lectures électriques anciennes, événements en direct du panneau mural, verrouillage d'appareil, chiffrement du stockage des nœuds et limites audio), chacune avec un défaut prudent ; le serveur consigne dans son audit qu'on en abaisse une. Détails dans [docs/SECURITY_MODEL.md](docs/SECURITY_MODEL.md). Il n'y a pas eu de revue de sécurité indépendante.
 
@@ -251,7 +251,7 @@ npm install                                                                    #
 npm run dev                                                                    # http://127.0.0.1:5178 face à un serveur sur 127.0.0.1:18080
 npm run typecheck                                                              # tsc -b --noEmit
 npm run locales                                                                # écrit la table de chaque langue après un changement de phrase
-npm test                                                                       # 2060 tests
+npm test                                                                       # 2072 tests
 npm run build                                                                  # dist/
 $env:ARMOR_SERVER_ORIGIN = "http://192.168.0.180:18080"; node tools/serve.mjs  # sert le build
 ```
