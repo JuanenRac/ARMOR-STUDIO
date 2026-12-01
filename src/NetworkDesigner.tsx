@@ -210,6 +210,8 @@ export function NetworkDesigner({ t, design, setDesign, status, overview, camera
     const dx = point.x - gesture.start.x, dy = point.y - gesture.start.y;
     if (!gesture.moved && Math.hypot(dx, dy) * viewRef.current.k < 3) return;
     gesture.moved = true;
+    // the handle of a wire takes the pointer only once it is really dragged: a capture on the press would send its double click to the canvas
+    if (gesture.type === "bend") svgRef.current?.setPointerCapture?.(event.pointerId);
     let next = gesture.before;
     if (gesture.type === "element") next = moveElement(gesture.before, gesture.id, gesture.origin.x + dx, gesture.origin.y + dy);
     else if (gesture.type === "frame") {
@@ -377,13 +379,13 @@ export function NetworkDesigner({ t, design, setDesign, status, overview, camera
     return <g key={wire.id}>
       <path d={path} fill="none" stroke={colour} strokeWidth={chosen ? 4 : medium === "eth" ? 2.6 : 1.8} strokeDasharray={medium === "wifi" ? "3 5" : medium === "wan" ? "10 4" : undefined} strokeLinejoin="round" strokeLinecap="round" opacity={chosen ? 1 : 0.9} />
       {chosen && <path d={path} fill="none" stroke={colour} strokeWidth={9} opacity={0.18} strokeLinejoin="round" />}
+      <path d={path} fill="none" stroke="transparent" strokeWidth={14} style={{ cursor: "pointer" }} onPointerDown={event => { if (event.button !== 0) return; event.stopPropagation(); setSelection({ kind: "wire", id: wire.id }); setPanel("properties"); }} />
       {chosen && handle && <g data-testid={`wire-handle-${wire.id}`} style={{ cursor: handle.axis === "x" ? "ew-resize" : "ns-resize" }}
-        onPointerDown={event => { if (event.button !== 0) return; event.stopPropagation(); const point = toWorld(event); drag.current = { type: "bend", id: wire.id, start: point, origin: { x: handle.x, y: handle.y }, before: designRef.current, moved: false }; svgRef.current?.setPointerCapture?.(event.pointerId); }}
+        onPointerDown={event => { if (event.button !== 0) return; event.stopPropagation(); const point = toWorld(event); drag.current = { type: "bend", id: wire.id, start: point, origin: { x: handle.x, y: handle.y }, before: designRef.current, moved: false }; }}
         onDoubleClick={event => { event.stopPropagation(); commit(bendWire(designRef.current, wire.id, undefined)); }}>
         <rect x={handle.x - 7} y={handle.y - 7} width={14} height={14} rx={3} fill="#060d13" stroke={colour} strokeWidth={2} />
         <path d={handle.axis === "x" ? `M${handle.x - 3} ${handle.y} L${handle.x + 3} ${handle.y}` : `M${handle.x} ${handle.y - 3} L${handle.x} ${handle.y + 3}`} stroke={colour} strokeWidth={2} />
       </g>}
-      <path d={path} fill="none" stroke="transparent" strokeWidth={14} style={{ cursor: "pointer" }} onPointerDown={event => { if (event.button !== 0) return; event.stopPropagation(); setSelection({ kind: "wire", id: wire.id }); setPanel("properties"); }} />
       {text && <text x={middle.x} y={middle.y - 5} textAnchor="middle" fontSize={9} fill={colour} fontFamily='"DM Mono", ui-monospace, Consolas, monospace' stroke="#060d13" strokeWidth={3} paintOrder="stroke">{text}</text>}
     </g>;
   };
