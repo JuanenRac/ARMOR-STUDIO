@@ -107,6 +107,15 @@ describe.each(designers)("the %s designer from the keyboard", (name, Designer, h
     await view.unmount();
   });
 
+  it("says which tool is on", async () => {
+    const { view } = await start();
+    const tools = () => [...view.host.querySelectorAll(".ed-toolbar .ed-group button[aria-pressed]")].slice(0, 2).map(button => button.getAttribute("aria-pressed"));
+    expect(tools()).toEqual(["true", "false"]);
+    await send(window, key("w"));
+    expect(tools()).toEqual(["false", "true"]);
+    await view.unmount();
+  });
+
   it("chooses an element with Enter, so that the arrows move it", async () => {
     const { view, latest } = await start();
     const first = latest.design.elements[0]!;

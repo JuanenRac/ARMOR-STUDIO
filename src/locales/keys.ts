@@ -328,6 +328,10 @@ export const MENU_STEP_LAYOUT: Readonly<Record<string, readonly StepLayout[]>> =
    "placement": "left"
   },
   {
+   "target": "ad-canvas",
+   "placement": "left"
+  },
+  {
    "target": "ad-toolbar",
    "placement": "bottom"
   },
@@ -344,6 +348,10 @@ export const MENU_STEP_LAYOUT: Readonly<Record<string, readonly StepLayout[]>> =
   {
    "target": "ed-palette",
    "placement": "right"
+  },
+  {
+   "target": "ed-canvas",
+   "placement": "left"
   },
   {
    "target": "ed-canvas",
@@ -380,6 +388,10 @@ export const MENU_STEP_LAYOUT: Readonly<Record<string, readonly StepLayout[]>> =
   {
    "target": "nd-palette",
    "placement": "right"
+  },
+  {
+   "target": "nd-canvas",
+   "placement": "left"
   },
   {
    "target": "nd-canvas",

@@ -567,7 +567,7 @@ export function SolarDesigner({ t, origin, design, setDesign, status, solarDevic
     else if (issue.element) select({ kind: "element", id: issue.element });
     setPanel("properties");
   };
-  const paletteItem = (kind: string): ReactNode => <button type="button" key={kind} data-kind={kind} className={`ed-item ${place === kind ? "on" : ""}`} draggable onDragStart={event => { event.dataTransfer.setData("text/armor-kind", kind); event.dataTransfer.effectAllowed = "copy"; }}
+  const paletteItem = (kind: string): ReactNode => <button type="button" key={kind} data-kind={kind} aria-pressed={place === kind} className={`ed-item ${place === kind ? "on" : ""}`} draggable onDragStart={event => { event.dataTransfer.setData("text/armor-kind", kind); event.dataTransfer.effectAllowed = "copy"; }}
     onClick={() => { setPlace(current => current === kind ? null : kind); setTool("select"); setWireFrom(null); say(t("elPlaceHint")); }} title={label(kind)}><SolarSwatch kind={kind} size={30} /><span>{label(kind)}</span></button>;
 
   return <section className="electrical-designer solar-designer">
@@ -586,8 +586,8 @@ export function SolarDesigner({ t, origin, design, setDesign, status, solarDevic
       <div className="ed-main">
         <div className="ed-toolbar" role="toolbar" data-tour="sol-toolbar">
           <div className="ed-group" role="group" aria-label={t("nd_group_edit")}>
-            <button type="button" className={tool === "select" && !place ? "on" : ""} onClick={() => { setTool("select"); setPlace(null); setWireFrom(null); }} title={`${t("elToolSelect")} (V)`} aria-label={t("elToolSelect")}>↖</button>
-            <button type="button" className={tool === "wire" ? "on" : ""} onClick={() => { setTool("wire"); setPlace(null); say(t("elWiringHint")); }} title={`${t("elToolWire")} (W)`} aria-label={t("elToolWire")}>⌁</button>
+            <button type="button" aria-pressed={tool === "select" && !place} className={tool === "select" && !place ? "on" : ""} onClick={() => { setTool("select"); setPlace(null); setWireFrom(null); }} title={`${t("elToolSelect")} (V)`} aria-label={t("elToolSelect")}>↖</button>
+            <button type="button" aria-pressed={tool === "wire"} className={tool === "wire" ? "on" : ""} onClick={() => { setTool("wire"); setPlace(null); say(t("elWiringHint")); }} title={`${t("elToolWire")} (W)`} aria-label={t("elToolWire")}>⌁</button>
             <button type="button" data-action="frame" title={t("elToolFrame")} aria-label={t("elToolFrame")} onClick={() => { const added = addFrame(designRef.current, snap((-view.x + 80) / view.k), snap((-view.y + 80) / view.k)); if (added) { commit(added.design); select({ kind: "frame", id: added.id }); } }}>▭</button>
             <button type="button" data-action="undo" onClick={undo} disabled={!past.current.length} title={`${t("elUndo")} (Ctrl+Z)`} aria-label={t("elUndo")}>↶</button>
             <button type="button" data-action="redo" onClick={redo} disabled={!future.current.length} title={`${t("elRedo")} (Ctrl+Y)`} aria-label={t("elRedo")}>↷</button>
