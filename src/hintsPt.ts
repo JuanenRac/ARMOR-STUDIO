@@ -19,6 +19,7 @@ export const hintsPt: Record<string, string> = {
  "nav:history": "Histórico: tudo o que aconteceu - alertas, mudanças de modo, dispositivos - com filtros e um resumo.",
  "nav:siteDesigner": "Desenhador do local: desenhe a propriedade em 2D e 3D e coloque nela câmaras, radares e sensores.",
  "nav:electricalDesigner": "Desenhador elétrico: desenhe a instalação elétrica, verifique-a e associe-a a nós em direto.",
+ "nav:solarDesigner": "Desenhador solar: desenhe painéis, inversores, baterias e nós solares, associe-os às leituras e veja-os em direto.",
  "nav:networkDesigner": "Desenhador de rede: desenhe a rede (routers, comutadores, câmaras) e associe-a ao que foi encontrado.",
  "nav:system": "Sistema: a saúde do servidor - memória, disco, ligações, MQTT, vídeo e o registo de auditoria.",
  "nav:hmi": "Painel tátil: os painéis de parede (ecrãs táteis) que comunicaram, o seu estado e os botões para abrir, configurar, dar ordens e esquecer cada um.",

@@ -62,6 +62,10 @@ import { networkAdapter } from "./network/useNetworkSync";
 import { loadLocalDesign } from "./useDesignSync";
 import { applyElectricalDoc } from "./electrical/sync";
 import { useElectricalSync } from "./electrical/useElectricalSync";
+import { EMPTY_DESIGN as EMPTY_SOLAR_DESIGN, type Design as SolarDesign } from "./solarDesign/model";
+import { applySolarDoc } from "./solarDesign/sync";
+import { solarAdapter, useSolarSync } from "./solarDesign/useSolarSync";
+import { DESIGNER_VIEWS, DesignerSwitch } from "./components/DesignerSwitch";
 import { EMPTY_DESIGN as EMPTY_ALARM_DESIGN, type Design as AlarmDesign } from "./alarm/model";
 import { applyAlarmDoc } from "./alarm/sync";
 import { useAlarmDesignSync } from "./alarm/useAlarmDesignSync";
@@ -113,6 +117,7 @@ const SiteDesignerInteractive = lazy(() => import("./SiteDesignerInteractive").t
 const ElectricalDesigner = lazy(() => import("./ElectricalDesigner").then(module => ({ default: module.ElectricalDesigner })));
 const NetworkDesigner = lazy(() => import("./NetworkDesigner").then(module => ({ default: module.NetworkDesigner })));
 const AlarmDesigner = lazy(() => import("./AlarmDesigner").then(module => ({ default: module.AlarmDesigner })));
+const SolarDesigner = lazy(() => import("./SolarDesigner").then(module => ({ default: module.SolarDesigner })));
 const WeatherView = lazy(() => import("./views/WeatherView").then(module => ({ default: module.WeatherView })));
 
 /** The console talks to ONE server: the address is the outer component's, the one the person signed in to; changing it signs in again. */
@@ -139,7 +144,10 @@ function StudioConsole({ origin, setOrigin, onSignOut }: { origin: string; setOr
   const [electrical, setElectrical] = useState<ElectricalDesign>(EMPTY_DESIGN);
   const [networkDesign, setNetworkDesign] = useState<NetworkDesign>(EMPTY_NETWORK_DESIGN);
   const [alarmDesign, setAlarmDesign] = useState<AlarmDesign>(EMPTY_ALARM_DESIGN);
-  const [versionsOf, setVersionsOf] = useState<"site" | "electrical" | "network" | "alarm" | null>(null);
+  const [solarDesign, setSolarDesign] = useState<SolarDesign>(EMPTY_SOLAR_DESIGN);
+  // The equipment a screen was asked to show from another one (the solar designer): the inverters and batteries menus choose it.
+  const [solarFocus, setSolarFocus] = useState<{ key: string } | null>(null);
+  const [versionsOf, setVersionsOf] = useState<"site" | "electrical" | "network" | "alarm" | "solar" | null>(null);
   const sessionUser = useSessionUser(origin);
   setStorageUser(sessionUser.user?.id ?? null);   // before anything below reads or writes what this browser keeps for the person (the same value again is harmless)
   if (sessionUser.user) rememberUser(origin, sessionUser.user.id);
@@ -273,6 +281,8 @@ function StudioConsole({ origin, setOrigin, onSignOut }: { origin: string; setOr
     if (savedNetwork) setNetworkDesign(savedNetwork);
     const savedAlarm = loadLocalDesign(alarmAdapter, origin, alarmDesign);
     if (savedAlarm) setAlarmDesign(savedAlarm);
+    const savedSolar = loadLocalDesign(solarAdapter, origin, solarDesign);
+    if (savedSolar) setSolarDesign(savedSolar);
     setRestored(true);
   }, []);
 
@@ -300,11 +310,12 @@ function StudioConsole({ origin, setOrigin, onSignOut }: { origin: string; setOr
   const electricalStatus = useElectricalSync({ origin, enabled: restored && operatorUnlocked && signedIn, persist: restored && signedIn, design: electrical, apply: setElectrical, onConflict: () => setNotice(t("elConflict")) });
   const networkStatus = useNetworkSync({ origin, enabled: restored && operatorUnlocked && signedIn, persist: restored && signedIn, design: networkDesign, apply: setNetworkDesign, onConflict: () => setNotice(t("elConflict")) });
   const alarmDesignStatus = useAlarmDesignSync({ origin, enabled: restored && operatorUnlocked && signedIn, persist: restored && signedIn, design: alarmDesign, apply: setAlarmDesign, onConflict: () => setNotice(t("elConflict")) });
+  const solarDesignStatus = useSolarSync({ origin, enabled: restored && operatorUnlocked && signedIn, persist: restored && signedIn, design: solarDesign, apply: setSolarDesign, onConflict: () => setNotice(t("elConflict")) });
   // Comforts of the keyboard and of the screen reader: the title of the tab follows the menu, one-key shortcuts (they can be turned off in Preferences) and a warning when the tab is closed with a drawing not yet on the server.
   usePageTitle(t(view));
   useTabKeys();   // the arrow keys move across the tabs of every tab list
   useShortcuts(prefs.shortcuts, useCallback((action: ShortcutAction) => { if (action === "help") setHelpOpen(true); else setSidebarOpen(value => !value); }, []));
-  useUnloadGuard(hasUnsavedWork([siteSync.status, electricalStatus, networkStatus, alarmDesignStatus]));
+  useUnloadGuard(hasUnsavedWork([siteSync.status, electricalStatus, networkStatus, alarmDesignStatus, solarDesignStatus]));
 
   const applySite = (next: SiteModel) => {
     if (next.terrain !== site.terrain) setTerrain(next.terrain);
@@ -397,14 +408,14 @@ function StudioConsole({ origin, setOrigin, onSignOut }: { origin: string; setOr
     overview: <Ticking>{now => <OverviewView t={t} origin={origin} mode={state.mode} toggleMode={toggleMode} demo={connectionState === "demo"} readOnly={cannotToggle} nodes={nodes} cameras={cameras} reachability={reachability} devices={devices} alarms={alarms} model={site} dimensions={dimensions} setView={setView} onDevice={() => setView("devices")} now={now} panels={alarmNodesPoll.data ?? null} solar={solarPoll.data ?? null} electrical={electricalPoll.data ?? null} network={networkPoll.data ?? null} census={census} />}</Ticking>,
     alarms: <Ticking>{now => <AlarmsView t={t} origin={origin} alarms={alarms} reload={alarmPoll.reload} devices={devices} cameraNames={cameraNames} mode={state.mode} toggleMode={toggleMode} now={now} isAdmin={isAdmin} readOnly={isViewer} modeLocked={cannotToggle} ackLocked={cannotAcknowledge} />}</Ticking>,
     alarmPanels: <Ticking>{now => <AlarmPanelsView openDesigner={() => setView("alarmDesigner")} t={t} origin={origin} nodes={alarmNodesPoll.data ?? null} unreachable={alarmNodesPoll.failed} network={networkPoll.data ?? null} isAdmin={isAdmin} now={now} />}</Ticking>,
-    electrical: <Ticking>{now => <ElectricalView isAdmin={isAdmin} openDevices={() => setView("devices")} t={t} origin={origin} readings={electricalPoll.data ?? null} unreachable={electricalPoll.failed} design={electrical} openDesigner={() => setView("electricalDesigner")} network={networkPoll.data} now={now} />}</Ticking>,
-    inverters: <Ticking>{now => <InvertersView isAdmin={isAdmin} t={t} origin={origin} devices={solarPoll.data?.devices ?? []} waiting={solarPoll.data?.waiting ?? []} catalog={solarPoll.data?.catalog ?? null} reload={solarPoll.reload} totals={solarPoll.data?.totals ?? null} now={now} unreachable={solarPoll.failed} network={networkPoll.data} />}</Ticking>,
-    batteries: <Ticking>{now => <BatteriesView isAdmin={isAdmin} t={t} origin={origin} devices={solarPoll.data?.devices ?? []} waiting={solarPoll.data?.waiting ?? []} catalog={solarPoll.data?.catalog ?? null} reload={solarPoll.reload} totals={solarPoll.data?.totals ?? null} now={now} unreachable={solarPoll.failed} network={networkPoll.data} />}</Ticking>,
+    electrical: <Ticking>{now => <ElectricalView isAdmin={isAdmin} openDevices={() => setView("devices")} t={t} origin={origin} readings={electricalPoll.data ?? null} unreachable={electricalPoll.failed} design={electrical} openDesigner={() => setView("electricalDesigner")} openSolarDesigner={() => setView("solarDesigner")} network={networkPoll.data} now={now} />}</Ticking>,
+    inverters: <Ticking>{now => <InvertersView focus={solarFocus} openSolarDesigner={() => setView("solarDesigner")} isAdmin={isAdmin} t={t} origin={origin} devices={solarPoll.data?.devices ?? []} waiting={solarPoll.data?.waiting ?? []} catalog={solarPoll.data?.catalog ?? null} reload={solarPoll.reload} totals={solarPoll.data?.totals ?? null} now={now} unreachable={solarPoll.failed} network={networkPoll.data} />}</Ticking>,
+    batteries: <Ticking>{now => <BatteriesView focus={solarFocus} openSolarDesigner={() => setView("solarDesigner")} isAdmin={isAdmin} t={t} origin={origin} devices={solarPoll.data?.devices ?? []} waiting={solarPoll.data?.waiting ?? []} catalog={solarPoll.data?.catalog ?? null} reload={solarPoll.reload} totals={solarPoll.data?.totals ?? null} now={now} unreachable={solarPoll.failed} network={networkPoll.data} />}</Ticking>,
     devices: <Ticking>{now => <DevicesView t={t} origin={origin} devices={devices} reload={devicePoll.reload} placedIds={new Set(placements.map(item => item.device_id))} onPlace={id => { setWantsToPlace(id); setView("siteDesigner"); }} now={now} />}</Ticking>,
     automations: <Ticking>{now => <AutomationsView t={t} origin={origin} automations={automationPoll.data?.automations ?? []} reload={automationPoll.reload} devices={devices} now={now} />}</Ticking>,
     system: <SystemView t={t} origin={origin} isAdmin={isAdmin} />,
     services: <ServicesView t={t} origin={origin} />,
-    hmi: <ScreenView t={t} origin={origin} isAdmin={isAdmin} network={networkPoll.data} />,
+    hmi: <ScreenView openSolarDesigner={() => setView("solarDesigner")} t={t} origin={origin} isAdmin={isAdmin} network={networkPoll.data} />,
     weather: <WeatherView t={t} locale={language} origin={origin} />,
     cameras: <CameraMonitorView openDesigner={() => setView("siteDesigner")} cameras={cameras} selected={selected} selectedId={selectedCamera} gridSize={gridSize} setGridSize={setGridSize} recordingIds={recordingCameraIds} streamUrls={streamUrls} reachability={reachability} notice={notice} t={t} select={setSelectedCamera} toggle={camera => updateCamera(camera.id, { enabled: !camera.enabled })} snapshot={camera => void saveSnapshot(camera)} record={camera => void toggleRecording(camera)} expand={expand} ptz={commandPtz} slots={slots} setSlot={(index, id) => setSlots(current => { const next = [...current]; while (next.length <= index) next.push(""); next[index] = id; return next; })}
       settings={<CameraSettings t={t} origin={origin} isAdmin={isAdmin} cameras={cameras} selectedCameraId={selectedCamera} onCameraSelected={setSelectedCamera}
@@ -420,6 +431,7 @@ function StudioConsole({ origin, setOrigin, onSignOut }: { origin: string; setOr
     alarmDesigner: <AlarmDesigner t={t} design={alarmDesign} setDesign={setAlarmDesign} status={alarmDesignStatus} panels={alarmNodesPoll.data ?? null} openVersions={() => setVersionsOf("alarm")} openPanels={() => setView("alarmPanels")}
       modesPanel={armingModes ? <ArmingModesEditor t={t} origin={origin} current={armingModes} isAdmin={isAdmin} panels={(alarmNodesPoll.data?.nodes ?? []).map(node => node.node_id)} profiles={(armProfilesPoll.data?.profiles ?? []).map(profile => ({ id: profile.id, name: profile.name }))} onSaved={() => armingPoll.reload()} onConflict={() => armingPoll.reload()}
         universe={{ zones: zonesOfDevices(devices), devices: devices.map(device => ({ id: device.id, name: device.name, location: device.location })), nodes: nodes.map(node => node.node_id), cameras: cameras.map(camera => ({ id: camera.id, name: camera.name })) }} /> : undefined} />,
+    solarDesigner: <SolarDesigner t={t} design={solarDesign} setDesign={setSolarDesign} status={solarDesignStatus} solarDevices={solarPoll.data?.devices ?? []} solarWaiting={solarPoll.data?.waiting ?? []} health={nodeHealthPoll.data?.nodes ?? []} alarms={alarmPoll.data?.active ?? []} roofItems={roofItems} others={{ electrical, network: networkDesign, alarm: alarmDesign }} openVersions={() => setVersionsOf("solar")} open={(target, focus) => { if (focus) setSolarFocus({ key: focus }); setView(target); }} />,
     networkDesigner: <NetworkDesigner t={t} design={networkDesign} setDesign={setNetworkDesign} status={networkStatus} overview={networkPoll.data} cameras={cameras} />,
     configuration: <ConfigurationPanel
       t={t} origin={origin} setOrigin={setOrigin} theme={theme} themes={THEMES}
@@ -439,6 +451,7 @@ function StudioConsole({ origin, setOrigin, onSignOut }: { origin: string; setOr
       <p className="ux-sr" role="status" aria-live="polite" data-testid="view-announcement">{t("ux_now_showing").replace("{0}", t(view))}</p>
       <TopBar view={view} revision={state.revision} mode={state.mode} armingMode={modesOn ? state.arming_mode : undefined} demo={connectionState === "demo"} siteStatus={siteSync.status} fullScreen={fullScreen} isFullScreen={fullscreen.active} openAbout={() => setAboutOpen(true)} openHelp={() => setHelpOpen(true)} toggleMode={toggleMode} readOnly={cannotToggle} checkPerimeter={() => setCheckOpen(true)} remote={remoteConnection} t={t} />
       {modesOn && state.panel_sync && <PanelSyncNote t={t} sync={state.panel_sync} />}
+      {DESIGNER_VIEWS.includes(view) && <DesignerSwitch current={view} open={setView} t={t} />}
       {viewsToDraw(VIEW_ORDER, view, visitedViews.current).map(shown => {
         // a hidden menu keeps the last thing it was given (the same element: React does not draw it again every second); it is refreshed when it is shown
         if (shown === view) shownPanels.current.set(shown, panels[shown]);
@@ -454,7 +467,7 @@ function StudioConsole({ origin, setOrigin, onSignOut }: { origin: string; setOr
     {aboutOpen && <AboutDialog version={studioVersion} revision={state.revision} close={() => setAboutOpen(false)} t={t} />}
     {versionsOf && <DesignVersionsDialog kind={versionsOf} origin={origin} t={t} close={() => setVersionsOf(null)}
       draft={versionsOf === "site" ? siteSync.draft : null} restoreDraft={siteSync.restoreDraft}
-      restore={design => { if (versionsOf === "site") siteSync.restoreDocument(design); else if (versionsOf === "electrical") setElectrical(current => applyElectricalDoc(design, current)); else if (versionsOf === "alarm") setAlarmDesign(current => applyAlarmDoc(design, current)); else setNetworkDesign(current => applyNetworkDoc(design, current)); }} />}
+      restore={design => { if (versionsOf === "site") siteSync.restoreDocument(design); else if (versionsOf === "electrical") setElectrical(current => applyElectricalDoc(design, current)); else if (versionsOf === "alarm") setAlarmDesign(current => applyAlarmDoc(design, current)); else if (versionsOf === "solar") setSolarDesign(current => applySolarDoc(design, current)); else setNetworkDesign(current => applyNetworkDoc(design, current)); }} />}
     {pendingMode === "disarmed" && <PinDialog title={t("disarmSystem")} text={t("confirmDisarm")} confirmLabel={t("disarmSystem")} confirm={pin => void changeMode("disarmed", pin)} cancel={() => setPendingMode(null)} t={t} />}
     {checkOpen && <PreflightDialog origin={origin} names={{ cameras, devices }} infoOnly confirm={() => undefined} cancel={() => setCheckOpen(false)} t={t} />}
     {modeDialog && armingModes && <ArmingModeDialog t={t} origin={origin} modes={armingModes} armed={state.mode === "armed"}

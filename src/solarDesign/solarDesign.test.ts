@@ -281,7 +281,7 @@ describe("the ties of a solar drawing with the rest", () => {
     design = setProp(design, "solar-screen-01", "node_id", "screen-1");
     const data = {
       devices: [reporting], waiting: [], health: [{ node_id: "screen-1", family: "hmi", stale: true }],
-      alarms: [{ source: { type: "solar", id: "solar-1/bank" }, code: "solar_low" }, { source: { type: "node", id: "solar-1" }, code: "node_offline" }, { source: { type: "solar", id: "solar-1/bank" }, code: "old", state: "cleared" }],
+      alarms: [{ source: { type: "solar", id: "solar-1/bank" }, code: "solar_low" }, { source: { type: "node", id: "solar-1" }, code: "node_offline" }, { source: { type: "solar", id: "solar-1/bank" }, code: "old", cleared_at: "2000-01-01T00:00:00.000Z" }],
     };
     const [node, battery, screen] = design.elements.map(element => liveOf(element, data));
     expect(node).toMatchObject({ type: "node", seen: true, stale: false, reads: 1 });

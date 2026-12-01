@@ -1,0 +1,22 @@
+/* Solar Designer: what it adds to the look of the electrical designer, whose classes it shares: the live card of an element and the buttons that go elsewhere. */
+.solar-designer .sd-live { border: 1px solid #1d4b56; border-left-width: 3px; border-radius: 10px; padding: .5rem .6rem; display: flex; flex-direction: column; gap: .35rem; }
+.solar-designer .sd-live.on { border-left-color: #34d399; }
+.solar-designer .sd-live.stale { border-left-color: #fbbf24; }
+.solar-designer .sd-live.off { border-left-color: #64748b; }
+.solar-designer .sd-live.alarm { border-left-color: #f87171; }
+.solar-designer .sd-live h4 { margin: 0; }
+.solar-designer .sd-live p { margin: 0; }
+.solar-designer .sd-state { color: #eaf8fb; font-size: .84rem; font-weight: 600; }
+.solar-designer .sd-live dl { margin: 0; display: grid; gap: .15rem; }
+.solar-designer .sd-live dl div { display: flex; justify-content: space-between; gap: .6rem; font-size: .76rem; }
+.solar-designer .sd-live dt { color: #8fb3bc; }
+.solar-designer .sd-live dd { margin: 0; color: #eaf8fb; font-family: "DM Mono", ui-monospace, Consolas, monospace; }
+.solar-designer .sd-alarms { color: #f87171; font-size: .76rem; }
+.solar-designer .sd-alarms ul { margin: .15rem 0 0; padding-left: 1rem; }
+.solar-designer .sd-links { display: flex; flex-direction: column; gap: .3rem; margin-top: .3rem; }
+.solar-designer .sd-links button { padding: .4rem .5rem; border-radius: 8px; border: 1px solid #1d4b56; background: #0b1c25; color: #c6dde3; cursor: pointer; text-align: left; font-size: .76rem; }
+.solar-designer .sd-links button:hover { border-color: #00b8cc; color: #fff; }
+.designer-switch { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; margin-bottom: .6rem; }
+.designer-switch button { padding: .3rem .7rem; border: 1px solid #1d4b56; border-radius: 999px; background: #0b1c25; color: #c6dde3; font-size: .76rem; cursor: pointer; }
+.designer-switch button:hover { border-color: #00b8cc; color: #fff; }
+.designer-switch button[aria-current="page"] { background: #0e3542; border-color: #00e5ff; color: #fff; }

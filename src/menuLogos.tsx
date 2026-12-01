@@ -6,7 +6,7 @@
 import { useId } from "react";
 import "./anim.css";
 
-export type LogoKind = "overview" | "weather" | "alarms" | "cameras" | "radar" | "devices" | "automations" | "record" | "history" | "network" | "system" | "services" | "hmi" | "configuration" | "electrical" | "alarmPanels" | "drawSite" | "drawAlarm" | "drawElectrical" | "drawNetwork";
+export type LogoKind = "overview" | "weather" | "alarms" | "cameras" | "radar" | "devices" | "automations" | "record" | "history" | "network" | "system" | "services" | "hmi" | "configuration" | "electrical" | "alarmPanels" | "drawSite" | "drawAlarm" | "drawElectrical" | "drawNetwork" | "drawSolar";
 const CYAN = "#00E5FF", AMBER = "#FFB020", GREEN = "#5DF0C4", RED = "#FF6F79";
 
 /** The shield of the sidebar: a radar sweep turns inside it and a ring of light leaves it now and then. */
@@ -134,6 +134,11 @@ const DRAWINGS: Record<LogoKind, React.ReactNode> = {
     <path className="ml-draw" d="M32 20 V32 M32 32 H14 V44 M32 32 H50 V44" />
     <circle className="ml-led a" cx="28" cy="14" r="1.8" fill={GREEN} stroke="none" /><circle className="ml-led b" cx="34" cy="14" r="1.8" fill={AMBER} stroke="none" />
     <circle className="ml-dot a" cx="14" cy="50" r="2.2" fill={GREEN} stroke="none" /><circle className="ml-dot b" cx="50" cy="50" r="2.2" fill={AMBER} stroke="none" />
+  </>,
+  drawSolar: <>
+    <path d="M8 46 L18 22 H52 L42 46 Z" className="ml-pulse" /><path d="M13 34 H47 M30 22 L22 46 M42 22 L33 46" opacity=".7" strokeWidth="2" />
+    <circle cx="50" cy="12" r="5" stroke={AMBER} /><path d="M50 2 v3 M60 12 h-3 M57 5 l-2 2 M43 5 l2 2" stroke={AMBER} strokeWidth="2" />
+    <path className="ml-draw" d="M25 46 V54 H46" stroke={GREEN} /><circle className="ml-dot a" cx="46" cy="54" r="2.6" fill={GREEN} stroke="none" />
   </>,
   configuration: <>
     <g className="ml-gear"><circle cx="32" cy="32" r="9" /><path d="M32 8 v9 M32 47 v9 M8 32 h9 M47 32 h9 M15 15 l6 6 M43 43 l6 6 M49 15 l-6 6 M21 43 l-6 6" strokeWidth="5" /></g>

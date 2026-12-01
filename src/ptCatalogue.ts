@@ -1126,6 +1126,7 @@ export const PT_CATALOGUE: Record<string, string> = {
  "in_part_site": "Desenho do local",
  "in_part_electrical": "Desenho elétrico",
  "in_part_alarm_design": "Desenho do alarme",
+ "in_part_solar_design": "Desenho solar",
  "in_part_network": "Desenho da rede",
  "in_part_rules": "Regras",
  "in_part_automations": "Automatizações",

@@ -24,6 +24,7 @@ export const HELP_TECH: Record<string, HelpTech> = {
   alarmDesigner: { routes: ["/api/v1/alarm/design", "/api/v1/alarm/modes"] },
   electricalDesigner: { routes: ["/api/v1/electrical/design"] },
   networkDesigner: { routes: ["/api/v1/network/design"] },
+  solarDesigner: { routes: ["/api/v1/solar/design", "/api/v1/solar", "/api/v1/node-health", "/api/v1/alarms"] },
   system: { routes: ["/api/v1/system", "/api/v1/system/metrics", "/api/v1/system/ingest", "/api/v1/node-health", "/api/v1/audit"], every: "5 s" },
   services: { routes: ["/api/v1/system/services", "/api/v1/admin/services"], role: "admin" },
   configuration: { routes: ["/api/v1/preferences", "/api/v1/users", "/api/v1/admin/updates", "/api/v1/admin/firmware/jobs", "/api/v1/admin/console", "/api/v1/admin/notifications", "/api/v1/admin/mqtt/accounts"], role: "admin" },

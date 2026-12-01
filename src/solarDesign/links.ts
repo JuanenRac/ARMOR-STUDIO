@@ -117,7 +117,7 @@ export function crossReferences(element: Element, others: OtherDesigns): CrossRe
 
 // ---- what the server says of an element ------------------------------------------------------------------------------------------
 
-export type AlarmLike = { source: { type: string; id: string }; code: string; state?: string; severity?: string };
+export type AlarmLike = { source: { type: string; id: string }; code: string; cleared_at?: string; severity?: string };
 export type NodeHealthLike = { node_id: string; family: string; stale: boolean; firmware?: string };
 
 export type Live =
@@ -127,7 +127,7 @@ export type Live =
 /** What the server knows of what an element stands for; undefined for an element tied to nothing. An alarm that has ended is not given. */
 export function liveOf(element: Element, data: { devices: readonly SolarDeviceView[]; waiting: readonly SolarRegistration[]; health: readonly NodeHealthLike[]; alarms: readonly AlarmLike[] }): Live | undefined {
   const def = kindDef(element.kind);
-  const open = data.alarms.filter(alarm => alarm.state !== "cleared");
+  const open = data.alarms.filter(alarm => !alarm.cleared_at);
   if (def?.node) {
     const id = textProp(element, "node_id");
     if (!id) return undefined;

@@ -16,7 +16,7 @@ describe("the console wires the keyboard and screen reader comforts", () => {
     expect(app).toContain("usePageTitle(t(view))");
     expect(app).toContain("useShortcuts(prefs.shortcuts");
     expect(app).toContain("useTabKeys();");
-    expect(app).toMatch(/useUnloadGuard\(hasUnsavedWork\(\[siteSync\.status, electricalStatus, networkStatus, alarmDesignStatus\]\)\)/);
+    expect(app).toMatch(/useUnloadGuard\(hasUnsavedWork\(\[siteSync\.status, electricalStatus, networkStatus, alarmDesignStatus, solarDesignStatus\]\)\)/);
   });
 
   it("the skip link and the announcement are worded in every language", () => {

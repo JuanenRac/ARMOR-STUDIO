@@ -5,7 +5,7 @@
 import type { SystemState } from "./types";
 import type { CameraTraits } from "./api/cameras";
 
-export type View = "overview" | "weather" | "alarms" | "alarmPanels" | "cameras" | "radar" | "inverters" | "batteries" | "electrical" | "devices" | "automations" | "record" | "history" | "network" | "hmi" | "services" | "siteDesigner" | "electricalDesigner" | "networkDesigner" | "alarmDesigner" | "system" | "configuration";
+export type View = "overview" | "weather" | "alarms" | "alarmPanels" | "cameras" | "radar" | "inverters" | "batteries" | "electrical" | "devices" | "automations" | "record" | "history" | "network" | "hmi" | "services" | "siteDesigner" | "electricalDesigner" | "networkDesigner" | "alarmDesigner" | "solarDesigner" | "system" | "configuration";
 export type GridSize = 1 | 2 | 4 | 6 | 8 | 9 | 12 | 16;
 export const GRID_SIZES: readonly GridSize[] = [1, 2, 4, 6, 8, 9, 12, 16];
 
@@ -161,7 +161,7 @@ export const NAV_GROUPS: ReadonlyArray<{ title: string; items: ReadonlyArray<rea
   { title: "navSecurity", items: [["alarmPanels", "▣"], ["cameras", "◉"], ["radar", "◌"], ["record", "●"], ["history", "≡"]] },
   { title: "navEnergy", items: [["inverters", "☀"], ["batteries", "▮"], ["electrical", "⌁"]] },
   { title: "navHouse", items: [["devices", "◈"], ["automations", "⚡"], ["network", "⇄"], ["hmi", "▭"]] },
-  { title: "navDesign", items: [["siteDesigner", "⌗"], ["alarmDesigner", "⚑"], ["electricalDesigner", "⌁"], ["networkDesigner", "⌬"]] },
+  { title: "navDesign", items: [["siteDesigner", "⌗"], ["alarmDesigner", "⚑"], ["electricalDesigner", "⌁"], ["networkDesigner", "⌬"], ["solarDesigner", "☼"]] },
   { title: "navAdmin", items: [["system", "▤"], ["services", "▦"], ["configuration", "⚙"]] },
 ];
 export const NAV: ReadonlyArray<readonly [View, string]> = NAV_GROUPS.flatMap(group => group.items);
