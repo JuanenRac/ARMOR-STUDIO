@@ -4,6 +4,9 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **Refusals of the server are told clearly:** a camera whose address changed asks for its password again (`password_required`), only an administrator makes, changes or removes a camera or a device that has a command channel (`admin_required`), and a command URL that points at the server itself says so (`local_command_url`), in the eight languages.
+- **The camera form is shut for whoever is not an administrator,** with the reason on it, and a viewer, who is no longer told the login or the address of a camera, sees the cameras without errors.
+- **The network card of the machine monitor shows the hardware total** the server adds up (a bridge, a VPN or a container no longer count the same bytes twice), and the charts of the machine and of the network are drawn along a time axis, with a break where samples are missing.
 - **The panel of a node opens straight at its address** in another tab, never under the origin of the server: the button that opened it through the server is gone. From outside the house, connect with the VPN first.
 - **The designers are reached from the side menu:** the cards and buttons that opened a designer from the Inverters, Batteries, Electrical, Screen, Network, Radar, Cameras and Alarm panels screens are gone.
 - **A fault of the electronics of a battery now counts** in the notice at the top and in the alarm counter, and is announced like any other alarm.

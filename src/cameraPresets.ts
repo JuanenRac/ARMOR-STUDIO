@@ -35,7 +35,7 @@ export const newLenses = (count: number, preset: CameraPreset = "multi"): LensDr
 /** The address of the camera's own configurator: the one noted, or else its web page on the address of the camera. */
 export function cameraWebAddress(camera: { webUrl?: string; host: string }): string {
   if (camera.webUrl) return camera.webUrl;
-  const host = camera.host.trim();
+  const host = (camera.host ?? "").trim();
   return host && host !== "Not configured" ? `http://${host}/` : "";
 }
 

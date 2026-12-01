@@ -8,6 +8,7 @@ import { text } from "../i18n";
 import { fakeServer, mount, pokeAll } from "../testLive";
 import { ArmProfilesEditor } from "./ArmProfilesEditor";
 import { MachineMonitor } from "./MachineMonitor";
+import { formatBps } from "../networkModel";
 
 const O = "http://armor.local:18080/";
 const t = (key: string) => text("en", key);
@@ -32,6 +33,26 @@ describe("the monitor of the machine", () => {
     const hot = await mount(createElement(MachineMonitor, { t, origin: O }));
     expect(hot.host.querySelector(".machine-tiles strong.hot")).not.toBeNull();
     await hot.unmount();
+  });
+
+  it("shows as the network tile what the hardware cards carry, not what every virtual card adds up to", async () => {
+    const network = [{ name: "eth0", up: true, rx_bps: 1000, tx_bps: 400, rx_bytes: 1, tx_bytes: 1 }, { name: "docker0", up: true, rx_bps: 1000, tx_bps: 400, rx_bytes: 1, tx_bytes: 1 }, { name: "veth1", up: true, rx_bps: 1000, tx_bps: 400, rx_bytes: 1, tx_bytes: 1 }];
+    fakeServer({ "GET /api/v1/system/metrics": metrics({ network, history: [{ t: 0, cpu: 1, memory: 1, swap: 0, temperature: null, rx_bps: 1000, tx_bps: 400 }, { t: 2000, cpu: 1, memory: 1, swap: 0, temperature: null, rx_bps: 1000, tx_bps: 400 }] }) });
+    const view = await mount(createElement(MachineMonitor, { t, origin: O }));
+    const tile = [...view.host.querySelectorAll(".machine-tiles > div")].find(item => item.querySelector("small")?.textContent === t("sm_network"));
+    expect(tile?.querySelector("strong")?.textContent).toBe(formatBps(1000));
+    expect(view.host.querySelectorAll(".machine-list li").length).toBeGreaterThanOrEqual(3);
+    expect(view.host.querySelector(".live-axis")?.textContent).toContain(t("sm_now"));
+    await view.unmount();
+  });
+
+  it("adds up the real cards itself when the server sends no history", async () => {
+    const network = [{ name: "eth0", up: true, rx_bps: 1000, tx_bps: 400, rx_bytes: 1, tx_bytes: 1 }, { name: "docker0", up: true, rx_bps: 1000, tx_bps: 400, rx_bytes: 1, tx_bytes: 1 }];
+    fakeServer({ "GET /api/v1/system/metrics": metrics({ network, history: [] }) });
+    const view = await mount(createElement(MachineMonitor, { t, origin: O }));
+    const tile = [...view.host.querySelectorAll(".machine-tiles > div")].find(item => item.querySelector("small")?.textContent === t("sm_network"));
+    expect(tile?.querySelector("strong")?.textContent).toBe(formatBps(1000));
+    await view.unmount();
   });
 
   it("says what the machine is and gives every core its own load and speed, and nothing when the machine does not say", async () => {

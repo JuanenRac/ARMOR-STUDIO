@@ -32,6 +32,7 @@ const ROWS: Record<string, Row> = {
   sm_rx: ["Receiving", "Recibiendo", "Empfang", "Réception", "Ricezione", "受信", "接收"],
   sm_tx: ["Sending", "Enviando", "Senden", "Envoi", "Invio", "送信", "发送"],
   sm_collecting: ["Collecting samples…", "Recogiendo muestras…", "Messwerte werden gesammelt…", "Collecte des mesures…", "Raccolta dei campioni…", "測定値を収集中…", "正在采集样本…"],
+  sm_now: ["now", "ahora", "jetzt", "maintenant", "ora", "現在", "现在"],
   sm_last5: ["last 5 minutes", "últimos 5 minutos", "letzte 5 Minuten", "5 dernières minutes", "ultimi 5 minuti", "直近5分", "最近5分钟"],
   sm_unavailable: ["The live view of the machine is not available from this server.", "La vista en directo de la máquina no está disponible en este servidor.", "Die Live-Ansicht der Maschine ist auf diesem Server nicht verfügbar.", "La vue en direct de la machine n'est pas disponible sur ce serveur.", "La vista in diretta della macchina non è disponibile su questo server.", "このサーバーではマシンのライブ表示は利用できません。", "此服务器不提供设备实时视图。"],
 };

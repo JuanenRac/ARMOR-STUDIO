@@ -244,4 +244,5 @@ export const INITIAL_FEATURES: SiteFeature[] = [
 ];
 
 export const cameraIsConfigured = (camera: Camera): boolean =>
-  camera.host.trim() !== "" && camera.host !== "Not configured" && Boolean(camera.hasCredentials || camera.rtspPath || camera.snapshotUrl);
+  // A viewer is not told the address of a camera (the server leaves it out: no host at all), so for them the credentials the server holds say it is set up; a blank host is a camera not set up.
+  camera.host !== "Not configured" && (camera.host === undefined ? Boolean(camera.hasCredentials) : camera.host.trim() !== "") && Boolean(camera.hasCredentials || camera.rtspPath || camera.snapshotUrl);

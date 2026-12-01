@@ -14,7 +14,7 @@ import { usePolled } from "../hooks";
 import { MenuTitle } from "../menuLogos";
 import {
   KIND_ICON, NETWORK_KINDS, RISKY_PORTS, deviceName, describeEvent, eventTone, filterDevices, formatAgo, formatBps, formatDateTime, formatDateTimeSeconds, formatDuration, formatTime, internetTone, isKnown,
-  kindOf, lastOf, linePath, type NetworkDevice, type NetworkNode, type NetworkOverview, type NetworkSample,
+  axisStart, kindOf, lastOf, linePath, type NetworkDevice, type NetworkNode, type NetworkOverview, type NetworkSample,
 } from "../networkModel";
 import { servicesOf, useNetworkOrders, type OrderState } from "../networkOrders";
 import { publicFacts } from "../networkPublic";
@@ -23,9 +23,9 @@ import "./network.css";
 type Tab = "devices" | "services" | "internet" | "traffic" | "events";
 type Give = ReturnType<typeof useNetworkOrders>["give"];
 
-function Chart({ t, title, values, unit, colour, max, empty }: { t: Translate; title: string; values: ReadonlyArray<number | undefined>; unit: string; colour: string; max?: number; empty: string }) {
+function Chart({ t, title, values, times, unit, colour, max, empty }: { t: Translate; title: string; values: ReadonlyArray<number | undefined>; times?: ReadonlyArray<number | undefined>; unit: string; colour: string; max?: number; empty: string }) {
   const width = 640, height = 120;
-  const { d, min, max: top } = linePath(values, width, height, 0, max);
+  const { d, min, max: top } = linePath(values, width, height, 0, max, times);
   const last = lastOf(values);
   return <figure className="net-chart">
     <figcaption><span>{title}</span><b>{last === undefined ? "—" : `${Math.round(last * 10) / 10} ${unit}`}</b></figcaption>
@@ -34,6 +34,7 @@ function Chart({ t, title, values, unit, colour, max, empty }: { t: Translate; t
       <path d={d} fill="none" stroke={colour} strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
     </svg> : <p className="muted">{empty}</p>}
     {d && <small><span>{Math.round(min * 10) / 10}</span><span>{Math.round(top * 10) / 10} {unit}</span></small>}
+    {d && axisStart(times) && <small className="net-axis"><span>{axisStart(times)}</span><span>{t("sm_now")}</span></small>}
     <span className="sr-only">{t("net_chart_empty")}</span>
   </figure>;
 }
@@ -283,8 +284,8 @@ export function NetworkView({ t, origin, isAdmin, overview, reload, now, languag
           </div>
         </article>
         <article className="stack-card">
-          <Chart t={t} title={t("net_chart_latency")} values={samples.map(sample => sample.latency_ms)} unit="ms" colour="#22d3ee" empty={t("net_chart_empty")} />
-          <Chart t={t} title={t("net_chart_loss")} values={samples.map(sample => sample.loss_percent)} unit="%" colour="#ffb020" max={100} empty={t("net_chart_empty")} />
+          <Chart t={t} times={samples.map(sample => sample.t)} title={t("net_chart_latency")} values={samples.map(sample => sample.latency_ms)} unit="ms" colour="#22d3ee" empty={t("net_chart_empty")} />
+          <Chart t={t} times={samples.map(sample => sample.t)} title={t("net_chart_loss")} values={samples.map(sample => sample.loss_percent)} unit="%" colour="#ffb020" max={100} empty={t("net_chart_empty")} />
         </article>
         <article className="stack-card wide">
           <h3>{t("net_outages")}</h3>
@@ -298,8 +299,8 @@ export function NetworkView({ t, origin, isAdmin, overview, reload, now, languag
       {tab === "traffic" && <div className="net-grid">
         <article className="stack-card">
           <div className="net-hero small"><div><small>{t("net_rx")}</small><strong>{formatBps(node.interface.rx_bps)}</strong></div><div><small>{t("net_tx")}</small><strong>{formatBps(node.interface.tx_bps)}</strong></div></div>
-          <Chart t={t} title={t("net_chart_rx")} values={samples.map(sample => sample.rx_bps === undefined ? undefined : sample.rx_bps / 1e6)} unit="Mbit/s" colour="#5df0c4" empty={t("net_chart_empty")} />
-          <Chart t={t} title={t("net_chart_tx")} values={samples.map(sample => sample.tx_bps === undefined ? undefined : sample.tx_bps / 1e6)} unit="Mbit/s" colour="#a78bfa" empty={t("net_chart_empty")} />
+          <Chart t={t} times={samples.map(sample => sample.t)} title={t("net_chart_rx")} values={samples.map(sample => sample.rx_bps === undefined ? undefined : sample.rx_bps / 1e6)} unit="Mbit/s" colour="#5df0c4" empty={t("net_chart_empty")} />
+          <Chart t={t} times={samples.map(sample => sample.t)} title={t("net_chart_tx")} values={samples.map(sample => sample.tx_bps === undefined ? undefined : sample.tx_bps / 1e6)} unit="Mbit/s" colour="#a78bfa" empty={t("net_chart_empty")} />
           <p className="hint">{t("net_traffic_note")}</p>
         </article>
       </div>}

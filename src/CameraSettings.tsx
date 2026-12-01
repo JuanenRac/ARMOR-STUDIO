@@ -55,6 +55,8 @@ export function CameraSettings(props: Props) {
   const [found, setFound] = useState<string[]>([]);
   const [finding, setFinding] = useState(false);
   const selected = props.cameras.find(camera => camera.id === selectedId);
+  // Making, changing and removing a camera is the administrator's (the server answers 403 admin_required to anybody else, and a viewer is not shown the login or the address): say so and leave the form unusable.
+  const locked = props.isAdmin === false;
 
   useEffect(() => {
     if (props.selectedCameraId) setSelectedId(props.selectedCameraId);
@@ -62,7 +64,7 @@ export function CameraSettings(props: Props) {
 
   useEffect(() => {
     if (!selected) return;
-    setForm({ id: selected.id, name: selected.name, host: selected.host === "Not configured" ? "" : selected.host,
+    setForm({ id: selected.id, name: selected.name, host: selected.host === "Not configured" ? "" : selected.host ?? "",
       snapshotUrl: selected.snapshotUrl, rtspPath: selected.rtspPath ?? "", previewPath: selected.previewPath ?? "", username: selected.username ?? "", password: "", onvifPort: selected.onvifPort ?? 80, rtspPort: selected.rtspPort ?? 554,
       layout: selected.layout, group: selected.group, lensName: selected.lensName, preset: selected.preset, ptz: selected.ptz, zoom: selected.zoom, webUrl: selected.webUrl, params: selected.params });
   }, [selectedId, selected?.id]);   // eslint-disable-line react-hooks/exhaustive-deps
@@ -146,15 +148,17 @@ export function CameraSettings(props: Props) {
   const tagOf = (path: string) => (form.rtspPath === path.replace(/^\/+/, "") ? t("cs_use_main") : form.previewPath === path.replace(/^\/+/, "") ? t("cs_use_light") : "");
 
   return <div className="camera-settings">
-    <aside className="camera-picker"><button className="primary" onClick={newCamera}>{t("newCamera")}</button>{props.cameras.map(camera => <button key={camera.id} className={camera.id === selectedId ? "active" : ""} onClick={() => selectCamera(camera.id)}><b>{camera.name}</b><small>{camera.host}{camera.lensName ? ` · ${camera.lensName}` : ""}</small></button>)}
-      <div className="camera-discovery"><button onClick={props.discover}>{t("networkDiscovery")}</button><small>{t("discoveryHelp")}</small>
+    <aside className="camera-picker"><button className="primary" onClick={newCamera} disabled={locked}>{t("newCamera")}</button>{props.cameras.map(camera => <button key={camera.id} className={camera.id === selectedId ? "active" : ""} onClick={() => selectCamera(camera.id)}><b>{camera.name}</b><small>{camera.host}{camera.lensName ? ` · ${camera.lensName}` : ""}</small></button>)}
+      <div className="camera-discovery"><button onClick={props.discover} disabled={locked}>{t("networkDiscovery")}</button><small>{t("discoveryHelp")}</small>
         {props.discovered.length > 0 && <><small>{t("selectCandidate")}</small>{props.discovered.map(camera => <button key={camera.host} onClick={() => pickDiscovered(camera)}>{camera.host} · {camera.ports.join(", ")}</button>)}</>}</div>
     </aside>
     <article className="stack-card camera-form cam-editor">
       <header className="cam-ed-head"><h3>{form.id ? t("editCamera") : t("newCamera")}</h3>
         <span className={`cam-ed-state ${form.id ? "saved" : "draft"}`}>{form.id ? (streamReady ? t("cs_sum_ready") : t("cs_sum_no_stream")) : t("cs_sum_unsaved")}</span>
-        <div className="cam-ed-actions"><button className="primary" onClick={() => void saveCamera()} disabled={finding}>{t("saveCamera")}</button>{form.id && <button className="danger-button" onClick={() => void removeCamera()}>{t("deleteCamera")}</button>}</div></header>
+        <div className="cam-ed-actions"><button className="primary" onClick={() => void saveCamera()} disabled={finding || locked}>{t("saveCamera")}</button>{form.id && <button className="danger-button" onClick={() => void removeCamera()} disabled={locked}>{t("deleteCamera")}</button>}</div></header>
+      {locked && <p className="notice cam-ed-message" role="note">{t("cam_admin_only")}</p>}
       {message && <p className="notice cam-ed-message" role="status">{message}</p>}
+      <fieldset className="cam-lock" disabled={locked}>
 
       <details className="cam-step" open><summary><b>1</b><span>{t("cs_step1")}</span><small>{summary.connection}</small></summary>
         <div className="cam-step-body">
@@ -217,6 +221,7 @@ export function CameraSettings(props: Props) {
               <label><span>{t("cam_param_resolution")}</span><input placeholder="2560x1440" value={form.params?.resolution ?? ""} onChange={event => setParam("resolution", event.target.value)} /></label>
             </div></details>
         </div></details>
+      </fieldset>
     </article>
     {form.id && <IgnoreZonesEditor t={t} origin={props.origin} cameraId={form.id} isAdmin={Boolean(props.isAdmin)} />}
     {form.id && <CountLinesEditor t={t} origin={props.origin} cameraId={form.id} isAdmin={Boolean(props.isAdmin)} />}

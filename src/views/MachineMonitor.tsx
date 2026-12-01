@@ -6,17 +6,24 @@
 import { readMetrics, type MachineMetrics } from "../api";
 import type { Translate } from "../components/camera";
 import { usePolled } from "../hooks";
-import { formatBps, lastOf, linePath } from "../networkModel";
+import { axisStart, formatBps, lastOf, linePath } from "../networkModel";
 import "./machine.css";
 
 const bytes = (value: number): string => value >= 1e12 ? `${(value / 1e12).toFixed(2)} TB` : value >= 1e9 ? `${(value / 1e9).toFixed(1)} GB` : value >= 1e6 ? `${(value / 1e6).toFixed(0)} MB` : `${Math.round(value / 1e3)} kB`;
 const clampPercent = (value: number): number => Math.max(0, Math.min(100, value));
 
+/** Only for a server that sends no history: the cards that are not virtual (a name that starts with docker, veth, br-, virbr, tun, tap, wg, lo is skipped) added up. */
+const VIRTUAL_CARD = /^(lo|docker|veth|br-|virbr|tun|tap|wg|tailscale|zt)/i;
+export const trafficOf = (cards: MachineMetrics["network"], key: "rx_bps" | "tx_bps"): number => {
+  const real = cards.filter(card => !VIRTUAL_CARD.test(card.name));
+  return (real.length ? real : cards).reduce((sum, card) => sum + (card[key] ?? 0), 0);
+};
+
 /** A line over the last samples, filled under, with its latest value. */
-export function LiveChart({ title, values, unit, colour, max, text, empty }: { title: string; values: ReadonlyArray<number | null | undefined>; unit: string; colour: string; max?: number; text?: (value: number) => string; empty: string }) {
+export function LiveChart({ title, values, times, unit, colour, max, text, empty, now }: { title: string; values: ReadonlyArray<number | null | undefined>; times?: ReadonlyArray<number | undefined>; unit: string; colour: string; max?: number; text?: (value: number) => string; empty: string; now?: string }) {
   const width = 360, height = 84;
   const series = values.map(value => value ?? undefined);
-  const { d } = linePath(series, width, height, 0, max);
+  const { d } = linePath(series, width, height, 0, max, times);
   const last = lastOf(series);
   const area = d ? `${d} L ${width} ${height} L 0 ${height} Z` : "";
   return <figure className="live-chart">
@@ -25,6 +32,7 @@ export function LiveChart({ title, values, unit, colour, max, text, empty }: { t
       <path d={area} fill={colour} opacity=".16" stroke="none" />
       <path d={d} fill="none" stroke={colour} strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
     </svg> : <p className="muted">{empty}</p>}
+    {d && axisStart(times) && <small className="live-axis"><span>{axisStart(times)}</span><span>{now ?? ""}</span></small>}
   </figure>;
 }
 
@@ -40,7 +48,11 @@ export function MachineMonitor({ t, origin }: { t: Translate; origin: string }) 
   const history = metrics.history;
   const hottest = metrics.temperatures.length ? Math.max(...metrics.temperatures.map(item => item.celsius)) : null;
   const memoryPercent = metrics.memory.total ? (metrics.memory.used / metrics.memory.total) * 100 : 0;
-  const rx = metrics.network.reduce((sum, item) => sum + (item.rx_bps ?? 0), 0), tx = metrics.network.reduce((sum, item) => sum + (item.tx_bps ?? 0), 0);
+  // The server adds up only the cards of real hardware (a bridge, a VPN or a container's virtual card would count the same bytes twice); the card list below still shows every one.
+  const newest = history[history.length - 1];
+  const rx = newest ? newest.rx_bps : trafficOf(metrics.network, "rx_bps"), tx = newest ? newest.tx_bps : trafficOf(metrics.network, "tx_bps");
+  const times = history.map(point => point.t);
+  const now = t("sm_now");
   const empty = t("sm_collecting");
   return <article className="stack-card machine-card" data-tour="sys-machine">
     <h3>{t("sm_title")}</h3>
@@ -63,11 +75,11 @@ export function MachineMonitor({ t, origin }: { t: Translate; origin: string }) 
       </ul>}
     </div>}
     <div className="machine-charts">
-      <LiveChart title={`${t("sm_cpu")} (${t("sm_last5")})`} values={history.map(point => point.cpu)} unit="%" colour="#22d3ee" max={100} empty={empty} />
-      <LiveChart title={t("sm_memory")} values={history.map(point => point.memory)} unit="%" colour="#a78bfa" max={100} empty={empty} />
-      <LiveChart title={t("sm_temperature")} values={history.map(point => point.temperature)} unit="°C" colour="#ffb020" empty={empty} />
-      <LiveChart title={`${t("sm_network")} · ${t("sm_rx")}`} values={history.map(point => point.rx_bps)} unit="" colour="#5df0c4" text={formatBps} empty={empty} />
-      <LiveChart title={`${t("sm_network")} · ${t("sm_tx")}`} values={history.map(point => point.tx_bps)} unit="" colour="#f472b6" text={formatBps} empty={empty} />
+      <LiveChart title={`${t("sm_cpu")} (${t("sm_last5")})`} values={history.map(point => point.cpu)} times={times} now={now} unit="%" colour="#22d3ee" max={100} empty={empty} />
+      <LiveChart title={t("sm_memory")} values={history.map(point => point.memory)} times={times} now={now} unit="%" colour="#a78bfa" max={100} empty={empty} />
+      <LiveChart title={t("sm_temperature")} values={history.map(point => point.temperature)} times={times} now={now} unit="°C" colour="#ffb020" empty={empty} />
+      <LiveChart title={`${t("sm_network")} · ${t("sm_rx")}`} values={history.map(point => point.rx_bps)} times={times} now={now} unit="" colour="#5df0c4" text={formatBps} empty={empty} />
+      <LiveChart title={`${t("sm_network")} · ${t("sm_tx")}`} values={history.map(point => point.tx_bps)} times={times} now={now} unit="" colour="#f472b6" text={formatBps} empty={empty} />
     </div>
     <div className="machine-columns">
       <section>
