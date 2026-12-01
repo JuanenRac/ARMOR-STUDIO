@@ -72,3 +72,7 @@
 .ed-issue.warn { border-color: #6b5a1f; } .ed-issue.warn i { background: #fbbf24; }
 .ed-issue.error { border-color: #7a2f2f; } .ed-issue.error i { background: #f87171; }
 .ed-issue:hover { background: #0f2531; }
+/* what the keyboard is on, in the drawing */
+.ed-svg [tabindex]:focus { outline: none; }
+.ed-svg [tabindex]:focus-visible { outline: 2px solid #00e5ff; outline-offset: 3px; }
+.ed-svg [data-editor="pick"]:focus-visible { outline: none; stroke: rgba(0, 229, 255, .45); }

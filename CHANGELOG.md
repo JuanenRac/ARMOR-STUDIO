@@ -4,6 +4,19 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **Cables can be routed from the keyboard:** in the electrical, alarm, network and Solar designers, Tab reaches a cable (Enter chooses it) and each handle of the chosen cable; the arrows move a point (Shift moves it four steps), Enter on a middle handle makes a point that takes the focus, and Delete removes it.
+- **The elements of a drawing can be chosen from the keyboard:** Tab reaches each element of the four schematic designers and Enter chooses it, so the arrows, Delete and Ctrl+D act on it without a mouse. What the keyboard is on is outlined, and screen readers hear the name of each element, cable and handle.
+- **Escape undoes a drag in progress:** pressing it while an element, a frame or a cable point is being dragged puts it back where it was.
+- **The tours of the electrical, alarm and network designers explain the cables:** a new step says how to add, move and remove the points of a cable, with the mouse and from the keyboard.
+- **The Help of the four schematic designers says how to use them from the keyboard.** In the eight languages.
+- **The line of keys under a drawing names Tab and Enter** as well.
+- **The tools and the palette of the designers say what is on:** screen readers hear which tool, and which element of the palette, is pressed.
+- **The assistant answers how to route a cable and how to use a designer from the keyboard.**
+- **The assistant knows the electrical and the network designers,** and offers their guided tour.
+- **The assistant answers what the panels save and how to calibrate the estimate,** and now offers the guided tour of the Solar Designer.
+
+## [0.8.3.8] - Solar Designer with the sun of the site and savings, and cables with several turns
+
 - **No strip of buttons over the designers:** the five designers are reached from the side menu only.
 - **Cables with several turns in the electrical, alarm and network designers:** as in the Solar Designer, drag the middle of a stretch to add a point, drag a point to move it, double click it or press Delete to remove it, and "Automatic route" gives the route back to the program. A route saved with the earlier single movable segment is turned into points when the drawing is read; while a route is still no more than that, it is also written the earlier way. A Studio of an earlier version that opens a drawing with other routes draws them by itself, and the points are lost if it saves that drawing.
 - **The Solar Designer's estimate uses the sun of the site:** with a place chosen in the Weather menu, the sun hours of the average day and of the worst month are worked out from three years of Open-Meteo's past radiation on a horizontal surface; without a place or without data the shipped values are used, and the screen says which. A figure typed in a drawing still wins. The page's security policy allows one more address, `archive-api.open-meteo.com`.

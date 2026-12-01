@@ -297,7 +297,12 @@ export function SolarDesigner({ t, origin, design, setDesign, status, solarDevic
       const key = event.key.toLowerCase(), command = event.ctrlKey || event.metaKey;
       if (command && key === "z") { event.preventDefault(); if (event.shiftKey) redo(); else undo(); return; }
       if (command && key === "y") { event.preventDefault(); redo(); return; }
-      if (key === "escape") { cancel(); return; }
+      if (key === "escape") {
+        const gesture = drag.current;
+        // Escape in the middle of a drag puts things back where they were
+        if (gesture?.moved && gesture.type !== "pan") { drag.current = null; designRef.current = gesture.before; setDesign(gesture.before); setActivePoint(null); return; }
+        cancel(); return;
+      }
       if (key === "v") { setTool("select"); setWireFrom(null); return; }
       if (key === "w") { setTool("wire"); setPlace(null); return; }
       const move = viewKey(event);
@@ -398,7 +403,8 @@ export function SolarDesigner({ t, origin, design, setDesign, status, solarDevic
   const renderWire = (wire: Wire): ReactNode => {
     const domain = wireDomain(design, wire), chosen = selection?.kind === "wire" && selection.id === wire.id;
     const text = [wire.label, wire.link ? LINK_NAMES[wire.link] : "", wire.section_mm2 !== undefined ? `${wire.section_mm2} mm²` : ""].filter(Boolean).join(" · ");
-    return <CableLine key={wire.id} testId={`solar-${wire.id}`} route={wireRoute(design, wire)} colour={colourOf(wire)} chosen={chosen} text={text}
+    const endName = (id: string) => { const element = design.elements.find(item => item.id === id); return element ? nameOf(element) : "?"; };
+    return <CableLine key={wire.id} label={`${t("sold_wire")}: ${endName(wire.from.element)} → ${endName(wire.to.element)}`} testId={`solar-${wire.id}`} route={wireRoute(design, wire)} colour={colourOf(wire)} chosen={chosen} text={text}
       width={domain === "comm" || domain === "parallel" || domain === "net" ? 1.6 : 2.6} dash={domain === "comm" ? "5 4" : domain === "parallel" ? "2 4" : domain === "net" ? "9 4" : undefined}
       onPick={() => { select({ kind: "wire", id: wire.id }); setPanel("properties"); }} />;
   };
@@ -407,7 +413,11 @@ export function SolarDesigner({ t, origin, design, setDesign, status, solarDevic
     const ends = wireEnds(design, selectedWire);
     if (!ends) return null;
     return <CableHandles testId={`solar-handle-${selectedWire.id}`} handles={cableHandles(ends.from, ends.to, selectedWire.points)} colour={colourOf(selectedWire)} titles={{ point: t("sold_point_move"), add: t("sold_point_add") }}
-      onGrab={(event, handle) => onHandleGrab(event, selectedWire, handle)} onRemove={index => removePoint(selectedWire, index)} />;
+      onGrab={(event, handle) => onHandleGrab(event, selectedWire, handle)} onRemove={index => removePoint(selectedWire, index)}
+      onNudge={(handle, dx, dy) => {
+        commit(setWirePoints(designRef.current, selectedWire.id, dragCable(ends.from, ends.to, selectedWire.points, handle, { x: handle.x + dx, y: handle.y + dy })), `cable:${selectedWire.id}:${handle.index}`);
+        setActivePoint(handle.index);
+      }} />;
   };
   const connected = new Set<string>();
   for (const wire of design.wires) { connected.add(`${wire.from.element}/${wire.from.port}`); connected.add(`${wire.to.element}/${wire.to.port}`); }
@@ -417,7 +427,9 @@ export function SolarDesigner({ t, origin, design, setDesign, status, solarDevic
     const chosen = selection?.kind === "element" && selection.id === element.id, full = nameOf(element), name = full.length > 20 ? `${full.slice(0, 19)}…` : full, summary = summaryOf(element);
     const live = liveOf(element, liveData), tone = live ? toneOfLive(live) : "off";
     const bus = element.kind === "busbar-ac" || element.kind === "busbar-dc";
-    return <g key={element.id} data-testid={`solar-${element.id}`} transform={`translate(${element.x} ${element.y})`} style={{ cursor: "grab" }} onPointerDown={event => onElementDown(event, element)}>
+    return <g key={element.id} data-testid={`solar-${element.id}`} transform={`translate(${element.x} ${element.y})`} style={{ cursor: "grab" }} onPointerDown={event => onElementDown(event, element)}
+      tabIndex={0} role="button" aria-label={full} aria-current={chosen || undefined}
+      onKeyDown={event => { if (event.key !== "Enter" && event.key !== " ") return; event.preventDefault(); event.stopPropagation(); select({ kind: "element", id: element.id }); setPanel("properties"); }}>
       <SolarBody kind={element.kind} selected={chosen} tone={toneOf.get(element.id)} />
       <text x={def.w / 2} y={bus ? -6 : def.h + 13} textAnchor="middle" fontSize={11} fontWeight={700} fill="#e2eef2" fontFamily='"Space Grotesk", "Segoe UI", system-ui, sans-serif' stroke="#060d13" strokeWidth={3} paintOrder="stroke">{name}<title>{full}</title></text>
       {!bus && summary && <text x={def.w / 2} y={def.h + 25} textAnchor="middle" fontSize={9.5} fill="#8fb3bc" fontFamily='"DM Mono", ui-monospace, Consolas, monospace' stroke="#060d13" strokeWidth={3} paintOrder="stroke">{summary}</text>}
@@ -555,7 +567,7 @@ export function SolarDesigner({ t, origin, design, setDesign, status, solarDevic
     else if (issue.element) select({ kind: "element", id: issue.element });
     setPanel("properties");
   };
-  const paletteItem = (kind: string): ReactNode => <button type="button" key={kind} data-kind={kind} className={`ed-item ${place === kind ? "on" : ""}`} draggable onDragStart={event => { event.dataTransfer.setData("text/armor-kind", kind); event.dataTransfer.effectAllowed = "copy"; }}
+  const paletteItem = (kind: string): ReactNode => <button type="button" key={kind} data-kind={kind} aria-pressed={place === kind} className={`ed-item ${place === kind ? "on" : ""}`} draggable onDragStart={event => { event.dataTransfer.setData("text/armor-kind", kind); event.dataTransfer.effectAllowed = "copy"; }}
     onClick={() => { setPlace(current => current === kind ? null : kind); setTool("select"); setWireFrom(null); say(t("elPlaceHint")); }} title={label(kind)}><SolarSwatch kind={kind} size={30} /><span>{label(kind)}</span></button>;
 
   return <section className="electrical-designer solar-designer">
@@ -574,8 +586,8 @@ export function SolarDesigner({ t, origin, design, setDesign, status, solarDevic
       <div className="ed-main">
         <div className="ed-toolbar" role="toolbar" data-tour="sol-toolbar">
           <div className="ed-group" role="group" aria-label={t("nd_group_edit")}>
-            <button type="button" className={tool === "select" && !place ? "on" : ""} onClick={() => { setTool("select"); setPlace(null); setWireFrom(null); }} title={`${t("elToolSelect")} (V)`} aria-label={t("elToolSelect")}>↖</button>
-            <button type="button" className={tool === "wire" ? "on" : ""} onClick={() => { setTool("wire"); setPlace(null); say(t("elWiringHint")); }} title={`${t("elToolWire")} (W)`} aria-label={t("elToolWire")}>⌁</button>
+            <button type="button" aria-pressed={tool === "select" && !place} className={tool === "select" && !place ? "on" : ""} onClick={() => { setTool("select"); setPlace(null); setWireFrom(null); }} title={`${t("elToolSelect")} (V)`} aria-label={t("elToolSelect")}>↖</button>
+            <button type="button" aria-pressed={tool === "wire"} className={tool === "wire" ? "on" : ""} onClick={() => { setTool("wire"); setPlace(null); say(t("elWiringHint")); }} title={`${t("elToolWire")} (W)`} aria-label={t("elToolWire")}>⌁</button>
             <button type="button" data-action="frame" title={t("elToolFrame")} aria-label={t("elToolFrame")} onClick={() => { const added = addFrame(designRef.current, snap((-view.x + 80) / view.k), snap((-view.y + 80) / view.k)); if (added) { commit(added.design); select({ kind: "frame", id: added.id }); } }}>▭</button>
             <button type="button" data-action="undo" onClick={undo} disabled={!past.current.length} title={`${t("elUndo")} (Ctrl+Z)`} aria-label={t("elUndo")}>↶</button>
             <button type="button" data-action="redo" onClick={redo} disabled={!future.current.length} title={`${t("elRedo")} (Ctrl+Y)`} aria-label={t("elRedo")}>↷</button>
