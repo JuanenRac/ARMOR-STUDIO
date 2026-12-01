@@ -2006,6 +2006,7 @@ const catalogue: Record<string, string> = {
 "dongleWaiting": "Nessuna chiavetta ha ancora chiamato: va puntata a mano su questo server.",
 "dongleConnected": "Connessa:",
 "dongleRefused": "Una connessione è stata rifiutata, non è nell'elenco delle chiavette:",
+"solarCellBalancing": "in bilanciamento",
 "solarNodesNone": "Nessun nodo per ora: compare qui quando dichiari un dispositivo per lui o invia una lettura.",
 "solarNodeInverters": "inverter",
 "solarNodeBatteries": "pila/e di batterie",

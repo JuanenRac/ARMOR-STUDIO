@@ -3352,6 +3352,7 @@ const catalogue: Record<string, string> = {
 "dongleWaiting": "Nenhum pen ligou ainda: tem de ser apontado a este servidor à mão.",
 "dongleConnected": "Ligado:",
 "dongleRefused": "Foi recusada uma ligação, não está na lista de pens:",
+"solarCellBalancing": "a equilibrar",
 "solarNodesNone": "Ainda não há nenhum nó: um nó aparece aqui quando declara equipamento para ele ou quando envia uma leitura.",
 "solarNodeInverters": "inversor(es)",
 "solarNodeBatteries": "conjunto(s) de baterias",

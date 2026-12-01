@@ -2032,6 +2032,7 @@ const catalogue: Record<string, string> = {
 "dongleWaiting": "まだドングルからの接続はありません。手動でこのサーバーに向ける必要があります。",
 "dongleConnected": "接続済み：",
 "dongleRefused": "接続が拒否されました（ドングル一覧にありません）：",
+"solarCellBalancing": "バランス中",
 "solarNodesNone": "ノードはまだありません。機器を登録するか、ノードが値を送ると表示されます。",
 "solarNodeInverters": "インバーター",
 "solarNodeBatteries": "バッテリースタック",

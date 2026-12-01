@@ -1995,6 +1995,7 @@ const catalogue: Record<string, string> = {
 "dongleWaiting": "Aucune clé n'a encore appelé : elle doit être dirigée vers ce serveur à la main.",
 "dongleConnected": "Connecté :",
 "dongleRefused": "Une connexion a été refusée, elle n'est pas dans la liste des clés :",
+"solarCellBalancing": "en équilibrage",
 "solarNodesNone": "Aucun nœud pour l'instant : il apparaît ici quand vous déclarez un équipement pour lui ou qu'il envoie une mesure.",
 "solarNodeInverters": "onduleur(s)",
 "solarNodeBatteries": "pile(s) de batteries",

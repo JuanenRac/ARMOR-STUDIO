@@ -1983,6 +1983,7 @@ const catalogue: Record<string, string> = {
 "dongleWaiting": "Noch kein Stick hat sich gemeldet: er muss von Hand auf diesen Server gerichtet werden.",
 "dongleConnected": "Verbunden:",
 "dongleRefused": "Eine Verbindung wurde abgelehnt, sie steht nicht in der Liste der Sticks:",
+"solarCellBalancing": "im Ausgleich",
 "solarNodesNone": "Noch kein Knoten: Er erscheint hier, sobald Sie ein Gerät dafür anlegen oder er einen Messwert sendet.",
 "solarNodeInverters": "Wechselrichter",
 "solarNodeBatteries": "Batteriestapel",
