@@ -2414,6 +2414,7 @@ const catalogue: Record<string, string> = {
 "sm_help": "Was der Rechner, auf dem der Server läuft, gerade tut, wie ein Task-Manager: alle zwei Sekunden gemessen, die letzten fünf Minuten bleiben erhalten.",
 "sm_cpu": "Prozessor",
 "sm_cores": "Kerne",
+"sm_core": "Kern",
 "sm_load": "Last",
 "sm_memory": "Arbeitsspeicher (RAM)",
 "sm_swap": "Auslagerung",

@@ -9,6 +9,8 @@ const ROWS: Record<string, Row> = {
   sm_help: ["What the computer the server runs on is doing right now, like a task manager: it is sampled every two seconds and the last five minutes are kept.", "Lo que está haciendo ahora el ordenador donde corre el servidor, como un administrador de tareas: se mide cada dos segundos y se guardan los últimos cinco minutos.", "Was der Rechner, auf dem der Server läuft, gerade tut, wie ein Task-Manager: alle zwei Sekunden gemessen, die letzten fünf Minuten bleiben erhalten.", "Ce que fait en ce moment l'ordinateur où tourne le serveur, comme un gestionnaire de tâches : mesuré toutes les deux secondes, les cinq dernières minutes sont gardées.", "Cosa sta facendo ora il computer su cui gira il server, come un task manager: misurato ogni due secondi, gli ultimi cinque minuti vengono conservati.", "サーバーが動作しているコンピューターの現在の状態をタスクマネージャーのように表示します。2秒ごとに測定し、直近5分を保持します。", "类似任务管理器，显示服务器所在计算机当前的运行情况：每两秒采样一次，保留最近五分钟。"],
   sm_cpu: ["Processor", "Procesador", "Prozessor", "Processeur", "Processore", "プロセッサー", "处理器"],
   sm_cores: ["cores", "núcleos", "Kerne", "cœurs", "core", "コア", "核心"],
+  sm_core: ["Core", "Núcleo", "Kern", "Cœur", "Core", "コア", "核心"],
+  sm_max: ["max", "máx", "max", "max", "max", "最大", "最高"],
   sm_load: ["load", "carga", "Last", "charge", "carico", "負荷", "负载"],
   sm_memory: ["Memory (RAM)", "Memoria (RAM)", "Arbeitsspeicher (RAM)", "Mémoire (RAM)", "Memoria (RAM)", "メモリー（RAM）", "内存（RAM）"],
   sm_swap: ["Swap", "Swap", "Auslagerung", "Swap", "Swap", "スワップ", "交换分区"],

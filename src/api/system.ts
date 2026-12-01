@@ -48,7 +48,11 @@ export const readAudit = (origin: string, limit = 100) => userCall<{ entries: Au
 /** How the machine the server runs on is doing (see ARMOR-SERVER's system_metrics.ts). */
 export type MachineMetrics = {
   at_ms: number;
-  cpu: { percent: number | null; cores: number; load: [number, number, number]; mhz?: number };
+  cpu: {
+    percent: number | null; cores: number; load: [number, number, number]; mhz?: number;
+    /** What the machine is, the kind of core, the highest speed and every core with its own load and speed (all optional: a machine says what it can). */
+    model?: string; core_name?: string; max_mhz?: number; per_core?: Array<{ id: number; percent: number | null; mhz?: number; max_mhz?: number }>;
+  };
   memory: { total: number; used: number; available: number; swap_total: number; swap_used: number };
   temperatures: Array<{ name: string; celsius: number }>;
   disks: Array<{ mount: string; device: string; kind: "sd" | "usb" | "nvme" | "other"; fs: string; total: number; used: number }>;
