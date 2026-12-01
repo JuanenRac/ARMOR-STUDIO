@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The handle that moves a wire can now be grabbed:** in the electrical, alarm and network designers the wide invisible line that picks a wire was drawn over the handle, so dragging it only chose the wire again; the handle is now on top, and a double click on it gives the route back to the program.
+
 - **A development dependency with a known flaw is updated:** `cross-spawn` (a tool of the build, never part of the console) goes from 7.0.6 to 7.1.2, which fixes a command injection when a batch file is spawned on Windows.
 
 ## [0.8.3.6] - Cells balancing marked, the cores of the machine, movable wires in the designers and a style fix
