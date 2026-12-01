@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **Cables can be routed from the keyboard:** in the electrical, alarm, network and Solar designers, Tab reaches a cable (Enter chooses it) and each handle of the chosen cable; the arrows move a point (Shift moves it four steps), Enter on a middle handle makes a point that takes the focus, and Delete removes it.
+- **The elements of a drawing can be chosen from the keyboard:** Tab reaches each element of the four schematic designers and Enter chooses it, so the arrows, Delete and Ctrl+D act on it without a mouse. What the keyboard is on is outlined, and screen readers hear the name of each element, cable and handle.
+- **Escape undoes a drag in progress:** pressing it while an element, a frame or a cable point is being dragged puts it back where it was.
+
 ## [0.8.3.8] - Solar Designer with the sun of the site and savings, and cables with several turns
 
 - **No strip of buttons over the designers:** the five designers are reached from the side menu only.
