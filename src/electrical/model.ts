@@ -118,7 +118,8 @@ export type Binding = { solar?: string; node?: string; channel?: string };
 export type ElementState = "closed" | "open";
 export type Element = { id: string; kind: string; x: number; y: number; name: string; props: Props; bind?: Binding; state?: ElementState };
 export type PortRef = { element: string; port: string };
-export type Wire = { id: string; from: PortRef; to: PortRef; section_mm2?: number; length_m?: number; label?: string };
+/** `bend`: where the middle segment of the wire runs, in drawing units - the x of its vertical segment when it leaves two ports that face sideways, the y of its horizontal segment when they face up or down; unset, the route is chosen by itself. */
+export type Wire = { id: string; from: PortRef; to: PortRef; section_mm2?: number; length_m?: number; label?: string; bend?: number };
 export type FrameColour = "cyan" | "amber" | "green" | "violet" | "rose" | "slate";
 export const FRAME_COLOURS: Record<FrameColour, string> = { cyan: "#22d3ee", amber: "#fbbf24", green: "#34d399", violet: "#a78bfa", rose: "#fb7185", slate: "#94a3b8" };
 /** A panel, a room or any group drawn behind the elements. */
@@ -152,12 +153,29 @@ export function wirePath(design: Design, wire: Wire): Array<{ x: number; y: numb
   const stub = 16, out = (p: { x: number; y: number }, side: Side) => side === "left" ? { x: p.x - stub, y: p.y } : side === "right" ? { x: p.x + stub, y: p.y } : side === "top" ? { x: p.x, y: p.y - stub } : { x: p.x, y: p.y + stub };
   const oa = out(pa, sa), ob = out(pb, sb), horizontal = (side: Side) => side === "left" || side === "right";
   const points: Array<{ x: number; y: number }> = [pa, oa];
-  if (horizontal(sa) && horizontal(sb)) { const mx = snap((oa.x + ob.x) / 2, 10); points.push({ x: mx, y: oa.y }, { x: mx, y: ob.y }); }
-  else if (!horizontal(sa) && !horizontal(sb)) { const my = snap((oa.y + ob.y) / 2, 10); points.push({ x: oa.x, y: my }, { x: ob.x, y: my }); }
+  const bent = typeof wire.bend === "number" && Number.isFinite(wire.bend) ? wire.bend : undefined;
+  if (horizontal(sa) && horizontal(sb)) { const mx = bent ?? snap((oa.x + ob.x) / 2, 10); points.push({ x: mx, y: oa.y }, { x: mx, y: ob.y }); }
+  else if (!horizontal(sa) && !horizontal(sb)) { const my = bent ?? snap((oa.y + ob.y) / 2, 10); points.push({ x: oa.x, y: my }, { x: ob.x, y: my }); }
   else if (horizontal(sa)) points.push({ x: ob.x, y: oa.y });
   else points.push({ x: oa.x, y: ob.y });
   points.push(ob, pb);
   return points.filter((point, index) => index === 0 || point.x !== points[index - 1].x || point.y !== points[index - 1].y);
+}
+
+/** The handle that moves the middle segment of a wire: where it is and which way it slides ('x' moves a vertical segment sideways, 'y' a horizontal one up and down). Undefined when the route has no free segment (a wire that turns once). */
+export function wireHandle(design: Design, wire: Wire): { x: number; y: number; axis: "x" | "y" } | undefined {
+  const a = design.elements.find(element => element.id === wire.from.element), b = design.elements.find(element => element.id === wire.to.element);
+  if (!a || !b) return undefined;
+  const sa = portOf(a, wire.from.port)?.side, sb = portOf(b, wire.to.port)?.side;
+  if (!sa || !sb) return undefined;
+  const sideways = (side: Side) => side === "left" || side === "right";
+  if (sideways(sa) !== sideways(sb)) return undefined;
+  const points = wirePath(design, wire);
+  // the free segment is the one between the two corners the route adds: the third and the fourth point, counting the ports and their stubs
+  if (points.length < 4) return undefined;
+  const first = points[2], second = points[3];
+  if (sideways(sa)) return first.x === second.x ? { x: first.x, y: (first.y + second.y) / 2, axis: "x" } : undefined;
+  return first.y === second.y ? { x: (first.x + second.x) / 2, y: first.y, axis: "y" } : undefined;
 }
 
 /** The rectangle that holds everything drawn, or undefined for an empty design. */
