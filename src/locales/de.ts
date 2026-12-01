@@ -2221,7 +2221,7 @@ const catalogue: Record<string, string> = {
 "batn_mode": "Wie ein Batterieproblem gemeldet wird",
 "batn_once": "Einmal und dezent",
 "batn_classic": "Wie bisher",
-"batn_help": "Einmal und dezent: kein Ton, keine Stimme, kein Pop-up, kein Blinken und kein Rot, nur eine Markierung und der Eintrag bei den Alarmen. Die Markierung leuchtet nur wieder, wenn das Problem schlimmer wird oder ein anderes auftritt. Benachrichtigungen an das Telefon und andere Dienste bleiben unverändert.",
+"batn_help": "Einmal und dezent: kein Ton, keine Stimme, kein Pop-up, kein Blinken und kein Rot, nur eine Markierung und der Eintrag bei den Alarmen. Die Markierung leuchtet nur wieder, wenn das Problem schlimmer wird oder ein anderes auftritt. Benachrichtigungen an das Telefon und andere Dienste bleiben unverändert. Ein Fehler der Batterieelektronik wird immer gemeldet und gezählt.",
 "batn_silenced_list": "Stummgeschaltete Batterien",
 "batn_none": "Keine ist stummgeschaltet.",
 "batn_silence": "Stummschalten",

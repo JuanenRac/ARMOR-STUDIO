@@ -2235,7 +2235,7 @@ const catalogue: Record<string, string> = {
 "batn_mode": "Comment un problème de batterie est signalé",
 "batn_once": "Une fois et discret",
 "batn_classic": "Comme jusqu'ici",
-"batn_help": "Une fois et discret : ni son, ni voix, ni fenêtre, ni clignotement, ni rouge, seulement un repère et l'entrée dans les alarmes. Le repère ne se rallume que si le problème empire ou si un autre apparaît. Les notifications au téléphone et aux autres services ne changent pas.",
+"batn_help": "Une fois et discret : ni son, ni voix, ni fenêtre, ni clignotement, ni rouge, seulement un repère et l'entrée dans les alarmes. Le repère ne se rallume que si le problème empire ou si un autre apparaît. Les notifications au téléphone et aux autres services ne changent pas. Une panne de l'électronique de la batterie est toujours signalée et comptée.",
 "batn_silenced_list": "Batteries mises en sourdine",
 "batn_none": "Aucune n'est en sourdine.",
 "batn_silence": "Mettre en sourdine",

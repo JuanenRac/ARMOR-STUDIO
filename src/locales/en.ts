@@ -2279,7 +2279,7 @@ const catalogue: Record<string, string> = {
 "batn_mode": "How a battery problem is told",
 "batn_once": "Once and discreet",
 "batn_classic": "As until now",
-"batn_help": "Once and discreet: no sound, voice, pop-up, blinking or red, only a mark and the entry in the alarms. The mark lights again only if the problem gets worse or another appears. Notifications to the phone and other services are not changed.",
+"batn_help": "Once and discreet: no sound, voice, pop-up, blinking or red, only a mark and the entry in the alarms. The mark lights again only if the problem gets worse or another appears. Notifications to the phone and other services are not changed. A fault of the battery's electronics is always announced and counted.",
 "batn_silenced_list": "Silenced batteries",
 "batn_none": "None is silenced.",
 "batn_silence": "Silence",

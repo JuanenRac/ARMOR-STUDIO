@@ -2247,7 +2247,7 @@ const catalogue: Record<string, string> = {
 "batn_mode": "Come viene segnalato un problema di batteria",
 "batn_once": "Una volta e discreto",
 "batn_classic": "Come finora",
-"batn_help": "Una volta e discreto: nessun suono, voce, finestra, lampeggio o rosso, solo un segno e la voce negli allarmi. Il segno si riaccende solo se il problema peggiora o ne compare un altro. Le notifiche al telefono e ad altri servizi non cambiano.",
+"batn_help": "Una volta e discreto: nessun suono, voce, finestra, lampeggio o rosso, solo un segno e la voce negli allarmi. Il segno si riaccende solo se il problema peggiora o ne compare un altro. Le notifiche al telefono e ad altri servizi non cambiano. Un guasto dell'elettronica della batteria viene sempre segnalato e contato.",
 "batn_silenced_list": "Batterie silenziate",
 "batn_none": "Nessuna è silenziata.",
 "batn_silence": "Silenzia",

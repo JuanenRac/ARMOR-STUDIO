@@ -1387,7 +1387,7 @@ export const PT_CATALOGUE: Record<string, string> = {
   "batn_mode": "Como é avisado um problema de bateria",
   "batn_once": "Uma vez e discreto",
   "batn_classic": "Como até agora",
-  "batn_help": "Uma vez e discreto: sem som, voz, janelas, intermitência nem vermelho, apenas uma marca e a entrada nos alarmes. A marca só volta a acender se o problema piorar ou surgir outro. As notificações para o telemóvel e outros serviços não mudam.",
+  "batn_help": "Uma vez e discreto: sem som, voz, janelas, intermitência nem vermelho, apenas uma marca e a entrada nos alarmes. A marca só volta a acender se o problema piorar ou surgir outro. As notificações para o telemóvel e outros serviços não mudam. Uma falha da eletrónica da bateria é sempre avisada e contada.",
   "batn_silenced_list": "Baterias silenciadas",
   "batn_none": "Nenhuma está silenciada.",
   "batn_silence": "Silenciar",

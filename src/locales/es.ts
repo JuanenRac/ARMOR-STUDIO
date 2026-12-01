@@ -2254,7 +2254,7 @@ const catalogue: Record<string, string> = {
 "batn_mode": "Cómo se avisa de un problema de batería",
 "batn_once": "Una vez y discreto",
 "batn_classic": "Como hasta ahora",
-"batn_help": "Una vez y discreto: sin sonido, voz, avisos emergentes, parpadeo ni rojo, solo una marca y la entrada en las alarmas. La marca vuelve a encenderse solo si el problema empeora o aparece otro. Las notificaciones al móvil y a otros servicios no cambian.",
+"batn_help": "Una vez y discreto: sin sonido, voz, avisos emergentes, parpadeo ni rojo, solo una marca y la entrada en las alarmas. La marca vuelve a encenderse solo si el problema empeora o aparece otro. Las notificaciones al móvil y a otros servicios no cambian. Un fallo de la electrónica de la batería se avisa y se cuenta siempre.",
 "batn_silenced_list": "Baterías silenciadas",
 "batn_none": "Ninguna está silenciada.",
 "batn_silence": "Silenciar",
