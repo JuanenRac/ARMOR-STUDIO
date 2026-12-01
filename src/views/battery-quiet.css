@@ -2,7 +2,11 @@
 .bat-discreet .sl-blink-fault, .bat-discreet .sl-blink-fault * { animation: none !important; box-shadow: none !important; }
 .bat-discreet .is-fault, .bat-discreet .bat-module.abnormal, .bat-discreet .bat-faults li.fault { border-color: var(--line, #5a6470) !important; background: transparent !important; }
 .bat-discreet .solar-pill.bad, .bat-discreet .bat-faults li.fault strong, .bat-discreet .bat-faults li.fault .bat-fault-icon, .bat-discreet .solar-fact.bad dd { background: transparent !important; color: inherit !important; border-color: currentColor !important; }
-.bat-silence { font-size: 0.8rem; }
+/* The buttons of this part look like the rest of the Solar menu: the pill of its tabs, with a lit state when the battery is silenced. */
+.bat-silence, .bat-notices button, .bat-day-note button { border: 1px solid #193341; border-radius: 999px; padding: .35rem .9rem; background: #0a1a23; color: #9bb4c0; font-size: .8rem; cursor: pointer; }
+.bat-silence:hover, .bat-notices button:hover, .bat-day-note button:hover { border-color: #4be2e9; color: #e9ffff; }
+.bat-silence[aria-pressed="true"] { border-color: #4be2e9; color: #e9ffff; background: #123b46; }
+.bat-silence:focus-visible, .bat-notices button:focus-visible, .bat-day-note button:focus-visible { outline: 2px solid #4be2e9; outline-offset: 2px; }
 .bat-notices ul, .bat-day-note ul { padding-left: 1.2rem; }
 .bat-day-note { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
 .nav-battery-mark { margin-left: auto; font-style: normal; opacity: 0.5; }

@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The button that silences a battery has the style of the rest of the Solar menu:** the rounded button of its tabs (dark, with a light border), lit when the battery is silenced, with the same hover and keyboard focus; the buttons of the list of silenced batteries and of the note of the day follow it.
+
 - **The cells a BMS is balancing are marked on the bars of a module:** a dashed outline and a mark on the number of each cell the battery says it is balancing (`cells_balancing`); nothing is marked when the battery does not say which. In the eight languages.
 
 ## [0.8.3.5] - The Solar menu says what the Wi-Fi dongle reader is doing
