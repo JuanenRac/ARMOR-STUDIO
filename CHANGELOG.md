@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The cells a BMS is balancing are marked on the bars of a module:** a dashed outline and a mark on the number of each cell the battery says it is balancing (`cells_balancing`); nothing is marked when the battery does not say which. In the eight languages.
+
 ## [0.8.3.5] - The Solar menu says what the Wi-Fi dongle reader is doing
 
 - **The Solar menu says what the reader of an inverter's Wi-Fi dongle is doing:** off, listening and waiting for the dongle (which has to be pointed at the server by hand), connected, or why it does not listen (no file, a file refused, the port unavailable), and the last address it refused. Until now a dongle that never called left nothing on the screen. In the eight languages.

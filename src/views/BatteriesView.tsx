@@ -260,7 +260,7 @@ function ModuleCard({ t, module, stack, levels, verify, today, open, notices }: 
       {module.health_percent !== undefined && <Fact label={t("solarHealth")} value={`${module.health_percent} %`} tone={healthTone(module.health_percent)} />}
       {module.temperatures_c && module.temperatures_c.length > 0 && <Fact label={t("solarTemperature")} value={module.temperatures_c.map(v => v.toFixed(1)).join(" · ") + " °C"} />}
     </dl>
-    {module.cells_v && module.cells_v.length > 0 && <CellBars cells={module.cells_v} t={t} faults={cellFaults} blink={!stack.stale} />}
+    {module.cells_v && module.cells_v.length > 0 && <CellBars cells={module.cells_v} t={t} faults={cellFaults} balancing={module.cells_balancing ? new Set(module.cells_balancing) : undefined} blink={!stack.stale} />}
     {module.soh_counts && module.soh_counts.length > 0 && <details className="solar-counters" open={abnormalCells(module).length > 0}>
       <summary>{t("solarSoh")}{abnormalCells(module).length > 0 && <span className="solar-pill bad">{t("solarSohAbnormal")}: {abnormalCells(module).join(", ")}</span>}</summary>
       <p className="muted small">{t("solarSohNote")}</p>
