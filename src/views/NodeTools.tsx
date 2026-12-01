@@ -22,7 +22,7 @@ export function useNodeTools(origin: string, isAdmin: boolean) {
   const [detailsOf, setDetailsOf] = useState<string | null>(null);
   const [dialog, setDialog] = useState<DialogRequest | null>(null);
   const [order, setOrder] = useState<NodeControlOperation | null>(null);
-  // the panels an administrator registered: the server reaches a node's panel only at those, and they win over the address the node told (which can be an old one)
+  // the panel addresses an administrator registered: they win over the address the node told (which can be an old one)
   const panels = usePolled(() => (isAdmin ? listNodePanels(origin).then(reply => reply.panels) : Promise.resolve([] as NodePanel[])), 30_000, `${origin}/${isAdmin}`);
   const [editing, setEditing] = useState<{ id: string; ip: string; port: number } | null>(null);
   const [settingsOf, setSettingsOf] = useState<{ id: string; ip: string } | null>(null);
@@ -47,9 +47,9 @@ export function panelFromNetwork(network: NetworkOverview | null | undefined, id
 export function NodeToolsBar({ t, tools, id, panel = null, silent, forget }: { t: Translate; tools: NodeTools; id: string; panel?: { ip: string; port: number } | null; silent: boolean; forget?: () => void }) {
   const item = tools.healthOf(id);
   const registered = tools.registeredOf(id);
-  const effective = registered ? { ip: registered.address, port: registered.port } : panel;   // the registered address wins over the one the node told
+  const effective = registered ? { ip: registered.address, port: registered.port, scheme: registered.scheme } : panel;   // the registered address wins over the one the node told
   const usual = async () => { if (await askConfirm(`${t("confirmForgetNode")} ${id}`, t)) void forgetNodeHealth(tools.origin, id).then(() => tools.health.reload()); };
-  return <NodeToolbar t={t} origin={tools.origin} id={id} panel={effective} silent={silent} registered={registered !== null} editAddress={() => tools.setEditing({ id, ip: effective?.ip ?? "", port: effective?.port ?? 80 })} settings={effective ? () => tools.setSettingsOf({ id, ip: effective.ip }) : undefined} health={item} isAdmin={tools.isAdmin} detailsOpen={tools.detailsOf === id}
+  return <NodeToolbar t={t} id={id} panel={effective} silent={silent} editAddress={() => tools.setEditing({ id, ip: effective?.ip ?? "", port: effective?.port ?? 80 })} settings={effective ? () => tools.setSettingsOf({ id, ip: effective.ip }) : undefined} health={item} isAdmin={tools.isAdmin} detailsOpen={tools.detailsOf === id}
     toggleDetails={() => tools.setDetailsOf(tools.detailsOf === id ? null : id)}
     control={action => { if (item) tools.setDialog({ operation: action.operation, scope: "node", node: item, label: action.label }); }} forget={forget ?? (() => void usual())} />;
 }
