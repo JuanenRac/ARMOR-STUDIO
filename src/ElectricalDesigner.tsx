@@ -5,6 +5,9 @@
  * the checks and the storage of the drawing are in ./electrical.
  * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
  */
+import { CableHandles, CableLine, CableNotes } from "./cable/Cable";
+import { cableHandles, dragCable, removeCablePoint, type CableHandle } from "./cable/geometry";
+import type { WireEnds } from "./cable/wire";
 import { useViewActive } from "./viewSlots";
 import { askConfirm } from "./askConfirm";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
@@ -13,12 +16,12 @@ import type { SolarDeviceView, SolarRegistration } from "./solarModel";
 import { solarMark } from "./electrical/solarMark";
 import { analyse, ampacity, type Issue } from "./electrical/analysis";
 import {
-  CATEGORY_COLOUR, CATEGORY_ORDER, DOMAIN_COLOUR, FRAME_COLOURS, GRID, designBounds, kindDef, kindsIn, portOf, portPosition, snap, summaryOf, wireHandle, wirePath,
+  CATEGORY_COLOUR, CATEGORY_ORDER, DOMAIN_COLOUR, FRAME_COLOURS, GRID, designBounds, kindDef, kindsIn, portOf, portPosition, snap, summaryOf, wireEnds, wirePath,
   type Design, type Element, type Frame, type FrameColour, type PortRef, type PropDef, type Wire,
 } from "./electrical/model";
 import {
-  addElement, addFrame, bendWire, canConnect, connect, duplicateElement, elementsInFrame, moveElement, nudgeElements, removeElement, removeFrame, removeWire, renameElement,
-  setBinding, setProp, setState, updateFrame, updateWire, type ConnectError,
+  addElement, addFrame, canConnect, connect, duplicateElement, elementsInFrame, moveElement, nudgeElements, removeElement, removeFrame, removeWire, renameElement,
+  setBinding, setProp, setWirePoints, setState, updateFrame, updateWire, type ConnectError,
 } from "./electrical/ops";
 import { emptyDesign, housePreset } from "./electrical/presets";
 import { addSiteLoads, siteLoads } from "./electrical/siteBridge";
@@ -64,7 +67,11 @@ export function ElectricalDesigner({ t, design, setDesign, status, nodeIds, sola
   const designRef = useRef(design), viewRef = useRef(view);
   designRef.current = design; viewRef.current = view;
   const past = useRef<Design[]>([]), future = useRef<Design[]>([]), lastKey = useRef<{ key: string; at: number } | null>(null);
-  const drag = useRef<null | { type: "element" | "frame" | "resize" | "pan" | "bend"; id: string; start: Point; origin: Point; before: Design; moved: boolean; carried?: string[] }>(null);
+  const drag = useRef<null | { type: "element" | "frame" | "resize" | "pan" | "cable"; id: string; start: Point; origin: Point; before: Design; moved: boolean; carried?: string[]; handle?: CableHandle; ends?: WireEnds }>(null);
+  // the point of a cable that was last touched: Delete takes that one away instead of the whole cable
+  const [activePoint, setActivePoint] = useState<{ wire: string; index: number } | null>(null);
+  const activePointRef = useRef(activePoint);
+  activePointRef.current = activePoint;
   const fitted = useRef(false);
   const label = (kind: string) => t(`el_${kind}`);
 
@@ -209,7 +216,7 @@ export function ElectricalDesigner({ t, design, setDesign, status, nodeIds, sola
     if (!gesture.moved && Math.hypot(dx, dy) * viewRef.current.k < 3) return;
     gesture.moved = true;
     // the handle of a wire takes the pointer only once it is really dragged: a capture on the press would send its double click to the canvas
-    if (gesture.type === "bend") svgRef.current?.setPointerCapture?.(event.pointerId);
+    if (gesture.type === "cable") svgRef.current?.setPointerCapture?.(event.pointerId);
     let next = gesture.before;
     if (gesture.type === "element") next = moveElement(gesture.before, gesture.id, gesture.origin.x + dx, gesture.origin.y + dy);
     else if (gesture.type === "frame") {
@@ -218,10 +225,12 @@ export function ElectricalDesigner({ t, design, setDesign, status, nodeIds, sola
         const nx = snap(gesture.origin.x + dx), ny = snap(gesture.origin.y + dy);
         next = updateFrame(nudgeElements(gesture.before, gesture.carried ?? [], nx - frame.x, ny - frame.y), gesture.id, { x: nx, y: ny });
       }
-    } else if (gesture.type === "bend") {
-      const wire = gesture.before.wires.find(item => item.id === gesture.id), handle = wire ? wireHandle(gesture.before, wire) : undefined;
-      if (handle) next = bendWire(gesture.before, gesture.id, handle.axis === "x" ? gesture.origin.x + dx : gesture.origin.y + dy);
-    } else next = updateFrame(gesture.before, gesture.id, { w: gesture.origin.x + dx, h: gesture.origin.y + dy });
+    } else if (gesture.type === "resize") next = updateFrame(gesture.before, gesture.id, { w: gesture.origin.x + dx, h: gesture.origin.y + dy });
+    else if (gesture.handle && gesture.ends) {
+      const wire = gesture.before.wires.find(item => item.id === gesture.id);
+      if (wire) next = setWirePoints(gesture.before, wire.id, dragCable(gesture.ends.from, gesture.ends.to, wire.points, gesture.handle, { x: gesture.origin.x + dx, y: gesture.origin.y + dy }));
+      setActivePoint({ wire: gesture.id, index: gesture.handle.index });
+    }
     designRef.current = next;
     setDesign(next);
   };
@@ -257,7 +266,7 @@ export function ElectricalDesigner({ t, design, setDesign, status, nodeIds, sola
       if (move) { zoomBy(move === "zoomIn" ? 1.25 : 0.8); return; }
       const chosen = selectionRef.current;
       if ((event.ctrlKey || event.metaKey) && key === "d" && chosen?.kind === "element") { event.preventDefault(); duplicateSelected(chosen.id); return; }
-      if ((key === "delete" || key === "backspace") && chosen) { event.preventDefault(); removeSelected(); return; }
+      if ((key === "delete" || key === "backspace") && chosen) { event.preventDefault(); removePointOrSelected(); return; }
       if (chosen?.kind === "element" && ["arrowleft", "arrowright", "arrowup", "arrowdown"].includes(key)) {
         event.preventDefault();
         const step = event.shiftKey ? GRID * 4 : GRID, dx = key === "arrowleft" ? -step : key === "arrowright" ? step : 0, dy = key === "arrowup" ? -step : key === "arrowdown" ? step : 0;
@@ -268,6 +277,16 @@ export function ElectricalDesigner({ t, design, setDesign, status, nodeIds, sola
     return () => window.removeEventListener("keydown", onKey);
   });
 
+  const removePoint = (id: string, index: number) => {
+    const wire = designRef.current.wires.find(item => item.id === id), ends = wire && wireEnds(designRef.current, wire);
+    if (!wire || !ends) return;
+    commit(setWirePoints(designRef.current, id, removeCablePoint(ends.from, ends.to, wire.points, index)));
+    setActivePoint(null);
+  };
+  const removePointOrSelected = () => {
+    const chosen = selectionRef.current, point = activePointRef.current;
+    if (chosen?.kind === "wire" && point?.wire === chosen.id) removePoint(point.wire, point.index); else removeSelected();
+  };
   const removeSelected = () => {
     const chosen = selectionRef.current;
     if (!chosen) return;
@@ -387,27 +406,20 @@ export function ElectricalDesigner({ t, design, setDesign, status, nodeIds, sola
   // ---- drawing ----
   const wireDomain = (wire: Wire) => { const element = design.elements.find(item => item.id === wire.from.element); return (element && portOf(element, wire.from.port)?.domain) ?? "ac"; };
   const renderWire = (wire: Wire): ReactNode => {
-    const points = wirePath(design, wire);
-    if (points.length < 2) return null;
     const domain = wireDomain(wire), colour = DOMAIN_COLOUR[domain], chosen = selection?.kind === "wire" && selection.id === wire.id;
-    const path = points.map((point, index) => `${index ? "L" : "M"}${point.x} ${point.y}`).join(" ");
-    const handle = chosen ? wireHandle(design, wire) : undefined;
-    let best = 0;
-    for (let index = 1; index < points.length; index += 1) if (Math.hypot(points[index].x - points[index - 1].x, points[index].y - points[index - 1].y) > Math.hypot(points[best + 1].x - points[best].x, points[best + 1].y - points[best].y)) best = index - 1;
-    const middle = { x: (points[best].x + points[best + 1].x) / 2, y: (points[best].y + points[best + 1].y) / 2 };
     const text = [wire.label, wire.section_mm2 !== undefined ? `${wire.section_mm2} mm²` : ""].filter(Boolean).join(" · ");
-    return <g key={wire.id}>
-      <path d={path} fill="none" stroke={colour} strokeWidth={chosen ? 4 : domain === "signal" ? 1.6 : 2.6} strokeDasharray={domain === "signal" ? "5 4" : undefined} strokeLinejoin="round" strokeLinecap="round" opacity={chosen ? 1 : 0.9} />
-      {chosen && <path d={path} fill="none" stroke={colour} strokeWidth={9} opacity={0.18} strokeLinejoin="round" />}
-      <path d={path} fill="none" stroke="transparent" strokeWidth={14} style={{ cursor: "pointer" }} onPointerDown={event => { if (event.button !== 0) return; event.stopPropagation(); setSelection({ kind: "wire", id: wire.id }); setPanel("properties"); }} />
-      {chosen && handle && <g data-testid={`wire-handle-${wire.id}`} style={{ cursor: handle.axis === "x" ? "ew-resize" : "ns-resize" }}
-        onPointerDown={event => { if (event.button !== 0) return; event.stopPropagation(); const point = toWorld(event); drag.current = { type: "bend", id: wire.id, start: point, origin: { x: handle.x, y: handle.y }, before: designRef.current, moved: false }; }}
-        onDoubleClick={event => { event.stopPropagation(); commit(bendWire(designRef.current, wire.id, undefined)); }}>
-        <rect x={handle.x - 7} y={handle.y - 7} width={14} height={14} rx={3} fill="#060d13" stroke={colour} strokeWidth={2} />
-        <path d={handle.axis === "x" ? `M${handle.x - 3} ${handle.y} L${handle.x + 3} ${handle.y}` : `M${handle.x} ${handle.y - 3} L${handle.x} ${handle.y + 3}`} stroke={colour} strokeWidth={2} />
-      </g>}
-      {text && <text x={middle.x} y={middle.y - 5} textAnchor="middle" fontSize={9} fill={colour} fontFamily='"DM Mono", ui-monospace, Consolas, monospace' stroke="#060d13" strokeWidth={3} paintOrder="stroke">{text}</text>}
-    </g>;
+    return <CableLine key={wire.id} testId={`electrical-${wire.id}`} route={wirePath(design, wire)} colour={colour} chosen={chosen} text={text} width={domain === "signal" ? 1.6 : 2.6} dash={domain === "signal" ? "5 4" : undefined}
+      onPick={() => { setSelection({ kind: "wire", id: wire.id }); setActivePoint(null); setPanel("properties"); }} />;
+  };
+  const renderHandles = (): ReactNode => {
+    const wire = selectedWire, ends = wire && wireEnds(design, wire);
+    if (!wire || !ends) return null;
+    return <CableHandles testId={`wire-handle-${wire.id}`} handles={cableHandles(ends.from, ends.to, wire.points)} colour={DOMAIN_COLOUR[wireDomain(wire)]} titles={{ point: t("sold_point_move"), add: t("sold_point_add") }}
+      onGrab={(event, handle) => {
+        setActivePoint(handle.kind === "point" ? { wire: wire.id, index: handle.index } : null);
+        drag.current = { type: "cable", id: wire.id, start: toWorld(event), origin: { x: handle.x, y: handle.y }, before: designRef.current, moved: false, handle, ends };
+      }}
+      onRemove={index => removePoint(wire.id, index)} />;
   };
   const connected = new Set<string>();
   for (const wire of design.wires) { connected.add(`${wire.from.element}/${wire.from.port}`); connected.add(`${wire.to.element}/${wire.to.port}`); }
@@ -496,7 +508,11 @@ export function ElectricalDesigner({ t, design, setDesign, status, nodeIds, sola
       {wire.section_mm2 !== undefined && <p className="ed-note">≤ {ampacity(wire.section_mm2)} A</p>}
       <label>{t("elWireLength")}<input type="number" min={0} max={5000} step={0.5} value={wire.length_m ?? ""} placeholder="—" onChange={event => commit(updateWire(designRef.current, wire.id, { length_m: event.target.value === "" ? null : Number(event.target.value) }), `len:${wire.id}`)} /></label>
       <label>{t("elWireLabel")}<input type="text" maxLength={40} value={wire.label ?? ""} onChange={event => commit(updateWire(designRef.current, wire.id, { label: event.target.value }), `lab:${wire.id}`)} /></label>
-      <div className="ed-actions"><button className="danger" onClick={removeSelected}>{t("elDelete")}</button></div>
+      <CableNotes t={t} points={wire.points?.length ?? 0} />
+      <div className="ed-actions">
+        <button type="button" data-action="auto-route" disabled={!wire.points} onClick={() => { commit(setWirePoints(designRef.current, wire.id, undefined)); setActivePoint(null); }}>{t("sold_auto_route")}</button>
+        <button className="danger" onClick={removeSelected}>{t("elDelete")}</button>
+      </div>
     </div>;
   };
   const framePanel = (frame: Frame): ReactNode => <div className="ed-form">
@@ -579,6 +595,7 @@ export function ElectricalDesigner({ t, design, setDesign, status, nodeIds, sola
               {design.wires.map(renderWire)}
               {design.elements.map(renderElement)}
               <g data-editor="ports">{design.elements.map(renderPorts)}</g>
+              {renderHandles()}
               {wireFrom && wireStart && pointer && <line data-editor="draft" x1={wireStart.x} y1={wireStart.y} x2={pointer.x} y2={pointer.y} stroke={chosenDomain ? DOMAIN_COLOUR[chosenDomain] : "#fff"} strokeWidth={2} strokeDasharray="6 4" pointerEvents="none" />}
               {place && pointer && (() => { const def = kindDef(place)!; return <rect data-editor="ghost" x={snap(pointer.x - def.w / 2)} y={snap(pointer.y - def.h / 2)} width={def.w} height={def.h} rx={8} fill={CATEGORY_COLOUR[def.category]} fillOpacity={0.18} stroke={CATEGORY_COLOUR[def.category]} strokeDasharray="5 4" pointerEvents="none" />; })()}
             </g>

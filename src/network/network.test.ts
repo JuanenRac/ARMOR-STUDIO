@@ -6,8 +6,9 @@ import {
   sortByAddress, type NetworkDevice, type NetworkEvent,
 } from "../networkModel";
 import { analyse, inNetwork, isCidr, isIp } from "./analysis";
-import { KINDS, kindDef, portOf, portPosition, portsOf, sizeOf, wireHandle, wirePath, type Design } from "./model";
-import { addElement, addFrame, bendWire, canConnect, connect, duplicateElement, elementsInFrame, moveElement, removeElement, removeFrame, fillFromDevice, replaceKind, rotateElement, setBinding, setProp, updateFrame, updateWire } from "./ops";
+import { KINDS, kindDef, portOf, portPosition, portsOf, sizeOf, wirePath, type Design, designBounds, wireEnds } from "./model";
+import { addElement, addFrame, canConnect, connect, duplicateElement, elementsInFrame, moveElement, removeElement, removeFrame, fillFromDevice, replaceKind, rotateElement, setBinding, setProp, updateFrame, updateWire, nudgeElements, setWirePoints } from "./ops";
+import { pointsFromBend } from "../cable/wire";
 import { drawFound, emptyDesign, housePreset, isWireless } from "./presets";
 import { applyNetworkDoc, buildNetworkDoc, networkKey, parseNetworkDoc } from "./sync";
 
@@ -175,30 +176,37 @@ describe("the Network Designer's model", () => {
     expect(path.length).toBeGreaterThanOrEqual(4);
     expect(portOf(link.design.elements[0], "lan1")?.medium).toBe("eth");
   });
-  it("lets the middle segment of a link be moved, saved and given back", () => {
+  it("gives a link as many points as wanted, keeps them in the file and turns an old bend into points", () => {
     let design = emptyDesign();
     const a = addElement(design, "router", 0, 0)!; design = a.design;
     const s = addElement(design, "switch", 400, 120)!; design = s.design;
     const link = connect(design, { element: a.id, port: "lan1" }, { element: s.id, port: "up" });
     if (!link.ok) throw new Error("should join");
-    const wire = link.design.wires[0];
-    const handle = wireHandle(link.design, wire);
-    if (handle) {
-      const moved = bendWire(link.design, wire.id, handle.axis === "x" ? 233 : 237);
-      expect(moved.wires[0].bend).toBe(handle.axis === "x" ? 230 : 240);               // snapped to a fine grid
-      const points = wirePath(moved, moved.wires[0]);
-      expect(points.some(point => (handle.axis === "x" ? point.x : point.y) === moved.wires[0].bend)).toBe(true);
-      for (let index = 1; index < points.length; index += 1) expect(points[index].x === points[index - 1].x || points[index].y === points[index - 1].y).toBe(true);
-      expect(parseNetworkDoc(JSON.parse(JSON.stringify(buildNetworkDoc(moved))))!.wires[0].bend).toBe(moved.wires[0].bend);
-      expect(bendWire(moved, wire.id, undefined).wires[0].bend).toBeUndefined();
-    }
-    expect(bendWire(link.design, wire.id, Number.NaN).wires[0].bend).toBeUndefined();
-    const spoiled = JSON.parse(JSON.stringify(buildNetworkDoc({ ...link.design, wires: [{ ...wire, bend: 230 }] })));
-    expect(parseNetworkDoc(spoiled)!.wires[0].bend).toBe(230);
-    spoiled.wires[0].bend = "far";
-    expect(parseNetworkDoc(spoiled)!.wires[0].bend).toBeUndefined();
-    spoiled.wires[0].bend = 1e9;
-    expect(parseNetworkDoc(spoiled)!.wires[0].bend).toBeUndefined();
+    design = link.design;
+    const wire = design.wires[0];
+    const bent = setWirePoints(design, wire.id, [{ x: 150, y: 40 }, { x: 250, y: 260 }, { x: 330, y: 260 }]);
+    expect(wirePath(bent, bent.wires[0]).slice(2, 5)).toEqual(bent.wires[0].points);
+    expect(parseNetworkDoc(JSON.parse(JSON.stringify(buildNetworkDoc(bent))))).toEqual(bent);
+    expect(setWirePoints(bent, wire.id, undefined).wires[0].points).toBeUndefined();
+    expect(setWirePoints(bent, "nothing", [{ x: 1, y: 1 }])).toEqual(bent);
+    // a drawing saved with one `bend` keeps its route: its two corners become points
+    const old = JSON.parse(JSON.stringify(buildNetworkDoc(design)));
+    old.wires[0].bend = 230;
+    const read = parseNetworkDoc(old)!;
+    const ends = wireEnds(read, read.wires[0])!;
+    expect(read.wires[0].points).toEqual(pointsFromBend(ends, 230));
+    expect(read.wires[0]).not.toHaveProperty("bend");
+    // and while the route is no more than that, it is still written for a Studio that only knows `bend`
+    expect((buildNetworkDoc(read).wires as Array<{ bend?: number }>)[0].bend).toBe(pointsFromBend(ends, 230) ? 230 : undefined);
+    expect((buildNetworkDoc(bent).wires as Array<{ bend?: number }>)[0].bend).toBeUndefined();
+    old.wires[0].bend = "far";
+    expect(parseNetworkDoc(old)!.wires[0].points).toBeUndefined();
+    old.wires[0].bend = 1e9;
+    expect(parseNetworkDoc(old)!.wires[0].points).toBeUndefined();
+    // a cable between two elements moved together keeps its shape
+    expect(nudgeElements(bent, bent.elements.map(element => element.id), 20, 10).wires[0].points![0]).toEqual({ x: 170, y: 50 });
+    expect(nudgeElements(bent, [bent.elements[0].id], 20, 10).wires[0].points).toEqual(bent.wires[0].points);
+    expect(designBounds(setWirePoints(design, wire.id, [{ x: -900, y: 900 }]))).toMatchObject({ minX: -900, maxY: 900 });
   });
 });
 

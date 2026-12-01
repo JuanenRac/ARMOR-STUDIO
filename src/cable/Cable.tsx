@@ -35,3 +35,11 @@ export function CableHandles({ handles, colour, testId, titles, onGrab, onRemove
     </g>)}
   </g>;
 }
+
+/** What the properties of a chosen cable say about its route. */
+export function CableNotes({ t, points }: { t: (key: string) => string; points: number }) {
+  return <>
+    <p className="ed-note">{t("sold_points").replace("{0}", String(points))}</p>
+    <p className="ed-note">{t("sold_cable_hint")}</p>
+  </>;
+}

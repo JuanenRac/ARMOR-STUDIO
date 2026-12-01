@@ -3,6 +3,7 @@
  * designs.
  * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
  */
+import { shiftWires } from "../cable/wire";
 import { nextId } from "../designer/ops";
 import type { FrameColour } from "../electrical/model";
 import { GRID, isKind, kindDef, portOf, rotationOf, sizeOf, snap, type Binding, type Design, type Element, type Frame, type PortRef, type PropDef, type PropValue, type Wire } from "./model";
@@ -33,7 +34,7 @@ export function moveElement(design: Design, id: string, x: number, y: number): D
 }
 
 export function nudgeElements(design: Design, ids: readonly string[], dx: number, dy: number): Design {
-  return { ...design, elements: design.elements.map(element => ids.includes(element.id) ? { ...element, x: element.x + dx, y: element.y + dy } : element) };
+  return { ...design, elements: design.elements.map(element => ids.includes(element.id) ? { ...element, x: element.x + dx, y: element.y + dy } : element), wires: shiftWires(design.wires, ids, dx, dy) };
 }
 
 export function renameElement(design: Design, id: string, name: string): Design {
@@ -138,15 +139,7 @@ export function connect(design: Design, from: PortRef, to: PortRef): { ok: true;
   return { ok: true, design: { ...design, wires: [...design.wires, wire] }, id };
 }
 
-/** Moves the middle segment of a wire to `value` (snapped to a fine grid), or gives the route back to the program when `value` is undefined. */
-export function bendWire(design: Design, id: string, value: number | undefined): Design {
-  return { ...design, wires: design.wires.map(wire => {
-    if (wire.id !== id) return wire;
-    const { bend: _old, ...rest } = wire;
-    void _old;
-    return value === undefined || !Number.isFinite(value) ? rest : { ...rest, bend: Math.round(Math.max(-100000, Math.min(100000, value)) / 10) * 10 };
-  }) };
-}
+export { setWirePoints } from "../cable/wire";
 
 export function removeWire(design: Design, id: string): Design { return { ...design, wires: design.wires.filter(wire => wire.id !== id) }; }
 
