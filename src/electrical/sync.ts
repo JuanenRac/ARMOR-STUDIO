@@ -66,6 +66,7 @@ export function parseElectricalDoc(document: unknown): Design | undefined {
     if (finite(raw.section_mm2) && raw.section_mm2 >= 0.5 && raw.section_mm2 <= 400) wire.section_mm2 = raw.section_mm2;
     if (finite(raw.length_m) && raw.length_m >= 0 && raw.length_m <= 5000) wire.length_m = raw.length_m;
     if (typeof raw.label === "string" && raw.label) wire.label = raw.label.slice(0, 40);
+    if (finite(raw.bend) && Math.abs(raw.bend) <= 100000) wire.bend = raw.bend;
     wires.push(wire); wireIds.add(raw.id);
   }
   const frames: Frame[] = [], frameIds = new Set<string>();
