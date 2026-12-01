@@ -4,6 +4,8 @@
  * functions. It is a drawing and a set of checks: nothing here configures a router or a device; what the nodes find on the network can be compared with it and drawn into it.
  * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
  */
+import { cableRoute, type CableEnd, type CablePoint } from "../cable/geometry";
+import { endsOf, type WireEnds } from "../cable/wire";
 import { GRID, snap, type Frame, type PortRef } from "../electrical/model";
 
 export { GRID, snap };
@@ -89,7 +91,7 @@ export const kindForFound = (found: string): string => KINDS.find(def => def.fou
 export type Binding = { device?: string };
 /** `rot` turns the element clockwise by a quarter turn each: 0, 90, 180 or 270 degrees. */
 export type Element = { id: string; kind: string; x: number; y: number; name: string; props: Props; bind?: Binding; rot?: number };
-export type Wire = { id: string; from: PortRef; to: PortRef; speed_mbps?: number; length_m?: number; vlan?: number; label?: string; bend?: number };
+export type Wire = { id: string; from: PortRef; to: PortRef; speed_mbps?: number; length_m?: number; vlan?: number; label?: string; points?: CablePoint[] };
 export type Design = { elements: Element[]; wires: Wire[]; frames: Frame[] };
 export const EMPTY_DESIGN: Design = { elements: [], wires: [], frames: [] };
 
@@ -134,22 +136,19 @@ export function portPosition(element: Element, portId: string): { x: number; y: 
   }
 }
 
-/** The link's route: straight out of each port, then across (right angles only). */
-export function wirePath(design: Design, wire: Wire): Array<{ x: number; y: number }> {
-  const a = design.elements.find(element => element.id === wire.from.element), b = design.elements.find(element => element.id === wire.to.element);
-  if (!a || !b) return [];
-  const pa = portPosition(a, wire.from.port), pb = portPosition(b, wire.to.port), sa = portOf(a, wire.from.port)?.side, sb = portOf(b, wire.to.port)?.side;
-  if (!pa || !pb || !sa || !sb) return [];
-  const stub = 16, out = (p: { x: number; y: number }, side: Side) => side === "left" ? { x: p.x - stub, y: p.y } : side === "right" ? { x: p.x + stub, y: p.y } : side === "top" ? { x: p.x, y: p.y - stub } : { x: p.x, y: p.y + stub };
-  const oa = out(pa, sa), ob = out(pb, sb), horizontal = (side: Side) => side === "left" || side === "right";
-  const points: Array<{ x: number; y: number }> = [pa, oa];
-  const bent = typeof wire.bend === "number" && Number.isFinite(wire.bend) ? wire.bend : undefined;   // where the person put the middle segment
-  if (horizontal(sa) && horizontal(sb)) { const mx = bent ?? snap((oa.x + ob.x) / 2, 10); points.push({ x: mx, y: oa.y }, { x: mx, y: ob.y }); }
-  else if (!horizontal(sa) && !horizontal(sb)) { const my = bent ?? snap((oa.y + ob.y) / 2, 10); points.push({ x: oa.x, y: my }, { x: ob.x, y: my }); }
-  else if (horizontal(sa)) points.push({ x: ob.x, y: oa.y });
-  else points.push({ x: oa.x, y: ob.y });
-  points.push(ob, pb);
-  return points.filter((point, index) => index === 0 || point.x !== points[index - 1].x || point.y !== points[index - 1].y);
+/** Where a port is and which side it looks out from. */
+export function portEnd(element: Element, portId: string): CableEnd | undefined {
+  const point = portPosition(element, portId), side = portOf(element, portId)?.side;
+  return point && side ? { x: point.x, y: point.y, side } : undefined;
+}
+
+/** The two ends of a cable, or undefined when one of them is not there. */
+export const wireEnds = (design: Pick<Design, "elements">, wire: Pick<Wire, "from" | "to">): WireEnds | undefined => endsOf(design.elements, wire, portEnd);
+
+/** The cable's route: straight out of each port, then through its points, or across in right angles when it has none. */
+export function wirePath(design: Design, wire: Wire): CablePoint[] {
+  const ends = wireEnds(design, wire);
+  return ends ? cableRoute(ends.from, ends.to, wire.points) : [];
 }
 
 /** The rectangle that holds everything drawn, or undefined for an empty design. */
@@ -157,6 +156,7 @@ export function designBounds(design: Design): { minX: number; minY: number; maxX
   const xs: number[] = [], ys: number[] = [];
   for (const element of design.elements) { const { w, h } = sizeOf(element); if (w) { xs.push(element.x, element.x + w); ys.push(element.y, element.y + h + 28); } }
   for (const frame of design.frames) { xs.push(frame.x, frame.x + frame.w); ys.push(frame.y, frame.y + frame.h); }
+  for (const wire of design.wires) for (const point of wire.points ?? []) { xs.push(point.x); ys.push(point.y); }
   return xs.length ? { minX: Math.min(...xs), minY: Math.min(...ys), maxX: Math.max(...xs), maxY: Math.max(...ys) } : undefined;
 }
 
@@ -177,18 +177,3 @@ export function summaryOf(element: Element): string {
 
 /** The devices the drawing is missing, the ones it has that are not on the network, and so on, are in analysis.ts. */
 export const ELEMENT_LIMIT = 400;
-
-/** The handle that moves the middle segment of a wire: where it is and which way it slides ('x' moves a vertical segment sideways, 'y' a horizontal one up and down). Undefined when the route has no free segment (a wire that turns once). */
-export function wireHandle(design: Design, wire: Wire): { x: number; y: number; axis: "x" | "y" } | undefined {
-  const a = design.elements.find(element => element.id === wire.from.element), b = design.elements.find(element => element.id === wire.to.element);
-  if (!a || !b) return undefined;
-  const sa = portOf(a, wire.from.port)?.side, sb = portOf(b, wire.to.port)?.side;
-  if (!sa || !sb) return undefined;
-  const sideways = (side: Side) => side === "left" || side === "right";
-  if (sideways(sa) !== sideways(sb)) return undefined;
-  const points = wirePath(design, wire);
-  if (points.length < 4) return undefined;
-  const first = points[2], second = points[3];
-  if (sideways(sa)) return first.x === second.x ? { x: first.x, y: (first.y + second.y) / 2, axis: "x" } : undefined;
-  return first.y === second.y ? { x: (first.x + second.x) / 2, y: first.y, axis: "y" } : undefined;
-}
