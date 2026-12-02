@@ -33,7 +33,7 @@ export function reportLanguages(catalogues: Record<string, Record<string, string
 
 /**
  * The limits the check of the language tables is held to (src/i18nReport.config.json). A language over a "warn" limit is reported as a warning and never stops anything; only
- * "failMissing" can fail a run, and it is set so high that nothing fails until the limit is lowered on purpose. A value that is not a whole number of at least 0 is read as "never".
+ * "failMissing" can fail a run, and the shipped limit is 0, so a phrase a language lacks fails the run. A value that is not a whole number of at least 0 is read as "never".
  */
 export type ReportLimits = { warnMissing: number; failMissing: number; warnSameAsEnglish: number; warnLongLabels: number };
 const NEVER = Number.MAX_SAFE_INTEGER;

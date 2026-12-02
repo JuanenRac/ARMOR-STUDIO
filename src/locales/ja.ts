@@ -235,6 +235,7 @@ const catalogue: Record<string, string> = {
 "roofStyle": "屋根の形状",
 "roofShed": "片流れ",
 "roofGable": "切妻",
+"roofHip": "寄棟",
 "roofFlat": "陸屋根",
 "viewportNavigation": "ビューの操作",
 "resetView": "リセット",

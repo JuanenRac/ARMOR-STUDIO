@@ -43,9 +43,13 @@ describe("the limits of the check", () => {
   it("reads a value that is not a whole number of at least 0 as never", () => {
     expect(judgeReport(reports, readLimits({ warnMissing: -1, failMissing: "x", warnSameAsEnglish: 1.5 }))).toEqual({ warnings: [], failures: [] });
   });
-  it("ships a configuration that is permissive and does not stop the build, whatever the tables hold today", () => {
+  it("ships a configuration that lets no language lack a phrase, and the tables of today meet it", () => {
     expect(raw.schema).toBe("armor-studio/locales-report-config/1");
-    const verdict = judgeReport(reportLanguages(sourceCatalogues), readLimits(raw));
+    expect(raw.failMissing).toBe(0);
+    const reports = reportLanguages(sourceCatalogues);
+    expect(reports.map(item => item.code)).toEqual(["de", "es", "fr", "it", "ja", "pt", "zh"]);
+    expect(reports.filter(item => item.missing > 0).map(item => `${item.code}:${item.missing}`)).toEqual([]);
+    const verdict = judgeReport(reports, readLimits(raw));
     if (verdict.warnings.length > 0) console.warn(`Language tables:\n${verdict.warnings.join("\n")}`);
     expect(verdict.failures).toEqual([]);
   });
