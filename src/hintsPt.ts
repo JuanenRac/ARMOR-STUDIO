@@ -306,7 +306,6 @@ export const hintsPt: Record<string, string> = {
  "quickActions": "Atalhos para o que mais faz.",
  "qaAddDevice": "Atalho para adicionar um dispositivo.",
  "qaCameras": "Atalho para as câmaras.",
- "qaDesigner": "Atalho para o desenhador do local.",
  "recentActivity": "Os últimos eventos, do mais recente para o mais antigo.",
  "sysStorage": "Espaço em disco usado e livre no servidor.",
  "sysMqtt": "O broker MQTT para onde os nós publicam, e se responde.",

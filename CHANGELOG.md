@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The designers that are not cards are reached only from the side menu:** the button that edited the installation in the camera view and the two shortcuts of the overview (the link of the live map and the quick action) are gone, with their phrases in the eight languages.
 - **Refusals of the server are told clearly:** a camera whose address changed asks for its password again (`password_required`), only an administrator makes, changes or removes a camera or a device that has a command channel (`admin_required`), and a command URL that points at the server itself says so (`local_command_url`), in the eight languages.
 - **The camera form is shut for whoever is not an administrator,** with the reason on it, and a viewer, who is no longer told the login or the address of a camera, sees the cameras without errors.
 - **The network card of the machine monitor shows the hardware total** the server adds up (a bridge, a VPN or a container no longer count the same bytes twice), and the charts of the machine and of the network are drawn along a time axis, with a break where samples are missing.

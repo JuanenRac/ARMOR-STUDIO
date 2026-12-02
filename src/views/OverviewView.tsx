@@ -92,7 +92,7 @@ export function OverviewView({ t, origin, mode, toggleMode, demo, nodes, cameras
 
     <div className="ov-main">
       <article className="ov-card ov-map" data-tour="ov-map">
-        <header><h3>{t("liveMap")}</h3><MapModeToggle t={t} mode={mapMode} onChange={setMapMode} /><button className="link-button" onClick={() => setView("siteDesigner")}>{t("qaDesigner")} ▸</button></header>
+        <header><h3>{t("liveMap")}</h3><MapModeToggle t={t} mode={mapMode} onChange={setMapMode} /></header>
         {mapMode === "3d"
           ? <SiteLive3D t={t} model={model} dimensions={dimensions} devices={devices} nodes={nodes} />
           : <SiteMap model={model} dimensions={dimensions} devices={devices} nodes={nodes} alarms={alarms?.active ?? []} onDevice={onDevice} empty={t("liveMapEmpty")} />}
@@ -114,7 +114,7 @@ export function OverviewView({ t, origin, mode, toggleMode, demo, nodes, cameras
         </article>
         <article className="ov-card ov-quick">
           <header><h3>{t("quickActions")}</h3></header>
-          <div><button onClick={() => setView("cameras")}>{t("qaCameras")}</button><button onClick={() => setView("devices")}>{t("qaAddDevice")}</button><button onClick={() => setView("siteDesigner")}>{t("qaDesigner")}</button><button onClick={() => setView("automations")}>{t("tileAutomations")} · {system?.counts.automations ?? "—"}</button><button onClick={() => setView("record")}>{t("tileEvidence")} · {system?.storage.media_files ?? "—"}{system ? ` (${size(system.storage.media_bytes)})` : ""}</button></div>
+          <div><button onClick={() => setView("cameras")}>{t("qaCameras")}</button><button onClick={() => setView("devices")}>{t("qaAddDevice")}</button><button onClick={() => setView("automations")}>{t("tileAutomations")} · {system?.counts.automations ?? "—"}</button><button onClick={() => setView("record")}>{t("tileEvidence")} · {system?.storage.media_files ?? "—"}{system ? ` (${size(system.storage.media_bytes)})` : ""}</button></div>
         </article>
       </div>
     </div>
