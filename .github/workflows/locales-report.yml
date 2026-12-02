@@ -3,9 +3,9 @@
 # Copyright (C) 2026 JuanenRac (Electro Hobby 3D)
 # GPL-3.0-or-later - see LICENSE
 # =============================================================================
-# It never stops a change: a language that lacks phrases, keeps English text or has labels much longer than English is written as a warning
+# A language that keeps English text or has labels much longer than English is written as a warning
 # (an annotation of the run), judged by the limits in src/i18nReport.config.json. Only a language over "failMissing" fails the run, and that
-# limit is set so high that nothing fails yet. Turn it off with the repository variable ARMOR_LOCALES_REPORT set to "off".
+# limit is 0: a language that lacks a phrase fails it. Turn it off with the repository variable ARMOR_LOCALES_REPORT set to "off".
 name: Language tables report
 
 on:

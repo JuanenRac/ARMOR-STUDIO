@@ -6,7 +6,7 @@
  *   node tools/i18n_report.mjs                   print the table
  *   node tools/i18n_report.mjs --json            print it as JSON
  *   node tools/i18n_report.mjs --max-missing 0   exit 1 when a language lacks more phrases than that
- *   node tools/i18n_report.mjs --limits          judge the report by src/i18nReport.config.json: warnings never fail, only "failMissing" does (very permissive by default)
+ *   node tools/i18n_report.mjs --limits          judge the report by src/i18nReport.config.json: warnings never fail, only "failMissing" does (0 by default: a language that lacks a phrase fails)
  *   add --github to write each warning as a workflow annotation (::warning::) for the log of the CI
  *
  * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.

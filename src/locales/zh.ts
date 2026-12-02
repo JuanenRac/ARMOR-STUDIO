@@ -235,6 +235,7 @@ const catalogue: Record<string, string> = {
 "roofStyle": "屋顶样式",
 "roofShed": "单坡",
 "roofGable": "双坡",
+"roofHip": "四坡",
 "roofFlat": "平屋顶",
 "viewportNavigation": "视图导航",
 "resetView": "重置",

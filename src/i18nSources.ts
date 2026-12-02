@@ -230,8 +230,8 @@ Object.assign(es, { roofStyle:"Forma de tejado", roofShed:"Una agua", roofGable:
 Object.assign(de, { roofStyle:"Dachform", roofShed:"Pultdach", roofGable:"Satteldach", roofHip:"Walmdach", roofFlat:"Flachdach" });
 Object.assign(fr, { roofStyle:"Forme de toit", roofShed:"Monopente", roofGable:"Deux pans", roofHip:"Quatre pans", roofFlat:"Plat" });
 Object.assign(it, { roofStyle:"Forma del tetto", roofShed:"Una falda", roofGable:"Due falde", roofHip:"Quattro falde", roofFlat:"Piano" });
-Object.assign(ja, { roofStyle:"Roof style", roofShed:"Shed", roofGable:"Gable", roofHip:"Hip", roofFlat:"Flat" });
-Object.assign(zh, { roofStyle:"Roof style", roofShed:"Shed", roofGable:"Gable", roofHip:"Hip", roofFlat:"Flat" });
+Object.assign(ja, { roofStyle:"Roof style", roofShed:"Shed", roofGable:"Gable", roofHip:"寄棟", roofFlat:"Flat" });
+Object.assign(zh, { roofStyle:"Roof style", roofShed:"Shed", roofGable:"Gable", roofHip:"四坡", roofFlat:"Flat" });
 Object.assign(en, { viewportNavigation:"Viewport navigation", resetView:"Reset", viewportHelp:"Left mouse button selects, creates and moves objects. Right button or middle button pans the XY/XYZ viewport. Mouse wheel zooms. In 3D, hold Shift while dragging an object to change elevation." });
 Object.assign(es, { viewportNavigation:"Navegacion del visor", resetView:"Reiniciar", viewportHelp:"El boton izquierdo selecciona, crea y mueve objetos. El boton derecho o central desplaza el visor XY/XYZ. La rueda hace zoom. En 3D, manten Shift al arrastrar para cambiar la altura." });
 Object.assign(de, { viewportNavigation:"Ansichtsnavigation", resetView:"Zuruecksetzen", viewportHelp:"Linke Maustaste waehlt, erstellt und verschiebt. Rechte oder mittlere Taste verschiebt die XY/XYZ-Ansicht. Das Mausrad zoomt." });

@@ -1,7 +1,7 @@
 {
   "schema": "armor-studio/locales-report-config/1",
   "warnMissing": 20,
-  "failMissing": 1000000,
+  "failMissing": 0,
   "warnSameAsEnglish": 100000,
   "warnLongLabels": 100000
 }
