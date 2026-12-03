@@ -25,6 +25,7 @@ export function BankPanel({ t, bank, stacks }: { t: Translate; bank: BankSummary
     <dl className="solar-facts bat-bank-facts">
       {fact(t("solx_sockets"), bank.live === bank.sockets ? String(bank.sockets) : `${bank.live} / ${bank.sockets}`)}
       {fact(t("solx_batteries"), bank.batteries === bank.slots ? String(bank.batteries) : `${bank.batteries} / ${bank.slots}`)}
+      {bank.absent > 0 && fact(t("solx_absent"), String(bank.absent), undefined, "warn")}
       {fact(t("solx_cells"), String(bank.cells))}
       {fact(t("solarSoc"), bank.soc_percent === null ? "–" : `${bank.soc_percent} %`)}
       {fact(t("solarCapacity"), bank.capacity_ah === null ? "–" : `${about}${bank.capacity_ah.toFixed(1)}${bank.full_capacity_ah === null ? "" : ` / ${bank.full_capacity_ah.toFixed(0)}`} Ah`)}

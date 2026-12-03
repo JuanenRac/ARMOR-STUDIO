@@ -58,7 +58,7 @@ export type SolarUnitReading = {
   load_percent?: number; battery_v?: number; battery_percent?: number; pv_v?: number; charging_a?: number;
 };
 export type SolarModuleReading = {
-  n: number; present: boolean; voltage_v?: number; current_a?: number; temperature_c?: number; soc_percent?: number; state?: string;
+  n: number; present: boolean; /** The battery stopped answering for longer than the node's setting and is counted out of the stack. */ absent?: boolean; voltage_v?: number; current_a?: number; temperature_c?: number; soc_percent?: number; state?: string;
   cells_v?: number[]; temperatures_c?: number[]; capacity_ah?: number; full_capacity_ah?: number; cycles?: number; health_percent?: number;
   /** The counters of the module's life that its console prints, by the console's own name (lowercase with underscores); what they mean is not official. */
   counters?: Record<string, number>;

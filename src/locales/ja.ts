@@ -6323,6 +6323,8 @@ const catalogue: Record<string, string> = {
 "solx_fault_bms_fault": "BMS故障",
 "solx_fault_bms_protect": "保護または警報",
 "solx_fault_bms_notice": "注意",
+"solx_fault_module_absent": "電池が不在：応答しなくなりました",
+"solx_absent": "不在の電池",
 "solx_fault_left_out": "あり得ない値を除外",
 "solx_maker": "メーカー",
 "solx_deduced": "推定",
