@@ -63,6 +63,8 @@ export type BankSummary = {
   /** Sockets (stacks) listed, those that report now and those left out for being stale. */
   sockets: number; live: number; stale: number;
   batteries: number; slots: number; cells: number;
+  /** Batteries the nodes counted out because they stopped answering. */
+  absent: number;
   soc_percent: number | null; capacity_ah: number | null; full_capacity_ah: number | null; energy_kwh: number | null;
   current_a: number | null; power_w: number | null;
   cell_min: Where | null; cell_max: Where | null; delta_mv: number | null;
@@ -83,7 +85,7 @@ export function bankSummary(devices: readonly SolarDeviceView[]): BankSummary {
   const stacks = countableStacks(devices);
   const live = stacks.filter(view => !view.stale && view.reading.modules > 0);
   const sum: BankSummary = {
-    sockets: stacks.length, live: live.length, stale: stacks.filter(view => view.stale).length, batteries: 0, slots: 0, cells: 0, soc_percent: null, capacity_ah: null, full_capacity_ah: null,
+    sockets: stacks.length, live: live.length, stale: stacks.filter(view => view.stale).length, batteries: 0, slots: 0, absent: 0, cells: 0, soc_percent: null, capacity_ah: null, full_capacity_ah: null,
     energy_kwh: null, current_a: null, power_w: null, cell_min: null, cell_max: null, delta_mv: null, temperature_min: null, temperature_max: null, partial: false, estimated: false, fullEstimated: false,
     examples: stacks.length > 0 && stacks.every(view => view.example),
   };
@@ -94,6 +96,7 @@ export function bankSummary(devices: readonly SolarDeviceView[]): BankSummary {
   for (const view of live) {
     const reading = view.reading, key = stackKey(view), figures = stackFigures(reading);
     sum.batteries += figures.present; sum.slots += figures.slots; sum.cells += figures.cells;
+    sum.absent += reading.stack.filter(module => module.absent && !module.present).length;
     sum.capacity_ah = add(sum.capacity_ah, figures.capacity_ah); sum.full_capacity_ah = add(sum.full_capacity_ah, figures.full_capacity_ah); sum.energy_kwh = add(sum.energy_kwh, figures.energy_kwh);
     sum.partial = sum.partial || figures.partial || figures.capacity_ah === null; sum.estimated = sum.estimated || figures.estimated; sum.fullEstimated = sum.fullEstimated || figures.fullEstimated;
     sum.current_a = add(sum.current_a, reading.current_a ?? null);

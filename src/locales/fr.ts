@@ -6169,6 +6169,8 @@ const catalogue: Record<string, string> = {
 "solx_fault_bms_fault": "Panne du BMS",
 "solx_fault_bms_protect": "Protection ou alarme",
 "solx_fault_bms_notice": "Avis",
+"solx_fault_module_absent": "Batterie absente : elle ne répond plus",
+"solx_absent": "Batteries absentes",
 "solx_fault_left_out": "Valeur impossible écartée",
 "solx_maker": "Fabricant",
 "solx_deduced": "déduit",
