@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.8.3.9] - Solar designer and energy views, absent battery modules, password eye and help text
+
 - **A battery that stopped answering is told as absent:** the Batteries menu lists a module the node counted out (`absent`) as a warning with the reason, and the bank figures say how many batteries are absent (`modules_absent`), instead of silently counting fewer. The contract copies follow the change of ARMOR-COMMON, which has to be merged first. Tested on a computer; not tried on a board.
 - **Every password field has an eye:** the passphrase of the encrypted backups can now be shown and hidden again like the other password fields, with the label in the eight languages, and a new check (`tools/check_password_eye.py`, run by its own workflow) fails when a password, token or key field is added without one.
 - **No language may lack a phrase any more:** the check of the language tables now fails when German, Spanish, French, Italian, Japanese, Portuguese or Chinese lack a phrase English has (the limit in `src/i18nReport.config.json` is 0 and a test holds it), and the roof shape Hip is no longer shown in English in Japanese and Chinese.
