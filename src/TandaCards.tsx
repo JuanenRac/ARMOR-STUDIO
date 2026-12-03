@@ -4,6 +4,7 @@
  * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
  */
 import { useCallback, useEffect, useState } from "react";
+import { PasswordInput } from "./components/PasswordInput";
 import { ApiError, readBackup, readEnergyBalance, readLoadShedding, runBackup, saveBackup, saveEnergyBalance, saveLoadShedding, verifyBackup, type BackupResult, type BackupState, type EnergyBalance, type LoadShedding } from "./api";
 
 type Translate = (key: string) => string;
@@ -46,7 +47,7 @@ export function BackupCard({ t, origin, isAdmin }: { t: Translate; origin: strin
       <label>{t("bk_dest")}<input value={form.destination} placeholder="/media/usb" onChange={event => setForm({ ...form, destination: event.target.value })} /></label>
       <label><input type="checkbox" checked={form.require_mount} onChange={event => setForm({ ...form, require_mount: event.target.checked })} /> {t("bk_mount")}</label>
       <label><input type="checkbox" checked={form.include_media} onChange={event => setForm({ ...form, include_media: event.target.checked })} /> {t("bk_media")}</label>
-      <label>{t("bk_pass")}<input type="password" autoComplete="new-password" value={form.passphrase} onChange={event => setForm({ ...form, passphrase: event.target.value })} /></label>
+      <label>{t("bk_pass")}<PasswordInput t={t} autoComplete="new-password" value={form.passphrase} onChange={event => setForm({ ...form, passphrase: event.target.value })} /></label>
       <div className="adm-foot">
         <button disabled={busy} data-testid="backup-save" onClick={() => void save()}>{t("scr_save")}</button>
         <button disabled={busy || !state.key_set} data-testid="backup-run" onClick={() => void act(() => runBackup(origin), t("bk_ok"))}>{t("bk_run")}</button>

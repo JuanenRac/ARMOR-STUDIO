@@ -75,6 +75,19 @@ describe("the backup card", () => {
     const put = seen.find(call => call.method === "PUT");
     expect(put?.body).toEqual({ schedule: true, every_h: 12, keep: 5, destination: "/media/usb", require_mount: true, include_media: false });
   });
+  it("hides the passphrase until the eye is pressed, and hides it again", async () => {
+    routes["GET /api/v1/admin/backup"] = () => json(200, backup(true));
+    const view = await show(createElement(BackupCard, { t, origin: O, isAdmin: true }));
+    const field = view.querySelector("input[autocomplete=new-password]") as HTMLInputElement;
+    const eye = view.querySelector("button.password-eye") as HTMLButtonElement;
+    expect(field.type).toBe("password");
+    expect(eye.getAttribute("aria-label")).toBe(t("pw_show"));
+    await act(async () => { eye.click(); });
+    expect(field.type).toBe("text");
+    expect(eye.getAttribute("aria-label")).toBe(t("pw_hide"));
+    await act(async () => { eye.click(); });
+    expect(field.type).toBe("password");
+  });
   it("shows an operator the state and none of the controls", async () => {
     routes["GET /api/v1/admin/backup"] = () => json(200, backup(true));
     const view = await show(createElement(BackupCard, { t, origin: O, isAdmin: false }));
