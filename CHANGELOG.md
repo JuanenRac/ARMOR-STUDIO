@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The generated types of the HTTP contract are the current ones of the shared base:** the history of the wall screen route names the battery module it is of, how often it was recorded and for how long it is kept. Nothing changes on screen.
+
 ## [0.8.3.9] - Solar designer and energy views, absent battery modules, password eye and help text
 
 - **A battery that stopped answering is told as absent:** the Batteries menu lists a module the node counted out (`absent`) as a warning with the reason, and the bank figures say how many batteries are absent (`modules_absent`), instead of silently counting fewer. The contract copies follow the change of ARMOR-COMMON, which has to be merged first. Tested on a computer; not tried on a board.
