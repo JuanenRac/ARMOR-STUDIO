@@ -4,6 +4,13 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+- The static host can also serve Studio over HTTPS on a port of its own (`ARMOR_HTTPS=1`, off by default); the HTTP port does not change. That page is offered the server over HTTPS and may connect to it with HTTPS and WSS only.
+- The card of the local authority of the LAN takes the names of the certificate and tells how to install the authority on Windows, Android and iPhone, in eight languages.
+
+### Changed
+- A page opened over HTTPS no longer asks for a camera still picture whose address is plain HTTP.
+
 ## [0.8.4.0] - Serial numbers switch of the wall screen and current contract types
 
 - **Serial numbers on a wall screen have their switch in Configuration, Security** (`panel.solar_serials`): off by default; turning it on asks first. It is shown where the server announces it.

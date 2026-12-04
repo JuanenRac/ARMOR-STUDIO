@@ -146,6 +146,54 @@ describe("wrapWithTls", () => {
   });
 });
 
+describe("the second HTTPS listener", () => {
+  const on = { ARMOR_HTTPS: "1", ARMOR_HTTPS_CERT_PATH: "/x/fullchain.pem", ARMOR_HTTPS_KEY_PATH: "/x/leaf.key" };
+
+  it("is off unless the switch is 1, and refuses a half configuration", async () => {
+    const { readSecondHttps } = await import("./serve.mjs");
+    expect(readSecondHttps({}, 18081)).toBeNull();
+    expect(readSecondHttps({ ...on, ARMOR_HTTPS: "0" }, 18081)).toBeNull();
+    expect(readSecondHttps(on, 18081)).toEqual({ port: 18444, serverPort: 18443, certPath: "/x/fullchain.pem", keyPath: "/x/leaf.key" });
+    expect(() => readSecondHttps({ ARMOR_HTTPS: "1" }, 18081)).toThrow();
+    expect(() => readSecondHttps({ ...on, TLS_CERT_PATH: "/x/c" }, 18081)).toThrow();
+    expect(() => readSecondHttps({ ...on, ARMOR_STUDIO_HTTPS_PORT: "18081" }, 18081)).toThrow();
+    expect(() => readSecondHttps({ ...on, ARMOR_HTTPS_PORT: "70000" }, 18081)).toThrow();
+  });
+
+  it("offers the server at the name the visitor used, and nothing for a header that is not a host", async () => {
+    const { secureServerOrigin } = await import("./serve.mjs");
+    expect(secureServerOrigin("armor.lan:18444", 18443)).toBe("https://armor.lan:18443");
+    expect(secureServerOrigin("10.0.0.5", 18443)).toBe("https://10.0.0.5:18443");
+    for (const bad of [undefined, "", "a b", "x;y", "evil.example/path", "a@b"]) expect(secureServerOrigin(bad, 18443), String(bad)).toBeNull();
+  });
+
+  it("waits for the certificate, then answers over HTTPS with its own server address and a policy with wss", async () => {
+    const dir = await mkdtemp(path.join(os.tmpdir(), "armor-studio-https-"));
+    const { createSecondHttps } = await import("./serve.mjs");
+    const warnings = [];
+    const certPath = path.join(dir, "cert.pem"), keyPath = path.join(dir, "key.pem");
+    const missing = createSecondHttps({ port: 0, serverPort: 18443, certPath, keyPath }, { host: "127.0.0.1", log: () => {}, warn: message => warnings.push(message) });
+    try {
+      await missing.start();
+      expect(missing.port).toBeUndefined();
+      expect(warnings.join()).toContain("WAITING");
+      await generateSelfSignedCert(dir);   // writes cert.pem and key.pem, the paths waited for
+      await missing.check();
+      const answer = await new Promise((resolve, reject) => {
+        https.get({ hostname: "127.0.0.1", port: missing.port, path: "/armor-config.json", rejectUnauthorized: false }, response => {
+          let data = "";
+          response.on("data", chunk => { data += chunk; });
+          response.on("end", () => resolve({ body: JSON.parse(data), headers: response.headers }));
+        }).on("error", reject);
+      });
+      expect(answer.body).toEqual({ serverOrigin: "https://127.0.0.1:18443" });
+      expect(answer.headers["content-security-policy"]).toContain("connect-src 'self' https://127.0.0.1:18443 wss://127.0.0.1:18443 ");
+      expect(answer.headers["content-security-policy"]).not.toContain("http://");
+      expect(answer.headers["strict-transport-security"]).toBeUndefined();
+    } finally { await missing.close(); }
+  });
+});
+
 describe("readSavedConnection", () => {
   it("takes the ports an administrator saved and ignores a missing or broken file", async () => {
     const { writeFileSync, mkdtempSync } = await import("node:fs");

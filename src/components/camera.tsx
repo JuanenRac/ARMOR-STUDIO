@@ -9,6 +9,9 @@ import { useMayDo } from "../sessionContext";
 import { errorText } from "../apiErrorText";
 import { ApiError } from "../api/transport";
 
+/** An http: still picture cannot be shown by an https: page (the browser blocks it): it is not asked for. */
+export const blockedOnSecurePage = (address: string, protocol: string = window.location.protocol): boolean => protocol === "https:" && /^\s*http:/i.test(address);
+
 /**
  * A live picture (a stream that never ends). When it goes away its connection is closed on purpose: a browser keeps a removed picture's stream open until it
  * collects the garbage, and after some menu changes those streams used up every connection to the server, so no button answered any more.
@@ -63,7 +66,7 @@ export function CameraTile({ camera, selected, select, toggle, snapshot, record,
   const unreachable = powered && reachability === "offline";
   return <article className={`camera-tile ${selected ? "selected" : ""}`} onClick={select} onDoubleClick={expand}>
     <div className="camera-image">
-      {powered && camera.liveVideoAvailable && streamUrl ? lensWindows(camera, () => <LiveImage src={streamUrl} alt={`${t("cameraMonitor")}: ${camera.name}`} onLost={() => renewStream(camera.id)} />, t) : powered && camera.snapshotUrl ? <img src={streamUrl || camera.snapshotUrl} alt={`${t("snapshot")}: ${camera.name}`} /> : <div className="camera-placeholder"><span>◉</span><p>{configured ? t("noStream") : t("selectCameraFirst")}</p></div>}
+      {powered && camera.liveVideoAvailable && streamUrl ? lensWindows(camera, () => <LiveImage src={streamUrl} alt={`${t("cameraMonitor")}: ${camera.name}`} onLost={() => renewStream(camera.id)} />, t) : powered && camera.snapshotUrl && !blockedOnSecurePage(streamUrl || camera.snapshotUrl) ? <img src={streamUrl || camera.snapshotUrl} alt={`${t("snapshot")}: ${camera.name}`} /> : <div className="camera-placeholder"><span>◉</span><p>{configured ? t("noStream") : t("selectCameraFirst")}</p></div>}
       <span className={`live-chip ${powered && !unreachable ? "online" : "offline"}`}>{unreachable ? t("unreachable") : powered ? t("online") : t("powerOff")}</span>
       <div className="camera-overlay-actions" aria-label={`${t("cameraMonitor")}: ${camera.name}`}>
         <button className={powered ? "" : "power-off"} title={powered ? t("powerOff") : t("powerOn")} aria-label={powered ? t("powerOff") : t("powerOn")} disabled={!powered && !configured} onClick={event => { event.stopPropagation(); toggle(); }}>⏻</button>
