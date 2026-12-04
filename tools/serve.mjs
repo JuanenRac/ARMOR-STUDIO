@@ -19,11 +19,14 @@
  *                              (src/app.ts) - off (today's plain HTTP) unless both are set. A browser given an https:// address
  *                              for Studio gets a real TLS handshake instead of feeding it a TLS ClientHello a plain HTTP server
  *                              cannot parse (Firefox's own SSL_ERROR_RX_RECORD_TOO_LONG - found for real trying exactly that).
+ *   ARMOR_HTTPS                1 adds a second listener over HTTPS on a port of its own, besides the HTTP one, which stays as it is (off by default). It offers the server as
+ *                              https://<the name the visitor used>:ARMOR_HTTPS_PORT (default 18443), listens on ARMOR_STUDIO_HTTPS_PORT (default 18444) and takes
+ *                              ARMOR_HTTPS_CERT_PATH and ARMOR_HTTPS_KEY_PATH, which it waits for and reads again when they change. It sends no Strict-Transport-Security.
  */
 import { createServer } from "node:http";
 import { createServer as createHttpsServer } from "node:https";
 import { readFile, stat } from "node:fs/promises";
-import { readFileSync, realpathSync } from "node:fs";
+import { readFileSync, realpathSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -111,16 +114,19 @@ async function fileOrNull(target) {
   try { return (await stat(target)).isFile() ? target : null; } catch { return null; }
 }
 
-export function createStudioServer() {
+export function createStudioServer(secure = null) {
   return createServer(async (request, response) => {
+    // On the second HTTPS listener the server is the one at the same name over HTTPS: the policy lets the page talk to it (https and wss) and to nothing plain.
+    const offered = secure ? secureServerOrigin(request.headers.host, secure.serverPort) : pickServerOrigin(serverOrigins, request.headers.host);
+    const security = secure ? { ...SECURITY_HEADERS, "Content-Security-Policy": contentSecurityPolicyFor(offered ? [offered] : ["https://127.0.0.1"]) } : SECURITY_HEADERS;
     const send = (status, body, headers = {}) => {
-      response.writeHead(status, { ...SECURITY_HEADERS, ...headers });
+      response.writeHead(status, { ...security, ...headers });
       response.end(request.method === "HEAD" ? undefined : body);
     };
     if (request.method !== "GET" && request.method !== "HEAD") return send(405, "method not allowed", { Allow: "GET, HEAD" });
     const urlPath = request.url ?? "/";
     if (urlPath.split("?")[0] === "/armor-config.json") {
-      return send(200, JSON.stringify({ serverOrigin: pickServerOrigin(serverOrigins, request.headers.host) }), { "Content-Type": TYPES[".json"], "Cache-Control": "no-store" });
+      return send(200, JSON.stringify({ serverOrigin: offered }), { "Content-Type": TYPES[".json"], "Cache-Control": "no-store" });
     }
     if (urlPath.split("?")[0] === "/healthz") return send(200, JSON.stringify({ ok: true, service: "armor-studio" }), { "Content-Type": TYPES[".json"] });
     const target = resolveInside(dist, urlPath);
@@ -153,6 +159,71 @@ export function wrapWithTls(server, env = process.env) {
   return createHttpsServer({ cert: readFileSync(certPath), key: readFileSync(keyPath) }, requestListener);
 }
 
+/** The settings of the second HTTPS listener, or null while ARMOR_HTTPS is not 1. A half configuration stops the start, as TLS_CERT_PATH does. */
+export function readSecondHttps(env = process.env, httpPort = Number(env.ARMOR_STUDIO_PORT ?? 5178)) {
+  if (env.ARMOR_HTTPS?.trim() !== "1") return null;
+  if (env.TLS_CERT_PATH?.trim() || env.TLS_KEY_PATH?.trim()) throw new Error("ARMOR_HTTPS=1 adds an HTTPS port to a plain HTTP host; leave TLS_CERT_PATH and TLS_KEY_PATH unset");
+  const certPath = env.ARMOR_HTTPS_CERT_PATH?.trim() || "";
+  const keyPath = env.ARMOR_HTTPS_KEY_PATH?.trim() || "";
+  if (!certPath || !keyPath) throw new Error("ARMOR_HTTPS=1 needs ARMOR_HTTPS_CERT_PATH and ARMOR_HTTPS_KEY_PATH");
+  const whole = (name, fallback) => {
+    const value = Number(env[name]?.trim() || fallback);
+    if (!Number.isInteger(value) || value < 1 || value > 65535) throw new Error(`${name} must be a port from 1 to 65535`);
+    return value;
+  };
+  const port = whole("ARMOR_STUDIO_HTTPS_PORT", 18444);
+  const serverPort = whole("ARMOR_HTTPS_PORT", 18443);
+  if (port === httpPort) throw new Error("ARMOR_STUDIO_HTTPS_PORT must differ from the HTTP port of Studio");
+  return { port, serverPort, certPath, keyPath };
+}
+
+/** The HTTPS address of the server for a visitor who reached this page as `hostHeader`: the same name, the server's HTTPS port. Null for a header that is not a host. */
+export function secureServerOrigin(hostHeader, serverPort) {
+  const text = String(hostHeader ?? "");
+  if (!/^(\[[0-9a-fA-F:.]+\]|[A-Za-z0-9.-]+)(:\d{1,5})?$/.test(text)) return null;
+  try { return new URL(`https://${new URL(`https://${text}`).hostname}:${serverPort}`).origin; } catch { return null; }
+}
+
+/**
+ * The second listener: the same files over HTTPS. A certificate that is not there yet is waited for and a renewed one is taken without a restart;
+ * neither stops the HTTP port. `check()` is what the timer calls.
+ */
+export function createSecondHttps(settings, { host: address, checkMs = 30_000, log = console.log, warn = console.warn } = {}) {
+  const handler = createStudioServer({ serverPort: settings.serverPort }).listeners("request")[0];
+  let server, timer, loaded = "", said = "", running = Promise.resolve();
+  const sayOnce = message => { if (said !== message) { said = message; warn(message); } };
+  const look = async () => {
+    if (!timer) return;
+    let cert, key, stamp;
+    try {
+      cert = readFileSync(settings.certPath); key = readFileSync(settings.keyPath);
+      stamp = `${cert.toString("base64")}.${key.toString("base64").length}.${statSync(settings.keyPath).mtimeMs}`;
+    } catch { return sayOnce(`ARMOR_STUDIO_HTTPS=WAITING the certificate or its key cannot be read (${settings.certPath}); the HTTP port is not affected`); }
+    if (stamp === loaded) return;
+    try {
+      if (server) { server.setSecureContext({ cert, key }); log("ARMOR_STUDIO_HTTPS=CERTIFICATE_RELOADED"); }
+      else {
+        const opening = createHttpsServer({ cert, key }, handler);
+        await new Promise((resolve, reject) => { opening.once("error", reject); opening.listen(settings.port, address, () => { opening.off("error", reject); resolve(); }); });
+        server = opening;
+        log(`ARMOR_STUDIO_HTTPS=LISTENING address=${address}:${server.address().port}`);
+      }
+      loaded = stamp; said = "";
+    } catch (error) { sayOnce(`ARMOR_STUDIO_HTTPS=UNAVAILABLE ${String(error?.message ?? error).slice(0, 200)}`); }
+  };
+  const check = () => (running = running.then(look));
+  return {
+    get port() { return server?.address()?.port; },
+    check,
+    start() { timer ??= setInterval(() => { void check(); }, checkMs); timer.unref(); return check(); },
+    async close() {
+      clearInterval(timer); timer = undefined;
+      await running;
+      if (server) { server.closeAllConnections?.(); await new Promise(resolve => server.close(resolve)); server = undefined; }
+    },
+  };
+}
+
 // Compare real paths: the service starts this file through a `current` symlink.
 const isEntryPoint = () => { try { return Boolean(process.argv[1]) && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url)); } catch { return false; } };
 if (isEntryPoint()) {
@@ -160,4 +231,6 @@ if (isEntryPoint()) {
   const server = wrapWithTls(createStudioServer());
   if (tlsEnabled) console.log(`ARMOR_STUDIO=TLS_ENABLED cert=${process.env.TLS_CERT_PATH} key=${process.env.TLS_KEY_PATH}`);
   server.listen(port, host, () => console.log(`ARMOR_STUDIO=LISTENING address=${host}:${port} scheme=${tlsEnabled ? "https" : "http"}`));
+  const second = readSecondHttps(process.env, port);
+  if (second) void createSecondHttps(second, { host }).start();
 }
