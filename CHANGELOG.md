@@ -4,8 +4,9 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
-- **Serial numbers on a wall screen have their switch in Configuration, Security** (`panel.solar_serials`): off by default; turning it on asks first. It is shown where the server announces it.
+## [0.8.4.0] - Serial numbers switch of the wall screen and current contract types
 
+- **Serial numbers on a wall screen have their switch in Configuration, Security** (`panel.solar_serials`): off by default; turning it on asks first. It is shown where the server announces it.
 - **The generated types of the HTTP contract are the current ones of the shared base:** the history of the wall screen route names the battery module it is of, how often it was recorded and for how long it is kept. Nothing changes on screen.
 
 ## [0.8.3.9] - Solar designer and energy views, absent battery modules, password eye and help text
