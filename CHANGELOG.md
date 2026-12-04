@@ -5,6 +5,7 @@ All notable changes to this project are documented here.
 ## [Unreleased]
 
 ### Added
+- Preparation of firmware updates of batteries and inverters (Configuration > Node firmware, off until turned on in the browser): installed versions, size and SHA-256 of a chosen file, compatibility checks against its description and a marked simulation. Nothing is sent to any equipment.
 - The static host can also serve Studio over HTTPS on a port of its own (`ARMOR_HTTPS=1`, off by default); the HTTP port does not change. That page is offered the server over HTTPS and may connect to it with HTTPS and WSS only.
 - The card of the local authority of the LAN takes the names of the certificate and tells how to install the authority on Windows, Android and iPhone, in eight languages.
 
