@@ -5,6 +5,7 @@ import { errorText } from "./apiErrorText";
 import { UsersPanel } from "./UsersPanel";
 import { BrokerPanel, FilesPanel, ServicesPanel } from "./AdminPanel";
 import { FirmwarePanel } from "./FirmwarePanel";
+import { EquipmentFirmware } from "./EquipmentFirmware";
 import { DiagnosticsPanel } from "./DiagnosticsPanel";
 import { CapturePanel } from "./CapturePanel";
 import { NotificationsPanel } from "./NotificationsPanel";
@@ -129,5 +130,6 @@ export function ConfigurationPanel(props: Props) {
     {tab === "console" && <ConsolePanel t={t} origin={props.origin} isAdmin={props.isAdmin} />}
     {tab === "batteries" && <BatteryMaintenance t={t} origin={props.origin} isAdmin={props.isAdmin} />}
     {tab === "firmware" && <FirmwarePanel t={t} origin={props.origin} isAdmin={props.isAdmin} network={props.network ?? null} />}
+    {tab === "firmware" && props.isAdmin && <EquipmentFirmware t={t} origin={props.origin} />}
   </section>;
 }

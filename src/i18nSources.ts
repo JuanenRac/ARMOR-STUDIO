@@ -63,6 +63,7 @@ import { presenceCardCatalogues } from "./presenceText";
 import { ignoreProposalsCatalogues } from "./ignoreProposalsText";
 import { firmwareRolloutCatalogues } from "./firmwareRolloutText";
 import { kioskCatalogues } from "./kiosk/kioskText";
+import { equipmentFirmwareCatalogues } from "./equipmentFirmwareText";
 import { panelViewsCatalogues } from "./panelViewsText";
 import { alarmCodesACatalogues } from "./alarmCodesAText";
 import { scheduleTriggerCatalogues } from "./scheduleTriggerText";
@@ -321,3 +322,4 @@ for (const [key, hint] of Object.entries(hintCatalogue)) {
   hintOrder.forEach((code, index) => { sourceCatalogues[code][HINT_PREFIX + key] = hint[index]; });
   if (hintsPt[key]) pt[HINT_PREFIX + key] = hintsPt[key];
 }
+for (const [code, catalogue] of Object.entries(sourceCatalogues)) Object.assign(catalogue, equipmentFirmwareCatalogues[code as Locale] ?? {});
