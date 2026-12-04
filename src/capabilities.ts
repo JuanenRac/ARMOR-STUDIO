@@ -67,6 +67,8 @@ export type SecurityOptions = {
   "panel.camera_view": boolean;
   /** The account of a wall panel may read the solar equipment cut down for a small screen (off by default). */
   "panel.solar": boolean;
+  /** The details of one solar device given to a wall panel also carry the serial numbers (off by default). */
+  "panel.solar_serials": boolean;
   /** The account of a wall panel may reset the counters of a battery with its PIN, while writing to batteries is on (off by default). */
   "solar.panel_battery_ops": boolean;
   /** The server listens for an inverter's Wi-Fi dongle and reads it (off by default). */
