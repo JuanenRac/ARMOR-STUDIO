@@ -5,6 +5,7 @@ All notable changes to this project are documented here.
 ## [Unreleased]
 
 - The overview lists each inverter and the Inverters menu shows, per inverter, the mode as the unit reports it (bypass highlighted; also charging from the grid, hybrid, ECO and battery test where the server says it), the output voltage, current and frequency (the current marked as approximate when it is worked out from the apparent power) and the voltage and current of each panel field. Display only.
+- **Two more equipment protocols in the shared catalogue:** `modbus-growatt` (Growatt, input registers only) and `seplos-rs485` (Seplos 2.0 telemetry), both verified with the simulator only. No message or schema changes.
 
 ## [0.8.4.1] - Inverter view, firmware preparation and optional HTTPS
 
