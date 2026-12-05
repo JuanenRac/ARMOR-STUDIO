@@ -2,7 +2,7 @@
  * What an inverter reading says about its AC side, its panel fields and where the house is fed from. Derived here from the reading, never sent by the node; shown only, nothing is written to an inverter.
  * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
  */
-import type { SolarInverterReading } from "./solarModel";
+import type { SolarInverterReading, SolarMode, SolarReportedMode } from "./solarModel";
 
 export type HouseSupply = "grid" | "solar" | "solar_battery" | "battery" | "off" | "unknown";
 
@@ -18,6 +18,28 @@ export function houseSupply(r: Partial<SolarInverterReading>, stale: boolean): H
   if (typeof r.out_v === "number" && r.out_v < 50) return "off";
   if (!((r.pv_w ?? 0) > 20)) return "battery";
   return (r.battery_a ?? 0) < -1 ? "solar_battery" : "solar";
+}
+
+const REPORTED: readonly string[] = ["bypass", "charging", "hybrid", "eco", "battery_test"];
+
+/** The mode as the inverter reports it: the finer one when the reading has one this console knows, else the common one. */
+export const shownMode = (r: { mode: SolarMode; reported_mode?: string }): SolarMode | SolarReportedMode =>
+  (r.reported_mode && REPORTED.includes(r.reported_mode) ? r.reported_mode as SolarReportedMode : r.mode);
+
+/** The output current: the unit's own figure; else apparent power over voltage, marked approximate; null when neither can be told. */
+export function outputAmps(r: Partial<SolarInverterReading>): { amps: number; approximate: boolean } | null {
+  if (!hasAcSide(r)) return null;
+  if (typeof r.out_a === "number") return { amps: r.out_a, approximate: false };
+  if (typeof r.out_v !== "number" || r.out_v < 50 || typeof r.out_va !== "number" || (r.out_va === 0 && (r.out_w ?? 0) > 0)) return null;
+  return { amps: r.out_va / r.out_v, approximate: true };
+}
+
+/** Output volts, amperes and hertz in one line; "--" for a unit with no AC side. */
+export function outputText(r: Partial<SolarInverterReading>): string {
+  if (!hasAcSide(r)) return "--";
+  const current = outputAmps(r);
+  const amps = current ? `${current.approximate ? "≈ " : ""}${current.amps.toFixed(1)} A` : "-- A";
+  return `${(r.out_v ?? 0).toFixed(1)} V · ${amps} · ${(r.out_hz ?? 0).toFixed(1)} Hz`;
 }
 
 export type PvField = { field: 1 | 2; volts: number; amps: number; watts: number };
