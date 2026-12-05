@@ -284,7 +284,8 @@ export function BatteryMaintenance({ t, origin, isAdmin }: Props) {
         <div className="confirm-actions"><button onClick={() => setStep("values")}>{t("bm_back")}</button><button className="primary" disabled={busy || !serial.trim()} onClick={() => void prepare()}>{t("bm_prepare")}</button></div>
       </>}
     </article>}
-    <BatteryCampaign t={t} origin={origin} enabled={Boolean(info?.enabled)} />
+    {/* a server that blocks sending firmware does not offer the operation, and then there is no campaign either */}
+    {info?.catalog.ops.some(item => item.id === "firmware_update") && <BatteryCampaign t={t} origin={origin} enabled={Boolean(info?.enabled)} />}
     <article className="stack-card">
       <h3>{t("bm_history_title")}</h3>
       {history.length === 0 ? <p className="muted">{t("bm_history_empty")}</p> : <div className="scroll"><table>

@@ -171,14 +171,14 @@ describe("the menus render with data in every language", () => {
   });
   it("an inverter with a second PV input and parallel units shows both, in every language", () => {
     const { html } = render("en", views.inverterParallel);
-    expect(html).toContain("Second PV input");
+    expect(html).toContain("PV field 2");
     expect(html).toContain("327.3 V");
     expect(html).toContain("Units of the parallel system");
     expect(html).toContain("92931701100510");
     expect(html).toContain("System total");
     expect(html).toContain("fault 07");
-    expect(render("en", views.inverters).html).not.toContain("Second PV input");     // an inverter with one input shows none
-    expect(render("es", views.inverterParallel).html).toContain("Segunda entrada fotovoltaica");
+    expect(render("en", views.inverters).html).not.toContain("PV field 2");     // an inverter with one input shows none
+    expect(render("es", views.inverterParallel).html).toContain("Campo FV 2");
   });
   it("the batteries menu shows capacities, cells one by one and the absent module", () => {
     const { html } = render("en", views.batteries);
