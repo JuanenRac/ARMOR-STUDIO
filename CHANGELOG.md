@@ -4,13 +4,12 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
-### Added
+## [0.8.4.1] - Inverter view, firmware preparation and optional HTTPS
+
 - The Inverters menu shows where the house is fed from (grid in bypass, solar, solar and battery, battery or output off) with the configured output priority, the voltage and frequency of the grid input and of the AC output, each panel field with volts, amperes and watts, the panel total and the energy of the day; what a unit does not tell reads `--`. Display only: nothing is written to an inverter.
 - Preparation of firmware updates of batteries and inverters (Configuration > Node firmware, off until turned on in the browser): installed versions, size and SHA-256 of a chosen file, compatibility checks against its description and a marked simulation. Nothing is sent to any equipment.
 - The static host can also serve Studio over HTTPS on a port of its own (`ARMOR_HTTPS=1`, off by default); the HTTP port does not change. That page is offered the server over HTTPS and may connect to it with HTTPS and WSS only.
 - The card of the local authority of the LAN takes the names of the certificate and tells how to install the authority on Windows, Android and iPhone, in eight languages.
-
-### Changed
 - Sending firmware to a battery is not offered: with a server that blocks it, neither the operation nor the firmware campaign of a stack is shown.
 - A page opened over HTTPS no longer asks for a camera still picture whose address is plain HTTP.
 
