@@ -5,11 +5,12 @@
  * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
  */
 
+import type { SolarInverter } from "./api/contract/armor-contracts";
 import type { SolarProtocol } from "./solarProtocols";
 
 export type SolarMode = "power_on" | "standby" | "line" | "battery" | "fault" | "power_saving" | "shutdown" | "unknown";
 /** What the inverter says it is doing when that tells more than `mode`. */
-export type SolarReportedMode = "bypass" | "charging" | "hybrid" | "eco" | "battery_test";
+export type SolarReportedMode = NonNullable<SolarInverter["reported_mode"]>;
 export type SolarBmsSystem = {
   modules_total?: number; modules_present?: number; modules_sleep?: number; soc_percent?: number; health_percent?: number; remaining_ah?: number; full_capacity_ah?: number;
   charge_voltage_v?: number; discharge_voltage_v?: number; charge_current_a?: number; discharge_current_a?: number;
