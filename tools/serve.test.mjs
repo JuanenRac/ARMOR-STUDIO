@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { execFileSync } from "node:child_process";
-import { mkdtemp, mkdir, writeFile } from "node:fs/promises";
+import { mkdtemp, mkdir, readFile, writeFile } from "node:fs/promises";
 import https from "node:https";
 import os from "node:os";
 import path from "node:path";
@@ -18,6 +18,7 @@ async function generateSelfSignedCert(dir) {
   execFileSync("openssl", [
     "req", "-x509", "-newkey", "rsa:2048", "-nodes",
     "-keyout", keyPath, "-out", certPath, "-days", "1", "-subj", "/CN=localhost",
+    "-addext", "subjectAltName=DNS:localhost,IP:127.0.0.1",
   ], { env });
   return { certPath, keyPath };
 }
@@ -119,18 +120,19 @@ describe("wrapWithTls", () => {
   it("with both set, really answers over HTTPS with the real handshake", async () => {
     const dir = await mkdtemp(path.join(os.tmpdir(), "armor-studio-tls-"));
     const { certPath, keyPath } = await generateSelfSignedCert(dir);
+    const trusted = await readFile(certPath);
     const { createStudioServer, wrapWithTls } = await import("./serve.mjs");
     const tlsServer = wrapWithTls(createStudioServer(), { TLS_CERT_PATH: certPath, TLS_KEY_PATH: keyPath });
     await new Promise(resolve => tlsServer.listen(0, "127.0.0.1", resolve));
     const port = tlsServer.address().port;
     try {
       const body = await new Promise((resolve, reject) => {
-        // A self-signed cert has no real chain of trust - the point of this test
-        // is that the TLS handshake itself succeeds at all (a plain HTTP client
-        // against this same port would fail with a protocol error instead, the
-        // real SSL_ERROR_RX_RECORD_TOO_LONG this fix exists for).
+        // The throwaway certificate is the only authority the client trusts, so the
+        // handshake is fully verified (chain and name) - and it succeeds at all,
+        // where a plain HTTP client against this same port would fail with a
+        // protocol error instead, the real SSL_ERROR_RX_RECORD_TOO_LONG this fix exists for.
         const request = https.get(
-          { hostname: "127.0.0.1", port, path: "/armor-config.json", rejectUnauthorized: false },
+          { hostname: "127.0.0.1", port, path: "/armor-config.json", ca: trusted },
           response => {
             let data = "";
             response.on("data", chunk => { data += chunk; });
@@ -178,9 +180,10 @@ describe("the second HTTPS listener", () => {
       expect(missing.port).toBeUndefined();
       expect(warnings.join()).toContain("WAITING");
       await generateSelfSignedCert(dir);   // writes cert.pem and key.pem, the paths waited for
+      const trusted = await readFile(certPath);   // the only authority the client trusts: the handshake is verified, not skipped
       await missing.check();
       const answer = await new Promise((resolve, reject) => {
-        https.get({ hostname: "127.0.0.1", port: missing.port, path: "/armor-config.json", rejectUnauthorized: false }, response => {
+        https.get({ hostname: "127.0.0.1", port: missing.port, path: "/armor-config.json", ca: trusted }, response => {
           let data = "";
           response.on("data", chunk => { data += chunk; });
           response.on("end", () => resolve({ body: JSON.parse(data), headers: response.headers }));
