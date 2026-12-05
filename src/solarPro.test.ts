@@ -163,7 +163,7 @@ describe("verify", () => {
 
 describe("the protocols a node speaks", () => {
   it("lists every protocol of the shared catalogue once, by the message it becomes, and follows the server's table when there is one", () => {
-    expect(new Set(SOLAR_PROTOCOLS.map(item => item.id)).size).toBe(23);
+    expect(new Set(SOLAR_PROTOCOLS.map(item => item.id)).size).toBe(27);
     expect(likelyProtocol("inverter", "voltronic-no-crc", "pi00", SOLAR_PROTOCOLS)?.id).toBe("pi00");
     expect(likelyProtocol("inverter", "infinisolar-lv6k-wp", "pi17", SOLAR_PROTOCOLS)?.id).toBe("pi17");
     expect(likelyProtocol("inverter", "victron-phoenix", "inverter", SOLAR_PROTOCOLS)?.id).toBe("vedirect-inverter");
