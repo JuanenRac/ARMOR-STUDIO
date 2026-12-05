@@ -29,6 +29,8 @@ export const SOLAR_PROTOCOLS: readonly SolarProtocol[] = [
   { id: "daly-uart", port_kind: "daly", dialect: "", baud: 9600, message: "battery", label: "Daly UART" },
   { id: "jbd", port_kind: "jbd", dialect: "", baud: 9600, message: "battery", label: "JBD" },
   { id: "jk-rs485", port_kind: "jk", dialect: "", baud: 115200, message: "battery", label: "JK RS485" },
+  { id: "modbus-growatt", port_kind: "modbus", dialect: "growatt", baud: 9600, message: "inverter", label: "Growatt" },
+  { id: "seplos-rs485", port_kind: "seplos", dialect: "", baud: 9600, message: "battery", label: "Seplos" },
 ];
 
 /** The protocols that give readings of a kind of equipment, from the server's table when it has one. */

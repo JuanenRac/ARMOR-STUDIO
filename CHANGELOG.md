@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **Two more equipment protocols in the shared catalogue:** `modbus-growatt` (Growatt, input registers only) and `seplos-rs485` (Seplos 2.0 telemetry), both verified with the simulator only. No message or schema changes.
+
 ## [0.8.4.1] - Inverter view, firmware preparation and optional HTTPS
 
 - The Inverters menu shows where the house is fed from (grid in bypass, solar, solar and battery, battery or output off) with the configured output priority, the voltage and frequency of the grid input and of the AC output, each panel field with volts, amperes and watts, the panel total and the energy of the day; what a unit does not tell reads `--`. Display only: nothing is written to an inverter.
