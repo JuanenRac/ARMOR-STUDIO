@@ -91,7 +91,8 @@ button.bat-row:not(#ui):focus-visible { outline: 2px solid #4be2e9; outline-offs
 }
 
 /* the inverters table and the detail of an inverter use the same pieces: other columns, and the picture beside the gauges */
-.inv-fleet .bat-row { grid-template-columns: minmax(5.5rem, 1fr) minmax(8rem, 1.8fr) minmax(5rem, .9fr) repeat(2, minmax(5rem, 1fr)) minmax(7.5rem, 1.3fr) minmax(4rem, .8fr) minmax(4rem, .8fr) minmax(3rem, .6fr); min-width: 50rem; }
+.inv-fleet .bat-row { grid-template-columns: minmax(5.5rem, 1fr) minmax(8rem, 1.8fr) minmax(5rem, .9fr) minmax(11rem, 1.7fr) minmax(8rem, 1.2fr) repeat(2, minmax(5rem, 1fr)) minmax(7.5rem, 1.3fr) minmax(4rem, .8fr) minmax(4rem, .8fr) minmax(3rem, .6fr); min-width: 70rem; }
+.inv-fields { display: grid; }
 .inv-fleet .bat-soc b { min-width: 3.6rem; }
 .inv-top { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1rem; align-items: center; }
 .inv-top .solar-gauges { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }

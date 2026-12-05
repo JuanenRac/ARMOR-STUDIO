@@ -8,6 +8,8 @@
 import type { SolarProtocol } from "./solarProtocols";
 
 export type SolarMode = "power_on" | "standby" | "line" | "battery" | "fault" | "power_saving" | "shutdown" | "unknown";
+/** What the inverter says it is doing when that tells more than `mode`. */
+export type SolarReportedMode = "bypass" | "charging" | "hybrid" | "eco" | "battery_test";
 export type SolarBmsSystem = {
   modules_total?: number; modules_present?: number; modules_sleep?: number; soc_percent?: number; health_percent?: number; remaining_ah?: number; full_capacity_ah?: number;
   charge_voltage_v?: number; discharge_voltage_v?: number; charge_current_a?: number; discharge_current_a?: number;
@@ -18,6 +20,8 @@ export type SolarInverterReading = {
   /** What the unit counts and says besides its readings (read only; see SolarExtras.tsx). */
   energy?: SolarEnergyCounters; options_on?: string[]; options_off?: string[]; defaults?: SolarRatingsReading; charge_current_options_a?: number[]; ac_charge_current_options_a?: number[]; bms?: SolarInverterBms;
   kind: "inverter"; node_id: string; device: string; timestamp_ms: number; mode: SolarMode;
+  /** Both optional: the finer mode, and the output current (A) only where the unit gives it. */
+  reported_mode?: SolarReportedMode; out_a?: number;
   grid_v: number; grid_hz: number; out_v: number; out_hz: number; out_va: number; out_w: number; load_percent: number;
   battery_v: number; battery_a: number; battery_percent: number; pv_v: number; pv_a: number; pv_w: number; heatsink_c: number;
   ac_charging: boolean; pv_charging: boolean; load_on: boolean; warnings: string[];

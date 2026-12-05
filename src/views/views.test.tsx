@@ -180,6 +180,13 @@ describe("the menus render with data in every language", () => {
     expect(render("en", views.inverters).html).not.toContain("PV field 2");     // an inverter with one input shows none
     expect(render("es", views.inverterParallel).html).toContain("Campo FV 2");
   });
+  it("an inverter in bypass stands out and tells its output current", () => {
+    const reading = { ...(solarDevices[0].reading as SolarInverterReading), reported_mode: "bypass" as const, out_a: 7.4 };
+    const { html } = render("en", t => createElement(InvertersView, { t, origin: "http://x", devices: [{ ...solarDevices[0], reading }], waiting: [], catalog: solarCatalog, reload: noop, totals: solarTotals, now: NOW, unreachable: false }));
+    expect(html).toContain("solar-pill bypass");
+    expect(html).toContain("230.0 V · 7.4 A · 50.0 Hz");
+    expect(render("en", views.inverters).html).toContain("230.0 V · ≈ 7.0 A · 50.0 Hz");
+  });
   it("the batteries menu shows capacities, cells one by one and the absent module", () => {
     const { html } = render("en", views.batteries);
     expect(html).toContain("91.2 / 148.0 Ah");
@@ -203,7 +210,7 @@ describe("families of phrases chosen at run time are complete", () => {
     kind: ALL_KINDS, protocol: ["wifi", "bluetooth", "zigbee", "zwave", "thread", "lora", "rf433", "wired", "other"], problem: ["triggered", "tamper", "battery", "offline"],
     severity: ["critical", "high", "warning"], alarmState: ["active", "going", "ended"], event: ["alarm", "alert", "device", "node", "camera", "mode"],
     preset: ["native", "zigbee2mqtt", "tasmota", "shelly", "push", "http"], outcome: ["allowed", "denied", "failed"], siteSync: ["saved", "saving", "offline"],
-    solarMode: ["power_on", "standby", "line", "battery", "fault", "power_saving", "shutdown", "unknown"], radarState: ["online", "offline", "stale", "unwired"], level: ["normal", "review", "high"], status: ["online", "offline", "stale"],
+    solarMode: ["power_on", "standby", "line", "battery", "fault", "power_saving", "shutdown", "unknown", "bypass", "charging", "hybrid", "eco", "battery_test"], radarState: ["online", "offline", "stale", "unwired"], level: ["normal", "review", "high"], status: ["online", "offline", "stale"],
   };
   for (const [prefix, names] of Object.entries(families)) {
     it(`${prefix}_* has every value in every language`, () => {

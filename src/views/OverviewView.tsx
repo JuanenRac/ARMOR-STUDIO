@@ -21,6 +21,9 @@ import type { Translate } from "../components/camera";
 import { AlarmSource } from "./AlarmsView";
 import "./overview.css";
 import { MenuLogo } from "../menuLogos";
+import { displayName, type SolarDeviceView, type SolarInverterReading } from "../solarModel";
+import { outputText, pvFields } from "../solarSupply";
+import { ModePill } from "./ModePill";
 
 type Props = {
   t: Translate; origin: string; mode: "armed" | "disarmed"; toggleMode: () => void; demo: boolean; /** A viewer cannot arm or disarm. */ readOnly?: boolean;
@@ -62,6 +65,8 @@ export function OverviewView({ t, origin, mode, toggleMode, demo, nodes, cameras
   const internet = network?.totals.internet ?? null;
   const internetKey = internet === "up" ? "up" : internet === "degraded" ? "degraded" : internet === "down" || internet === "lan_down" ? "down" : "unknown";
   const pv = solar ? Math.round(solar.totals.pv_w) : null;
+
+  const inverters = (solar?.devices ?? []).filter((d): d is SolarDeviceView & { reading: SolarInverterReading } => d.kind === "inverter");
 
   return <section className="overview">
     <header className={`ov-hero ${mode} ${critical ? "critical" : ""}`}>
@@ -118,6 +123,17 @@ export function OverviewView({ t, origin, mode, toggleMode, demo, nodes, cameras
         </article>
       </div>
     </div>
+
+    {inverters.length > 0 && <article className="ov-card ov-inverters">
+      <header><h3>{t("inverters")}</h3><button className="link-button" title={t("inverters")} aria-label={t("inverters")} onClick={() => setView("inverters")}>▸</button></header>
+      <ul>{inverters.map(item => <li key={`${item.node_id}/${item.device}`} className={item.stale ? "is-stale" : ""}>
+        <strong>{displayName(item)}</strong>
+        <ModePill t={t} reading={item.reading} />
+        <span>{t("solarAcOutput")}: {outputText(item.reading)}</span>
+        {pvFields(item.reading).map(field => <span key={field.field}>{t("solarPvField")} {field.field}: {field.volts.toFixed(1)} V · {field.amps.toFixed(1)} A</span>)}
+        {item.stale && <small>{t("solarStale")}</small>}
+      </li>)}</ul>
+    </article>}
 
     <article className="ov-card ov-feed" data-tour="ov-feed">
       <header><h3>{t("recentActivity")}</h3><button className="link-button" onClick={() => setView("history")}>{t("openHistory")} ▸</button></header>
