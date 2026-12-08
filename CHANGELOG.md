@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The chip of a battery module by its name:** the battery details, the list of serial numbers (and its CSV), the firmware campaign and the equipment firmware page show STM32F107, N32G455VEL7 (serial E2/C3) or TM4C123BH6PZI7 (US2000B, US2000 Plus and US3000A) instead of old/new, in the eight languages; the contract copies accept `chip: "tm4c123"`.
 - **Two more equipment protocols in the shared catalogue:** `modbus-growatt` (Growatt, input registers only) and `seplos-rs485` (Seplos 2.0 telemetry), both verified with the simulator only. No message or schema changes.
 
 ## [0.8.4.1] - Inverter view, firmware preparation and optional HTTPS

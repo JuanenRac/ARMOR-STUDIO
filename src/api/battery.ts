@@ -35,7 +35,7 @@ export const batteryRestore = (origin: string, id: string, serial: string) => us
 
 // ---- a firmware campaign on a stack: one module at a time, with the console cable moved to each one ------------------------------------------------------------------------
 export type BatteryCampaignModule = {
-  number: number; serial: string; model: string; board: string; chip: "older" | "newer" | "unknown"; version?: string; version_after?: string;
+  number: number; serial: string; model: string; board: string; chip: "older" | "newer" | "unknown" | "tm4c123"; version?: string; version_after?: string;
   status: "pending" | "checking" | "ready" | "updating" | "done" | "failed"; operation_id?: string; code?: string; resume?: boolean;
 };
 export type BatteryCampaign = {

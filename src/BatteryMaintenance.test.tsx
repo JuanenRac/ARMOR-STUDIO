@@ -59,7 +59,7 @@ describe("the firmware campaign of a stack", () => {
     const keys = ["bc_title", "bc_help", "bc_connect", "bc_confirm", "bc_return", "bc_stopped", "bc_resume",
       ...["active", "stopped", "return_cable", "done", "cancelled"].map(item => `bc_state_${item}`),
       ...["pending", "checking", "ready", "updating", "done", "failed"].map(item => `bc_module_${item}`),
-      ...["older", "newer", "unknown"].map(item => `bc_chip_${item}`)];
+      ...["older", "newer", "unknown", "tm4c123"].map(item => `bc_chip_${item}`)];
     for (const locale of locales) for (const key of keys) expect(text(locale, key), `${locale} ${key}`).not.toBe(key);
   });
   it("says why a module is not done, with its own sentence or the one of the refusal", () => {

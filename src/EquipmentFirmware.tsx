@@ -6,6 +6,7 @@
  */
 import { useEffect, useState } from "react";
 import { listSolar } from "./api";
+import { chipKey } from "./solarSerials";
 import { compatibility, equipmentInventory, isPrepared, MAX_FIRMWARE_BYTES, MAX_MANIFEST_BYTES, parseManifest, sha256Hex, type ChosenFile, type EquipmentRow, type FirmwareManifest } from "./equipmentFirmwareModel";
 
 type Translate = (key: string) => string;
@@ -15,6 +16,8 @@ export const SIMULATION_STEPS = ["eqfw_sim_check", "eqfw_sim_prepare", "eqfw_sim
 const switchedOn = (): boolean => { try { return window.localStorage.getItem(EQUIPMENT_FIRMWARE_KEY) === "on"; } catch { return false; } };
 
 export function EquipmentFirmware({ t, origin }: { t: Translate; origin: string }) {
+  /** The name of a battery chip (STM32F107, N32G455VEL7, TM4C123BH6PZI7) instead of the word of the contract; a word it does not know is shown as it came. */
+  const chipWord = (chip: string) => chip === "older" || chip === "newer" || chip === "tm4c123" ? t(chipKey(chip)) : chip;
   const [on, setOn] = useState(switchedOn);
   const [rows, setRows] = useState<EquipmentRow[] | null>(null);
   const [failed, setFailed] = useState(false);
@@ -65,7 +68,7 @@ export function EquipmentFirmware({ t, origin }: { t: Translate; origin: string 
         <tbody>{rows.map(item => <tr key={item.id}>
           <td><label><input type="radio" name="eqfw-row" checked={chosen === item.id} onChange={() => { setChosen(item.id); setStep(0); }} /> {name(item)}</label></td>
           <td>{item.model ?? t("eqfw_not_said")}</td>
-          <td>{[item.version ?? t("eqfw_not_said"), item.board, item.chip && item.chip !== "unknown" ? item.chip : undefined].filter(Boolean).join(" · ")}</td>
+          <td>{[item.version ?? t("eqfw_not_said"), item.board, item.chip && item.chip !== "unknown" ? chipWord(item.chip) : undefined].filter(Boolean).join(" · ")}</td>
         </tr>)}</tbody>
       </table>}
       <label className="adm-secret-field">{t("eqfw_file")}<input type="file" data-testid="eqfw-file" onChange={event => void readFile(event.target.files?.[0])} /></label>

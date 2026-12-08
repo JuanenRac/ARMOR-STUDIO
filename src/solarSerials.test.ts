@@ -29,7 +29,7 @@ describe("the list of batteries by serial number", () => {
   it("is written as CSV with a heading, empty fields for what a battery did not say and the chip in words", () => {
     const lines = serialsCsv(serialRows([stack("us3000", false)]), t).split("\r\n");
     expect(lines[0]!.split(",")).toHaveLength(SERIAL_COLUMNS.length);
-    expect(lines[1]).toContain(",US3000C,TEST00AE20000001,new,NF4.E2,48V/74AH,");
+    expect(lines[1]).toContain(",US3000C,TEST00AE20000001,N32G455VEL7 (serial E2/C3),NF4.E2,48V/74AH,");
     expect(lines[2]).toContain(",US3000C,,,,,");
     expect(lines).toHaveLength(4);
   });
@@ -39,7 +39,7 @@ describe("the list of batteries by serial number", () => {
     expect(csvField('a,"b"')).toBe('"a,""b"""');
   });
   it("has its words in the eight languages", () => {
-    const keys = [...SERIAL_COLUMNS, chipKey("newer"), chipKey("older"), chipKey(undefined), "solx_serials_title", "solx_serials_note", "bm_show_serial_ops", "bm_serial_warning", "bm_serial_ack", "bm_serial_again", "bm_prob_ack"];
+    const keys = [...SERIAL_COLUMNS, chipKey("newer"), chipKey("older"), chipKey("tm4c123"), chipKey(undefined), "solx_serials_title", "solx_serials_note", "bm_show_serial_ops", "bm_serial_warning", "bm_serial_ack", "bm_serial_again", "bm_prob_ack"];
     for (const locale of locales) expect(keys.filter(key => text(locale, key) === key), locale).toEqual([]);
   });
 });
