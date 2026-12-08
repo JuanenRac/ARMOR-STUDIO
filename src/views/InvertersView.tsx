@@ -8,8 +8,8 @@ import { readEnergyAlarms, saveEnergyAlarms, solarEnergy, solarHistory, type Ene
 import type { Translate } from "../components/camera";
 import { usePolled } from "../hooks";
 import { EnergyBars, FlowDiagram, Gauge, InverterLogo, LineChart, SOLAR_COLOURS } from "../solarGraphics";
-import { hasAcSide, houseSupply, pvFields } from "../solarSupply";
-import { displayName, makerText, flowsOf, formatEnergy, formatPower, humanize, levelTone, niceScale, ratingRows, type SolarCatalog, type SolarDeviceView, type SolarInverterReading, type SolarRegistration, type SolarTotals } from "../solarModel";
+import { figure, gridLine, hasAcSide, houseSupply, outputLine, pvFields } from "../solarSupply";
+import { displayName, makerText, flowsOf, formatEnergy, formatPower, humanize, levelTone, niceScale, ratingRows, reported, type SolarCatalog, type SolarDeviceView, type SolarInverterReading, type SolarRegistration, type SolarTotals } from "../solarModel";
 import { SolarEquipment } from "../SolarEquipment";
 import { SolarNodes } from "../SolarNodes";
 import type { NetworkOverview } from "../networkModel";
@@ -111,6 +111,7 @@ function InverterPanel({ t, inverter, now, history, minutes, setMinutes }: { t: 
         <h3>{displayName(inverter)} <small>{inverter.node_id}</small></h3>
         {inverter.example && <span className="solar-pill warn">{t("solarExampleBadge")}</span>}
         <span className={`solar-pill ${r.mode === "fault" ? "bad" : r.mode === "battery" ? "warn" : "ok"}`}>{t(`solarMode_${r.mode}`)}</span>
+        {r.reported_mode && <span className="solar-pill" data-testid="reported-mode">{t(`solx_rmode_${r.reported_mode}`)}</span>}
         <span className="muted">{inverter.stale ? t("solarStale") : `${t("solarUpdated")} ${age} s`}</span>
       </div>
       <div className="inv-top">
@@ -118,7 +119,7 @@ function InverterPanel({ t, inverter, now, history, minutes, setMinutes }: { t: 
       <div className="solar-gauges" data-tour="inv-gauges">
         <Gauge value={r.pv_w} max={niceScale([0, seen]).high || 1000} label={t("solarPv")} display={formatPower(r.pv_w)} colour={SOLAR_COLOURS.pv} />
         <Gauge value={r.load_percent} max={100} label={t("solarLoad")} display={`${Math.round(r.load_percent)} %`} colour={r.load_percent > 85 ? SOLAR_COLOURS.bad : SOLAR_COLOURS.load} />
-        <Gauge value={r.battery_percent} max={100} label={t("solarBattery")} display={`${Math.round(r.battery_percent)} %`} colour={TONE[levelTone(r.battery_percent)]} />
+        <Gauge value={reported(r, "battery_percent") ? r.battery_percent : 0} max={100} label={t("solarBattery")} display={reported(r, "battery_percent") ? `${Math.round(r.battery_percent)} %` : "--"} colour={TONE[levelTone(r.battery_percent)]} />
         <Gauge value={r.heatsink_c} max={100} label={t("solarHeatsink")} display={`${Math.round(r.heatsink_c)} °C`} colour={r.heatsink_c > 80 ? SOLAR_COLOURS.bad : r.heatsink_c > 60 ? SOLAR_COLOURS.pv : SOLAR_COLOURS.battery} />
       </div>
       </div>
@@ -127,16 +128,17 @@ function InverterPanel({ t, inverter, now, history, minutes, setMinutes }: { t: 
       <dl className="solar-readings">
         <div className="inv-supply"><dt>{t("solarSupply")}</dt><dd>{t(`solarSupply_${houseSupply(r, inverter.stale)}`)}</dd></div>
         <div><dt>{t("rt_output_priority")}</dt><dd>{r.ratings?.output_priority ? t(`rt_output_priority_${r.ratings.output_priority}`) : "--"}</dd></div>
-        <div><dt>{t("solarGridInput")}</dt><dd>{hasAcSide(r) ? `${r.grid_v.toFixed(1)} V · ${r.grid_hz.toFixed(1)} Hz` : "--"}</dd></div>
-        <div><dt>{t("solarAcOutput")}</dt><dd>{hasAcSide(r) ? `${r.out_v.toFixed(1)} V · ${r.out_hz.toFixed(1)} Hz` : "--"}</dd></div>
-        <div><dt>{t("solarOutput")}</dt><dd>{Math.round(r.out_va)} VA · {Math.round(r.out_w)} W</dd></div>
-        <div><dt>{t("solarBattery")}</dt><dd>{r.battery_v.toFixed(2)} V · {r.battery_a.toFixed(1)} A</dd></div>
-        {pvFields(r).map(field => <div key={field.field}><dt>{t("solarPvField")} {field.field}</dt><dd>{field.volts.toFixed(1)} V · {field.amps.toFixed(1)} A · {formatPower(field.watts)}</dd></div>)}
+        <div><dt>{t("solarGridInput")}</dt><dd data-testid="grid-line">{hasAcSide(r) ? gridLine(r, flow.gridEstimated && flow.gridW > 0 ? flow.gridW : null, t("solx_est_word")) : "--"}</dd></div>
+        <div><dt>{t("solarAcOutput")}</dt><dd data-testid="output-line">{hasAcSide(r) ? outputLine(r) : "--"}</dd></div>
+        <div><dt>{t("solarOutput")}</dt><dd>{figure(r, "out_va", 0, "VA")} · {figure(r, "out_w", 0, "W")}</dd></div>
+        <div><dt>{t("solarBattery")}</dt><dd>{figure(r, "battery_v", 2, "V")} · {figure(r, "battery_a", 1, "A")}{typeof r.battery_w === "number" ? ` · ${formatPower(r.battery_w)}` : ""}</dd></div>
+        {pvFields(r).map(field => <div key={field.field}><dt>{t("solarPvField")} {field.field}</dt><dd>{field.volts.toFixed(1)} V · {field.amps.toFixed(1)} A{r.pv_a_source === "calculated" ? ` (${t("solx_calculated")})` : ""} · {formatPower(field.watts)}</dd></div>)}
         <div><dt>{t("solarPvTotal")}</dt><dd>{formatPower(r.pv_w)}</dd></div>
         <div><dt>{t("solarPvToday")}</dt><dd>{typeof r.energy?.pv_today_wh === "number" ? formatEnergy(r.energy.pv_today_wh / 1000) : "--"}</dd></div>
         <div><dt>{t("solarBatteryPower")}</dt><dd>{formatPower(flow.batteryW)}</dd></div>
         {typeof r.bus_v === "number" && <div><dt>{t("solarBus")}</dt><dd>{r.bus_v.toFixed(1)} V</dd></div>}
       </dl>
+      {r.not_reported && r.not_reported.length > 0 && <p className="muted small" data-testid="not-reported">{t("solx_not_reported").replace("{0}", r.not_reported.join(", "))}</p>}
       {r.units && r.units.length > 0 && <>
         <small>{t("solarUnits")}{typeof r.total_out_w === "number" ? ` · ${t("solarSystemTotal")}: ${formatPower(r.total_out_w)}${typeof r.total_load_percent === "number" ? ` · ${Math.round(r.total_load_percent)} %` : ""}` : ""}</small>
         <dl className="solar-readings solar-units">

@@ -18,7 +18,7 @@ import type { Translate } from "../components/camera";
 import { usePolled } from "../hooks";
 import { BatteryGraphic, BatteryLogo, CellBars, SOLAR_COLOURS } from "../solarGraphics";
 import {
-  abnormalCells, makerText, capacityPercent, cellStats, compositionWarnings, counterLines, repeatedEvents, deltaMv, formatReach, displayName, formatAmps, formatEnergy, formatPower, formatVolts, healthTone, levelTone, spreadTone,
+  abnormalCells, makerText, capacityPercent, cellStats, compositionWarnings, hardwareText, counterLines, repeatedEvents, deltaMv, formatReach, displayName, formatAmps, formatEnergy, formatPower, formatVolts, healthTone, levelTone, spreadTone,
   type LoggedSolarEvent, type ModuleDayCells, type SolarBatteryReading, type SolarCatalog, type SolarDeviceView, type SolarModuleReading, type SolarRegistration, type SolarTotals, sheetUnanswered, refusedBatteries,
 } from "../solarModel";
 import { SolarEquipment } from "../SolarEquipment";
@@ -201,7 +201,7 @@ function StackPanel({ t, origin, stacks, stack, now, history, minutes, setMinute
     </section>
     {r.bms_system && <BmsSystemCard t={t} system={r.bms_system} />}
     <FullChargesCard t={t} origin={origin} id={`${stack.node_id}/${stack.device}`} />
-    <Composition t={t} stack={r.stack} />
+    <Composition t={t} stack={r.stack} mix={r.mix_notes} />
     <section className="bat-modules" aria-label={t("solarModules")}>
       <div className="bat-section-head"><h3>{t("solarModules")} <small>{r.stack.filter(module => module.present).length} / {r.stack.length}</small></h3>
         <span className="bat-fold"><button type="button" onClick={() => setUnfolded("all")}>{t("bat_expand")}</button><button type="button" onClick={() => setUnfolded("none")}>{t("bat_fold")}</button></span></div>
@@ -263,7 +263,11 @@ function ModuleCard({ t, module, stack, levels, verify, today, open, notices }: 
       {module.console_baud !== undefined && <Fact label={t("solarConsoleSpeed")} value={String(module.console_baud)} />}
       {module.cycles !== undefined && <Fact label={t("solarCycles")} value={String(module.cycles)} />}
       {module.health_percent !== undefined && <Fact label={t("solarHealth")} value={`${module.health_percent} %`} tone={healthTone(module.health_percent)} />}
-      {module.temperatures_c && module.temperatures_c.length > 0 && <Fact label={t("solarTemperature")} value={module.temperatures_c.map(v => v.toFixed(1)).join(" · ") + " °C"} />}
+      {module.temperature_sensors && module.temperature_sensors.length > 0
+        ? module.temperature_sensors.map((sensor, at) => <Fact key={`sensor-${at}`} label={`${t(`solx_sensor_${sensor.kind}`)}${sensor.label ? ` ${sensor.label}` : ""}`} value={`${sensor.c.toFixed(1)} °C${sensor.state && sensor.state !== "Normal" ? ` · ${sensor.state}` : ""}`} tone={sensor.state && sensor.state !== "Normal" ? "warn" : undefined} />)
+        : module.temperatures_c && module.temperatures_c.length > 0 && <Fact label={t("solarTemperature")} value={module.temperatures_c.map(v => v.toFixed(1)).join(" · ") + " °C"} />}
+      {module.temperature_low_c !== undefined && module.temperature_high_c !== undefined && <Fact label={t("solx_cell_temp_range")} value={`${module.temperature_low_c.toFixed(1)} / ${module.temperature_high_c.toFixed(1)} °C`} />}
+      {module.hardware && <Fact label={t("solx_hw")} value={hardwareText(module.hardware, t)} />}
     </dl>
     {module.cells_v && module.cells_v.length > 0 && <CellBars cells={module.cells_v} t={t} faults={cellFaults} balancing={module.cells_balancing ? new Set(module.cells_balancing) : undefined} blink={!stack.stale} />}
     {module.soh_counts && module.soh_counts.length > 0 && <details className="solar-counters" open={abnormalCells(module).length > 0}>
@@ -283,12 +287,13 @@ function ModuleCard({ t, module, stack, levels, verify, today, open, notices }: 
 }
 
 /** The warnings about the models a group mixes, from the makers' manuals (a warning, not a block); nothing is drawn when every module is fine or reports no model. */
-function Composition({ t, stack }: { t: Translate; stack: SolarModuleReading[] }) {
+function Composition({ t, stack, mix = [] }: { t: Translate; stack: SolarModuleReading[]; mix?: string[] }) {
   const warnings = compositionWarnings(stack);
-  if (warnings.length === 0) return null;
+  if (warnings.length === 0 && mix.length === 0) return null;
   return <section className="solar-card composition-card" data-testid="composition">
-    <div className="solar-card-head"><h3>{t("solarCompTitle")}</h3><span className="solar-pill warn">{warnings.length}</span></div>
+    <div className="solar-card-head"><h3>{t("solarCompTitle")}</h3><span className="solar-pill warn">{warnings.length + mix.length}</span></div>
     {warnings.map(warning => <p key={warning.code} className="solar-notice">{t(warning.code)} {warning.modules.map(n => `${t("solarModule")} ${n} (${stack.find(module => module.n === n)?.model ?? "?"})`).join(", ")}</p>)}
+    {mix.map(note => <p key={note} className="solar-notice" data-testid="mix-note">{t(`solx_mix_${note}`)}</p>)}
     <p className="muted small">{t("solarCompNote")}</p>
   </section>;
 }

@@ -94,6 +94,7 @@
 .sl-flow-svg { width: 100%; max-height: 24rem; }
 .sl-node-label { fill: #9bb4c0; font-size: 13px; }
 .sl-node-value { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.sl-node-detail { font-size: 11px; font-variant-numeric: tabular-nums; }
 .sl-flow { animation: sl-dash linear infinite; }
 .sl-rays { animation: sl-turn 22s linear infinite; }
 .sl-sun { animation: sl-pulse 3.2s ease-in-out infinite; transform-origin: 32px 24px; }

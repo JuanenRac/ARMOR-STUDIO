@@ -60,22 +60,31 @@ function Arrow({ from, to, active, watts, colour, reverse = false }: { from: Flo
   </g>;
 }
 
-function NodeBadge({ at, colour, label, value, children }: { at: FlowNode; colour: string; label: string; value: string; children: React.ReactNode }) {
+function NodeBadge({ at, colour, label, value, detail, children }: { at: FlowNode; colour: string; label: string; value: string; detail?: string; children: React.ReactNode }) {
   return <g transform={`translate(${at.x} ${at.y})`}>
     <circle r="40" fill="#0b202a" stroke={colour} strokeWidth="2.4" className="sl-node" />
     {children}
     <text y="62" textAnchor="middle" className="sl-node-label">{label}</text>
     <text y="82" textAnchor="middle" className="sl-node-value" fill={colour}>{value}</text>
+    {detail && <text y="100" textAnchor="middle" className="sl-node-label sl-node-detail">{detail}</text>}
   </g>;
 }
+
+/** The small line under a figure of the diagram: the numbers given, "--" for the ones the inverter does not say. */
+const detailOf = (parts: Array<string | null>): string => parts.map(part => part ?? "--").join(" · ");
+const numberOf = (r: SolarInverterReading, key: keyof SolarInverterReading, digits: number, unit: string): string | null => {
+  const value = r[key];
+  return typeof value === "number" && !(r.not_reported ?? []).includes(String(key)) ? `${value.toFixed(digits)} ${unit}` : null;
+};
 
 /** The animated picture of an inverter: panels, grid, inverter, battery and house, with dashes running along the arrows that carry power. */
 export function FlowDiagram({ inverter, t }: { inverter: SolarInverterReading; t: Translate }) {
   const flow = useMemo(() => flowsOf(inverter), [inverter]);
   const batteryColour = flow.batteryW >= 0 ? SOLAR_COLOURS.battery : "#ff9f7a";
-  return <svg className="sl-flow-svg" viewBox="0 0 760 350" role="img" aria-label={t("solarTitle")}>
+  const pvAmps = numberOf(inverter, "pv_a", 1, "A");
+  return <svg className="sl-flow-svg" viewBox="0 0 760 372" role="img" aria-label={t("solarTitle")}>
     <Arrow from={NODES.pv} to={NODES.inverter} active={flow.pvToInverter} watts={flow.pvW} colour={SOLAR_COLOURS.pv} />
-    <Arrow from={NODES.grid} to={NODES.inverter} active={flow.gridToInverter} watts={flow.gridW} colour={SOLAR_COLOURS.grid} />
+    <Arrow from={NODES.grid} to={NODES.inverter} active={flow.gridToInverter || flow.gridExport} watts={flow.gridW} colour={SOLAR_COLOURS.grid} reverse={flow.gridExport} />
     <Arrow from={NODES.inverter} to={NODES.load} active={flow.inverterToLoad} watts={flow.loadW} colour={SOLAR_COLOURS.load} />
     <Arrow from={NODES.inverter} to={NODES.battery} active={flow.inverterToBattery || flow.batteryToInverter} watts={flow.batteryW} colour={batteryColour} reverse={flow.batteryToInverter} />
     <g transform={`translate(${NODES.inverter.x} ${NODES.inverter.y})`}>
@@ -84,20 +93,24 @@ export function FlowDiagram({ inverter, t }: { inverter: SolarInverterReading; t
       <text y="-24" textAnchor="middle" className="sl-node-label">{t(`solarMode_${inverter.mode}`)}</text>
       <text y="34" textAnchor="middle" className="sl-node-value" fill="#00e5ff">{Math.round(inverter.heatsink_c)} °C</text>
     </g>
-    <NodeBadge at={NODES.pv} colour={SOLAR_COLOURS.pv} label={t("solarPv")} value={formatPower(flow.pvW)}>
+    <NodeBadge at={NODES.pv} colour={SOLAR_COLOURS.pv} label={t("solarPv")} value={formatPower(flow.pvW)}
+      detail={detailOf([numberOf(inverter, "pv_v", 0, "V"), pvAmps && inverter.pv_a_source === "calculated" ? `${pvAmps} (${t("solx_calculated")})` : pvAmps])}>
       <g className="sl-rays" style={{ transformOrigin: "0px -4px" }}>{Array.from({ length: 8 }, (_, i) => <line key={i} x1="0" y1="-30" x2="0" y2="-25" stroke="#ffb020" strokeWidth="2.5" strokeLinecap="round" transform={`rotate(${i * 45} 0 -4)`} />)}</g>
       <circle cy="-4" r="13" fill="#ffb020" />
       <path d="M-18 14 h36 l4 12 h-44 z" fill="#123a52" stroke="#5fc8ff" strokeWidth="1.5" />
     </NodeBadge>
-    <NodeBadge at={NODES.grid} colour={flow.gridPresent ? SOLAR_COLOURS.grid : SOLAR_COLOURS.muted} label={t("solarGrid")} value={flow.gridPresent ? `${inverter.grid_v.toFixed(0)} V` : t("solarGridOff")}>
+    <NodeBadge at={NODES.grid} colour={flow.gridPresent ? SOLAR_COLOURS.grid : SOLAR_COLOURS.muted} label={t("solarGrid")} value={flow.gridPresent ? `${inverter.grid_v.toFixed(0)} V` : t("solarGridOff")}
+      detail={flow.gridPresent ? detailOf([typeof inverter.grid_a === "number" ? `${inverter.grid_a.toFixed(1)} A` : null, flow.gridEstimated ? (flow.gridW > 0 ? `${formatPower(flow.gridW)} (${t("solx_est_word")})` : null) : `${flow.gridExport ? "-" : ""}${formatPower(flow.gridW)}`, numberOf(inverter, "grid_hz", 1, "Hz")]) : undefined}>
       <path d="M0 -24 L-14 20 M0 -24 L14 20 M-12 -8 h24 M-9 6 h18 M0 -24 v-6" fill="none" stroke={flow.gridPresent ? SOLAR_COLOURS.grid : SOLAR_COLOURS.muted} strokeWidth="3" strokeLinecap="round" />
       {flow.gridPresent && <path className="sl-spark" d="M18 -20 l-6 10 h8 l-6 10" fill="none" stroke="#ffe08a" strokeWidth="2.2" strokeLinecap="round" />}
     </NodeBadge>
-    <NodeBadge at={NODES.load} colour={SOLAR_COLOURS.load} label={t("solarLoad")} value={formatPower(flow.loadW)}>
+    <NodeBadge at={NODES.load} colour={SOLAR_COLOURS.load} label={t("solarLoad")} value={formatPower(flow.loadW)}
+      detail={detailOf([numberOf(inverter, "out_v", 0, "V"), typeof inverter.out_a === "number" ? `${inverter.out_a.toFixed(1)} A` : null, numberOf(inverter, "out_hz", 1, "Hz")])}>
       <path d="M-24 4 L0 -22 L24 4 M-18 0 v22 h36 v-22" fill="none" stroke="#00e5ff" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
       <rect x="-5" y="8" width="10" height="14" fill="#00e5ff" opacity=".8" />
     </NodeBadge>
-    <NodeBadge at={NODES.battery} colour={batteryColour} label={t("solarBattery")} value={`${inverter.battery_percent.toFixed(0)} % · ${formatPower(flow.batteryW)}`}>
+    <NodeBadge at={NODES.battery} colour={batteryColour} label={t("solarBattery")} value={`${numberOf(inverter, "battery_percent", 0, "%") ?? "--"} · ${formatPower(flow.batteryW)}`}
+      detail={detailOf([numberOf(inverter, "battery_v", 1, "V"), numberOf(inverter, "battery_a", 1, "A")])}>
       <rect x="-14" y="-20" width="28" height="42" rx="5" fill="none" stroke={batteryColour} strokeWidth="3" />
       <rect x="-6" y="-26" width="12" height="6" rx="2" fill={batteryColour} />
       <rect x="-10" y={22 - 38 * Math.min(1, inverter.battery_percent / 100)} width="20" height={38 * Math.min(1, inverter.battery_percent / 100)} rx="2" fill={batteryColour} opacity=".8" className="sl-level" />

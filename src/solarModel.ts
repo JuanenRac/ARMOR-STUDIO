@@ -11,6 +11,8 @@ export type SolarMode = "power_on" | "standby" | "line" | "battery" | "fault" | 
 export type SolarBmsSystem = {
   modules_total?: number; modules_present?: number; modules_sleep?: number; soc_percent?: number; health_percent?: number; remaining_ah?: number; full_capacity_ah?: number;
   charge_voltage_v?: number; discharge_voltage_v?: number; charge_current_a?: number; discharge_current_a?: number;
+  /** What a battery on CAN allows and asks (0x35C). */
+  charge_allowed?: boolean; discharge_allowed?: boolean; force_charge?: boolean;
 };
 export type SolarEnergyCounters = { day?: string; pv_today_wh?: number; pv_month_wh?: number; pv_year_wh?: number; load_today_wh?: number; load_month_wh?: number; load_year_wh?: number; load_total_wh?: number };
 export type SolarInverterBms = { connected?: boolean; soc_percent?: number; force_charge?: boolean; stop_discharge?: boolean; stop_charge?: boolean; bulk_v?: number; float_v?: number; cutoff_v?: number; max_charge_a?: number; max_discharge_a?: number };
@@ -33,7 +35,17 @@ export type SolarInverterReading = {
   serial?: string; firmware?: string; pv_energy_total_wh?: number;
   manufacturer?: string; manufacturer_source?: "reported" | "deduced";
   ratings?: SolarRatingsReading;
+  /** The finer mode the unit reports (bypass, eco...) and its output current when it says it. */
+  reported_mode?: "bypass" | "charging" | "hybrid" | "eco" | "battery_test"; out_a?: number;
+  /** The grid current and power the unit measures (grid_w positive while taking from the grid), the battery power it reports and a third panel input. */
+  grid_a?: number; grid_w?: number; battery_w?: number; pv3_v?: number; pv3_a?: number; pv3_w?: number;
+  /** calculated: the panel current is the power over the voltage (the protocol has none). */
+  pv_a_source?: "reported" | "calculated";
+  /** The required numbers this equipment does not have: carried as 0, shown as "--". */
+  not_reported?: string[];
 };
+/** Whether a required number of an inverter was really reported (a grid-tie inverter has no battery: its 0 is not a reading). */
+export const reported = (r: { not_reported?: string[] }, key: string): boolean => !(r.not_reported ?? []).includes(key);
 export type SolarRatingsReading = {
   grid_rating_v?: number; out_rating_v?: number; out_rating_hz?: number; out_rating_va?: number; out_rating_w?: number;
   battery_rating_v?: number; battery_recharge_v?: number; battery_under_v?: number; battery_bulk_v?: number; battery_float_v?: number;
@@ -74,7 +86,29 @@ export type SolarModuleReading = {
   manufacturer?: string; manufacturer_source?: "reported" | "deduced";
   /** The states of the module and of its cells that are not the normal one, with the battery's own word (a cell counts from 0), and the cells (0-based) it does not read. */
   flags?: BatteryState[]; cells_unread?: number[]; /** The cells (from 0) the BMS is balancing; absent when the battery does not say which. */ cells_balancing?: number[]; left_out?: string[];
+  /** The module's own lowest and highest cell temperature, every sensor with what it measures, and the charge every cell counts. */
+  temperature_low_c?: number; temperature_high_c?: number; temperature_sensors?: TemperatureSensor[]; cells_coulomb_percent?: number[];
+  /** What the shared rules tell from the model and the serial number. */
+  hardware?: ModuleHardware;
 };
+export type TemperatureSensor = { kind: "bms" | "cells" | "mos" | "ambient" | "probe"; label?: string; c: number; state?: string };
+export type ModuleHardware = { source: "reported" | "deduced_serial"; year?: number; plant?: string; revision?: string; board?: string; cells_series?: number; family?: string; part?: string };
+/** What the shared rules tell of a module's hardware, as one line: year, plant, revision, likely board, exact chip and cells in series (only what is known). */
+export function hardwareText(h: ModuleHardware, t: (key: string) => string): string {
+  const parts: string[] = [];
+  if (h.year !== undefined) parts.push(`${t("solx_hw_year")} ${h.year}`);
+  if (h.plant) parts.push(`${t("solx_hw_plant")} ${h.plant}`);
+  if (h.revision) parts.push(`${t("solx_hw_revision")} ${h.revision}`);
+  if (h.board) parts.push(`${t("solx_hw_board")} ${h.board}`);
+  if (h.part) parts.push(`${t("solx_hw_part")} ${h.part}`);
+  if (h.cells_series !== undefined) parts.push(`${t("solx_hw_cells")} ${h.cells_series}`);
+  return parts.join(" · ");
+}
+/** The sensors of a module as [kind, label, reading, state]: the labelled ones when the node says what each is, else the plain list as "probe". */
+export function temperatureRows(m: Pick<SolarModuleReading, "temperature_sensors" | "temperatures_c">): TemperatureSensor[] {
+  if (m.temperature_sensors && m.temperature_sensors.length > 0) return m.temperature_sensors;
+  return (m.temperatures_c ?? []).map(c => ({ kind: "probe" as const, c }));
+}
 export type BatteryState = { column: "base" | "voltage" | "current" | "temperature" | "cell_voltage" | "cell_temperature" | "mosfet_temperature" | "system"; word: string; cell?: number };
 /** The level of a battery's own word: 1 a notice (High, Low and the like: not an alarm), 2 a protection or an alarm (a word never seen included), 3 a fault of its electronics. */
 export const stateLevel = (state: Pick<BatteryState, "column" | "word">): 1 | 2 | 3 => (state.word === "SysError" ? 3 : /^(High|Low|COCAlm|DOCAlm)$/.test(state.word) && state.column !== "system" ? 1 : 2);
@@ -108,6 +142,8 @@ export type SolarBatteryReading = {
   state?: "charging" | "discharging" | "idle"; voltage_v?: number; current_a?: number; temperature_min_c?: number; temperature_max_c?: number;
   cell_min_v?: number; cell_max_v?: number; soc_percent?: number; alarm?: boolean;
   model?: string; capacity_ah?: number; full_capacity_ah?: number; energy_kwh?: number; cycles?: number; health_percent?: number;
+  /** What the shared rules say is wrong with the mix of modules (cells_mismatch, family_mismatch, master_older, voltage_mismatch). */
+  mix_notes?: string[];
   /** What a battery management system adds: its own power (negative while discharging), the cells being balanced, a protection active and the status codes of its MOSFETs. */
   power_w?: number; balancing?: number; protecting?: boolean; charge_mos?: number; discharge_mos?: number;
   manufacturer?: string; manufacturer_source?: "reported" | "deduced";
@@ -259,6 +295,10 @@ export const levelTone = (percent: number): Tone => (percent >= 40 ? "ok" : perc
 
 export type Flows = {
   pvW: number; loadW: number; batteryW: number; gridW: number;
+  /** The grid power is worked out (load + charge - panels) because the inverter does not measure it; false when it reports it. */
+  gridEstimated: boolean;
+  /** The inverter feeds the grid (it reports a negative grid power). */
+  gridExport: boolean;
   /** Which arrows move. */
   pvToInverter: boolean; gridToInverter: boolean; inverterToLoad: boolean; inverterToBattery: boolean; batteryToInverter: boolean;
   gridPresent: boolean;
@@ -270,12 +310,15 @@ const MOVING_W = 5;
  * discharges, and the grid makes up what the panels and the battery do not, when there is a grid and the inverter is on it.
  */
 export function flowsOf(inverter: SolarInverterReading): Flows {
-  const pvW = inverter.pv_w, loadW = inverter.out_w, batteryW = inverter.battery_v * inverter.battery_a;
+  const pvW = reported(inverter, "pv_w") ? inverter.pv_w : 0, loadW = reported(inverter, "out_w") ? inverter.out_w : 0;
+  const batteryW = typeof inverter.battery_w === "number" ? inverter.battery_w : reported(inverter, "battery_v") && reported(inverter, "battery_a") ? inverter.battery_v * inverter.battery_a : 0;
   const gridPresent = inverter.grid_v > 100;
   const onGrid = gridPresent && (inverter.mode === "line" || inverter.mode === "standby" || inverter.mode === "power_on");
-  const gridW = onGrid ? Math.max(0, loadW + Math.max(0, batteryW) - pvW) : 0;
+  const measured = typeof inverter.grid_w === "number";
+  const gridW = measured ? Math.abs(inverter.grid_w as number) : onGrid ? Math.max(0, loadW + Math.max(0, batteryW) - pvW) : 0;
+  const gridExport = measured && (inverter.grid_w as number) < -MOVING_W;
   return {
-    pvW, loadW, batteryW, gridW, gridPresent,
+    pvW, loadW, batteryW, gridW, gridPresent, gridEstimated: !measured, gridExport,
     pvToInverter: pvW > MOVING_W, gridToInverter: gridW > MOVING_W || (inverter.ac_charging && gridPresent), inverterToLoad: loadW > MOVING_W,
     inverterToBattery: batteryW > MOVING_W, batteryToInverter: batteryW < -MOVING_W,
   };
