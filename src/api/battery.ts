@@ -1,4 +1,5 @@
 import { ApiError, askElevation, endpoint, localSession, timedFetch, userCall } from "./transport";
+import type * as Rest from "./contract/armor-rest";
 // ---- writing to a Pylontech battery (the server asks the gateway node; see ARMOR-SERVER src/battery_write.ts) ------------------------------------------------------------
 
 export type BatteryRisk = "low" | "medium" | "high" | "irreversible";
@@ -67,3 +68,17 @@ export async function batteryImageUpload(origin: string, file: File): Promise<Ba
   if (!response.ok) throw new ApiError(response.status, typeof parsed.code === "string" ? parsed.code : "generic");
   return parsed;
 }
+
+// ---- the history a Pylontech battery keeps itself, read once when someone asks (see ARMOR-SERVER src/battery_history_reads.ts); it only reads ----------------------------------
+export type BatteryLogPoint = Rest.BatteryHistoryPoint;
+export type BatteryLogRead = Rest.BatteryHistoryRead;
+export type BatteryLogSummary = Rest.BatteryHistoryReadList["reads"][number];
+export const batteryLogAsk = (origin: string, request: Rest.BatteryHistoryRequest) => userCall<BatteryLogRead>(origin, "POST", "/api/v1/solar/battery-history", request);
+export function batteryLogReads(origin: string, node?: string, port?: number) {
+  const query = new URLSearchParams();
+  if (node !== undefined) query.set("node", node);
+  if (port !== undefined) query.set("port", String(port));
+  const tail = query.toString();
+  return userCall<Rest.BatteryHistoryReadList>(origin, "GET", `/api/v1/solar/battery-history${tail ? `?${tail}` : ""}`);
+}
+export const batteryLogRead = (origin: string, id: string) => userCall<BatteryLogRead>(origin, "GET", `/api/v1/solar/battery-history/${encodeURIComponent(id)}`);

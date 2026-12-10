@@ -126,6 +126,7 @@ export type SolarInverter = {
   out_a?: number;
   grid_a?: number;
   grid_w?: number;
+  grid_direction?: "import" | "export" | "idle";
   battery_w?: number;
   pv_a_source?: "reported" | "calculated";
   pv3_v?: number;
@@ -254,6 +255,7 @@ export type SolarModule = {
   serial?: string;
   board?: string;
   chip?: "older" | "newer" | "unknown" | "tm4c123";
+  console_port?: number;
   hardware?: SolarModuleHardware;
   specification?: string;
   boot_version?: string;
@@ -521,6 +523,47 @@ export type SolarBatteryResult = {
   after?: string;
   transcript?: string;
   received?: number;
+};
+
+export type SolarHistoryCommand = {
+  kind: "solar_history_command";
+  node_id: string;
+  timestamp_ms: number;
+  command_id: string;
+  port: number;
+  from_item?: number;
+  max_points?: number;
+};
+
+export type SolarHistoryPoint = {
+  item: number;
+  date: string;
+  time: string;
+  voltage_v: number;
+  current_a: number;
+  temperature_c: number;
+  temperature_low_c?: number;
+  temperature_high_c?: number;
+  cell_low_v: number;
+  cell_high_v: number;
+  soc_percent?: number;
+  base_state?: string;
+  error_code?: string;
+  mosfet_state?: string;
+};
+
+export type SolarHistoryResult = {
+  kind: "solar_history_result";
+  node_id: string;
+  timestamp_ms: number;
+  command_id: string;
+  port: number;
+  state: "running" | "done" | "timeout" | "error";
+  error?: "no_port" | "not_pylontech" | "busy" | "not_allowed" | "no_answer" | "disabled";
+  part: number;
+  total?: number;
+  save_every_s?: number;
+  points: SolarHistoryPoint[];
 };
 
 export type NodeControlCommand = {

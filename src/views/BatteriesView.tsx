@@ -7,6 +7,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { readEnergyAlarms, readIngest, solarHistory } from "../api";
 import { BankPanel, FaultList } from "../BatteryBank";
 import { BatteryCharts } from "../BatteryCharts";
+import { BatteryLogCard } from "../BatteryLog";
 import { BatterySerials } from "../BatterySerials";
 import { BatteryVerify } from "../BatteryVerify";
 import { bankFaults, blinking, isLfp, moduleFaults, type Fault } from "../solarFaults";
@@ -210,6 +211,7 @@ function StackPanel({ t, origin, stacks, stack, now, history, minutes, setMinute
       </div>
     </section>
     <BatteryCharts t={t} origin={origin} stacks={stacks} current={stack} now={now} history={history} minutes={minutes} setMinutes={setMinutes} levels={levels} />
+    <BatteryLogCard key={key} t={t} origin={origin} node={stack.node_id} modules={r.stack} />
     {stack.events && stack.events.length > 0 && <details className="bat-section"><summary><b>{t("solarEventLog")}</b><span className="muted">{stack.events.length}</span></summary><div className="bat-section-body"><EventLog t={t} events={stack.events} /></div></details>}
   </>;
 }
