@@ -17,6 +17,7 @@ import { CopyButton } from "./components/CopyButton";
 import { AutoUpdatesCard } from "./AutoUpdatesCard";
 import { StagingCard } from "./StagingCard";
 import { MachineUpdateCard } from "./MachineUpdateCard";
+import { UpdateBundlePanel } from "./UpdateBundlePanel";
 import "./maintenance.css";
 
 type Translate = (key: string) => string;
@@ -123,7 +124,7 @@ export function UpdatesPanel({ t, origin, isAdmin }: Props) {
 
   if (!isAdmin) return <article className="stack-card"><h3>{t("mt_title")}</h3><p className="muted">{t("cs_admin_only")}</p></article>;
   // without the maintenance console the card of the programs of the machine still shows, since it is the place that says how the helper is turned on
-  if (available === false) return <div className="mt-panel"><article className="stack-card"><h3>{t("mt_title")}</h3><p className="notice">{t("mt_unavailable")}</p><p className="muted">{hint || t("mt_hint")}</p></article><MachineUpdateCard t={t} origin={origin} /></div>;
+  if (available === false) return <div className="mt-panel"><article className="stack-card"><h3>{t("mt_title")}</h3><p className="notice">{t("mt_unavailable")}</p><p className="muted">{hint || t("mt_hint")}</p></article><MachineUpdateCard t={t} origin={origin} /><UpdateBundlePanel t={t} origin={origin} /></div>;
 
   const begin = (next: MaintJob) => { logLines.current = next.log ?? []; setJob({ ...next, log: logLines.current }); setWaiting(false); keepJob(next.id); };
   const dismiss = () => { keepJob(""); logLines.current = []; setJob(null); };
@@ -219,6 +220,8 @@ export function UpdatesPanel({ t, origin, isAdmin }: Props) {
     <StagingCard t={t} origin={origin} />
 
     <MachineUpdateCard t={t} origin={origin} />
+
+    <UpdateBundlePanel t={t} origin={origin} />
 
     {job && <article className="stack-card mt-job">
       <div className="mt-head"><h3>{t("mt_job_title")}</h3><span><span className={`mt-badge job-${job.state}`}>{t(`mt_job_${job.state}`)}</span>{job.state !== "running" && <button className="mt-dismiss" onClick={dismiss} aria-label={t("close")} title={t("close")}>×</button>}</span></div>

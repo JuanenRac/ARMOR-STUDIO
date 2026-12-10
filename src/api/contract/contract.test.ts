@@ -15,6 +15,7 @@ import type { AutomationInput as ClientAutomationInput } from "../devices";
 import type { AutoUpdates as ClientAutoUpdates, AutoUpdatesChange as ClientAutoUpdatesChange, AutoUpdatesSettings as ClientAutoUpdatesSettings } from "../maintenance";
 import type { BatteryCampaign as ClientBatteryCampaign, BatteryCampaignModule as ClientBatteryCampaignModule } from "../battery";
 import type { BatteryImage as ClientBatteryImage } from "../battery";
+import type { UpdateBundlePlan as ClientUpdateBundlePlan, UpdateBundleReport as ClientUpdateBundleReport, UpdateBundleState as ClientUpdateBundleState } from "../updateBundle";
 import type { CameraView as ClientCameraView, CameraParams as ClientCameraParams } from "../cameras";
 import type { CaptureSettings as ClientCaptureSettings } from "../cameras";
 import type { ConnectionClient as ClientConnectionClient } from "../history";
@@ -128,6 +129,9 @@ type Checked = {
   NodeHealthDetail: Fits<Rest.NodeHealthDetail, ClientNodeHealthDetail>;
   CameraShared: Fits<Rest.Camera, Pick<ClientCamera, "id" | "name" | "host" | "snapshotUrl" | "username" | "onvifPort" | "rtspPort" | "rtspPath" | "previewPath" | "hasCredentials" | "liveVideoAvailable">>;
   FirmwareProbe: Fits<Rest.FirmwareProbe, { nodes: ClientFirmwareProbe[] }>;
+  UpdateBundlePlan: Fits<Rest.UpdateBundlePlan, ClientUpdateBundlePlan>;
+  UpdateBundleReport: Fits<Rest.UpdateBundleReport, ClientUpdateBundleReport>;
+  UpdateBundleState: Fits<Rest.UpdateBundleState, ClientUpdateBundleState>;
 };
 // A type in which one of them is `never` cannot be assigned `true`: that is the failure.
 export const checked: Checked = {
@@ -190,6 +194,9 @@ export const checked: Checked = {
   NodeHealthDetail: true,
   CameraShared: true,
   FirmwareProbe: true,
+  UpdateBundlePlan: true,
+  UpdateBundleReport: true,
+  UpdateBundleState: true,
 };
 
 /**

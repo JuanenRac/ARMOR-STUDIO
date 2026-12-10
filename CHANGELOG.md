@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **Update the machine from a file (Configuration > Updates):** upload the signed file, see which program goes from which version to which with its changes, and press Install. An older version is warned about and asks for the password again; when a service does not stay healthy the machine goes back by itself and the card says so. It needs the new option *Update from a file* in Security (off by default). In the eight languages.
 - **The type check no longer fails on a disk that does not tell capital letters apart:** `energyAccounting.ts` and `EnergyAccounting.tsx` differed only in the case of their names; the first is now `energyAccountingModel.ts`.
 - **Read the battery's history:** the battery card of the Batteries menu has a button that asks the server to read, once, the history a Pylontech battery keeps itself (a point of voltage, current, temperature and lowest and highest cell every half hour). The card shows whether it is requesting, receiving, received, timed out or failed (with the reason the server or the node gave), lets you pick the console port of the node, and draws the points that came in charts that can be zoomed and saved as CSV. Nothing is read on a schedule and nothing is written to the battery. In the eight languages.
 - **The copies of the contract** with the request and the answer of a battery's history, the routes that serve it, and the field of the grid direction the copies were missing.

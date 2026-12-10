@@ -57,6 +57,8 @@ export type SecurityOptions = {
   "solar.battery_write": boolean;
   /** Studio and the phone may ask the maintenance agent to update the programs of this machine (off by default). */
   "admin.cm5_update": boolean;
+  /** An administrator may upload a signed file that updates this machine without GitHub (off by default). */
+  "admin.update_bundle": boolean;
   /** An administrator may set up and make encrypted backups of the data directory (off by default). */
   "admin.backup": boolean;
   /** A firmware job from GitHub follows the staged rollout: channel, share of the nodes and the way back (off by default). */

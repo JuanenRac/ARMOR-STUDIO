@@ -10,6 +10,7 @@ export * from "./api/users";
 export * from "./api/admin";
 export * from "./api/timeline";
 export * from "./api/maintenance";
+export * from "./api/updateBundle";
 export * from "./api/firmware";
 export * from "./api/devices";
 export * from "./api/alarms";
