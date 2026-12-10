@@ -10,7 +10,7 @@ import { downloadText } from "./download";
 import {
   changePct, ENERGY_BARS, ENERGY_EXTRAS, ENERGY_FIELDS, ENERGY_RANGES, formatEnergyValue, layoutBars, periodLabel, stepsFor, subjectChoices,
   type EnergyKind, type EnergyRange, type EnergyStep,
-} from "./energyAccounting";
+} from "./energyAccountingModel";
 import { usePolled } from "./hooks";
 
 type Translate = (key: string) => string;

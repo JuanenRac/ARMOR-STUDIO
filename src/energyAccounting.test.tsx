@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import type { EnergyBucket, EnergyHistoryAnswer, EnergySubject } from "./api/contract/armor-rest";
 import { EnergyAccounting, EnergyResult } from "./EnergyAccounting";
-import { changePct, ENERGY_BARS, ENERGY_EXTRAS, ENERGY_FIELDS, ENERGY_RANGES, formatEnergyValue, layoutBars, periodLabel, stepsFor, subjectChoices } from "./energyAccounting";
+import { changePct, ENERGY_BARS, ENERGY_EXTRAS, ENERGY_FIELDS, ENERGY_RANGES, formatEnergyValue, layoutBars, periodLabel, stepsFor, subjectChoices } from "./energyAccountingModel";
 import { ENERGY_HISTORY_PT, energyHistoryCatalogues } from "./energyHistoryText";
 
 const bucket = (start: string, values: Record<string, number | null>, partial = false): EnergyBucket =>

@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import type { EnergyCheckAnswer, EnergyTopology, EnergyTopologyView } from "./api/contract/armor-rest";
 import { CheckResult, EnergyInstallation, InstallationView } from "./EnergyInstallation";
 import { ENERGY_INSTALLATION_PT, energyInstallationCatalogues } from "./energyInstallationText";
-import { subjectChoices } from "./energyAccounting";
+import { subjectChoices } from "./energyAccountingModel";
 import { addGroup, addInverter, assign, freeId, makePrincipal, placeOf, preferPath, removeGroup, removeInverter, toggleInverter, unassign } from "./energyTopology";
 
 const empty: EnergyTopology = { groups: [], inverters: [] };

@@ -8,7 +8,7 @@ import { useState } from "react";
 import { ApiError, readEnergyCheck, readEnergyExport, readEnergyTopology, saveEnergyTopology } from "./api";
 import type { EnergyCheckAnswer, EnergyTopology, EnergyTopologyView } from "./api/contract/armor-rest";
 import { downloadBlob } from "./download";
-import { formatEnergyValue, periodLabel } from "./energyAccounting";
+import { formatEnergyValue, periodLabel } from "./energyAccountingModel";
 import { addGroup, addInverter, assign, makePrincipal, MAGNITUDES, placeOf, preferPath, removeGroup, removeInverter, toggleInverter, unassign, type Kind } from "./energyTopology";
 import { usePolled } from "./hooks";
 
