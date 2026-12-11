@@ -11,7 +11,7 @@ import { CONNECTION_LABEL, modelName, type SolarCatalog, type SolarDeviceView, t
 import { InverterLogo, BatteryLogo } from "./solarGraphics";
 import { NodeFinder } from "./NodeFinder";
 import { fill } from "./FirmwarePanel";
-import { inSelectOrder, likelyProtocol, protocolsFor } from "./solarProtocols";
+import { inSelectOrder, likelyProtocol, proofOf, protocolsFor } from "./solarProtocols";
 import type { NetworkOverview } from "./networkModel";
 import "./views/devices.css";
 
@@ -38,6 +38,7 @@ export function SolarEquipment({ kind, t, origin, catalog, registrations, report
   const [asked, setAsked] = useState("");
   const protocols = protocolsFor(kind, catalog?.protocols);
   const protocol = protocols.find(item => item.id === asked) ?? (form ? likelyProtocol(kind, form.model, dialect, protocols) : undefined);
+  const proof = protocol && proofOf(protocol);
   const say = (text: string, bad = false) => setMessage({ text, bad });
   const edit = (patch: Partial<Form>) => setForm(current => current && { ...current, ...patch });
 
@@ -75,6 +76,7 @@ export function SolarEquipment({ kind, t, origin, catalog, registrations, report
         {kind === "inverter" && dialect && <p className="muted small wide">{t("solarDialectHint")} {dialect === "auto" ? t("solarDialectAuto") : dialect.toUpperCase()}</p>}
         <label>{t("solx_protocol")}<select value={protocol?.id ?? ""} onChange={event => setAsked(event.target.value)}><option value="">—</option>{inSelectOrder(protocols, item => item.id, item => item.label ?? item.id).map(item => <option key={item.id} value={item.id}>{item.label ?? item.id}</option>)}</select></label>
         {protocol && <p className="muted small wide" data-testid="protocol-setting">{fill(t("solx_protocol_hint"), protocol.port_kind, protocol.dialect || "-", protocol.baud)}</p>}
+        {proof && <p className="muted small wide" data-testid="protocol-proof">{t(`solx_proof_${proof}`)}</p>}
         <label>{t("solarConnection")}<select value={form.connection} onChange={event => edit({ connection: event.target.value })}>{connections.map(item => <option key={item} value={item}>{label(t, item, CONNECTION_LABEL)}</option>)}</select></label>
         <label>{t("solarNode")}<input value={form.node_id} readOnly={form.editing} maxLength={64} required pattern="[a-z0-9][a-z0-9_\-]*" onChange={event => edit({ node_id: event.target.value })} /></label>
         <p className="muted small wide">{t("solarNodeHelp")}</p>

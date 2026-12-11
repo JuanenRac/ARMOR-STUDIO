@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { samplesToCsv, seriesStats, thresholdsInView } from "./solarChartData";
 import { bankFaults, blinking, cellFault, isLfp, moduleFaults } from "./solarFaults";
 import type { SolarBatteryReading, SolarDeviceView, SolarModuleReading, SolarSample } from "./solarModel";
-import { inSelectOrder, likelyProtocol, protocolsFor, SOLAR_PROTOCOLS } from "./solarProtocols";
+import { inSelectOrder, likelyProtocol, proofOf, protocolsFor, SOLAR_PROTOCOLS } from "./solarProtocols";
 import { SOLAR_THRESHOLDS } from "./solarThresholds";
 import { fullChargesCsv } from "./solarSerials";
 import { bankBucketMs, bankSummary, derivedSamples, formatHours, mergeBank, stackFigures, timeLeft } from "./solarTotals";
@@ -163,12 +163,12 @@ describe("verify", () => {
 
 describe("the protocols a node speaks", () => {
   it("lists every protocol of the shared catalogue once, by the message it becomes, and follows the server's table when there is one", () => {
-    expect(new Set(SOLAR_PROTOCOLS.map(item => item.id)).size).toBe(23);
+    expect(new Set(SOLAR_PROTOCOLS.map(item => item.id)).size).toBe(25);
     expect(likelyProtocol("inverter", "voltronic-no-crc", "pi00", SOLAR_PROTOCOLS)?.id).toBe("pi00");
     expect(likelyProtocol("inverter", "infinisolar-lv6k-wp", "pi17", SOLAR_PROTOCOLS)?.id).toBe("pi17");
     expect(likelyProtocol("inverter", "victron-phoenix", "inverter", SOLAR_PROTOCOLS)?.id).toBe("vedirect-inverter");
     expect(protocolsFor("inverter").map(item => item.id)).toEqual(["pi30", "pi00", "pi17", "pi30-revo", "pi18", "pi41", "pi34", "modbus-smg2", "modbus-srne-hybrid", "modbus-srne-mppt", "modbus-srne-mppt-table", "vedirect-mppt", "vedirect-inverter", "modbus-growatt"]);
-    expect(protocolsFor("battery").map(item => item.id)).toEqual(["vedirect-monitor", "vedirect-monitor-hex", "pylontech-console", "pylontech-rs485", "ant-bms", "daly-uart", "jbd", "jk-rs485", "seplos-rs485"]);
+    expect(protocolsFor("battery").map(item => item.id)).toEqual(["vedirect-monitor", "vedirect-monitor-hex", "pylontech-console", "pylontech-rs485", "pylontech-rs485-system", "ant-bms", "daly-uart", "jbd", "jk-rs485", "seplos-rs485", "pace-rs485"]);
     expect(protocolsFor("battery", [{ id: "x", port_kind: "x", dialect: "", baud: 1, message: "battery" }]).map(item => item.id)).toEqual(["x"]);
   });
 
@@ -177,6 +177,14 @@ describe("the protocols a node speaks", () => {
     expect([...ordered].sort()).toEqual(SOLAR_PROTOCOLS.map(item => item.id).sort());
     expect(ordered.slice(0, 2)).toEqual(["pi30", "pylontech-console"]);
     expect(inSelectOrder(["other", "jk", "ant", "voltronic"], id => id, id => id)).toEqual(["voltronic", "ant", "jk", "other"]);
+  });
+
+  it("says what has been proved of each protocol, and only the console of Pylontech as read on real equipment", () => {
+    expect(SOLAR_PROTOCOLS.filter(item => proofOf(item) === "hardware").map(item => item.id)).toEqual(["pylontech-console"]);
+    expect(SOLAR_PROTOCOLS.filter(item => proofOf(item) === "published_capture").map(item => item.id)).toEqual(["pylontech-rs485", "ant-bms", "seplos-rs485"]);
+    expect(SOLAR_PROTOCOLS.every(item => proofOf(item) !== undefined)).toBe(true);
+    expect(proofOf({ id: "x", port_kind: "x", dialect: "", baud: 1, message: "battery" })).toBeUndefined();
+    expect(proofOf({ id: "x", port_kind: "x", dialect: "", baud: 1, message: "battery", evidence: { level: "someday" } })).toBeUndefined();
   });
 
   it("proposes one only when the model tells", () => {
