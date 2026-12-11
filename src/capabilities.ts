@@ -63,6 +63,8 @@ export type SecurityOptions = {
   "admin.cm5_update": boolean;
   /** An administrator may upload a signed file that updates this machine without GitHub (off by default). */
   "admin.update_bundle": boolean;
+  /** The server keeps signed firmware packages for the nodes, the solar screen and its radio chip, and a firmware job may send a kept version (off by default). */
+  "admin.firmware_store": boolean;
   /** The machine offers the Android apps it holds to the phones of the house, and an administrator may upload an APK (off by default). */
   "admin.app_updates": boolean;
   /** An administrator may set up and make encrypted backups of the data directory (off by default). */

@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **Security option “Store of firmware packages on the server” (off by default):** in Configuration > Security, in the eight languages. Turning it on asks first and warns that what an administrator adds can then be sent to the nodes by a firmware job (only signed images are accepted).
 - **Security option “Battery service mode from Studio” (off by default):** in Configuration > Security, in the eight languages. Turning it on asks first and warns that a group left in service by mistake hides real faults until its session is closed. The server, the node and the broker have to allow the mode too.
 - **Battery service mode remembers what was asked at the start:** the battery and the place chosen when a session is opened from Studio are kept until the server's list carries them, so the warnings of the cut of the chain stay on the card; they are let go when that session is over and another session of the same group does not inherit them.
 - **The copies of the contract** with the new alarm of a cut in the chain of a battery group (the label of its fact and its help in the eight languages) and the changed comment of the last firmware send.
