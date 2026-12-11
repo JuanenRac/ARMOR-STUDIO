@@ -12,8 +12,9 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { CopyButton } from "./components/CopyButton";
 import {
   ApiError, firmwareJob, firmwareProbe, firmwareRelease, firmwareRollout, firmwareStart, firmwareUpload, setFirmwareRollout,
-  type FirmwareRolloutView, type FirmwareJob, type FirmwareKind, type FirmwareProbe, type FirmwareRelease, type FirmwareTarget,
+  type FirmwareRolloutView, type FirmwareJob, type FirmwareKind, type FirmwareProbe, type FirmwareRelease, type FirmwareTarget, type StoreState,
 } from "./api";
+import { FirmwareStorePanel } from "./FirmwareStorePanel";
 import { ConfirmDialog } from "./components/chrome";
 import type { NetworkOverview } from "./networkModel";
 
@@ -93,7 +94,10 @@ export function FirmwarePanel({ t, origin, isAdmin, network }: Props) {
   const [password, setPassword] = useState("");
   const login = { user, password };
   const setLogin = (next: { user: string; password: string }) => { setUser(next.user); setPassword(next.password); };
-  const [source, setSource] = useKept<"github" | "file">("source", "github");
+  const [source, setSource] = useKept<"github" | "file" | "store">("source", "github");
+  const [storeId, setStoreId] = useKept<string>("storeId", "");
+  const [allowDowngrade, setAllowDowngrade] = useKept<boolean>("allowDowngrade", false);
+  const [store, setStore] = useState<StoreState | null>(null);
   const [file, setFile] = useKept<File | null>("file", null);
   const [signature, setSignature] = useKept<File | null>("signature", null);
   const [release, setRelease] = useKept<FirmwareRelease | null>("release", null);
@@ -156,14 +160,15 @@ export function FirmwarePanel({ t, origin, isAdmin, network }: Props) {
     setBusy("release"); setMessage(""); setRelease(null);
     try { setRelease(await firmwareRelease(origin, kind)); } catch (error) { setMessage(explain(t, error)); } finally { setBusy(""); }
   };
-  const ready = picked.size > 0 && login.user.trim() !== "" && login.password !== "" && (source === "github" || file !== null) && !running && busy === "";
+  const heldForKind = (store?.held ?? []).filter(entry => entry.type === kind);
+  const ready = picked.size > 0 && login.user.trim() !== "" && login.password !== "" && (source === "github" || (source === "file" && file !== null) || (source === "store" && heldForKind.some(entry => entry.id === storeId))) && !running && busy === "";
   const begin = async () => {
     setConfirming(false); setMessage("");
     try {
       let upload;
       if (source === "file" && file) { setBusy("file"); upload = await firmwareUpload(origin, file, signature); }
       const targets = candidates.filter(node => picked.has(node.ip)).map(node => ({ address: node.ip, ...(node.nodeId ? { node_id: node.nodeId } : {}) }));
-      const started = await firmwareStart(origin, { kind, source: source === "file" ? "upload" : "github", ...(upload ? { upload_id: upload.id } : {}), targets, panel_user: login.user.trim(), panel_password: login.password });
+      const started = await firmwareStart(origin, { kind, source: source === "file" ? "upload" : source === "store" ? "store" : "github", ...(upload ? { upload_id: upload.id } : {}), ...(source === "store" ? { store_id: storeId, allow_downgrade: allowDowngrade } : {}), targets, panel_user: login.user.trim(), panel_password: login.password });
       jobId.current = started.id; KEPT.set("jobId", started.id);
       setJob(await firmwareJob(origin, started.id));
     } catch (error) { setMessage(explain(t, error)); } finally { setBusy(""); }
@@ -176,6 +181,7 @@ export function FirmwarePanel({ t, origin, isAdmin, network }: Props) {
 
   return <div className="fw-page">
     <article className="stack-card fw-head"><h3>{t("fw_title")}</h3><p className="muted">{t("fw_help")}</p></article>
+    <FirmwareStorePanel t={t} origin={origin} nodes={Object.values(probes)} onChange={setStore} />
 
     <form className="fw-grid" onSubmit={submit}>
       <div className="fw-col">
@@ -213,11 +219,19 @@ export function FirmwarePanel({ t, origin, isAdmin, network }: Props) {
           <div className="camera-field fw-choice">
             <label><input type="radio" name="fw-source" checked={source === "github"} onChange={() => setSource("github")} disabled={running} /> {t("fw_source_github")}</label>
             <label><input type="radio" name="fw-source" checked={source === "file"} onChange={() => setSource("file")} disabled={running} /> {t("fw_source_file")}</label>
+            {store?.enabled && <label><input type="radio" name="fw-source" checked={source === "store"} onChange={() => setSource("store")} disabled={running} /> {t("fw_source_store")}</label>}
           </div>
           {source === "github" && <div className="camera-form-actions">
             <button type="button" onClick={() => void lookUp()} disabled={busy !== "" || running}>{busy === "release" ? "…" : t("fw_check_release")}</button>
             {release && <span className="notice">{t("fw_release")}: <b>{release.version}</b> ({Math.round(release.bytes / 1024)} KB), {t("fw_release_ok")}</span>}
           </div>}
+          {source === "store" && (heldForKind.length === 0 ? <p className="muted small" data-testid="fw-store-none">{t("fw_store_none")}</p> : <>
+            <div className="camera-field"><label><span>{t("fw_store_pick")}</span>
+              <select value={storeId} onChange={event => setStoreId(event.target.value)} disabled={running} data-testid="fw-store-pick">
+                <option value="" />
+                {heldForKind.map(entry => <option key={entry.id} value={entry.id}>{`${entry.version} · ${entry.board}`}</option>)}
+              </select></label></div>
+            <div className="camera-field fw-choice"><label><input type="checkbox" checked={allowDowngrade} onChange={event => setAllowDowngrade(event.target.checked)} disabled={running} /> {t("fw_allow_downgrade")}</label></div></>)}
           {source === "file" && <div className="camera-field"><label><span>{t("fw_file")}</span>
             <input type="file" accept=".bin,application/octet-stream" disabled={running} onChange={event => setFile(event.target.files?.[0] ?? null)} /></label></div>}
           {source === "file" && <div className="camera-field"><label><span>{t("fw_signature")}</span>

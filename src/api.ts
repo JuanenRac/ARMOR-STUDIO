@@ -13,6 +13,7 @@ export * from "./api/maintenance";
 export * from "./api/updateBundle";
 export * from "./api/appUpdates";
 export * from "./api/firmware";
+export * from "./api/firmwareStore";
 export * from "./api/devices";
 export * from "./api/alarms";
 export * from "./api/designs";
