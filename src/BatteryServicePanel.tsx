@@ -5,7 +5,7 @@
  * registers a new battery only by reading its sticker, and reads the book of batteries by serial number. Nothing is ever sent to a battery. See ARMOR-SERVER src/battery_service.ts.
  * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
  */
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ApiError, listSolar, readBatteryBook, readService, sendService, type BatteryBookEntry, type ServiceBoard, type ServiceRequest, type ServiceSessionLive } from "./api";
 import { askConfirm } from "./askConfirm";
 import { fill } from "./FirmwarePanel";
@@ -21,6 +21,11 @@ type Props = { t: Translate; origin: string; isAdmin: boolean; /** An operator m
 type Note = { bad: boolean; text: string } | null;
 
 const POLL_MS = 3000;
+const BIND_WAIT_MS = 120_000;   // how long what was asked at the start is kept while the node has not yet said that the session is open
+
+/** What was asked when a session was opened from here (the battery and its place), kept until the node's state carries it: the list of the server does not say them yet. */
+type Remembered = { at: number; sessionId?: string; position?: number; battery?: { serial: string; brand?: string } };
+const groupKey = (node: string, device: string) => `${node}/${device}`;
 
 export function serviceError(t: Translate, error: unknown): string {
   const code = error instanceof ApiError ? error.code : "generic";
@@ -220,31 +225,52 @@ export function BatteryServicePanel({ t, origin, isAdmin, canOperate = false }: 
   const [groups, setGroups] = useState<ServiceGroup[]>([]);
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<Note>(null);
+  const started = useRef(new Map<string, Remembered>());
+
+  /** Takes a board from the server: binds what was remembered to the session that opened, and forgets what belongs to a session that is over. */
+  const take = useCallback((answer: ServiceBoard) => {
+    const open = answer.sessions.filter(isOpen);
+    for (const [key, entry] of started.current) {
+      const mine = open.find(item => groupKey(item.node, item.device) === key);
+      if (!entry.sessionId && mine) entry.sessionId = mine.session_id;
+      if (entry.sessionId ? !open.some(item => item.session_id === entry.sessionId) : Date.now() - entry.at > BIND_WAIT_MS) started.current.delete(key);
+    }
+    setBoard(answer);
+  }, []);
 
   const load = useCallback(async () => {
-    try { const answer = await readService(origin); setBoard(typeof answer?.enabled === "boolean" ? answer : null); } catch { setBoard(null); }
+    try { const answer = await readService(origin); if (typeof answer?.enabled === "boolean") take(answer); else setBoard(null); } catch { setBoard(null); }
     try { setBook((await readBatteryBook(origin)).batteries); } catch { setBook(null); }
-  }, [origin]);
+  }, [origin, take]);
   useEffect(() => { if (allowed) void load(); }, [load, allowed]);
   useEffect(() => { if (allowed) void listSolar(origin).then(all => setGroups(groupsFrom(all.devices))).catch(() => setGroups([])); }, [origin, allowed]);
 
   const live = !!board && board.enabled && (board.sessions.some(isOpen) || board.orders.some(order => order.state === "waiting"));
   useEffect(() => {
     if (!live) return;
-    const timer = window.setInterval(() => { void readService(origin).then(answer => setBoard(answer)).catch(() => undefined); }, POLL_MS);
+    const timer = window.setInterval(() => { void readService(origin).then(take).catch(() => undefined); }, POLL_MS);
     return () => window.clearInterval(timer);
-  }, [live, origin]);
+  }, [live, origin, take]);
 
   const send = useCallback(async (request: ServiceRequest, confirm?: string) => {
     if (confirm && !(await askConfirm(confirm, t))) return;
     setBusy(true); setNote(null);
-    try { await sendService(origin, request); setNote({ bad: false, text: t("bsv_sent") }); }
+    try {
+      await sendService(origin, request);
+      if (request.op === "start") started.current.set(groupKey(request.node, request.device), { at: Date.now(), position: request.position, battery: request.battery });
+      setNote({ bad: false, text: t("bsv_sent") });
+    }
     catch (error) { setNote({ bad: true, text: serviceError(t, error) }); }   // a group that is busy is told by the session that is open, which is listed with who opened it
     setBusy(false);
     await load();
   }, [origin, t, load]);
 
-  const byKey = useMemo(() => new Map(groups.map(group => [`${group.node}/${group.device}`, group])), [groups]);
+  const byKey = useMemo(() => new Map(groups.map(group => [groupKey(group.node, group.device), group])), [groups]);
+  /** The session as the server lists it, with the battery and the place that were asked for when it was opened from here when the list does not carry them. */
+  const withKnown = (session: ServiceSessionLive): ServiceSessionLive => {
+    const entry = started.current.get(groupKey(session.node, session.device));
+    return entry && entry.sessionId === session.session_id ? { position: entry.position, battery: entry.battery, ...session } : session;
+  };
   if (!allowed || board === undefined) return null;
 
   const open = board?.sessions.filter(isOpen) ?? [], ended = board?.sessions.filter(item => !isOpen(item)) ?? [];
@@ -261,7 +287,7 @@ export function BatteryServicePanel({ t, origin, isAdmin, canOperate = false }: 
       </>}
     </article>
     {board?.enabled && <>
-      {open.length === 0 ? <p className="muted" data-testid="service-none-open">{t("bsv_none_open")}</p> : open.map(session => <SessionCard key={session.session_id} t={t} session={session} group={byKey.get(`${session.node}/${session.device}`)} busy={busy} isAdmin={isAdmin} send={send} />)}
+      {open.length === 0 ? <p className="muted" data-testid="service-none-open">{t("bsv_none_open")}</p> : open.map(item => withKnown(item)).map(session => <SessionCard key={session.session_id} t={t} session={session} group={byKey.get(`${session.node}/${session.device}`)} busy={busy} isAdmin={isAdmin} send={send} />)}
       <StartForm t={t} groups={groups.filter(group => !open.some(item => item.node === group.node && item.device === group.device))} busy={busy} isAdmin={isAdmin} start={send} />
       {ended.length > 0 && <article className="stack-card" data-testid="service-ended"><h4>{t("bsv_ended")}</h4><ul>{ended.map(item => <li key={item.session_id}>{item.node}/{item.device} · {t(`bsv_case_${item.case}`)} · {item.phase === "cancelled" ? t("bsv_phase_cancelled") : t(`bsv_outcome_${item.outcome ?? "reinstated"}`)} · {dateOf(item.at_ms)}</li>)}</ul></article>}
     </>}

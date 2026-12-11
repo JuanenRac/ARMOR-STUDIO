@@ -111,6 +111,21 @@ describe("the service mode panel", () => {
     expect(find("service-note")?.textContent).toContain("Order sent");
   });
 
+  it("keeps the battery and the place asked for at the start when the list of the server does not carry them, and lets go when the session is over", async () => {
+    await show();
+    await choose("service-module", "4");
+    await click("service-open");
+    board = { enabled: true, sessions: [session({ position: undefined, battery: undefined })], orders: [] };
+    const refresh = async () => { await act(async () => { [...host.querySelectorAll("button")].find(button => button.textContent === "Refresh service mode")!.dispatchEvent(new MouseEvent("click", { bubbles: true })); }); await settle(); };
+    await refresh();
+    expect(find("service-warnings")?.textContent).toContain("Positions 4 to 8 (5 modules)");
+    board = { enabled: true, sessions: [session({ phase: "closed", outcome: "reinstated", position: undefined, battery: undefined })], orders: [] };
+    await refresh();
+    board = { enabled: true, sessions: [session({ session_id: "fedcba9876543210", position: undefined, battery: undefined })], orders: [] };
+    await refresh();
+    expect(find("service-warnings")?.textContent ?? "").not.toContain("Positions 4 to 8");   // another session of the same group does not inherit it
+  });
+
   it("does not open a session until a battery is chosen, except when one is added", async () => {
     await show();
     expect(find<HTMLButtonElement>("service-open")!.disabled).toBe(true);
