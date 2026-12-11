@@ -5,7 +5,7 @@
  * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
  */
 import { SOLAR_THRESHOLDS, type SolarLevels } from "./solarThresholds";
-import { cellStats, displayName, stateLevel, type SolarModuleReading } from "./solarModel";
+import { type CellLimitsReading, cellStats, displayName, stateLevel, type SolarModuleReading } from "./solarModel";
 import { countableStacks, stackKey, type BatteryView } from "./solarTotals";
 import type { SolarDeviceView } from "./solarModel";
 
@@ -33,8 +33,10 @@ export const implausibleCell = (volts: number): boolean => volts < SOLAR_THRESHO
 export const implausibleTemperature = (celsius: number): boolean => celsius < SOLAR_THRESHOLDS.plausibleTempC[0] || celsius > SOLAR_THRESHOLDS.plausibleTempC[1];
 
 /** What is wrong with one cell, or null. */
-export function cellFault(volts: number, lfp: boolean): "cell_over" | "cell_under" | "cell_implausible" | null {
+export function cellFault(volts: number, lfp: boolean, limits?: CellLimitsReading): "cell_over" | "cell_under" | "cell_implausible" | null {
   if (implausibleCell(volts)) return "cell_implausible";
+  // the limits the node's port has (LTO, Li-ion or the owner's own) stand for any rule of thumb
+  if (limits) return volts > limits.high_alarm_v ? "cell_over" : volts < limits.low_alarm_v ? "cell_under" : null;
   if (!lfp) return null;
   return volts > SOLAR_THRESHOLDS.lfpCellHighV ? "cell_over" : volts < SOLAR_THRESHOLDS.lfpCellLowV ? "cell_under" : null;
 }
@@ -53,7 +55,7 @@ function saidByBattery(module: SolarModuleReading): Found[] {
   return out.sort((a, b) => rank(a) - rank(b));
 }
 
-export function moduleFaults(module: SolarModuleReading, levels: SolarLevels, lfp: boolean): Found[] {
+export function moduleFaults(module: SolarModuleReading, levels: SolarLevels, lfp: boolean, limits?: CellLimitsReading): Found[] {
   // a battery the node counted out because it stopped answering: told as a warning, with nothing of its old figures
   if (!module.present && module.absent) return [{ code: "module_absent", severity: "warn" }];
   if (!module.present) return [];
@@ -62,7 +64,7 @@ export function moduleFaults(module: SolarModuleReading, levels: SolarLevels, lf
   if (module.left_out?.length) out.push({ code: "left_out", severity: "warn", detail: module.left_out.join(", ") });
   const unread = new Set(module.cells_unread ?? []);
   module.cells_v?.forEach((volts, index) => {
-    const code = unread.has(index) ? null : cellFault(volts, lfp);
+    const code = unread.has(index) ? null : cellFault(volts, lfp, limits);
     if (code) out.push({ code, severity: "fault", cell: index + 1, value: volts, unit: "V" });
   });
   for (const cell of module.soh_abnormal ?? []) out.push({ code: "cell_soh", severity: "fault", cell: cell + 1 });
@@ -85,7 +87,7 @@ export function moduleFaults(module: SolarModuleReading, levels: SolarLevels, lf
 export function stackFaults(view: BatteryView, levels: SolarLevels): Fault[] {
   const reading = view.reading, base = { stack: stackKey(view), name: displayName(view), stale: view.stale };
   const out: Fault[] = [];
-  for (const module of reading.stack) out.push(...moduleFaults(module, levels, isLfp(module, view.registered?.model)).map(found => ({ ...base, module: module.n, ...found })));
+  for (const module of reading.stack) out.push(...moduleFaults(module, levels, isLfp(module, view.registered?.model), reading.cell_limits).map(found => ({ ...base, module: module.n, ...found })));
   if (reading.protecting === true) out.push({ ...base, code: "protecting", severity: "fault" });
   // the alarm of the stack is said by itself only when nothing above explains it
   if (reading.alarm === true && !out.some(fault => fault.severity === "fault")) out.push({ ...base, code: "stack_alarm", severity: "fault" });

@@ -33,12 +33,14 @@ export type SolarInverterReading = {
   units?: SolarUnitReading[];
   /** What the unit says about itself: its serial number and firmware, the energy the panels have made in all (Wh) and what it is rated for and how it is set. */
   serial?: string; firmware?: string; pv_energy_total_wh?: number;
-  manufacturer?: string; manufacturer_source?: "reported" | "deduced";
+  manufacturer?: string; manufacturer_source?: MakerSource;
   ratings?: SolarRatingsReading;
   /** The finer mode the unit reports (bypass, eco...) and its output current when it says it. */
   reported_mode?: "bypass" | "charging" | "hybrid" | "eco" | "battery_test"; out_a?: number;
   /** The grid current and power the unit measures (grid_w positive while taking from the grid), the battery power it reports and a third panel input. */
   grid_a?: number; grid_w?: number; battery_w?: number; pv3_v?: number; pv3_a?: number; pv3_w?: number;
+  /** Which way the power flows at the grid, as the node tells it, and each phase of a three-phase unit. */
+  grid_direction?: "import" | "export" | "idle"; phases?: PhaseReading[];
   /** calculated: the panel current is the power over the voltage (the protocol has none). */
   pv_a_source?: "reported" | "calculated";
   /** The required numbers this equipment does not have: carried as 0, shown as "--". */
@@ -83,13 +85,15 @@ export type SolarModuleReading = {
   /** The newest entry of the module's own event log, as the console prints it. */
   last_event?: SolarEventRecord;
   /** Who made it, and whether the equipment said it or its protocol or model tells it. */
-  manufacturer?: string; manufacturer_source?: "reported" | "deduced";
+  manufacturer?: string; manufacturer_source?: MakerSource;
   /** The states of the module and of its cells that are not the normal one, with the battery's own word (a cell counts from 0), and the cells (0-based) it does not read. */
   flags?: BatteryState[]; cells_unread?: number[]; /** The cells (from 0) the BMS is balancing; absent when the battery does not say which. */ cells_balancing?: number[]; left_out?: string[];
   /** The module's own lowest and highest cell temperature, every sensor with what it measures, and the charge every cell counts. */
   temperature_low_c?: number; temperature_high_c?: number; temperature_sensors?: TemperatureSensor[]; cells_coulomb_percent?: number[];
   /** What the shared rules tell from the model and the serial number. */
   hardware?: ModuleHardware;
+  /** The node port whose console this module answers on, the date it was made, the date and time of its own clock and the charge every cell counts in mAh. */
+  console_port?: number; manufacture_date?: string; battery_time?: string; cells_capacity_mah?: number[];
 };
 export type TemperatureSensor = { kind: "bms" | "cells" | "mos" | "ambient" | "probe"; label?: string; c: number; state?: string };
 export type ModuleHardware = { source: "reported" | "deduced_serial"; year?: number; plant?: string; revision?: string; board?: string; cells_series?: number; family?: string; part?: string };
@@ -112,9 +116,23 @@ export function temperatureRows(m: Pick<SolarModuleReading, "temperature_sensors
 export type BatteryState = { column: "base" | "voltage" | "current" | "temperature" | "cell_voltage" | "cell_temperature" | "mosfet_temperature" | "system"; word: string; cell?: number };
 /** The level of a battery's own word: 1 a notice (High, Low and the like: not an alarm), 2 a protection or an alarm (a word never seen included), 3 a fault of its electronics. */
 export const stateLevel = (state: Pick<BatteryState, "column" | "word">): 1 | 2 | 3 => (state.word === "SysError" ? 3 : /^(High|Low|COCAlm|DOCAlm)$/.test(state.word) && state.column !== "system" ? 1 : 2);
-/** "Pylon" or "Daly (deduced)"; "" when the maker is not known (it is never made up). */
-export const makerText = (item: { manufacturer?: string; manufacturer_source?: "reported" | "deduced" }, deduced: string): string =>
-  (item.manufacturer ? `${item.manufacturer}${item.manufacturer_source === "deduced" ? ` (${deduced})` : ""}` : "");
+/** How a maker is known: the equipment said it, its protocol or model tells it, or the owner wrote it in the settings of the node's port. */
+export type MakerSource = "reported" | "deduced" | "configured";
+/** "Pylon", "Daly (deduced)" or "Turbo Energy (set on the node)"; "" when the maker is not known (it is never made up). */
+export const makerText = (item: { manufacturer?: string; manufacturer_source?: MakerSource }, deduced: string, configured = ""): string => {
+  if (!item.manufacturer) return "";
+  const how = item.manufacturer_source === "deduced" ? deduced : item.manufacturer_source === "configured" ? configured : "";
+  return how ? `${item.manufacturer} (${how})` : item.manufacturer;
+};
+/** The voltages of a cell a battery port warns and alarms at, as the node's settings have them. */
+export type CellLimitsReading = { low_alarm_v: number; low_warn_v: number; high_warn_v: number; high_alarm_v: number };
+/** The name of a chemistry as it is written everywhere (the same in every language). */
+export const CHEMISTRY_LABEL: Record<string, string> = { lfp: "LiFePO4", lto: "LTO", "li-ion": "Li-ion" };
+/** One phase of a three-phase inverter. */
+export type PhaseReading = { n: number; voltage_v?: number; current_a?: number; va?: number };
+/** "L2 231.0 V · 2.1 A · 480 VA": only what the inverter said of that phase. */
+export const phaseText = (phase: PhaseReading): string =>
+  [phase.voltage_v !== undefined ? `${phase.voltage_v.toFixed(1)} V` : "", phase.current_a !== undefined ? `${phase.current_a.toFixed(1)} A` : "", phase.va !== undefined ? `${Math.round(phase.va)} VA` : ""].filter(Boolean).join(" · ") || "--";
 /** An entry of a battery's event log: the protection fields are the console's own words (a number and a mnemonic), never decoded. */
 export type SolarEventRecord = {
   index: number; time: string; voltage_v?: number; current_a?: number; temperature_c?: number; percent?: number;
@@ -142,11 +160,13 @@ export type SolarBatteryReading = {
   state?: "charging" | "discharging" | "idle"; voltage_v?: number; current_a?: number; temperature_min_c?: number; temperature_max_c?: number;
   cell_min_v?: number; cell_max_v?: number; soc_percent?: number; alarm?: boolean;
   model?: string; capacity_ah?: number; full_capacity_ah?: number; energy_kwh?: number; cycles?: number; health_percent?: number;
+  /** The chemistry of the cells, the nominal voltage and the cell limits of the node's port; sent when they are not the usual LFP ones. */
+  chemistry?: "lfp" | "lto" | "li-ion"; nominal_v?: 12 | 24 | 48; cell_limits?: CellLimitsReading;
   /** What the shared rules say is wrong with the mix of modules (cells_mismatch, family_mismatch, master_older, voltage_mismatch). */
   mix_notes?: string[];
   /** What a battery management system adds: its own power (negative while discharging), the cells being balanced, a protection active and the status codes of its MOSFETs. */
   power_w?: number; balancing?: number; protecting?: boolean; charge_mos?: number; discharge_mos?: number;
-  manufacturer?: string; manufacturer_source?: "reported" | "deduced";
+  manufacturer?: string; manufacturer_source?: MakerSource;
 };
 export type SolarReading = SolarInverterReading | SolarBatteryReading;
 export type SolarKind = "inverter" | "battery";
@@ -274,8 +294,11 @@ export function cellTone(volts: number, mean: number): Tone {
 /** The state of a whole module from its cells: the spread is what matters (a balanced stack of any charge is healthy). */
 export function spreadTone(spreadMv: number): Tone { return spreadMv < 30 ? "ok" : spreadMv < 80 ? "warn" : "bad"; }
 
-/** Where a cell voltage sits on a bar, 0 to 1, for a lithium iron phosphate cell (2.8 V empty, 3.65 V full): the kind of cell of the batteries this menu is built for. */
-export const cellFill = (volts: number): number => Math.min(1, Math.max(0, (volts - 2.8) / (3.65 - 2.8)));
+/** Where a cell voltage sits on a bar, 0 to 1: between the alarm limits of its port when the node says them, else those of lithium iron phosphate (2.8 V empty, 3.65 V full). */
+export const cellFill = (volts: number, limits?: CellLimitsReading): number => {
+  const low = limits?.low_alarm_v ?? 2.8, high = limits?.high_alarm_v ?? 3.65;
+  return Math.min(1, Math.max(0, high > low ? (volts - low) / (high - low) : 0));
+};
 
 // ---- numbers as words ------------------------------------------------------------------------------------------------------------------
 

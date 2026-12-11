@@ -19,7 +19,7 @@ import type { Translate } from "../components/camera";
 import { usePolled } from "../hooks";
 import { BatteryGraphic, BatteryLogo, CellBars, SOLAR_COLOURS } from "../solarGraphics";
 import {
-  abnormalCells, makerText, capacityPercent, cellStats, compositionWarnings, hardwareText, counterLines, repeatedEvents, deltaMv, formatReach, displayName, formatAmps, formatEnergy, formatPower, formatVolts, healthTone, levelTone, spreadTone,
+  abnormalCells, makerText, CHEMISTRY_LABEL, capacityPercent, cellStats, compositionWarnings, hardwareText, counterLines, repeatedEvents, deltaMv, formatReach, displayName, formatAmps, formatEnergy, formatPower, formatVolts, healthTone, levelTone, spreadTone,
   type LoggedSolarEvent, type ModuleDayCells, type SolarBatteryReading, type SolarCatalog, type SolarDeviceView, type SolarModuleReading, type SolarRegistration, type SolarTotals, sheetUnanswered, refusedBatteries,
 } from "../solarModel";
 import { SolarEquipment } from "../SolarEquipment";
@@ -164,7 +164,7 @@ function StackPanel({ t, origin, stacks, stack, now, history, minutes, setMinute
   return <>
     <section className={`solar-card bat-detail ${faults.some(fault => fault.stack === key && fault.code === "bms_fault") ? "bat-bms-fault" : ""} ${stack.stale ? "is-stale" : ""} ${r.alarm || faults.some(fault => fault.stack === key && fault.severity === "fault") ? "is-fault" : ""} ${blinking(faults, key) ? "sl-blink-fault" : ""}`}>
       <div className="solar-card-head">
-        <h3>{displayName(stack)} <small>{stack.node_id}{r.model ? ` · ${r.model}` : ""}{r.manufacturer ? ` · ${makerText(r, t("solx_deduced"))}` : ""}</small></h3>
+        <h3>{displayName(stack)} <small>{stack.node_id}{r.model ? ` · ${r.model}` : ""}{r.manufacturer ? ` · ${makerText(r, t("solx_deduced"), t("solx_configured"))}` : ""}</small></h3>
         {faults.some(fault => fault.stack === key && fault.code === "bms_fault") && <span className="solar-pill bad bat-bms-pill"><span aria-hidden="true">✖ </span>{t("solx_fault_bms_fault")}</span>}
         {stack.example && <span className="solar-pill warn">{t("solarExampleBadge")}</span>}
         {r.alarm && <span className="solar-pill bad">{t("solarAlarmOn")}</span>}
@@ -176,6 +176,7 @@ function StackPanel({ t, origin, stacks, stack, now, history, minutes, setMinute
         <BatteryGraphic percent={r.soc_percent} state={r.state} alarm={r.alarm === true || blinking(faults, key)} />
         <div className="bat-facts-col">
         <dl className="solar-facts">
+          {r.chemistry && <Fact label={t("solx_chemistry")} value={`${CHEMISTRY_LABEL[r.chemistry] ?? r.chemistry}${r.nominal_v ? ` · ${r.nominal_v} V` : ""}${r.cell_limits ? ` · ${r.cell_limits.low_alarm_v.toFixed(2)} – ${r.cell_limits.high_alarm_v.toFixed(2)} V` : ""}`} />}
           {r.voltage_v !== undefined && <Fact label={t("solarVoltage")} value={formatVolts(r.voltage_v, 2)} />}
           {r.current_a !== undefined && <Fact label={t("solarCurrent")} value={formatAmps(r.current_a)} />}
           {r.voltage_v !== undefined && r.current_a !== undefined && <Fact label={t("solarBatteryPower")} value={formatPower(r.voltage_v * r.current_a)} />}
@@ -220,7 +221,7 @@ function ModuleCard({ t, module, stack, levels, verify, today, open, notices }: 
   const cells = cellStats(module.cells_v);
   const remaining = capacityPercent(module.capacity_ah, module.full_capacity_ah);
   if (!module.present) return <div className="bat-module absent"><div className="bat-module-sum"><b>{t("solarModule")} {module.n}</b><span className="solar-pill">{t("solarModuleAbsent")}</span></div></div>;
-  const found = moduleFaults(module, levels, isLfp(module, stack.registered?.model));
+  const found = moduleFaults(module, levels, isLfp(module, stack.registered?.model), stack.reading.cell_limits);
   const noSheet = sheetUnanswered(module, stack.reading.stack);
   const faulty = found.some(item => item.severity === "fault");
   const abnormal = abnormalCells(module).length > 0 || faulty;
@@ -251,7 +252,11 @@ function ModuleCard({ t, module, stack, levels, verify, today, open, notices }: 
       {module.capacity_ah !== undefined && <Fact label={t("solarCapacity")} value={`${module.capacity_ah.toFixed(1)}${module.full_capacity_ah !== undefined ? ` / ${module.full_capacity_ah.toFixed(1)}` : ""} Ah${remaining === null ? "" : ` · ${remaining} %`}`} />}
       {today && <Fact label={t("solarCellsToday")} value={`${formatReach(today.min, t("solarCellWord"))} – ${formatReach(today.max, t("solarCellWord"))} · Δ ${deltaMv(today.delta_v)} mV`} tone={spreadTone(deltaMv(today.delta_v))} />}
       {module.model && <Fact label={t("solarModuleModel")} value={module.model} />}
-      {module.manufacturer && <Fact label={t("solx_maker")} value={makerText(module, t("solx_deduced"))} />}
+      {module.manufacturer && <Fact label={t("solx_maker")} value={makerText(module, t("solx_deduced"), t("solx_configured"))} />}
+      {module.console_port !== undefined && <Fact label={t("solx_console_port")} value={String(module.console_port)} />}
+      {module.manufacture_date && <Fact label={t("solx_made")} value={module.manufacture_date} />}
+      {module.battery_time && <Fact label={t("solx_battery_clock")} value={module.battery_time} />}
+      {module.cells_capacity_mah && module.cells_capacity_mah.length > 0 && <Fact label={t("solx_cells_mah")} value={`${Math.min(...module.cells_capacity_mah)} – ${Math.max(...module.cells_capacity_mah)} mAh`} />}
       {module.serial && <Fact label={t("solx_serial")} value={module.serial} />}
       {module.chip && <Fact label={t("solx_chip")} value={t(chipKey(module.chip))} />}
       {module.board && <Fact label={t("solx_board")} value={module.board} />}
@@ -271,7 +276,7 @@ function ModuleCard({ t, module, stack, levels, verify, today, open, notices }: 
       {module.temperature_low_c !== undefined && module.temperature_high_c !== undefined && <Fact label={t("solx_cell_temp_range")} value={`${module.temperature_low_c.toFixed(1)} / ${module.temperature_high_c.toFixed(1)} °C`} />}
       {module.hardware && <Fact label={t("solx_hw")} value={hardwareText(module.hardware, t)} />}
     </dl>
-    {module.cells_v && module.cells_v.length > 0 && <CellBars cells={module.cells_v} t={t} faults={cellFaults} balancing={module.cells_balancing ? new Set(module.cells_balancing) : undefined} blink={!stack.stale} />}
+    {module.cells_v && module.cells_v.length > 0 && <CellBars cells={module.cells_v} limits={stack.reading.cell_limits} t={t} faults={cellFaults} balancing={module.cells_balancing ? new Set(module.cells_balancing) : undefined} blink={!stack.stale} />}
     {module.soh_counts && module.soh_counts.length > 0 && <details className="solar-counters" open={abnormalCells(module).length > 0}>
       <summary>{t("solarSoh")}{abnormalCells(module).length > 0 && <span className="solar-pill bad">{t("solarSohAbnormal")}: {abnormalCells(module).join(", ")}</span>}</summary>
       <p className="muted small">{t("solarSohNote")}</p>

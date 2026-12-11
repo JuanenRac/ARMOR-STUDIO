@@ -8,11 +8,11 @@ import { makerText, stateLevel, type SolarDeviceView } from "../solarModel";
 export type MarkLevel = "bms_fault" | "bms_protect" | "bms_notice";
 export type SolarMark = { maker: string; level: MarkLevel | null };
 
-export function solarMark(device: SolarDeviceView, deducedWord: string): SolarMark {
+export function solarMark(device: SolarDeviceView, deducedWord: string, configuredWord = ""): SolarMark {
   const reading = device.reading;
-  if (reading.kind === "inverter") return { maker: makerText(reading, deducedWord), level: null };
+  if (reading.kind === "inverter") return { maker: makerText(reading, deducedWord, configuredWord), level: null };
   const modules = reading.stack.filter(module => module.present);
-  const maker = makerText(reading.manufacturer ? reading : (modules.find(module => module.manufacturer) ?? {}), deducedWord);
+  const maker = makerText(reading.manufacturer ? reading : (modules.find(module => module.manufacturer) ?? {}), deducedWord, configuredWord);
   let worst = 0;
   for (const module of modules) {
     if (module.cells_unread?.length || module.state === "SysError") worst = 3;

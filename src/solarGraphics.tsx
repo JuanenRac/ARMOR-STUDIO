@@ -6,7 +6,7 @@
 import { useId, useMemo, useState } from "react";
 import type { Translate } from "./components/camera";
 import {
-  areaOf, cellFill, cellStats, cellTone, flowSeconds, flowsOf, formatPower, levelTone, nearestSample, niceScale, pathOf, seriesPoints, timeTicks,
+  areaOf, cellFill, cellStats, type CellLimitsReading, cellTone, flowSeconds, flowsOf, formatPower, levelTone, nearestSample, niceScale, pathOf, seriesPoints, timeTicks,
   type ChartSeries, type SolarInverterReading, type SolarSample, type Tone,
 } from "./solarModel";
 
@@ -203,7 +203,7 @@ export function LineChart({ samples, series, from, to, t, empty, decimals = 0 }:
 // ---- the cells of a module --------------------------------------------------------------------------------------------------------------
 
 /** One bar per cell: its height is the voltage, its colour how far it is from its neighbours, and the lowest and highest cell are marked. */
-export function CellBars({ cells, t, faults, balancing, blink = false }: { cells: readonly number[]; t: Translate; /** What is wrong with a cell, by its number counted from 1. */ faults?: ReadonlyMap<number, string>; /** The cells (from 0) the BMS is balancing now. */ balancing?: ReadonlySet<number>; blink?: boolean }) {
+export function CellBars({ cells, t, faults, balancing, blink = false, limits }: { limits?: CellLimitsReading; cells: readonly number[]; t: Translate; /** What is wrong with a cell, by its number counted from 1. */ faults?: ReadonlyMap<number, string>; /** The cells (from 0) the BMS is balancing now. */ balancing?: ReadonlySet<number>; blink?: boolean }) {
   const stats = cellStats(cells);
   if (!stats) return null;
   return <div className="sl-cells" role="group" aria-label={t("solarCells")}>
@@ -214,7 +214,7 @@ export function CellBars({ cells, t, faults, balancing, blink = false }: { cells
       const words = `${i + 1}: ${v.toFixed(3)} V${wrong ? ` - ${wrong}` : ""}${balanced ? ` - ${t("solarCellBalancing")}` : ""}`;
       return <div key={i} className={`sl-cell ${tone} ${i === stats.minIndex && stats.spreadMv > 0 ? "lowest" : ""} ${i === stats.maxIndex && stats.spreadMv > 0 ? "highest" : ""} ${wrong ? "faulty" : ""} ${balanced ? "balancing" : ""} ${wrong && blink ? "sl-blink-fault" : ""}`} title={words} {...(wrong ? { role: "img", "aria-label": words } : {})}>
         <span className="sl-cell-volts">{wrong && <b aria-hidden="true">✖ </b>}{v.toFixed(3)}</span>
-        <span className="sl-cell-track"><i style={{ height: `${Math.round(cellFill(v) * 100)}%`, background: TONE_COLOUR[tone] }} /></span>
+        <span className="sl-cell-track"><i style={{ height: `${Math.round(cellFill(v, limits) * 100)}%`, background: TONE_COLOUR[tone] }} /></span>
         <span className="sl-cell-n">{i + 1}{balanced && <b className="sl-cell-bal" aria-hidden="true"> ⇄</b>}</span>
       </div>;
     })}

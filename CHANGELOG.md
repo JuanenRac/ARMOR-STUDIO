@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **More of what the solar node reads is shown:** the chemistry and nominal voltage of a battery port, with the cells judged and drawn by that port's own limits instead of those of LFP; the console port, date of manufacture, own clock and charge per cell of a module; a maker written in the node's settings; which way the power flows at the grid and each phase of a three-phase inverter. In the eight languages.
+
 ## [0.8.4.2] - Update from a file, battery history and everything an inverter measures
 
 - The type check fails when a screen's own type no longer takes what the shared contract allows for an inverter, a battery or the health of a node.
