@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.8.4.2] - Update from a file, battery history and everything an inverter measures
+
 - The type check fails when a screen's own type no longer takes what the shared contract allows for an inverter, a battery or the health of a node.
 - **Uploading a firmware asks for its signature** (the `.sig2` file next to the image), which the server now requires; new texts for the answers of a node that wants HTTPS.
 - The test of the protocol list counts Growatt and Seplos.
@@ -17,7 +19,6 @@ All notable changes to this project are documented here.
 - **No invented zeros:** what an inverter does not have (a grid-tie inverter has no battery, a charge controller no AC side) is shown as "--" in its readings, gauges and diagram, with a note naming those figures.
 - **Every temperature sensor of a battery module with what it measures** (BMS board, each group of cells, MOS), its state when it is not Normal and the lowest and highest temperature of its cells; the hardware the shared rules tell from the model and the serial number (year, plant, revision, likely board, exact chip, cells in series); and what is wrong with the mix of a stack (cells, family, master, voltage). In the eight languages.
 - **The copies of the contract** with the new optional fields of the inverter and battery messages (and `reported_mode` and `out_a`, which these copies were missing).
-
 - **The chip of a battery module by its name:** the battery details, the list of serial numbers (and its CSV), the firmware campaign and the equipment firmware page show STM32F107, N32G455VEL7 (serial E2/C3) or TM4C123BH6PZI7 (US2000B, US2000 Plus and US3000A) instead of old/new, in the eight languages; the contract copies accept `chip: "tm4c123"`.
 - **Two more equipment protocols in the shared catalogue:** `modbus-growatt` (Growatt, input registers only) and `seplos-rs485` (Seplos 2.0 telemetry), both verified with the simulator only. No message or schema changes.
 
