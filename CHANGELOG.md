@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- The type check fails when a screen's own type no longer takes what the shared contract allows for an inverter, a battery or the health of a node.
 - **Uploading a firmware asks for its signature** (the `.sig2` file next to the image), which the server now requires; new texts for the answers of a node that wants HTTPS.
 - The test of the protocol list counts Growatt and Seplos.
 - The README is made again from its shared source.
