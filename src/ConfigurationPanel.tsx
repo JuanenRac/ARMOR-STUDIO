@@ -18,6 +18,7 @@ import type { NetworkOverview } from "./networkModel";
 import "./configuration.css";
 import { MenuLogo, MenuTitle, type LogoKind } from "./menuLogos";
 import { BatteryMaintenance } from "./BatteryMaintenance";
+import { BatteryServicePanel } from "./BatteryServicePanel";
 
 type Tab = "general" | "users" | "services" | "broker" | "files" | "installation" | "firmware" | "updates" | "console" | "notifications" | "capture" | "preferences" | "security" | "batteries" | "diagnostics";
 type Props = {
@@ -129,6 +130,7 @@ export function ConfigurationPanel(props: Props) {
     {tab === "updates" && <UpdatesPanel t={t} origin={props.origin} isAdmin={props.isAdmin} />}
     {tab === "console" && <ConsolePanel t={t} origin={props.origin} isAdmin={props.isAdmin} />}
     {tab === "batteries" && <BatteryMaintenance t={t} origin={props.origin} isAdmin={props.isAdmin} />}
+    {tab === "batteries" && <BatteryServicePanel t={t} origin={props.origin} isAdmin={props.isAdmin} canOperate={!props.isViewer} />}
     {tab === "firmware" && <FirmwarePanel t={t} origin={props.origin} isAdmin={props.isAdmin} network={props.network ?? null} />}
     {tab === "firmware" && props.isAdmin && <EquipmentFirmware t={t} origin={props.origin} />}
   </section>;
