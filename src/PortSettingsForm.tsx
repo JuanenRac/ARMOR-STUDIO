@@ -3,7 +3,7 @@
  * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
  */
 import { useEffect, useState } from "react";
-import { CHEMISTRY_LIMITS, limitsInOrder, readPortSettings, sendPortSettings, type PortChemistry, type PortLimits, type PortSettingsOrder } from "./api/portSettings";
+import { CHEMISTRY_LIMITS, limitsInOrder, readPortSettings, sendPortSettings, type PortChemistry, type PortLimits, type PortSettingsOrder, type PortSettingsRequest } from "./api/portSettings";
 import type { Translate } from "./components/camera";
 
 type Current = { chemistry?: PortChemistry; nominal_v?: number; cell_limits?: { low_alarm_v: number; low_warn_v: number; high_warn_v: number; high_alarm_v: number } };
@@ -34,7 +34,7 @@ export function PortSettingsForm({ t, origin, node, device, reading }: { t: Tran
 
   const send = () => {
     setError(""); setOrder(null);
-    sendPortSettings(origin, { node, device, chemistry, nominal_v: nominal, cell_limits: limits })
+    sendPortSettings(origin, { node, device, chemistry, nominal_v: nominal as PortSettingsRequest["nominal_v"], cell_limits: limits })
       .then(setOrder)
       .catch((why: { code?: string; message?: string }) => setError(why.code === "port_settings_disabled" ? t("sxp_ps_off") : why.message ?? String(why)));
   };

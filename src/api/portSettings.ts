@@ -6,8 +6,8 @@ import { userCall } from "./transport";
 
 export type PortChemistry = "lfp" | "lto" | "li-ion";
 export type PortLimits = { low_alarm_mv: number; low_warn_mv: number; high_warn_mv: number; high_alarm_mv: number };
-export type PortSettingsRequest = { node: string; device: string; chemistry: PortChemistry; nominal_v: number; cell_limits: PortLimits };
-export type PortSettingsOrder = PortSettingsRequest & { id: string; state: "waiting" | "accepted" | "refused" | "no_answer"; refusal?: string; restart_needed?: boolean };
+export type PortSettingsRequest = { node: string; device: string; chemistry: PortChemistry; nominal_v: 0 | 12 | 24 | 48; cell_limits: PortLimits };
+export type PortSettingsOrder = Omit<PortSettingsRequest, "nominal_v" | "cell_limits"> & { id: string; nominal_v: number; cell_limits?: PortLimits; state: "waiting" | "accepted" | "refused" | "no_answer"; refusal?: string; restart_needed?: boolean; at_ms: number; by: string };
 
 export const readPortSettings = (origin: string) => userCall<{ enabled: boolean; orders: PortSettingsOrder[] }>(origin, "GET", "/api/v1/solar/port-settings");
 export const sendPortSettings = (origin: string, request: PortSettingsRequest) => userCall<PortSettingsOrder>(origin, "POST", "/api/v1/solar/port-settings", request);

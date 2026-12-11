@@ -612,6 +612,34 @@ export type BatteryArmRequest = {
   serial: string;
 };
 
+export type BatteryBook = {
+  batteries: BatteryBookEntry[];
+};
+
+export type BatteryBookEntry = {
+  serial: string;
+  brand?: string;
+  model?: string;
+  status: "installed" | "in_service" | "retired";
+  node?: string;
+  device?: string;
+  position?: number;
+  cycles?: number;
+  health_percent?: number;
+  events: BatteryBookEvent[];
+};
+
+export type BatteryBookEvent = {
+  kind: "installed" | "service_start" | "service_end" | "replaced_by" | "replaces" | "retired" | "reinstated" | "moved" | "note";
+  at_ms: number;
+  by?: string;
+  node?: string;
+  device?: string;
+  position?: number;
+  reason?: string;
+  other_serial?: string;
+};
+
 export type BatteryCampaign = {
   id: string;
   node: string;
@@ -1797,6 +1825,86 @@ export type FirmwareRolloutState = {
   settings: FirmwareRolloutSettings;
 };
 
+export type FirmwareStoreAdded = {
+  entry: FirmwareStoreEntry;
+  added: boolean;
+  archived: string[];
+};
+
+export type FirmwareStoreAttempt = {
+  at: string;
+  ok: boolean;
+  version_before?: string;
+  version_after?: string;
+  to_version?: string;
+  error?: string;
+};
+
+export type FirmwareStoreAvailable = {
+  enabled: boolean;
+  versions: FirmwareStoreVersion[];
+};
+
+export type FirmwareStoreCheck = {
+  enabled: boolean;
+  update_available: boolean;
+  current?: string;
+  latest?: FirmwareStoreVersion;
+};
+
+export type FirmwareStoreEntry = {
+  /** type:board:version */
+  id: string;
+  type: "radar" | "solar" | "electrical" | "alarm" | "hmi" | "solar-hmi" | "c6";
+  board: string;
+  project: string;
+  version: string;
+  sha256: string;
+  size: number;
+  /** The Ed25519 signature of the manifest armor-fw/1|project|board|version|sha256 (128 hex digits) */
+  signature: string;
+  signed: true;
+  uploaded_at: string;
+  uploaded_by: string;
+  source: "upload" | "folder";
+  archived_at?: string;
+};
+
+export type FirmwareStoreMoved = {
+  entry: FirmwareStoreEntry;
+  archived: string[];
+};
+
+export type FirmwareStoreScan = {
+  results: {
+    file: string;
+    result: "added" | "already_held" | "rejected" | "unchanged";
+    id?: string;
+    error?: string;
+  }[];
+};
+
+export type FirmwareStoreState = {
+  enabled: boolean;
+  keep?: number;
+  held?: FirmwareStoreEntry[];
+  archived?: FirmwareStoreEntry[];
+  /** The last send to each node */
+  attempts?: {
+    [key: string]: FirmwareStoreAttempt;
+  };
+};
+
+export type FirmwareStoreVersion = {
+  id: string;
+  version: string;
+  sha256: string;
+  size: number;
+  signed: true;
+  uploaded_at: string;
+  signature?: string;
+};
+
 export type FirmwareUpload = {
   id: string;
   name: string;
@@ -2816,8 +2924,11 @@ export type PostAdminFirewallFieldHttpRequest = {
 
 export type PostAdminFirmwareJobsRequest = {
   kind: "radar" | "solar" | "electrical" | "alarm" | "hmi";
-  source: "github" | "upload";
+  source: "github" | "upload" | "store";
   upload_id?: string;
+  /** With source store: the id of a version held in the store of firmware packages (type:board:version), an older one too to go back; an older one than the node runs also needs allow_downgrade */
+  store_id?: string;
+  allow_downgrade?: boolean;
   targets: {
     address: string;
     node_id?: string;
@@ -3634,6 +3745,11 @@ export type ServerInfo = {
   mqtt?: boolean;
 };
 
+export type ServiceBattery = {
+  serial: string;
+  brand?: string;
+};
+
 export type ServiceList = {
   time_ms: number;
   /** False where the machine has none */
@@ -3654,6 +3770,57 @@ export type ServiceList = {
     restarts?: number;
     port?: number;
   }[];
+};
+
+export type ServiceOrder = {
+  id: string;
+  node: string;
+  device: string;
+  op: "start" | "step" | "answer" | "extend" | "close" | "cancel";
+  session_id: string;
+  state: "waiting" | "accepted" | "refused" | "no_answer";
+  refusal?: string;
+  busy_by?: string;
+  at_ms: number;
+  by: string;
+};
+
+export type ServiceRequest = {
+  node: string;
+  device: string;
+  op: "start" | "step" | "answer" | "extend" | "close" | "cancel";
+  /** 16 hexadecimal digits; the server makes one for a start that gives none, every later order repeats it */
+  session_id?: string;
+  case?: "short" | "long" | "swap" | "add";
+  expected_minutes?: number;
+  battery?: ServiceBattery;
+  position?: number;
+  bridge?: boolean;
+  origin?: "screen" | "studio" | "phone" | "server";
+  to?: "group_off" | "removed" | "rewired" | "group_on" | "verifying";
+  answer?: "keep_waiting" | "leave_retired" | "new_battery" | "missing_battery" | "accept_voltage" | "check_cable";
+  serial?: string;
+  serial_source?: "qr";
+  add_minutes?: number;
+  reason?: string;
+};
+
+/** The latest state the node published for a session (the fields of the solar_service_state message of the shared contract) */
+export type ServiceSession = {
+  node: string;
+  device: string;
+  session_id: string;
+  case: "short" | "long" | "swap" | "add";
+  phase: "preparing" | "group_off" | "removed" | "rewired" | "group_on" | "verifying" | "awaiting_answer" | "closed" | "cancelled";
+  group_data: "reading" | "partial" | "none";
+  blind_from?: number;
+  elapsed_s: number;
+  expected_s?: number;
+  overdue: boolean;
+  question: "none" | "overdue" | "serial_new" | "serial_missing" | "count_mismatch" | "voltage_mismatch" | "cable_check";
+  outcome?: "reinstated" | "retired" | "replaced" | "added";
+  by?: string;
+  at_ms: number;
 };
 
 /** The saved design of the house; revision 0 and a null document when none has been saved. The document is stored as the editor wrote it and its size is limited, not its shape. */

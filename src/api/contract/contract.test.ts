@@ -27,6 +27,7 @@ import type { ElectricalEnergy as ClientElectricalEnergy } from "../electrical";
 import type { ElectricalReadings as ClientElectricalReadings } from "../electrical";
 import type { EnergyAlarmSettings as ClientEnergyAlarmSettings } from "../solar";
 import type { FirmwareUpload as ClientFirmwareUpload } from "../firmware";
+import type { PortSettingsOrder as ClientPortSettingsOrder, PortSettingsRequest as ClientPortSettingsRequest } from "../portSettings";
 import type { CountLine as ClientCountLine } from "../cameras";
 import type { IgnoreZone as ClientIgnoreZone, DetectionZone as ClientDetectionZone } from "../cameras";
 import type { MediaItem as ClientMediaItem } from "../cameras";
@@ -92,6 +93,8 @@ type Checked = {
   ElectricalReadings: Fits<Rest.ElectricalReadings, ClientElectricalReadings>;
   EnergyAlarmSettings: Fits<Rest.EnergyAlarmSettings, ClientEnergyAlarmSettings>;
   FirmwareUpload: Fits<Rest.FirmwareUpload, ClientFirmwareUpload>;
+  PortSettingsRequest: Within<ClientPortSettingsRequest, Rest.PortSettingsRequest>;
+  PortSettingsOrder: Fits<Rest.PortSettingsOrder, ClientPortSettingsOrder>;
   CountLine: Fits<Rest.CountLine, ClientCountLine>;
   IgnoreZone: Fits<Rest.IgnoreZone, ClientIgnoreZone>;
   DetectionZone: Within<ClientDetectionZone, Rest.DetectionZone>;
@@ -159,6 +162,8 @@ export const checked: Checked = {
   ElectricalReadings: true,
   EnergyAlarmSettings: true,
   FirmwareUpload: true,
+  PortSettingsRequest: true,
+  PortSettingsOrder: true,
   CountLine: true,
   IgnoreZone: true,
   DetectionZone: true,
