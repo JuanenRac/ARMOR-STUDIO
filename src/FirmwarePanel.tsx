@@ -95,6 +95,7 @@ export function FirmwarePanel({ t, origin, isAdmin, network }: Props) {
   const setLogin = (next: { user: string; password: string }) => { setUser(next.user); setPassword(next.password); };
   const [source, setSource] = useKept<"github" | "file">("source", "github");
   const [file, setFile] = useKept<File | null>("file", null);
+  const [signature, setSignature] = useKept<File | null>("signature", null);
   const [release, setRelease] = useKept<FirmwareRelease | null>("release", null);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState<"" | "probe" | "release" | "file">("");
@@ -160,7 +161,7 @@ export function FirmwarePanel({ t, origin, isAdmin, network }: Props) {
     setConfirming(false); setMessage("");
     try {
       let upload;
-      if (source === "file" && file) { setBusy("file"); upload = await firmwareUpload(origin, file); }
+      if (source === "file" && file) { setBusy("file"); upload = await firmwareUpload(origin, file, signature); }
       const targets = candidates.filter(node => picked.has(node.ip)).map(node => ({ address: node.ip, ...(node.nodeId ? { node_id: node.nodeId } : {}) }));
       const started = await firmwareStart(origin, { kind, source: source === "file" ? "upload" : "github", ...(upload ? { upload_id: upload.id } : {}), targets, panel_user: login.user.trim(), panel_password: login.password });
       jobId.current = started.id; KEPT.set("jobId", started.id);
@@ -219,6 +220,8 @@ export function FirmwarePanel({ t, origin, isAdmin, network }: Props) {
           </div>}
           {source === "file" && <div className="camera-field"><label><span>{t("fw_file")}</span>
             <input type="file" accept=".bin,application/octet-stream" disabled={running} onChange={event => setFile(event.target.files?.[0] ?? null)} /></label></div>}
+          {source === "file" && <div className="camera-field"><label><span>{t("fw_signature")}</span>
+            <input type="file" accept=".sig2" disabled={running} onChange={event => setSignature(event.target.files?.[0] ?? null)} /></label></div>}
         </article>
 
         {isAdmin && rollout && <article className="stack-card camera-form fw-card" aria-label={t("fwr_title")}>

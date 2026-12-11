@@ -19,10 +19,11 @@ export const firmwareStart = (origin: string, request: { kind: FirmwareKind; sou
 export const firmwareRollout = (origin: string) => userCall<FirmwareRolloutView>(origin, "GET", "/api/v1/admin/firmware/rollout");
 export const setFirmwareRollout = (origin: string, settings: Partial<FirmwareRollout>) => userCall<FirmwareRolloutView>(origin, "PUT", "/api/v1/admin/firmware/rollout", settings);
 export const firmwareJob = (origin: string, id: string) => userCall<FirmwareJob>(origin, "GET", `/api/v1/admin/firmware/jobs/${encodeURIComponent(id)}`);
-/** Hands the server an image (the .bin of a node project) to send to the nodes. */
-export async function firmwareUpload(origin: string, file: File): Promise<FirmwareUpload> {
+/** Hands the server an image (the .bin of a node project) to send to the nodes, with the signature of its release (the text of the .sig2 file). */
+export async function firmwareUpload(origin: string, file: File, signature?: File | null): Promise<FirmwareUpload> {
+  const signed = signature ? (await signature.text()).trim() : "";
   const response = await timedFetch(endpoint(origin, "/api/v1/admin/firmware/uploads"), {
-    method: "POST", headers: { Accept: "application/json", "Content-Type": "application/octet-stream", "X-Firmware-Name": file.name }, ...localSession, body: file, signal: AbortSignal.timeout(120_000),
+    method: "POST", headers: { Accept: "application/json", "Content-Type": "application/octet-stream", "X-Firmware-Name": file.name, ...(/^[0-9a-fA-F]{128}$/.test(signed) ? { "X-Firmware-Signature": signed } : {}) }, ...localSession, body: file, signal: AbortSignal.timeout(120_000),
   });
   const parsed = await response.json().catch(() => ({})) as FirmwareUpload & { error?: string };
   if (!response.ok) throw new ApiError(response.status, typeof parsed.error === "string" && /^[a-z_]+$/.test(parsed.error) ? parsed.error : "generic");
