@@ -89,7 +89,8 @@ export function UpdateBundlePanel({ t, origin }: Props) {
           {report.error && <> {bundleError(t, report.error)}</>}{report.detail && <> <small>{report.detail}</small></>}
         </p>
         {view.waiting && <p className="muted" role="status">{t("ub_waiting")}</p>}
-        <ul>{report.components.map(item => <li key={item.component}>{programName(t, item.component)}: {item.from} → {item.to} <span className="muted">({t(`ub_row_${item.state}`)})</span></li>)}</ul>
+        <ul>{report.components.map(item => <li key={item.component}>{programName(t, item.component)}: {item.from} → {item.to} <span className="muted">({t(`ub_row_${item.state}`)})</span></li>)}
+          {report.apps?.map(item => <li key={item.app}>{t(`au_app_${item.app}`)}: {item.version} <span className="muted">({t(`ub_row_${item.state}`)})</span></li>)}</ul>
         {report.state === "done" && report.components.some(item => item.component === "studio") && <div className="mt-buttons"><button onClick={() => window.location.reload()}>{t("ub_reload")}</button></div>}
       </div>}
       {!running && <>
@@ -100,7 +101,7 @@ export function UpdateBundlePanel({ t, origin }: Props) {
       {message && <p className="notice bad" role="alert">{message}</p>}
       {plan && !running && <div data-testid="update-bundle-plan">
         <h4>{t("ub_plan")} <code>{plan.name}</code></h4>
-        <table className="mt-table">
+        {plan.components.length > 0 && <table className="mt-table">
           <thead><tr><th>{t("mt_col_program")}</th><th>{t("mt_col_installed")}</th><th>{t("ub_col_file")}</th><th>{t("mt_col_state")}</th></tr></thead>
           <tbody>{plan.components.map(row => <tr key={row.component}>
             <td><strong>{programName(t, row.component)}</strong>
@@ -109,7 +110,11 @@ export function UpdateBundlePanel({ t, origin }: Props) {
             <td className="mt-version">{row.version}</td>
             <td>{t(`ub_action_${row.action}`)}</td>
           </tr>)}</tbody>
-        </table>
+        </table>}
+        {(plan.apps?.length ?? 0) > 0 && <>
+          <h4>{t("au_in_file")}</h4>
+          <ul data-testid="update-bundle-apps">{plan.apps!.map(row => <li key={row.app}><strong>{t(`au_app_${row.app}`)}</strong>: {row.installed || "—"} → {row.version} <span className="muted">({t(`au_action_${row.action}`)})</span></li>)}</ul>
+        </>}
         {!plan.installable && <p className="notice">{t("ub_nothing")}</p>}
         {plan.downgrade && <>
           <p className="notice bad" role="alert">{t("ub_downgrade")}</p>

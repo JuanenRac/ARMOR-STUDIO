@@ -6,9 +6,11 @@
 import { askElevation, endpoint, localSession, refusal, timedFetch, userCall } from "./transport";
 
 export type UpdateBundleRow = { component: string; installed: string; version: string; action: "update" | "downgrade" | "current" | "not_installed"; changes: string[] };
-export type UpdateBundlePlan = { plan_id: string; name: string; components: UpdateBundleRow[]; downgrade: boolean; installable: boolean; created: number; expires: number };
+/** An Android app the file brings; a maintenance helper without them sends no list. */
+export type UpdateBundleApp = { app: "phone" | "watch"; installed: string; version: string; version_code: number; action: "update" | "current" | "older" };
+export type UpdateBundlePlan = { plan_id: string; name: string; components: UpdateBundleRow[]; apps?: UpdateBundleApp[]; downgrade: boolean; installable: boolean; created: number; expires: number };
 export type UpdateBundleRunState = "installing" | "checking" | "restarting_helper" | "done" | "rolled_back" | "rollback_failed";
-export type UpdateBundleReport = { name: string; state: UpdateBundleRunState; error: string; detail: string; finished?: number; components: Array<{ component: string; from: string; to: string; state: string }> };
+export type UpdateBundleReport = { name: string; state: UpdateBundleRunState; error: string; detail: string; finished?: number; components: Array<{ component: string; from: string; to: string; state: string }>; apps?: Array<{ app: "phone" | "watch"; version: string; state: "waiting" | "installed" | "rolled_back" | "failed" }> };
 export type UpdateBundleState = { enabled: boolean; reason: string; max_bytes: number; busy: boolean; plan: UpdateBundlePlan | null; report: UpdateBundleReport | null; job: Record<string, unknown> | null };
 
 export const readUpdateBundle = (origin: string) => userCall<UpdateBundleState>(origin, "GET", "/api/v1/admin/update-bundle");

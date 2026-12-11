@@ -59,6 +59,8 @@ export type SecurityOptions = {
   "admin.cm5_update": boolean;
   /** An administrator may upload a signed file that updates this machine without GitHub (off by default). */
   "admin.update_bundle": boolean;
+  /** The machine offers the Android apps it holds to the phones of the house, and an administrator may upload an APK (off by default). */
+  "admin.app_updates": boolean;
   /** An administrator may set up and make encrypted backups of the data directory (off by default). */
   "admin.backup": boolean;
   /** A firmware job from GitHub follows the staged rollout: channel, share of the nodes and the way back (off by default). */

@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **Android apps in Configuration > Updates:** an administrator uploads the signed APK of the phone app or of the watch app (with its SHA-256, if wanted), sees which versions the machine offers and removes an uploaded one; the update from a file also shows the apps it brings. New security option **App updates from this machine**, off by default.
 - **More of what the solar node reads is shown:** the chemistry and nominal voltage of a battery port, with the cells judged and drawn by that port's own limits instead of those of LFP; the console port, date of manufacture, own clock and charge per cell of a module; a maker written in the node's settings; which way the power flows at the grid and each phase of a three-phase inverter. In the eight languages.
 
 ## [0.8.4.2] - Update from a file, battery history and everything an inverter measures
