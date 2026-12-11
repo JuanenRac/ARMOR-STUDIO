@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **Change the chemistry of a battery from Studio:** in the detail of a battery an administrator can set the chemistry, the nominal voltage and the cell limits that its solar node keeps; nothing is written to the battery. Off until “Battery port settings from Studio” is turned on in Security, and the node has to allow it too.
 - **The form of an inverter or a battery says how far its protocol has been proved:** read on real equipment, decoding a capture that somebody else published, or only tried with test frames, in the eight languages. The table that stands in when the server hands out none also has the Pylontech RS485 system and PACE protocols.
 - **Android apps in Configuration > Updates:** an administrator uploads the signed APK of the phone app or of the watch app (with its SHA-256, if wanted), sees which versions the machine offers and removes an uploaded one; the update from a file also shows the apps it brings. New security option **App updates from this machine**, off by default.
 - **More of what the solar node reads is shown:** the chemistry and nominal voltage of a battery port, with the cells judged and drawn by that port's own limits instead of those of LFP; the console port, date of manufacture, own clock and charge per cell of a module; a maker written in the node's settings; which way the power flows at the grid and each phase of a three-phase inverter. In the eight languages.

@@ -55,6 +55,8 @@ export type SecurityOptions = {
   "nodes.ingest_strict": boolean;
   /** The server may order a gateway node to write to a Pylontech battery (off by default). */
   "solar.battery_write": boolean;
+  /** The server may order a solar node to change the chemistry and cell limits of a battery port (off by default). */
+  "solar.port_settings": boolean;
   /** Studio and the phone may ask the maintenance agent to update the programs of this machine (off by default). */
   "admin.cm5_update": boolean;
   /** An administrator may upload a signed file that updates this machine without GitHub (off by default). */

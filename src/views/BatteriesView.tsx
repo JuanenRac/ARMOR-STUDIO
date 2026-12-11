@@ -27,6 +27,7 @@ import { EnergyAlarmsCard, EnergyCard } from "./InvertersView";
 import { EnergyAccounting } from "../EnergyAccounting";
 import { EnergyInstallation } from "../EnergyInstallation";
 import { SolarNodes } from "../SolarNodes";
+import { PortSettingsForm } from "../PortSettingsForm";
 import type { NetworkOverview } from "../networkModel";
 import "./solar.css";
 import "./batteries.css";
@@ -93,7 +94,7 @@ export function BatteriesView({ t, origin, devices, totals, now, unreachable, wa
       <BankPanel t={t} bank={bank} stacks={stacks} />
       <BatterySerials t={t} devices={stacks} />
       <Fleet t={t} stacks={stacks} faults={faults} current={current} choose={key => setChosen(key)} />
-      {current && <StackPanel t={t} origin={origin} stacks={stacks} stack={current} now={now} history={history.data?.samples ?? []} minutes={minutes} setMinutes={setMinutes} levels={levels} faults={faults} verify={verify} notices={notices} />}
+      {current && <StackPanel isAdmin={isAdmin} t={t} origin={origin} stacks={stacks} stack={current} now={now} history={history.data?.samples ?? []} minutes={minutes} setMinutes={setMinutes} levels={levels} faults={faults} verify={verify} notices={notices} />}
       <BatteryNoticesCard t={t} notices={notices} />
       <details className="bat-section">
         <summary><b>{t("bat_energy_alarms")}</b></summary>
@@ -147,10 +148,10 @@ function Fact({ label, value, tone }: { label: string; value: string; tone?: "ok
 
 type PanelProps = {
   t: Translate; origin: string; stacks: Battery[]; stack: Battery; now: number; history: Parameters<typeof BatteryCharts>[0]["history"]; minutes: number; setMinutes: (value: number) => void;
-  levels: SolarLevels; faults: readonly Fault[]; verify: (target: VerifyTarget) => void; notices: Notices;
+  levels: SolarLevels; faults: readonly Fault[]; verify: (target: VerifyTarget) => void; notices: Notices; isAdmin: boolean;
 };
 
-function StackPanel({ t, origin, stacks, stack, now, history, minutes, setMinutes, levels, faults, verify, notices }: PanelProps) {
+function StackPanel({ t, origin, stacks, stack, now, history, minutes, setMinutes, levels, faults, verify, notices, isAdmin }: PanelProps) {
   const r = stack.reading;
   const figures = stackFigures(r);
   const key = stackKey(stack);
@@ -194,6 +195,7 @@ function StackPanel({ t, origin, stacks, stack, now, history, minutes, setMinute
           <Fact label={t("solarModules")} value={`${r.stack.filter(module => module.present).length} / ${r.stack.length}`} />
         </dl>
         {stack.day_cells && <DayCellsNote t={t} origin={origin} node={stack.node_id} device={stack.device} day={stack.day_cells} />}
+        {isAdmin && !stack.example && <PortSettingsForm key={key} t={t} origin={origin} node={stack.node_id} device={stack.device} reading={r} />}
         {held !== undefined && whole !== undefined && <div className="solar-capacity" data-tour="bat-capacity">
         <div className="solar-capacity-head"><span>{t("solarCapacity")}</span><b title={figures.fullEstimated ? t("solx_full_estimated") : undefined}>{figures.partial || figures.estimated || figures.fullEstimated ? "≈ " : ""}{held.toFixed(1)} / {whole.toFixed(1)} Ah{remaining === null ? "" : ` · ${remaining} %`}</b></div>
         <div className="solar-bar"><i style={{ width: `${remaining ?? 0}%`, background: TONE[levelTone(remaining ?? 0)] }} /></div>
