@@ -276,6 +276,7 @@ const OPTIONS: Array<{ key: OptionKey; id: string; values: Array<string | boolea
   { key: "session.rotate_id", id: "rotateid", values: [true, false], calm: true, optional: true },   // off by default; hardening, so only turning it off asks first
   { key: "nodes.ingest_strict", id: "ingeststrict", values: [true, false], calm: true, optional: true },   // off by default so the boards in the field keep working; hardening, so only turning it off from on asks first
   { key: "solar.port_settings", id: "portsettings", values: [false, true], optional: true },   // off by default; on lets an administrator change the limits a battery is judged by, so it asks first
+  { key: "solar.service", id: "batteryservice", values: [false, true], optional: true },   // off by default; on lets an administrator put a battery group in service, which silences its alarms until the session is closed, so it asks first
   { key: "solar.battery_write", id: "batterywrite", values: [false, true], optional: true },   // off by default; on lets an administrator order writes to a battery, so it asks first
   { key: "admin.update_bundle", id: "updatebundle", values: [false, true], optional: true },   // off by default; on lets an administrator replace the programs of this machine with an uploaded file, so it asks first
   { key: "admin.app_updates", id: "appupdates", values: [false, true], optional: true },   // off by default; on lets an administrator hand an app to the phones of the house, so it asks first

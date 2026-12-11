@@ -53,6 +53,8 @@ export type SecurityOptions = {
   "panel.separate_origin": boolean;
   /** The shared ingest token is no longer accepted from the nodes: each one holds its own (off by default). */
   "nodes.ingest_strict": boolean;
+  /** The server may order a solar node to put a battery group in service (a module is taken out, replaced or added) and keeps the book of batteries (off by default). */
+  "solar.service": boolean;
   /** The server may order a gateway node to write to a Pylontech battery (off by default). */
   "solar.battery_write": boolean;
   /** The server may order a solar node to change the chemistry and cell limits of a battery port (off by default). */
