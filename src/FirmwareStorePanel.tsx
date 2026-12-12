@@ -7,6 +7,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { ApiError, archiveStorePackage, readFirmwareStore, restoreStorePackage, scanStoreFolder, uploadStorePackage, type FirmwareProbe, type StoreEntry, type StoreScanResult, type StoreState } from "./api";
 import { askConfirm } from "./askConfirm";
+import { ScreenPushSection } from "./ScreenPushSection";
 
 type Translate = (key: string) => string;
 type Props = { t: Translate; origin: string; nodes: readonly FirmwareProbe[]; onChange?: (state: StoreState) => void };
@@ -127,6 +128,7 @@ export function FirmwareStorePanel({ t, origin, nodes, onChange }: Props) {
         })}</tbody>
       </table>}
     </>}
+    <ScreenPushSection t={t} />
     <div className="mt-buttons"><button type="button" onClick={() => void load()}>{t("fs_refresh")}</button></div>
   </article>;
 }
