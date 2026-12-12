@@ -336,6 +336,8 @@ export type ApiError = {
   /** A stable code when the route has one (for example not_found). The codes that a client acts on are listed in ApiErrorCode, and the ones about a PIN in PinErrorCode; read the code, never the words of "error". */
   code?: ApiErrorCode | string;
   reason?: string;
+  /** The service routes, when the answer is busy: who opened the session or sent the order that is in the way (empty when nobody is named) */
+  busy_by?: string;
 };
 
 /** The stable codes of a refusal (the `code` of ApiError) that a client branches on. One list for every client; the panel of the wall (firmware) carries the PIN ones as constants and a test compares them with this list. A route may answer another code; a client treats an unknown one as a plain failure. */
@@ -620,7 +622,10 @@ export type BatteryBookEntry = {
   serial: string;
   brand?: string;
   model?: string;
-  status: "installed" | "in_service" | "retired";
+  /** in_transit: taken out of a group by a move and not yet put in the other one */
+  status: "installed" | "in_service" | "in_transit" | "retired";
+  /** true when the serial is a key the owner made up (it starts with SYN-); left out for a real serial */
+  synthetic?: boolean;
   node?: string;
   device?: string;
   position?: number;
@@ -638,6 +643,12 @@ export type BatteryBookEvent = {
   position?: number;
   reason?: string;
   other_serial?: string;
+  /** moved: the node the battery came from */
+  from_node?: string;
+  /** moved: the group the battery came from */
+  from_device?: string;
+  /** The session the event belongs to */
+  session_id?: string;
 };
 
 export type BatteryCampaign = {
@@ -2720,6 +2731,32 @@ export type PanelBatteryOperation = {
   armed_until?: string;
 };
 
+/** The `solar_service_command` a wall screen built (kind, timestamp_ms and by are read and left out; the account that signed in is the one written in the audit trail) */
+export type PanelServiceCommand = {
+  kind?: "solar_service_command";
+  node_id: string;
+  timestamp_ms?: number;
+  /** The screen makes one for each order; one that was taken before is not sent again */
+  command_id?: string;
+  by?: string;
+  device: string;
+  op: "start" | "step" | "answer" | "extend" | "close" | "cancel";
+  session_id?: string;
+  case?: "short" | "long" | "swap" | "add" | "move_out" | "move_in";
+  link_session_id?: string;
+  expected_minutes?: number;
+  battery?: ServiceBattery;
+  position?: number;
+  bridge?: boolean;
+  origin?: "screen";
+  to?: "group_off" | "removed" | "rewired" | "group_on" | "verifying";
+  answer?: "keep_waiting" | "leave_retired" | "new_battery" | "missing_battery" | "accept_voltage" | "check_cable";
+  serial?: string;
+  serial_source?: "qr";
+  add_minutes?: number;
+  reason?: string;
+};
+
 export type PanelSolar = {
   devices: PanelSolarDevice[];
   /** Devices beyond the first 32 */
@@ -3663,6 +3700,8 @@ export type SecuritySettings = {
   "solar.battery_write"?: boolean;
   /** An administrator may upload one signed file that updates the programs of this machine without GitHub; it is checked first, nothing is installed until asked, and a service that is not well afterwards takes everything back. Off, the default: the routes answer 403 update_bundle_disabled. ARMOR_UPDATE_BUNDLE=1 is where it starts. Turning it on lowers security and asks for a new proof of identity. */
   "admin.update_bundle"?: boolean;
+  /** BENCH MODE: a firmware file uploaded to the server may go to the nodes without the signature of a release (an image of a release, or an upload with its .sig2 file, is taken whatever this says). Off, the default: an upload without the signature is refused (upload_no_signature). ARMOR_FIRMWARE_UNSIGNED_UPLOADS=1 is where it starts. Turning it on lowers security and asks for a new proof of identity. */
+  "admin.firmware_unsigned_bench"?: boolean;
   /** This machine offers the Android apps it holds to the apps on the local network, and an administrator may upload an APK. Off, the default: no app is offered and the upload, download and removal routes answer 403 app_updates_disabled. ARMOR_APP_UPDATES=1 is where it starts. Turning it on lowers security and asks for a new proof of identity. */
   "admin.app_updates"?: boolean;
   /** Studio and the phone may ask the maintenance agent to update the programs of this machine (a preview first, then the project typed again and a signed release). Off, the default: the routes answer 403 machine_update_disabled. ARMOR_CM5_UPDATE=1 is where it starts. Turning it on lowers security and asks for a new proof of identity. */
@@ -3748,6 +3787,8 @@ export type ServerInfo = {
 export type ServiceBattery = {
   serial: string;
   brand?: string;
+  /** true for a key the owner made up for a battery with no readable serial; the key starts with SYN-, the prefix no real serial may take; left out for a real serial */
+  synthetic?: boolean;
 };
 
 export type ServiceList = {
@@ -3791,7 +3832,10 @@ export type ServiceRequest = {
   op: "start" | "step" | "answer" | "extend" | "close" | "cancel";
   /** 16 hexadecimal digits; the server makes one for a start that gives none, every later order repeats it */
   session_id?: string;
-  case?: "short" | "long" | "swap" | "add";
+  /** move_out and move_in are the two linked halves of moving one battery to another group or node */
+  case?: "short" | "long" | "swap" | "add" | "move_out" | "move_in";
+  /** move_in: the session of the move_out it belongs to (required); move_out: the session of the move_in that is expected (optional); 16 hexadecimal digits; never with another case */
+  link_session_id?: string;
   expected_minutes?: number;
   battery?: ServiceBattery;
   position?: number;
@@ -3805,22 +3849,64 @@ export type ServiceRequest = {
   reason?: string;
 };
 
+export type ServiceSeen = {
+  /** The address of the module on the bus */
+  n: number;
+  serial: string;
+  synthetic?: boolean;
+};
+
 /** The latest state the node published for a session (the fields of the solar_service_state message of the shared contract) */
 export type ServiceSession = {
   node: string;
   device: string;
   session_id: string;
-  case: "short" | "long" | "swap" | "add";
+  case: "short" | "long" | "swap" | "add" | "move_out" | "move_in";
+  /** The other half of a move of one battery between groups or nodes (move_out and move_in); the server fills the one the node did not know */
+  link_session_id?: string;
+  /** no_partner: the battery left and no session has taken it in yet; partner_open: the other half is still open; partner_cancelled: the other half was cancelled and the battery is still in transit */
+  link_warning?: "no_partner" | "partner_open" | "partner_cancelled";
   phase: "preparing" | "group_off" | "removed" | "rewired" | "group_on" | "verifying" | "awaiting_answer" | "closed" | "cancelled";
   group_data: "reading" | "partial" | "none";
   blind_from?: number;
   elapsed_s: number;
   expected_s?: number;
   overdue: boolean;
-  question: "none" | "overdue" | "serial_new" | "serial_missing" | "count_mismatch" | "voltage_mismatch" | "cable_check";
-  outcome?: "reinstated" | "retired" | "replaced" | "added";
+  question: "none" | "overdue" | "serial_new" | "serial_missing" | "count_mismatch" | "voltage_mismatch" | "cable_check" | "serial_conflict";
+  outcome?: "reinstated" | "retired" | "replaced" | "added" | "moved_out" | "moved_in";
   by?: string;
   at_ms: number;
+  /** Where the session was opened */
+  origin?: "screen" | "studio" | "phone" | "server";
+  /** The serial of the module the session is about (a key that starts with SYN- when the owner made it up) */
+  battery?: string;
+  /** true when `battery` is a key the owner made up for a battery with no readable serial; left out otherwise */
+  synthetic?: boolean;
+  /** The lowercase id of the maker of the module, as in its label */
+  brand?: string;
+  /** Where the history of that module is: /api/v1/solar/batteries?serial= */
+  book?: string;
+  /** The address of the module on the bus of its port when the session opened (the sticker of the slot says port and address). The group is `device` (the port); addresses shift, the module is known by its serial */
+  position?: number;
+  master_involved?: boolean;
+  bridge?: boolean;
+  /** The serials that must answer when the group is back */
+  modules_expected?: string[];
+  /** The serials the group answers with now and the address each one has now */
+  modules_seen?: ServiceSeen[];
+  /** How far the module that came back is from the group, in millivolts */
+  voltage_delta_mv?: number;
+  /** The difference is over service.max_voltage_delta_mv; it only warns */
+  voltage_over?: boolean;
+  /** Codes of what the assistant tells before the steps; the texts live in each client */
+  warnings?: ("current_flowing" | "master_removal" | "chain_cut" | "power_cycle_required" | "bridge_possible" | "voltage_check_needed")[];
+  /** Seconds past the time the owner gave; the reminder every hour is for the screens only */
+  overdue_s?: number;
+  /** The session was opened or ended on the node without this server and was taken when the node spoke again */
+  reconciled?: boolean;
+  /** The serials seen twice or taken somewhere else: none of them is registered while this is there */
+  serial_conflict?: string[];
+  reason?: string;
 };
 
 /** The saved design of the house; revision 0 and a null document when none has been saved. The document is stored as the editor wrote it and its size is limited, not its shape. */
@@ -4072,6 +4158,18 @@ export type SolarOverview = {
       currents_a: number[];
     };
   };
+};
+
+export type SolarServiceList = {
+  enabled: boolean;
+  /** service.max_voltage_delta_mv and the reminder of the screens (every reminder_minutes, on the screens only) */
+  settings?: {
+    max_voltage_delta_mv?: number;
+    reminder_minutes?: number;
+    reminder_on?: string;
+  };
+  sessions: ServiceSession[];
+  orders: ServiceOrder[];
 };
 
 /** The bare status text (Unauthorized, Not Found) that a route answers with when it sends the status alone */
