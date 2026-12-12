@@ -7,13 +7,16 @@
 import type { SolarBatteryReading, SolarDeviceView } from "./solarModel";
 import type { ServiceSessionLive } from "./api/batteryService";
 
-export type ServiceCase = "short" | "long" | "swap" | "add";
+export type ServiceCase = "short" | "long" | "swap" | "add" | "move_out" | "move_in";
 export type ServicePhase = "preparing" | "group_off" | "removed" | "rewired" | "group_on" | "verifying" | "awaiting_answer" | "closed" | "cancelled";
-export type ServiceQuestion = "overdue" | "serial_new" | "serial_missing" | "count_mismatch" | "voltage_mismatch" | "cable_check";
+export type ServiceQuestion = "overdue" | "serial_new" | "serial_missing" | "count_mismatch" | "voltage_mismatch" | "cable_check" | "serial_conflict";
 export type ServiceAnswer = "keep_waiting" | "leave_retired" | "new_battery" | "missing_battery" | "accept_voltage" | "check_cable";
 export type StepTarget = "group_off" | "removed" | "rewired" | "group_on" | "verifying";
 
-export const SERVICE_CASES: readonly ServiceCase[] = ["short", "long", "swap", "add"];
+export const SERVICE_CASES: readonly ServiceCase[] = ["short", "long", "swap", "add", "move_out", "move_in"];
+/** The cases of moving one battery to another group or node: two sessions tied by `link_session_id`, for an administrator only. */
+export const MOVE_CASES: readonly ServiceCase[] = ["move_out", "move_in"];
+export const isMoveCase = (value: string): boolean => (MOVE_CASES as readonly string[]).includes(value);
 /** The phases the person moves the session to with a step order (the others are reached by the node, by closing or by cancelling). */
 export const STEP_TARGETS: readonly StepTarget[] = ["group_off", "removed", "rewired", "group_on", "verifying"];
 
@@ -34,6 +37,8 @@ export const CASE_PATH: Record<ServiceCase, readonly ServicePhase[]> = {
   long: ["preparing", "group_off", "removed", "rewired", "group_on", "verifying", "closed"],
   swap: ["preparing", "group_off", "removed", "group_on", "verifying", "awaiting_answer", "verifying", "closed"],
   add: ["preparing", "group_off", "removed", "group_on", "verifying", "awaiting_answer", "verifying", "closed"],
+  move_out: ["preparing", "group_off", "removed", "rewired", "group_on", "verifying", "closed"],
+  move_in: ["preparing", "group_off", "removed", "group_on", "verifying", "closed"],
 };
 export const QUESTION_ANSWERS: Record<ServiceQuestion, readonly ServiceAnswer[]> = {
   overdue: ["keep_waiting", "leave_retired"],
@@ -42,6 +47,7 @@ export const QUESTION_ANSWERS: Record<ServiceQuestion, readonly ServiceAnswer[]>
   count_mismatch: ["missing_battery", "check_cable"],
   voltage_mismatch: ["accept_voltage", "check_cable"],
   cable_check: ["check_cable", "missing_battery"],
+  serial_conflict: ["check_cable"],
 };
 
 export const isOpen = (session: Pick<ServiceSessionLive, "phase">): boolean => session.phase !== "closed" && session.phase !== "cancelled";
@@ -194,10 +200,10 @@ export function chainEffect(group: ServiceGroup, position: number, case_: Servic
   const warnings: ServiceWarning[] = ["current_flowing", "power_cycle_required"];
   const last = group.modules[group.modules.length - 1]?.n ?? position;
   const master = masterOf(group) === position;
-  if (case_ !== "add" && master) warnings.push("master_removal");
-  const blindFrom = case_ === "add" ? undefined : master ? group.modules[0]?.n : position < last ? position : undefined;
+  if (!putsIn(case_) && master) warnings.push("master_removal");
+  const blindFrom = putsIn(case_) ? undefined : master ? group.modules[0]?.n : position < last ? position : undefined;
   if (blindFrom !== undefined && !master) warnings.push("chain_cut");
-  if (case_ !== "add" && !master && position < last) warnings.push("bridge_possible");
+  if (!putsIn(case_) && !master && position < last) warnings.push("bridge_possible");
   warnings.push("voltage_check_needed");   // a module that goes back, or a new one, is joined in parallel: its voltage has to be close to the group's
   const blindCount = blindFrom === undefined ? 0 : group.modules.filter(module => module.n >= blindFrom).length;
   return { warnings, blindFrom, blindTo: blindFrom === undefined ? undefined : last, blindCount };
@@ -238,3 +244,48 @@ export const BRAND_PATTERN = /^[a-z0-9][a-z0-9_-]{0,31}$/;
 export const MAX_EXPECTED_MINUTES = 43200;
 export const serialSendable = (serial: string): boolean => SERIAL_PATTERN.test(serial);
 export const brandSendable = (brand: string): boolean => BRAND_PATTERN.test(brand);
+
+// ---- a move: two linked sessions ---------------------------------------------------------------------------------------------------------
+
+/** A case that puts a battery into a place where none was (no module is taken away from the group): an addition and the second half of a move. */
+export const putsIn = (case_: ServiceCase): boolean => case_ === "add" || case_ === "move_in";
+
+/** The first half of a move that took a battery out and whose second half has not put it in anywhere. */
+export type PendingMove = { serial: string; brand?: string; synthetic: boolean; fromNode?: string; fromDevice?: string; outSession: string };
+
+const HEX16 = /^[0-9a-f]{16}$/;
+
+/** The batteries "on the way" in the book: the ones a move took out of a group and nothing has taken in, with the session of the move out (the second half names it). An entry that does not say
+ *  which session took it out is left out, because a move in cannot be tied to it. */
+export function pendingMoves(book: ReadonlyArray<{ serial: string; brand?: string; status: string; synthetic?: boolean; events: ReadonlyArray<{ kind: string; reason?: string; session_id?: string; node?: string; device?: string }> }> | null | undefined): PendingMove[] {
+  const found: PendingMove[] = [];
+  for (const entry of book ?? []) {
+    if (entry.status !== "in_transit") continue;
+    const left = [...entry.events].reverse().find(event => event.kind === "service_end" && event.reason === "moved_out" && typeof event.session_id === "string" && HEX16.test(event.session_id));
+    if (!left?.session_id) continue;
+    found.push({ serial: entry.serial, brand: entry.brand, synthetic: entry.synthetic === true || entry.serial.startsWith(SYNTHETIC_PREFIX), fromNode: left.node, fromDevice: left.device, outSession: left.session_id });
+  }
+  return found;
+}
+
+/** The prefix no real serial may take: a key the owner made up for a battery with no readable serial starts with it. */
+export const SYNTHETIC_PREFIX = "SYN-";
+export const isSyntheticSerial = (serial: string | undefined): boolean => !!serial && serial.startsWith(SYNTHETIC_PREFIX);
+
+/** The addresses of a group that are free, the one after the last first: where a module that comes in may go (the address is on the sticker of its slot). */
+export function freeAddresses(group: Pick<ServiceGroup, "modules">): number[] {
+  const used = new Set(group.modules.map(module => module.n));
+  const last = group.modules[group.modules.length - 1]?.n ?? 0;
+  const after: number[] = [], before: number[] = [];
+  for (let n = last + 1; n <= 16; n += 1) if (!used.has(n)) after.push(n);
+  for (let n = 1; n <= last; n += 1) if (!used.has(n)) before.push(n);
+  return [...after, ...before];
+}
+
+/** Can this battery be put into the group: its sticker was read and says the serial that left. Never typed, as for a new battery. */
+export function moveInReady(move: Pick<PendingMove, "serial">, scanned: Scanned | undefined): { ok: boolean; reason?: "no_scan" | "not_battery" | "other_battery" } {
+  if (!scanned) return { ok: false, reason: "no_scan" };
+  if (scanned.kind !== "battery") return { ok: false, reason: "not_battery" };
+  if (scanned.serial.toLowerCase() !== move.serial.toLowerCase()) return { ok: false, reason: "other_battery" };
+  return { ok: true };
+}

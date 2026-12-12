@@ -6,6 +6,7 @@ import { BatteryServicePanel, serviceError } from "./BatteryServicePanel";
 import { ApiError, type ServiceBoard, type ServiceSessionLive } from "./api";
 import { CASE_PATH, QUESTION_ANSWERS, SERVICE_CASES, STEP_TARGETS } from "./batteryServiceModel";
 import { batteryServiceCatalogues } from "./batteryServiceText";
+import { batteryMoveCatalogues } from "./batteryMoveText";
 import { locales, requiredUiKeys, text } from "./i18n";
 
 // The camera is not there in a test: the scanner is a button that hands the panel the text of the sticker held in `scan.text`.
@@ -82,9 +83,9 @@ describe("the service mode panel", () => {
     expect(find("service-answer-leave_retired")).toBeNull();
   });
 
-  it("offers an administrator all four cases and the choice of leaving a battery retired", async () => {
+  it("offers an administrator the cases, the moving out of a battery among them, and the choice of leaving a battery retired", async () => {
     await show();
-    expect([...find<HTMLSelectElement>("service-case")!.options].map(option => option.value)).toEqual(["short", "long", "swap", "add"]);
+    expect([...find<HTMLSelectElement>("service-case")!.options].map(option => option.value)).toEqual(["short", "long", "swap", "add", "move_out"]);
     board = { enabled: true, sessions: [session({ phase: "awaiting_answer", question: "overdue", overdue: true, overdue_s: 600, reconciled: true })], orders: [] };
     await show();
     expect(find("service-answer-leave_retired")).not.toBeNull();
@@ -314,25 +315,102 @@ describe("the service mode panel", () => {
     expect(find("service-book-PPT4")).toBeNull();
     expect(find("service-book-NEW1")).not.toBeNull();
   });
+
+  it("names the module of a session by its serial as the list of the server says it, and a key the owner made up", async () => {
+    board = { enabled: true, sessions: [{ ...session({ phase: "removed" }), battery: "SYN-7K2", synthetic: true, brand: "ant", position: 3 } as unknown as ServiceSessionLive], orders: [] };
+    await show();
+    expect(find("service-battery")?.textContent).toContain("SYN-7K2");
+    expect(find("service-synthetic")?.textContent).toBe("key made up by the owner");
+    board = { enabled: true, sessions: [{ ...session({ phase: "removed" }), battery: "PPT4" } as unknown as ServiceSessionLive], orders: [] };
+    await show();
+    expect(find("service-battery")?.textContent).toBe("PPT4");
+    expect(find("service-synthetic")).toBeNull();
+  });
+
+  it("asks to check the cable when a serial is seen twice, tells which, and offers no other answer", async () => {
+    board = { enabled: true, sessions: [session({ phase: "awaiting_answer", question: "serial_conflict", serial_conflict: ["PPT4", "PPT9"] })], orders: [] };
+    await show();
+    expect(find("service-question")?.textContent).toContain("appears twice");
+    expect(find("service-conflict")?.textContent).toContain("PPT4, PPT9");
+    expect([...host.querySelectorAll("[data-testid^=service-answer-]")].map(button => button.getAttribute("data-testid"))).toEqual(["service-answer-check_cable"]);
+  });
+
+  it("tells what is wrong with the two halves of a move", async () => {
+    board = { enabled: true, sessions: [session({ case: "move_out", phase: "removed", link_warning: "partner_open" })], orders: [] };
+    await show();
+    expect(find("service-link-warning")?.textContent).toContain("still open");
+    board = { enabled: true, sessions: [session({ case: "move_in", phase: "verifying", link_session_id: "aaaaaaaaaaaaaaaa", link_warning: "partner_cancelled" })], orders: [] };
+    await show();
+    expect(find("service-link-warning")?.textContent).toContain("was cancelled");
+  });
+
+  it("opens the taking out of a battery for a move, for an administrator only", async () => {
+    await show();
+    await choose("service-case", "move_out");
+    await choose("service-module", "4");
+    await click("service-open");
+    expect(posts).toEqual([{ node: "solar-1", device: "battery-1", op: "start", case: "move_out", expected_minutes: 60, origin: "studio", battery: { serial: "PPT4", brand: "pylontech" }, position: 4 }]);
+    await show(false, true);
+    expect([...find<HTMLSelectElement>("service-case")!.options].map(option => option.value)).toEqual(["short", "add"]);
+  });
+
+  it("lists the batteries on the way and puts one into a group with a move in tied to the session that took it out", async () => {
+    const OUT = "0011223344556677";
+    book = [
+      { serial: "PPT4", brand: "pylontech", status: "in_transit", events: [{ kind: "installed", at_ms: 1 }, { kind: "service_end", at_ms: 2, node: "solar-2", device: "battery-9", reason: "moved_out", session_id: OUT }] },
+      { serial: "NEW1", brand: "pylontech", status: "installed", events: [] },
+      { serial: "PPT5", brand: "pylontech", status: "in_transit", events: [{ kind: "installed", at_ms: 1 }] },
+    ];
+    await show();
+    expect(find("service-move-PPT4")?.textContent).toContain("from solar-2 / battery-9");
+    expect(find("service-move-NEW1")).toBeNull();
+    expect(find("service-move-PPT5")).toBeNull();   // it does not say which session took it out: a move in cannot be tied to it
+    expect(find<HTMLButtonElement>("service-move-in")!.disabled).toBe(true);   // its sticker has not been read
+    await click("service-move-scan");
+    scan.text = "ARMOR-BAT:pylontech:PPT9";
+    await click("service-move-scanner-feed");
+    expect(host.textContent).toContain("another battery");
+    expect(find<HTMLButtonElement>("service-move-in")!.disabled).toBe(true);
+    await click("service-move-scan");
+    scan.text = "ARMOR-BAT:pylontech:ppt4";
+    await click("service-move-scanner-feed");
+    expect(find<HTMLButtonElement>("service-move-in")!.disabled).toBe(false);
+    expect([...find<HTMLSelectElement>("service-move-address")!.options].map(option => option.value)).toEqual(["9", "10", "11", "12", "13", "14", "15", "16"]);
+    await click("service-move-in");
+    expect(posts).toEqual([{ node: "solar-1", device: "battery-1", op: "start", case: "move_in", link_session_id: OUT, expected_minutes: 60, origin: "studio", position: 9, battery: { serial: "PPT4", brand: "pylontech" } }]);
+    await show(false, true);
+    expect(find("service-move-in")).toBeNull();
+    expect(find("service-moves")?.textContent).toContain("administrator");
+  });
+
+  it("marks a made-up key in the book and says where a moved battery came from", async () => {
+    book = [{ serial: "SYN-7K2", synthetic: true, status: "installed", node: "solar-1", device: "battery-1", events: [{ kind: "moved", at_ms: 1_700_000_000_000, from_node: "solar-2", from_device: "battery-9" }] }];
+    await show();
+    expect(find("service-book-SYN-7K2")?.textContent).toContain("key made up by the owner");
+    expect(find("service-book-SYN-7K2")?.textContent).toContain("from solar-2 / battery-9");
+  });
 });
 
 describe("the words of the service mode", () => {
+  const words = (locale: (typeof locales)[number]): Record<string, string> => ({ ...batteryServiceCatalogues[locale], ...batteryMoveCatalogues[locale] });
   const keys = (): string[] => {
     const list: string[] = [];
     for (const phase of ["preparing", "group_off", "removed", "rewired", "group_on", "verifying", "awaiting_answer", "closed", "cancelled"]) list.push(`bsv_phase_${phase}`);
     for (const phase of ["preparing", "group_off", "removed", "rewired", "group_on", "verifying", "awaiting_answer"]) list.push(`bsv_do_${phase}`);
     for (const name of SERVICE_CASES) list.push(`bsv_case_${name}`, `bsv_case_help_${name}`);
-    for (const outcome of ["reinstated", "retired", "replaced", "added"]) list.push(`bsv_outcome_${outcome}`);
+    for (const outcome of ["reinstated", "retired", "replaced", "added", "moved_out", "moved_in"]) list.push(`bsv_outcome_${outcome}`);
     for (const target of STEP_TARGETS) list.push(`bsv_step_${target}`);
     for (const [question, answers] of Object.entries(QUESTION_ANSWERS)) { list.push(`bsv_q_${question}`); for (const answer of answers) list.push(`bsv_a_${answer}`); }
     for (const warning of ["current_flowing", "master_removal", "chain_cut", "power_cycle_required", "bridge_possible", "voltage_check_needed"]) list.push(`bsv_warn_${warning}`);
     for (const problem of ["slot_other_group", "slot_other_position", "battery_other_serial", "battery_other_brand"]) list.push(`bsv_problem_${problem}`);
     for (const reason of ["no_scan", "not_battery", "already_in_group"]) list.push(`bsv_new_${reason}`);
     for (const kind of ["installed", "service_start", "service_end", "replaced_by", "replaces", "retired", "reinstated", "moved", "note"]) list.push(`bsv_event_${kind}`);
-    for (const status of ["installed", "in_service", "retired"]) list.push(`bsv_status_${status}`);
-    for (const code of ["generic", "service_disabled", "invalid_request", "unknown_device", "busy", "no_session", "wrong_phase", "rate_limited", "mqtt_unavailable", "elevation_required", "forbidden", "qr_required", "administrator_needed"]) list.push(`bsv_err_${code}`);
+    for (const status of ["installed", "in_service", "in_transit", "retired"]) list.push(`bsv_status_${status}`);
+    for (const code of ["generic", "service_disabled", "invalid_request", "unknown_device", "busy", "no_session", "wrong_phase", "rate_limited", "mqtt_unavailable", "elevation_required", "forbidden", "qr_required", "administrator_needed", "serial_conflict", "link_unknown", "link_mismatch", "link_open"]) list.push(`bsv_err_${code}`);
     for (const state of ["refused", "no_answer"]) list.push(`bsv_order_${state}`);
     for (let step = 1; step <= 4; step += 1) list.push(`bsv_master_${step}`);
+    for (const warning of ["no_partner", "partner_open", "partner_cancelled"]) list.push(`bsv_link_${warning}`);
+    list.push("bsv_synthetic", "bsv_conflict_serials", "bsv_moves_title", "bsv_moves_help", "bsv_moves_none", "bsv_move_from", "bsv_move_to", "bsv_move_address", "bsv_move_no_scan", "bsv_move_not_battery", "bsv_move_other_battery", "bsv_move_put_in", "bsv_move_admin_only", "bsv_event_from");
     list.push("bsv_overdue_by", "bsv_reconciled", "sec_opt_batteryservice", "sec_opt_batteryservice_help", "sec_opt_batteryservice_warn");
     return list;
   };
@@ -340,17 +418,17 @@ describe("the words of the service mode", () => {
   it("exist in the eight languages for every phrase the screen builds the name of", () => {
     expect(locales).toHaveLength(8);
     const missing: string[] = [];
-    for (const locale of locales) for (const key of keys()) if ((batteryServiceCatalogues[locale]?.[key] ?? "").trim() === "") missing.push(`${locale}:${key}`);
+    for (const locale of locales) for (const key of keys()) if ((words(locale)[key] ?? "").trim() === "") missing.push(`${locale}:${key}`);
     expect(missing).toEqual([]);
   });
 
   it("are all asked for by the screen or the options, and have the same {holes} in every language", () => {
-    const english = batteryServiceCatalogues.en;
+    const english = words("en");
     expect(Object.keys(english).length).toBeGreaterThan(150);
     for (const key of Object.keys(english)) expect(requiredUiKeys, key).toContain(key);
     const holes = (value: string) => (value.match(/\{\d+\}/g) ?? []).sort().join(",");
     for (const locale of ["es", "de", "fr", "it", "ja", "zh", "pt"] as const) {
-      const other = batteryServiceCatalogues[locale]!;
+      const other = words(locale);
       expect(Object.keys(other).sort(), locale).toEqual(Object.keys(english).sort());
       for (const key of Object.keys(english)) expect(holes(other[key]), `${locale}:${key}`).toBe(holes(english[key]));
     }

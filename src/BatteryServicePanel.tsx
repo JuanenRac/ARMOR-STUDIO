@@ -12,8 +12,8 @@ import { fill } from "./FirmwarePanel";
 import { QrScanner } from "./QrScanner";
 import {
   MAX_EXPECTED_MINUTES, SERVICE_CASES, answersFor, brandSendable, chainEffect, checkRemoval, classifyScan, durationText, expectedStep, groupsFrom, isOpen, isOverdue, masterOf, moduleBySerial,
-  newBatteryReady, nextSteps, progressOf, searchBook, serialSendable, CASE_PATH,
-  type Scanned, type ServiceCase, type ServiceGroup, type SlotRef,
+  freeAddresses, moveInReady, newBatteryReady, nextSteps, pendingMoves, progressOf, searchBook, serialSendable, isSyntheticSerial, CASE_PATH,
+  type PendingMove, type Scanned, type ServiceCase, type ServiceGroup, type SlotRef,
 } from "./batteryServiceModel";
 
 type Translate = (key: string) => string;
@@ -87,6 +87,8 @@ function SessionCard({ t, session, group, busy, isAdmin, send }: { t: Translate;
   return <article className="stack-card bsv-session" data-testid={`service-session-${session.node}-${session.device}`}>
     <h4>{session.node} / {session.device} <span className="chip">{t(`bsv_case_${session.case}`)}</span></h4>
     <p className="muted small">{t(`bsv_phase_${session.phase}`)}{session.by ? ` · ${fill(t("bsv_by"), session.by)}` : ""}{open ? ` · ${durationText(session.elapsed_s)}${session.expected_s ? ` / ${durationText(session.expected_s)}` : ""}` : session.outcome ? ` · ${t(`bsv_outcome_${session.outcome}`)}` : ""}</p>
+    {session.battery && <p className="muted small" data-testid="service-battery">{session.battery.serial}{session.synthetic || isSyntheticSerial(session.battery.serial) ? <> <span className="chip" data-testid="service-synthetic">{t("bsv_synthetic")}</span></> : null}</p>}
+    {session.link_warning && <p className={session.link_warning === "partner_open" ? "muted small" : "notice bad"} role="status" data-testid="service-link-warning">{t(`bsv_link_${session.link_warning}`)}</p>}
     {open && <Progress t={t} session={session} />}
     {open && session.group_data !== "reading" && <p className="notice" role="status" data-testid="service-nodata">{session.group_data === "none" ? t("bsv_data_none") : fill(t("bsv_data_partial"), session.blind_from ?? blindFrom ?? "?")}</p>}
     {open && overdue && <p className="notice bad" role="alert" data-testid="service-overdue">{t("bsv_overdue")}{session.overdue_s !== undefined ? ` ${fill(t("bsv_overdue_by"), durationText(session.overdue_s))}` : ""}</p>}
@@ -107,6 +109,7 @@ function SessionCard({ t, session, group, busy, isAdmin, send }: { t: Translate;
 
     {open && question !== "none" && <div className="bsv-question" role="group" aria-label={t("bsv_question")} data-testid="service-question">
       <p><strong>{t(`bsv_q_${question}`)}</strong></p>
+      {question === "serial_conflict" && session.serial_conflict && session.serial_conflict.length > 0 && <p className="notice bad" role="alert" data-testid="service-conflict">{fill(t("bsv_conflict_serials"), session.serial_conflict.join(", "))}</p>}
       {question === "serial_new" && <div>
         <p className="muted small">{t("bsv_new_help")}</p>
         <button type="button" onClick={() => setReading(!reading)}>{t("bsv_scan_new")}</button>
@@ -177,7 +180,7 @@ function StartForm({ t, groups, busy, isAdmin, start }: { t: Translate; groups: 
     <label className="pin-field">{t("bsv_group")}<select value={`${group?.node}/${group?.device}`} onChange={event => { setKey(event.target.value); setPosition(""); setScanned(undefined); }} data-testid="service-group">
       {groups.map(item => <option key={`${item.node}/${item.device}`} value={`${item.node}/${item.device}`}>{item.node} / {item.name}{item.example ? ` (${t("bsv_example")})` : ""}</option>)}</select></label>
     <label className="pin-field">{t("bsv_case")}<select value={case_} onChange={event => { setCase(event.target.value as ServiceCase); setNote(""); }} data-testid="service-case">
-      {SERVICE_CASES.filter(value => isAdmin || value === "short" || value === "add").map(value => <option key={value} value={value}>{t(`bsv_case_${value}`)}</option>)}</select></label>
+      {SERVICE_CASES.filter(value => value !== "move_in" && (isAdmin || value === "short" || value === "add")).map(value => <option key={value} value={value}>{t(`bsv_case_${value}`)}</option>)}</select></label>
     <p className="muted small">{t(`bsv_case_help_${case_}`)}</p>
     <label className="pin-field">{t("bsv_minutes")}<input type="number" min={1} max={MAX_EXPECTED_MINUTES} value={minutes} onChange={event => setMinutes(Number(event.target.value))} data-testid="service-minutes" /></label>
     {!adding && <>
@@ -198,6 +201,48 @@ function StartForm({ t, groups, busy, isAdmin, start }: { t: Translate; groups: 
   </article>;
 }
 
+/** One battery on the way: the group and the address that take it in and its sticker, which has to be read and say the serial that left (it is never typed). */
+function MoveRow({ t, move, groups, busy, start }: { t: Translate; move: PendingMove; groups: ServiceGroup[]; busy: boolean; start: (request: ServiceRequest) => Promise<void> }) {
+  const [key, setKey] = useState("");
+  const [address, setAddress] = useState<number | "">("");
+  const [reading, setReading] = useState(false);
+  const [scanned, setScanned] = useState<Scanned | undefined>();
+  const group = groups.find(item => groupKey(item.node, item.device) === key) ?? groups[0];
+  const free = group ? freeAddresses(group) : [];
+  const place = address !== "" && free.includes(address) ? address : free[0];
+  const ready = moveInReady(move, scanned);
+  const sendable = serialSendable(move.serial) && (!move.brand || move.brand === "unknown" || brandSendable(move.brand));
+  const onText = (text: string) => { const code = classifyScan(text); if (code.kind !== "battery") return false; setScanned(code); setReading(false); return true; };
+  return <li data-testid={`service-move-${move.serial}`}>
+    <strong>{move.serial}</strong>{move.synthetic && <> <span className="chip">{t("bsv_synthetic")}</span></>}{move.fromNode ? ` · ${fill(t("bsv_move_from"), move.fromNode, move.fromDevice ?? "?")}` : ""}
+    <label className="pin-field">{t("bsv_move_to")}<select value={group ? groupKey(group.node, group.device) : ""} onChange={event => { setKey(event.target.value); setAddress(""); }} data-testid="service-move-group">
+      {groups.map(item => <option key={groupKey(item.node, item.device)} value={groupKey(item.node, item.device)}>{item.node} / {item.name}</option>)}</select></label>
+    <label className="pin-field">{t("bsv_move_address")}<select value={place ?? ""} onChange={event => setAddress(Number(event.target.value))} data-testid="service-move-address">
+      {free.map(n => <option key={n} value={n}>{n}</option>)}</select></label>
+    <div className="mt-buttons">
+      <button type="button" onClick={() => setReading(!reading)} data-testid="service-move-scan">{t("bsv_scan_new")}</button>
+      <button type="button" disabled={busy || !group || place === undefined || !ready.ok || !sendable} data-testid="service-move-in" onClick={() => group && place !== undefined && void start({
+        node: group.node, device: group.device, op: "start", case: "move_in", link_session_id: move.outSession, expected_minutes: 60, origin: "studio", position: place,
+        battery: { serial: move.serial, ...(move.brand && move.brand !== "unknown" ? { brand: move.brand } : {}) },
+      })}>{t("bsv_move_put_in")}</button>
+    </div>
+    {reading && <QrScanner t={t} onText={onText} onClose={() => setReading(false)} testId="service-move-scanner" />}
+    {scanned?.kind === "battery" && <p className="muted small" data-testid="service-move-read">{fill(t("bsv_battery_read"), scanned.brand, scanned.serial)}</p>}
+    {scanned && !ready.ok && <p className="notice bad" role="alert">{t(`bsv_move_${ready.reason}`)}</p>}
+  </li>;
+}
+
+/** The batteries a move took out of a group and nothing has put in yet, with the group and the address to put each one into. Only an administrator moves a battery. */
+function MovesCard({ t, book, groups, busy, isAdmin, start }: { t: Translate; book: BatteryBookEntry[] | null | undefined; groups: ServiceGroup[]; busy: boolean; isAdmin: boolean; start: (request: ServiceRequest) => Promise<void> }) {
+  const moves = pendingMoves(book);
+  if (moves.length === 0) return null;
+  return <article className="stack-card" data-testid="service-moves">
+    <h4>{t("bsv_moves_title")}</h4>
+    <p className="muted small">{t("bsv_moves_help")}</p>
+    {!isAdmin ? <p className="notice" role="status">{t("bsv_move_admin_only")}</p> : <ul>{moves.map(move => <MoveRow key={move.outSession} t={t} move={move} groups={groups} busy={busy} start={start} />)}</ul>}
+  </article>;
+}
+
 const dateOf = (ms: number) => new Date(ms).toISOString().slice(0, 16).replace("T", " ");
 
 function BookView({ t, book }: { t: Translate; book: BatteryBookEntry[] | null | undefined }) {
@@ -210,10 +255,10 @@ function BookView({ t, book }: { t: Translate; book: BatteryBookEntry[] | null |
     <p className="muted small">{t("bsv_book_help")}</p>
     <label className="pin-field">{t("bsv_book_search")}<input value={query} onChange={event => setQuery(event.target.value)} data-testid="service-book-search" /></label>
     {shown.length === 0 ? <p className="muted">{t("bsv_book_none")}</p> : <ul className="bsv-book">{shown.map(entry => <li key={entry.serial} data-testid={`service-book-${entry.serial}`}>
-      <details><summary><strong>{entry.serial}</strong> · {[entry.brand, entry.model].filter(Boolean).join(" ")} · <span className={`chip ${entry.status === "retired" ? "bad" : ""}`}>{t(`bsv_status_${entry.status}`)}</span>
+      <details><summary><strong>{entry.serial}</strong>{entry.synthetic || isSyntheticSerial(entry.serial) ? <> <span className="chip">{t("bsv_synthetic")}</span></> : null} · {[entry.brand, entry.model].filter(Boolean).join(" ")} · <span className={`chip ${entry.status === "retired" ? "bad" : ""}`}>{t(`bsv_status_${entry.status}`)}</span>
         {entry.node ? ` · ${entry.node}/${entry.device ?? "?"}${entry.position ? ` #${entry.position}` : ""}` : ""}</summary>
         {(entry.cycles !== undefined || entry.health_percent !== undefined) && <p className="muted small">{[entry.cycles !== undefined ? fill(t("bsv_cycles"), entry.cycles) : "", entry.health_percent !== undefined ? fill(t("bsv_health"), entry.health_percent) : ""].filter(Boolean).join(" · ")}</p>}
-        <ol>{[...entry.events].reverse().map((event, index) => <li key={index}>{dateOf(event.at_ms)} · {t(`bsv_event_${event.kind}`)}{event.by ? ` · ${event.by}` : ""}{event.other_serial ? ` · ${event.other_serial}` : ""}{event.reason ? ` · ${event.reason}` : ""}</li>)}</ol>
+        <ol>{[...entry.events].reverse().map((event, index) => <li key={index}>{dateOf(event.at_ms)} · {t(`bsv_event_${event.kind}`)}{event.by ? ` · ${event.by}` : ""}{event.from_node ? ` · ${fill(t("bsv_event_from"), event.from_node, event.from_device ?? "?")}` : ""}{event.other_serial ? ` · ${event.other_serial}` : ""}{event.reason ? ` · ${event.reason}` : ""}</li>)}</ol>
       </details></li>)}</ul>}
   </article>;
 }
@@ -291,6 +336,7 @@ export function BatteryServicePanel({ t, origin, isAdmin, canOperate = false }: 
       <StartForm t={t} groups={groups.filter(group => !open.some(item => item.node === group.node && item.device === group.device))} busy={busy} isAdmin={isAdmin} start={send} />
       {ended.length > 0 && <article className="stack-card" data-testid="service-ended"><h4>{t("bsv_ended")}</h4><ul>{ended.map(item => <li key={item.session_id}>{item.node}/{item.device} · {t(`bsv_case_${item.case}`)} · {item.phase === "cancelled" ? t("bsv_phase_cancelled") : t(`bsv_outcome_${item.outcome ?? "reinstated"}`)} · {dateOf(item.at_ms)}</li>)}</ul></article>}
     </>}
+    <MovesCard t={t} book={book} groups={groups.filter(group => !open.some(item => item.node === group.node && item.device === group.device))} busy={busy} isAdmin={isAdmin} start={send} />
     <BookView t={t} book={book} />
     <div className="mt-buttons"><button type="button" onClick={() => void load()}>{t("bsv_refresh")}</button></div>
   </section>;

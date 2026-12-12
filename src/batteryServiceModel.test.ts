@@ -3,7 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   CASE_PATH, PHASE_TRANSITIONS, QUESTION_ANSWERS, SERVICE_CASES, answersFor, brandId, brandSendable, chainEffect, checkRemoval, classifyScan, decodeBatteryCode, decodeSlotCode, durationText,
-  encodeBatteryCode, encodeSlotCode, expectedStep, groupsFrom, isOpen, isOverdue, masterOf, moduleBySerial, newBatteryReady, nextSteps, progressOf, searchBook, serialSendable, type ServiceGroup,
+  encodeBatteryCode, encodeSlotCode, expectedStep, freeAddresses, groupsFrom, isOpen, isOverdue, isSyntheticSerial, masterOf, moduleBySerial, moveInReady, newBatteryReady, nextSteps, pendingMoves, progressOf, putsIn, searchBook, serialSendable, type ServiceGroup,
 } from "./batteryServiceModel";
 
 const required = process.env.ARMOR_REQUIRE_SIBLINGS === "1";
@@ -216,5 +216,48 @@ describe("the groups and the book", () => {
     expect(searchBook(book, "ppt retired").map(entry => entry.serial)).toEqual(["PPT2"]);
     expect(searchBook(book, "battery-1").map(entry => entry.serial)).toEqual(["PPT1"]);
     expect(searchBook(book, "zzz")).toEqual([]);
+  });
+});
+
+describe("moving a battery between groups", () => {
+  const group: ServiceGroup = { node: "solar-1", device: "battery-1", name: "battery-1", brand: "pylontech", example: false, modules: [1, 2, 3, 4].map(n => ({ n, serial: `P${n}`, present: true })) };
+  it("takes a battery out like a long stop and puts one in like an addition", () => {
+    expect(putsIn("move_in")).toBe(true);
+    expect(putsIn("add")).toBe(true);
+    expect(putsIn("move_out")).toBe(false);
+    expect(chainEffect(group, 2, "move_out").blindFrom).toBe(2);
+    expect(chainEffect(group, 2, "move_out").warnings).toContain("chain_cut");
+    expect(chainEffect(group, 2, "move_in").blindFrom).toBeUndefined();
+    expect(chainEffect(group, 1, "move_out").warnings).toContain("master_removal");
+  });
+  it("lists the batteries on the way with the session that took each one out, and no other", () => {
+    const OUT = "00112233445566ff";
+    const book = [
+      { serial: "P2", brand: "pylontech", status: "in_transit", events: [{ kind: "service_end", reason: "moved_out", session_id: "ffffffffffffffff", node: "a", device: "b" }, { kind: "service_end", reason: "moved_out", session_id: OUT, node: "solar-1", device: "battery-1" }] },
+      { serial: "P3", status: "installed", events: [{ kind: "service_end", reason: "moved_out", session_id: OUT }] },
+      { serial: "P4", status: "in_transit", events: [{ kind: "service_end", reason: "moved_out", session_id: "not-a-session" }] },
+      { serial: "SYN-9", status: "in_transit", events: [{ kind: "service_end", reason: "moved_out", session_id: OUT }] },
+    ];
+    expect(pendingMoves(book)).toEqual([
+      { serial: "P2", brand: "pylontech", synthetic: false, fromNode: "solar-1", fromDevice: "battery-1", outSession: OUT },
+      { serial: "SYN-9", brand: undefined, synthetic: true, fromNode: undefined, fromDevice: undefined, outSession: OUT },
+    ]);
+    expect(pendingMoves(null)).toEqual([]);
+  });
+  it("offers the addresses after the last module first, then the free ones before it", () => {
+    expect(freeAddresses({ modules: [1, 2, 4].map(n => ({ n, present: true })) })).toEqual([5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 3]);
+    expect(freeAddresses({ modules: [] })).toHaveLength(16);
+  });
+  it("lets a battery in only when its own sticker was read", () => {
+    const move = { serial: "PPT4" };
+    expect(moveInReady(move, undefined)).toEqual({ ok: false, reason: "no_scan" });
+    expect(moveInReady(move, { kind: "other" })).toEqual({ ok: false, reason: "not_battery" });
+    expect(moveInReady(move, { kind: "battery", brand: "pylontech", serial: "PPT9" })).toEqual({ ok: false, reason: "other_battery" });
+    expect(moveInReady(move, { kind: "battery", brand: "pylontech", serial: "ppt4" })).toEqual({ ok: true });
+  });
+  it("knows a made-up key by its reserved prefix", () => {
+    expect(isSyntheticSerial("SYN-7K2")).toBe(true);
+    expect(isSyntheticSerial("PPT1")).toBe(false);
+    expect(isSyntheticSerial(undefined)).toBe(false);
   });
 });
