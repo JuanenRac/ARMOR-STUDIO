@@ -71,6 +71,22 @@ describe("the options that open the system to more (live)", () => {
     await view.unmount();
   });
 
+  it("the bench mode for unsigned firmware is off until an administrator turns it on, asks first, sends a real boolean and shows its warning", async () => {
+    const settings = { ...SETTINGS, "admin.firmware_unsigned_bench": false };
+    const calls = fakeServer({ "GET /api/v1/security/settings": { settings, locked: [] }, "PUT /api/v1/security/settings": (body: unknown) => ({ settings: { ...settings, ...(body as object) }, locked: [] }) });
+    const view = await mount(panel());
+    const select = () => view.host.querySelector<HTMLSelectElement>("[data-testid=security-option-firmwarebench] select")!;
+    expect(select().value).toBe("false");
+    window.confirm = () => false;
+    await choose(select(), "true");
+    expect(calls.filter(call => call.method === "PUT")).toHaveLength(0);
+    window.confirm = () => true;
+    await choose(select(), "true");
+    expect(calls.at(-1)).toEqual({ method: "PUT", path: "/api/v1/security/settings", body: { "admin.firmware_unsigned_bench": true } });
+    expect(view.host.querySelector("[data-testid=security-option-firmwarebench-warning]")).not.toBeNull();
+    await view.unmount();
+  });
+
   it("an option the server does not announce is not offered", async () => {
     fakeServer({ "GET /api/v1/security/settings": { settings: { "media.retention_snapshot_days": 0, "media.retention_recording_days": 0 }, locked: [] } });
     const view = await mount(panel());

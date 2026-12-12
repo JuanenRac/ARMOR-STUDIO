@@ -280,6 +280,7 @@ const OPTIONS: Array<{ key: OptionKey; id: string; values: Array<string | boolea
   { key: "solar.battery_write", id: "batterywrite", values: [false, true], optional: true },   // off by default; on lets an administrator order writes to a battery, so it asks first
   { key: "admin.update_bundle", id: "updatebundle", values: [false, true], optional: true },   // off by default; on lets an administrator replace the programs of this machine with an uploaded file, so it asks first
   { key: "admin.firmware_store", id: "firmwarestore", values: [false, true], optional: true },   // off by default; on keeps signed firmware packages on the server for the nodes and lets a job send a kept version, so it asks first
+  { key: "admin.firmware_unsigned_bench", id: "firmwarebench", values: [false, true], optional: true },   // off by default; on lets a file uploaded without the signature of a release go to the nodes, so it asks first
   { key: "admin.app_updates", id: "appupdates", values: [false, true], optional: true },   // off by default; on lets an administrator hand an app to the phones of the house, so it asks first
   { key: "admin.cm5_update", id: "cm5update", values: [false, true], optional: true },   // off by default; on lets an administrator replace the programs of this machine from the app, so it asks first
   { key: "capture.on_alarm", id: "captalarm", values: [false, true], optional: true },   // off by default; on makes the cameras record by themselves at every alarm, so it asks first

@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **Security option “Bench mode: firmware without a signature” (off by default):** in Configuration > Security, in the eight languages. It is the switch the server holds as `admin.firmware_unsigned_bench`: turning it on asks first, warns that a file nobody signed could run on the nodes and asks for a new proof of identity.
 - **The copies of the contract** with what the battery service mode added (a serial that is somewhere else, made-up keys, the move of a battery in two linked sessions, the whole list of sessions with its settings, who holds a busy group), the route a wall screen uses to hand over its orders and the switch of bench mode for unsigned firmware.
 - **Security option “Store of firmware packages on the server” (off by default):** in Configuration > Security, in the eight languages. Turning it on asks first and warns that what an administrator adds can then be sent to the nodes by a firmware job (only signed images are accepted).
 - **Security option “Battery service mode from Studio” (off by default):** in Configuration > Security, in the eight languages. Turning it on asks first and warns that a group left in service by mistake hides real faults until its session is closed. The server, the node and the broker have to allow the mode too.
