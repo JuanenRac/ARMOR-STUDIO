@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The notice that a group is busy says who has it, and a move left half way is told at the top as an alert:** a refusal of the server keeps its `busy_by` in the error the calls raise (`ApiError.busyBy`, empty when the server names nobody), so the battery service mode says "that group is busy: ana opened a session or sent an order that is still open" and not only that it is busy; and the panel shows an alert on top when the book has a battery "on the way" or a session whose other half was cancelled or never came, and reads the warning of such a session as an alert. The phrases are in the eight languages; tests cover the detail of the error and the alert.
+
 - **The test names say how many languages they check:** the tests that go through the eight languages of the console now say "eight", and the ones that go through the seven-language tables (Portuguese lives in its own catalogue) say "of the table".
 
 - **The language tables** with the phrases of the bench mode switch, the send of firmware to the solar screen and the moves of a battery.

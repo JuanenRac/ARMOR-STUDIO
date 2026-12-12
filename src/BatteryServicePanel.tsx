@@ -29,6 +29,7 @@ const groupKey = (node: string, device: string) => `${node}/${device}`;
 
 export function serviceError(t: Translate, error: unknown): string {
   const code = error instanceof ApiError ? error.code : "generic";
+  if (code === "busy" && error instanceof ApiError && error.busyBy) return fill(t("bsv_err_busy_by"), error.busyBy);   // the group is busy: say who has it
   const words = t(`bsv_err_${code}`);
   return words === `bsv_err_${code}` ? `${t("bsv_err_generic")} (${code})` : words;
 }
@@ -88,7 +89,7 @@ function SessionCard({ t, session, group, busy, isAdmin, send }: { t: Translate;
     <h4>{session.node} / {session.device} <span className="chip">{t(`bsv_case_${session.case}`)}</span></h4>
     <p className="muted small">{t(`bsv_phase_${session.phase}`)}{session.by ? ` · ${fill(t("bsv_by"), session.by)}` : ""}{open ? ` · ${durationText(session.elapsed_s)}${session.expected_s ? ` / ${durationText(session.expected_s)}` : ""}` : session.outcome ? ` · ${t(`bsv_outcome_${session.outcome}`)}` : ""}</p>
     {session.battery && <p className="muted small" data-testid="service-battery">{session.battery.serial}{session.synthetic || isSyntheticSerial(session.battery.serial) ? <> <span className="chip" data-testid="service-synthetic">{t("bsv_synthetic")}</span></> : null}</p>}
-    {session.link_warning && <p className={session.link_warning === "partner_open" ? "muted small" : "notice bad"} role="status" data-testid="service-link-warning">{t(`bsv_link_${session.link_warning}`)}</p>}
+    {session.link_warning && <p className={session.link_warning === "partner_open" ? "muted small" : "notice bad"} role={session.link_warning === "partner_open" ? "status" : "alert"} data-testid="service-link-warning">{t(`bsv_link_${session.link_warning}`)}</p>}
     {open && <Progress t={t} session={session} />}
     {open && session.group_data !== "reading" && <p className="notice" role="status" data-testid="service-nodata">{session.group_data === "none" ? t("bsv_data_none") : fill(t("bsv_data_partial"), session.blind_from ?? blindFrom ?? "?")}</p>}
     {open && overdue && <p className="notice bad" role="alert" data-testid="service-overdue">{t("bsv_overdue")}{session.overdue_s !== undefined ? ` ${fill(t("bsv_overdue_by"), durationText(session.overdue_s))}` : ""}</p>}
@@ -320,6 +321,8 @@ export function BatteryServicePanel({ t, origin, isAdmin, canOperate = false }: 
 
   const open = board?.sessions.filter(isOpen) ?? [], ended = board?.sessions.filter(item => !isOpen(item)) ?? [];
   const lastOrder = board?.orders.at(-1);
+  // A move that stopped half way: batteries the book keeps "on the way", plus the sessions whose other half is gone; told at the top, not only in the card of the move.
+  const transit = Math.max((book ?? []).filter(entry => entry.status === "in_transit").length, (board?.sessions ?? []).filter(item => item.link_warning === "no_partner" || item.link_warning === "partner_cancelled").length);
   return <section className="bsv" data-testid="battery-service">
     <article className="stack-card">
       <p className="eyebrow">{t("bsv_kicker")}</p>
@@ -327,6 +330,7 @@ export function BatteryServicePanel({ t, origin, isAdmin, canOperate = false }: 
       <p className="muted">{t("bsv_help")}</p>
       {board === null ? <p className="notice" role="alert">{t("bsv_unreadable")}</p> : !board.enabled ? <p className="notice bad" role="status" data-testid="service-off">{t("bsv_off")}</p> : <>
         {note && <p className={note.bad ? "notice bad" : "notice"} role={note.bad ? "alert" : "status"} data-testid="service-note">{note.text}</p>}
+        {transit > 0 && <p className="notice bad" role="alert" data-testid="service-transit-alert">{fill(t("bsv_transit_alert"), transit)}</p>}
         {lastOrder?.state === "waiting" && <p className="muted small" role="status">{t("bsv_waiting")}</p>}
         {lastOrder && (lastOrder.state === "refused" || lastOrder.state === "no_answer") && <p className="notice bad" role="alert" data-testid="service-order-result">{t(`bsv_order_${lastOrder.state}`)}{lastOrder.refusal ? ` (${lastOrder.refusal})` : ""}</p>}
       </>}

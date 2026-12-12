@@ -5968,6 +5968,8 @@ const catalogue: Record<string, string> = {
 "bsv_synthetic": "key made up by the owner",
 "bsv_q_serial_conflict": "A serial number appears twice or is already somewhere else. No battery is registered twice: check the stickers and the cables.",
 "bsv_conflict_serials": "Serials involved: {0}",
+"bsv_err_busy_by": "That group is busy: {0} opened a session or sent an order that is still open.",
+"bsv_transit_alert": "{0} battery(ies) taken out by a move and not in any group yet: finish the move below.",
 "bsv_link_no_partner": "The battery left this group and no session has taken it in yet.",
 "bsv_link_partner_open": "The other half of the move is still open.",
 "bsv_link_partner_cancelled": "The other half of the move was cancelled: the battery is still on the way.",

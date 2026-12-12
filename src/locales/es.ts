@@ -5872,6 +5872,8 @@ const catalogue: Record<string, string> = {
 "bsv_synthetic": "clave inventada por el dueño",
 "bsv_q_serial_conflict": "Un número de serie aparece dos veces o ya está en otro sitio. Ninguna batería se registra dos veces: revisa las pegatinas y los cables.",
 "bsv_conflict_serials": "Series implicadas: {0}",
+"bsv_err_busy_by": "Ese grupo está ocupado: {0} abrió una sesión o envió una orden que sigue abierta.",
+"bsv_transit_alert": "{0} batería(s) sacada(s) en un movimiento y aún sin grupo: termina el movimiento más abajo.",
 "bsv_link_no_partner": "La batería salió de este grupo y ninguna sesión la ha recibido todavía.",
 "bsv_link_partner_open": "La otra mitad del movimiento sigue abierta.",
 "bsv_link_partner_cancelled": "La otra mitad del movimiento se canceló: la batería sigue en camino.",

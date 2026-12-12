@@ -5941,6 +5941,8 @@ const catalogue: Record<string, string> = {
 "bsv_synthetic": "所有者が決めたキー",
 "bsv_q_serial_conflict": "シリアル番号が重複しているか、すでに別の場所にあります。同じバッテリーは二重に登録されません。ラベルとケーブルを確認してください。",
 "bsv_conflict_serials": "関係するシリアル:{0}",
+"bsv_err_busy_by": "このグループは使用中です。{0} が開いたセッション、または送った指示がまだ続いています。",
+"bsv_transit_alert": "{0} 個のバッテリーが移動で外され、まだどのグループにも入っていません。下で移動を完了してください。",
 "bsv_link_no_partner": "バッテリーはこのグループを離れ、まだどのセッションも受け入れていません。",
 "bsv_link_partner_open": "移動のもう一方がまだ開いています。",
 "bsv_link_partner_cancelled": "移動のもう一方が取り消されました。バッテリーはまだ移動中です。",

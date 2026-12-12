@@ -296,6 +296,27 @@ describe("the service mode panel", () => {
     expect(serviceError(t, new ApiError(409, "busy"))).toContain("open session");
   });
 
+  it("says who has a busy group when the server names them, and keeps the plain words when it does not", () => {
+    expect(serviceError(t, new ApiError(409, "busy", "ana"))).toContain("ana");
+    expect(serviceError(t, new ApiError(409, "busy", "ana"))).not.toContain("{0}");
+    expect(serviceError(t, new ApiError(409, "busy", undefined))).toContain("open session");
+    expect(serviceError(t, new ApiError(409, "other", "ana"))).not.toContain("ana");
+  });
+
+  it("tells at the top, as an alert, that a move stopped half way", async () => {
+    await show();
+    expect(find("service-transit-alert")).toBeNull();
+    book = [{ serial: "PPT5", brand: "pylontech", status: "in_transit", events: [{ kind: "installed", at_ms: 1 }] }];
+    await show();
+    expect(find("service-transit-alert")?.textContent).toContain("1 battery");
+    expect(find("service-transit-alert")?.getAttribute("role")).toBe("alert");
+    book = [];
+    board = { enabled: true, sessions: [session({ case: "move_in", phase: "verifying", link_session_id: "aaaaaaaaaaaaaaaa", link_warning: "partner_cancelled" })], orders: [] };
+    await show();
+    expect(find("service-transit-alert")).not.toBeNull();
+    expect(find("service-link-warning")?.getAttribute("role")).toBe("alert");
+  });
+
   it("tells that the node did not answer the last order", async () => {
     board = { enabled: true, sessions: [], orders: [{ id: "1", node: "solar-1", device: "battery-1", op: "start", session_id: SESSION, state: "no_answer", at_ms: 1, by: "ana" }] };
     await show();
@@ -411,7 +432,7 @@ describe("the words of the service mode", () => {
     for (let step = 1; step <= 4; step += 1) list.push(`bsv_master_${step}`);
     for (const warning of ["no_partner", "partner_open", "partner_cancelled"]) list.push(`bsv_link_${warning}`);
     list.push("bsv_synthetic", "bsv_conflict_serials", "bsv_moves_title", "bsv_moves_help", "bsv_moves_none", "bsv_move_from", "bsv_move_to", "bsv_move_address", "bsv_move_no_scan", "bsv_move_not_battery", "bsv_move_other_battery", "bsv_move_put_in", "bsv_move_admin_only", "bsv_event_from");
-    list.push("bsv_overdue_by", "bsv_reconciled", "sec_opt_batteryservice", "sec_opt_batteryservice_help", "sec_opt_batteryservice_warn");
+    list.push("bsv_err_busy_by", "bsv_transit_alert", "bsv_overdue_by", "bsv_reconciled", "sec_opt_batteryservice", "sec_opt_batteryservice_help", "sec_opt_batteryservice_warn");
     return list;
   };
 

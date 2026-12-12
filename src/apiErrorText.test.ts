@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { errorText } from "./apiErrorText";
-import { ApiError } from "./api/transport";
+import { ApiError, refusal } from "./api/transport";
 import { text } from "./i18n";
 import { readFileSync } from "node:fs";
 
@@ -65,5 +65,18 @@ describe("the words for what the server refused", () => {
     const own = (key: string) => (key === "q_err_wrong_board" ? "mine" : key === "api_code_wrong_board" ? "shared" : key === "api_code_bad_proof" ? "shared proof" : key);
     expect(errorText(own, new ApiError(400, "wrong_board"), "q_err_")).toBe("mine");
     expect(errorText(own, new ApiError(403, "bad_proof"), "q_err_")).toBe("shared proof");
+  });
+});
+
+describe("an ApiError keeps the detail of the refusal", () => {
+  it("keeps who has the group busy from the body of the answer", async () => {
+    const error = await refusal(new Response(JSON.stringify({ error: "busy", code: "busy", busy_by: " ana " }), { status: 409 }));
+    expect(error.code).toBe("busy");
+    expect(error.busyBy).toBe("ana");
+  });
+  it("leaves it out when it is missing, empty or not text", async () => {
+    for (const body of [{ code: "busy" }, { code: "busy", busy_by: "" }, { code: "busy", busy_by: 3 }]) {
+      expect((await refusal(new Response(JSON.stringify(body), { status: 409 }))).busyBy).toBeUndefined();
+    }
   });
 });

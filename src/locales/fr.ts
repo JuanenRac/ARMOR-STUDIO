@@ -5802,6 +5802,8 @@ const catalogue: Record<string, string> = {
 "bsv_synthetic": "clé inventée par le propriétaire",
 "bsv_q_serial_conflict": "Un numéro de série apparaît deux fois ou est déjà ailleurs. Aucune batterie n'est enregistrée deux fois : vérifiez les étiquettes et les câbles.",
 "bsv_conflict_serials": "Numéros concernés : {0}",
+"bsv_err_busy_by": "Ce groupe est occupé : {0} a ouvert une session ou envoyé un ordre encore ouvert.",
+"bsv_transit_alert": "{0} batterie(s) sortie(s) lors d'un déplacement et dans aucun groupe : terminez le déplacement ci-dessous.",
 "bsv_link_no_partner": "La batterie a quitté ce groupe et aucune session ne l'a encore accueillie.",
 "bsv_link_partner_open": "L'autre moitié du déplacement est encore ouverte.",
 "bsv_link_partner_cancelled": "L'autre moitié du déplacement a été annulée : la batterie est toujours en chemin.",

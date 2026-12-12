@@ -5791,6 +5791,8 @@ const catalogue: Record<string, string> = {
 "bsv_synthetic": "vom Besitzer vergebener Schlüssel",
 "bsv_q_serial_conflict": "Eine Seriennummer erscheint doppelt oder ist schon an anderer Stelle. Keine Batterie wird doppelt erfasst: Prüfen Sie Aufkleber und Kabel.",
 "bsv_conflict_serials": "Betroffene Seriennummern: {0}",
+"bsv_err_busy_by": "Diese Gruppe ist belegt: {0} hat eine Sitzung geöffnet oder einen Auftrag gesendet, der noch offen ist.",
+"bsv_transit_alert": "{0} Batterie(n) bei einem Verschieben entnommen und noch in keiner Gruppe: Schließen Sie das Verschieben unten ab.",
 "bsv_link_no_partner": "Die Batterie hat diese Gruppe verlassen und noch keine Sitzung hat sie aufgenommen.",
 "bsv_link_partner_open": "Die andere Hälfte des Verschiebens ist noch offen.",
 "bsv_link_partner_cancelled": "Die andere Hälfte des Verschiebens wurde abgebrochen: die Batterie ist weiter unterwegs.",

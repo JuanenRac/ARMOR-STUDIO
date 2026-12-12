@@ -5945,6 +5945,8 @@ const catalogue: Record<string, string> = {
 "bsv_synthetic": "所有者自定的密钥",
 "bsv_q_serial_conflict": "某个序列号出现两次或已在别处。任何电池都不会重复登记：请检查标签和线缆。",
 "bsv_conflict_serials": "涉及的序列号:{0}",
+"bsv_err_busy_by": "该群组正忙：{0} 开启的会话或发出的指令仍未结束。",
+"bsv_transit_alert": "{0} 块电池在移动中被取出，尚未放入任何群组：请在下方完成移动。",
 "bsv_link_no_partner": "电池已离开此群组，尚无会话接收它。",
 "bsv_link_partner_open": "移动的另一半仍未结束。",
 "bsv_link_partner_cancelled": "移动的另一半已取消：电池仍在途中。",
