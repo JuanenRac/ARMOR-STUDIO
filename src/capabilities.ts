@@ -65,6 +65,8 @@ export type SecurityOptions = {
   "admin.update_bundle": boolean;
   /** The server keeps signed firmware packages for the nodes, the solar screen and its radio chip, and a firmware job may send a kept version (off by default). */
   "admin.firmware_store": boolean;
+  /** The server may send a signed package of the store to the solar screen, ordered by an administrator (off by default). */
+  "admin.firmware_screen_push": boolean;
   /** Bench mode: a firmware file uploaded to the server may go to the nodes without the signature of a release (off by default; lowers security). */
   "admin.firmware_unsigned_bench": boolean;
   /** The machine offers the Android apps it holds to the phones of the house, and an administrator may upload an APK (off by default). */

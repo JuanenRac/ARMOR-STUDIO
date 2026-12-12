@@ -27,6 +27,7 @@ import type { ElectricalEnergy as ClientElectricalEnergy } from "../electrical";
 import type { ElectricalReadings as ClientElectricalReadings } from "../electrical";
 import type { EnergyAlarmSettings as ClientEnergyAlarmSettings } from "../solar";
 import type { FirmwareUpload as ClientFirmwareUpload } from "../firmware";
+import type { ScreenPushJob as ClientScreenPushJob, ScreenPushScreen as ClientScreenPushScreen, ScreenPushState as ClientScreenPushState } from "../screenPush";
 import type { PortSettingsOrder as ClientPortSettingsOrder, PortSettingsRequest as ClientPortSettingsRequest } from "../portSettings";
 import type { CountLine as ClientCountLine } from "../cameras";
 import type { IgnoreZone as ClientIgnoreZone, DetectionZone as ClientDetectionZone } from "../cameras";
@@ -93,6 +94,9 @@ type Checked = {
   ElectricalReadings: Fits<Rest.ElectricalReadings, ClientElectricalReadings>;
   EnergyAlarmSettings: Fits<Rest.EnergyAlarmSettings, ClientEnergyAlarmSettings>;
   FirmwareUpload: Fits<Rest.FirmwareUpload, ClientFirmwareUpload>;
+  ScreenPushJob: Fits<Rest.ScreenPushJob, ClientScreenPushJob>;
+  ScreenPushScreen: Fits<Rest.ScreenPushScreen, ClientScreenPushScreen>;
+  ScreenPushState: Fits<Rest.ScreenPushState, ClientScreenPushState>;
   PortSettingsRequest: Within<ClientPortSettingsRequest, Rest.PortSettingsRequest>;
   PortSettingsOrder: Fits<Rest.PortSettingsOrder, ClientPortSettingsOrder>;
   CountLine: Fits<Rest.CountLine, ClientCountLine>;
@@ -162,6 +166,9 @@ export const checked: Checked = {
   ElectricalReadings: true,
   EnergyAlarmSettings: true,
   FirmwareUpload: true,
+  ScreenPushJob: true,
+  ScreenPushScreen: true,
+  ScreenPushState: true,
   PortSettingsRequest: true,
   PortSettingsOrder: true,
   CountLine: true,

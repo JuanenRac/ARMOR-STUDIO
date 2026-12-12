@@ -35,6 +35,26 @@ const ROWS: Record<string, Row> = {
     "オンにすると、管理者はサーバーにファームウェアを追加でき、ファームウェアジョブがそれをノードへ送れます。署名付きのみ受け付けますが、ノードで動くものが変わります。",
     "开启后，管理员可向服务器添加固件，固件任务随后可将其发送给节点。只接受已签名的固件，但这会改变节点上最终可能运行的内容。",
   ],
+  sec_opt_firmwarescreenpush: ["Firmware to the solar screen", "Firmware a la pantalla solar", "Firmware an den Solar-Bildschirm", "Firmware vers l'écran solaire", "Firmware allo schermo solare", "ソーラー画面へのファームウェア", "发送到太阳能屏幕的固件"],
+  sec_opt_firmwarescreenpush_help: [
+    "Off, the server sends no firmware to the solar screen. On, an administrator may order it to send a signed package it holds to the screen, over a connection tied to the certificate trusted for the screen's panel; the screen has to allow it too and the store of firmware packages has to be on.",
+    "Apagado, el servidor no envía firmware a la pantalla solar. Activado, un administrador puede ordenarle que envíe a la pantalla un paquete firmado que guarda, por una conexión atada al certificado de confianza del panel de la pantalla; la pantalla también tiene que permitirlo y el almacén de paquetes de firmware tiene que estar activado.",
+    "Ausgeschaltet sendet der Server keine Firmware an den Solar-Bildschirm. Eingeschaltet darf ein Administrator ihn anweisen, ein signiertes Paket, das er hält, über eine an das vertrauenswürdige Zertifikat des Bildschirm-Panels gebundene Verbindung an den Bildschirm zu senden; der Bildschirm muss es ebenfalls erlauben, und der Speicher für Firmware-Pakete muss eingeschaltet sein.",
+    "Désactivé, le serveur n'envoie aucun firmware à l'écran solaire. Activé, un administrateur peut lui ordonner d'envoyer à l'écran un paquet signé qu'il détient, par une connexion liée au certificat approuvé du panneau de l'écran ; l'écran doit aussi l'autoriser et le magasin de paquets de firmware doit être activé.",
+    "Disattivato, il server non invia firmware allo schermo solare. Attivato, un amministratore può ordinargli di inviare allo schermo un pacchetto firmato che conserva, tramite una connessione legata al certificato approvato del pannello dello schermo; anche lo schermo deve consentirlo e l'archivio dei pacchetti firmware deve essere attivo.",
+    "オフの間、サーバーはソーラー画面にファームウェアを送りません。オンにすると、管理者はサーバーに、保持している署名済みパッケージを、画面のパネルで信頼した証明書に固定された接続で画面へ送るよう指示できます。画面側でも許可されている必要があり、ファームウェアパッケージの保管庫もオンである必要があります。",
+    "关闭时，服务器不会向太阳能屏幕发送固件。开启后，管理员可以指示服务器，通过绑定到屏幕面板所信任证书的连接，把其保存的已签名软件包发送到屏幕；屏幕也必须允许，且固件包存储必须开启。",
+  ],
+  sec_opt_firmwarescreenpush_warn: [
+    "Turning it on lowers security: a program could be put on the solar screen from Studio. Only a package signed with the key of the releases is taken, and the screen has its own switch, but you are opening a way in. Studio asks you to prove who you are again.",
+    "Al activarlo baja la seguridad: se podría poner un programa en la pantalla solar desde Studio. Solo se admite un paquete firmado con la clave de las versiones y la pantalla tiene su propio interruptor, pero abres un camino de entrada. Studio te pide que vuelvas a demostrar quién eres.",
+    "Das Einschalten senkt die Sicherheit: von Studio aus könnte ein Programm auf den Solar-Bildschirm gelangen. Nur ein mit dem Schlüssel der Versionen signiertes Paket wird angenommen, und der Bildschirm hat seinen eigenen Schalter, aber Sie öffnen einen Zugang. Studio verlangt einen erneuten Identitätsnachweis.",
+    "L'activer baisse la sécurité : un programme pourrait être mis sur l'écran solaire depuis Studio. Seul un paquet signé avec la clé des versions est accepté et l'écran a son propre interrupteur, mais vous ouvrez un accès. Studio vous demande de prouver à nouveau votre identité.",
+    "Attivarlo abbassa la sicurezza: da Studio si potrebbe mettere un programma sullo schermo solare. Viene accettato solo un pacchetto firmato con la chiave delle versioni e lo schermo ha un proprio interruttore, ma apri un accesso. Studio chiede di dimostrare di nuovo chi sei.",
+    "オンにすると安全性が下がります。Studio からソーラー画面にプログラムを入れられるようになります。受け付けるのはリリースの鍵で署名されたパッケージだけで、画面側にも専用のスイッチがありますが、入り口を開くことになります。Studio は本人確認をもう一度求めます。",
+    "开启会降低安全性：可以从 Studio 向太阳能屏幕写入程序。只接受用版本密钥签名的软件包，屏幕自身也有开关，但您打开了一条通道。Studio 会要求您再次证明身份。",
+  ],
+
   sec_opt_firmwarebench: ["Bench mode: firmware without a signature", "Modo banco: firmware sin firma", "Prüfstandmodus: Firmware ohne Signatur", "Mode banc d'essai : firmware sans signature", "Modalità banco: firmware senza firma", "ベンチモード:署名なしのファームウェア", "台架模式:无签名固件"],
   sec_opt_firmwarebench_help: [
     "Off, a firmware file uploaded to the server without the signature of a release is refused. On, such a file may be sent to the nodes: for testing at a bench only. An image of a release or an upload with its .sig2 file is taken whatever this says.",
@@ -243,6 +263,10 @@ const PT: Record<string, string> = {
   sec_opt_firmwarestore: "Armazém de pacotes de firmware no servidor",
   sec_opt_firmwarestore_help: "Ligado, o servidor guarda as imagens de firmware assinadas dos nós, do ecrã solar e do seu chip de rádio (as últimas versões de cada uma), diz a um nó que pergunta se existe uma mais nova e uma tarefa de firmware pode enviar uma versão guardada sem GitHub. Nada se instala sozinho.",
   sec_opt_firmwarestore_warn: "Ao ligá-lo, um administrador pode acrescentar imagens de firmware ao servidor, que uma tarefa de firmware pode depois enviar aos nós. Só são aceites imagens assinadas, mas altera o que pode acabar a ser executado neles.",
+  sec_opt_firmwarescreenpush: "Firmware para o ecrã solar",
+  sec_opt_firmwarescreenpush_help: "Desligado, o servidor não envia firmware para o ecrã solar. Ligado, um administrador pode ordenar-lhe que envie ao ecrã um pacote assinado que guarda, por uma ligação presa ao certificado de confiança do painel do ecrã; o ecrã também tem de o permitir e o armazém de pacotes de firmware tem de estar ligado.",
+  sec_opt_firmwarescreenpush_warn: "Ao ligá-lo, a segurança desce: poderia ser posto um programa no ecrã solar a partir do Studio. Só é aceite um pacote assinado com a chave das versões e o ecrã tem o seu próprio interruptor, mas abre um caminho de entrada. O Studio pede-lhe que volte a provar quem é.",
+
   sec_opt_firmwarebench: "Modo de bancada: firmware sem assinatura",
   sec_opt_firmwarebench_help: "Desligado, um ficheiro de firmware enviado para o servidor sem a assinatura de uma versão é recusado. Ligado, esse ficheiro pode ser enviado aos nós: só para testes na bancada. Uma imagem de uma versão ou um envio com o seu ficheiro .sig2 é aceite seja qual for este ajuste.",
   sec_opt_firmwarebench_warn: "Ao ligá-lo, a segurança desce: um ficheiro de firmware que ninguém assinou poderia ser enviado aos nós e executado neles. Use-o só na bancada e desligue-o depois. O Studio pede-lhe que prove de novo quem é.",

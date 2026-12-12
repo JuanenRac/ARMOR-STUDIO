@@ -128,7 +128,7 @@ export function FirmwareStorePanel({ t, origin, nodes, onChange }: Props) {
         })}</tbody>
       </table>}
     </>}
-    <ScreenPushSection t={t} />
+    <ScreenPushSection t={t} origin={origin} held={held} />
     <div className="mt-buttons"><button type="button" onClick={() => void load()}>{t("fs_refresh")}</button></div>
   </article>;
 }
