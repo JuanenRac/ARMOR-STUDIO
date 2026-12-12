@@ -16,7 +16,7 @@ describe("the services menu", () => {
     expect(familyKey("AI and voice")).toBe("svcFamily_AI_and_voice");
     expect(servicesCatalogues.es[familyKey("Field nodes")]).toBe("Nodos de campo");
   });
-  it("has every phrase in the seven languages, and a state label for every state", () => {
+  it("has every phrase in the seven languages of the table, and a state label for every state", () => {
     for (const code of LANGUAGE_ORDER) {
       for (const key of Object.keys(servicesCatalogues.en)) expect(servicesCatalogues[code][key], `${code} ${key}`).toBeTruthy();
       for (const state of ["running", "paused", "stopped", "failed", "starting", "not_installed", "online", "offline", "unknown"]) expect(servicesCatalogues[code][`svcState_${state}`]).toBeTruthy();
@@ -42,7 +42,7 @@ describe("the buttons of a program", () => {
     expect(agentIdOf("armor-other.service", agent)).toBeUndefined();
     expect(agentIdOf(undefined, agent)).toBeUndefined();
   });
-  it("has the words of every button and every confirmation in the seven languages", () => {
+  it("has the words of every button and every confirmation in the seven languages of the table", () => {
     for (const code of LANGUAGE_ORDER) {
       for (const action of ["start", "stop", "restart", "pause", "resume"]) {
         expect(servicesCatalogues[code][`svcBtn_${action}`], `${code} ${action}`).toBeTruthy();

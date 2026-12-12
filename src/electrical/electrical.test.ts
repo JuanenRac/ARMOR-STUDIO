@@ -39,7 +39,7 @@ describe("the catalogue", () => {
       expect(Object.keys(def.defaults).sort(), def.kind).toEqual(def.props.map(prop => prop.key).sort());
     }
   });
-  it("is worded in the seven languages: every kind, category, property and message", () => {
+  it("is worded in the seven languages of the table: every kind, category, property and message", () => {
     const wanted = [...KINDS.map(def => `el_${def.kind}`), ...CATEGORY_ORDER.map(category => `elc_${category}`), ...new Set(KINDS.flatMap(def => def.props.map(prop => `elp_${prop.key}`)))];
     for (const language of ["en", "es", "de", "fr", "it", "ja", "zh"] as const) for (const key of wanted) expect(electricalCatalogues[language][key], `${language} ${key}`).toBeTruthy();
     for (const language of ["es", "de", "fr", "it", "ja", "zh"] as const) expect(electricalCatalogues[language].el_grid).not.toBe(electricalCatalogues.en.el_grid);

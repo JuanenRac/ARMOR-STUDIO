@@ -21,7 +21,7 @@ describe("the notifications screen", () => {
     }
   });
 
-  it("has every phrase in all seven languages", () => {
+  it("has every phrase in all eight languages", () => {
     const wanted = requiredUiKeys.filter(key => key.startsWith("nt_") || key === "tabNotifications");
     expect(wanted.length).toBeGreaterThan(20);
     for (const locale of locales) for (const key of wanted) expect(text(locale, key).trim().length, `${locale} ${key}`).toBeGreaterThan(0);

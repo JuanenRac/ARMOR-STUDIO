@@ -5,7 +5,7 @@ import { locales, requiredUiKeys, text } from "./i18n";
 import { PLAN_TOOL_GROUPS, VIEW_TOOL_GROUPS } from "./designer/model";
 
 describe("designer text", () => {
-  it("has every phrase in all seven languages, and no language repeats another's placeholder text for a whole sentence", () => {
+  it("has every phrase in all seven languages of the table, and no language repeats another's placeholder text for a whole sentence", () => {
     const keys = Object.keys(designerCatalogues.en);
     for (const locale of LANGUAGE_ORDER) expect(Object.keys(designerCatalogues[locale]).sort()).toEqual(keys.slice().sort());
     for (const locale of LANGUAGE_ORDER) for (const key of keys) expect(designerCatalogues[locale][key].trim().length, `${locale}:${key}`).toBeGreaterThan(0);

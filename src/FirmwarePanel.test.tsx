@@ -60,7 +60,7 @@ describe("the node firmware screen", () => {
     expect(html).not.toContain("<input");
   });
 
-  it("has every phrase in all seven languages, and a message for every reason the server gives", () => {
+  it("has every phrase in all eight languages, and a message for every reason the server gives", () => {
     const wanted = requiredUiKeys.filter(key => key.startsWith("fw_") || key === "tabFirmware");
     expect(wanted.length).toBeGreaterThan(60);
     for (const locale of locales) for (const key of wanted) expect(text(locale, key).trim().length, `${locale} ${key}`).toBeGreaterThan(0);

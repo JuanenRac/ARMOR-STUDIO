@@ -10,7 +10,7 @@ const CODES = ["busy", "checksum_mismatch", "no_checksum", "no_asset", "unsafe_a
 const COMPONENTS = ["server", "studio", "network", "ai", "voice", "devops"];
 
 describe("the updates and the console", () => {
-  it("has a sentence for every error the helper can give, in the seven languages", () => {
+  it("has a sentence for every error the helper can give, in the eight languages", () => {
     for (const language of locales) {
       const t = translate(language);
       for (const code of CODES) {

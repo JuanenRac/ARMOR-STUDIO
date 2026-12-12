@@ -30,7 +30,7 @@ describe("the interface text catalogues", () => {
     expect(found.length).toBeGreaterThan(20);
   });
 
-  it.each(found.map(entry => [entry.name, entry] as const))("%s has the same keys in the seven languages", (_name, entry) => {
+  it.each(found.map(entry => [entry.name, entry] as const))("%s has the same keys in the seven languages of the table", (_name, entry) => {
     const english = Object.keys(entry.catalogues.en).sort();
     expect(english.length).toBeGreaterThan(0);
     for (const code of LANGUAGES) expect(Object.keys(entry.catalogues[code]).sort(), code).toEqual(english);

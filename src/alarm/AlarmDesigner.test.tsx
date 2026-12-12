@@ -23,7 +23,7 @@ describe("the Alarm Designer", () => {
     const html = render("en");
     for (const word of ["Alarm Designer", "Alarm panel", "Front door", "Smoke detector", "Indoor siren", "Backup battery", "Panels and expanders", "Sensors"]) expect(html, word).toContain(word);
   });
-  it("shows no key that has no text, in any of the seven languages", () => {
+  it("shows no key that has no text, in any of the eight languages", () => {
     for (const language of locales) {
       const html = render(language);
       expect(html, language).not.toMatch(/\b(?:ad|adk|adc|adp|adv|adi|aderr|adx)_[a-z_]+/);

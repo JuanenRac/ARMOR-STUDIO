@@ -36,7 +36,7 @@ describe("the administration screens", () => {
     expect(missing).not.toContain("<button");
     expect((render("en", service({}), true).match(/disabled=""/g) ?? []).length).toBe(3);
   });
-  it("has every phrase the screens use in all seven languages", () => {
+  it("has every phrase the screens use in all eight languages", () => {
     const wanted = requiredUiKeys.filter(key => key.startsWith("adm_") || /^tab(Services|Broker|Files)$/.test(key));
     expect(wanted.length).toBeGreaterThan(60);
     for (const locale of locales) for (const key of wanted) expect(text(locale, key).trim().length, `${locale} ${key}`).toBeGreaterThan(0);
