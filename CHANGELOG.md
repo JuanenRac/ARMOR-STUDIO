@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.8.4.4] - Alarm levels, firmware for the solar screen and the inverters at a glance
+
 - **Notice levels (1 to 10):** Configuration > Notifications sets the minimum level of the alarms sent to the phones and the other places, how repeated lesser alarms are summed up and the level of each kind; everyone chooses the minimum of their own phones. A device of the network marked as known can be silenced so the ports it opens raise no notice, and the history writes the summaries with their counts. Needs a server with notice levels.
 - The README files were regenerated: the figures and the descriptions follow the code.
 - Studio follows the current shared contract: the words of the alarm `solar_chain_cut` (a cut in the chain of a battery group) in the eight languages and the current HTTP types (firmware of the solar screen).
