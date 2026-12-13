@@ -2179,6 +2179,7 @@ const catalogue: Record<string, string> = {
 "alarm_solar_battery_fault": "Eine Solarbatterie meldet einen Fehler ihrer Elektronik (BMS)",
 "alarm_solar_battery_alarm": "Eine Solarbatterie meldet einen Alarm",
 "alarm_solar_offline": "Ein Solargerät antwortet nicht mehr",
+"alarm_solar_chain_cut": "Ab einer Position antworten die Batterien nicht mehr (Unterbrechung der Kette)",
 "alarm_electrical_alarm": "Ein Zähler des Stromnetzes meldet einen Alarm",
 "alarm_electrical_voltage": "Die Netzspannung liegt außerhalb des Bereichs",
 "alarm_electrical_grid_lost": "Die Netzversorgung ist ausgefallen",

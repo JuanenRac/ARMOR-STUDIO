@@ -1331,6 +1331,7 @@ export const PT_CATALOGUE: Record<string, string> = {
  "alarm_solar_battery_alarm": "Uma bateria solar reporta um alarme",
  "alarm_solar_battery_fault": "Uma bateria solar comunica uma falha da sua eletrónica (BMS)",
  "alarm_solar_offline": "Um dispositivo solar deixou de responder",
+ "alarm_solar_chain_cut": "As baterias deixaram de responder a partir de uma posição (corte na cadeia)",
  "alarm_electrical_alarm": "Um contador da rede elétrica reporta um alarme",
  "alarm_electrical_voltage": "A tensão da rede está fora de gama",
  "alarm_electrical_grid_lost": "Perdeu-se o fornecimento da rede",

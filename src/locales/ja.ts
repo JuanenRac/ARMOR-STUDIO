@@ -2233,6 +2233,7 @@ const catalogue: Record<string, string> = {
 "alarm_solar_battery_fault": "ソーラーバッテリーが内部回路（BMS）の故障を報告しています",
 "alarm_solar_battery_alarm": "ソーラーバッテリーが警報を報告しています",
 "alarm_solar_offline": "ソーラー機器が応答しなくなりました",
+"alarm_solar_chain_cut": "ある位置から先のバッテリーが応答しません（チェーンの断線）",
 "alarm_electrical_alarm": "電力網の電力量計が警報を出しています",
 "alarm_electrical_voltage": "商用電源の電圧が範囲外です",
 "alarm_electrical_grid_lost": "系統からの電力供給が失われました",

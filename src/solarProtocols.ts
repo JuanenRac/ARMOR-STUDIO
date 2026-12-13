@@ -35,6 +35,10 @@ export const SOLAR_PROTOCOLS: readonly SolarProtocol[] = [
   { id: "modbus-growatt", port_kind: "modbus", dialect: "growatt", baud: 9600, message: "inverter", label: "Growatt", evidence: { level: "simulator" } },
   { id: "seplos-rs485", port_kind: "seplos", dialect: "", baud: 9600, message: "battery", label: "Seplos", evidence: { level: "published_capture" } },
   { id: "pace-rs485", port_kind: "pace", dialect: "", baud: 9600, message: "battery", label: "PACE", evidence: { level: "simulator" } },
+  { id: "pace-modbus", port_kind: "pace", dialect: "modbus", baud: 9600, message: "battery", label: "PACE Modbus", evidence: { level: "simulator" } },
+  { id: "daly-modbus", port_kind: "daly", dialect: "modbus", baud: 9600, message: "battery", label: "Daly Modbus", evidence: { level: "simulator" } },
+  { id: "jk-modbus", port_kind: "jk", dialect: "modbus", baud: 115200, message: "battery", label: "JK Modbus", evidence: { level: "simulator" } },
+  { id: "seplos-v3", port_kind: "seplos", dialect: "v3", baud: 19200, message: "battery", label: "Seplos V3", evidence: { level: "simulator" } },
 ];
 
 /** The protocols that give readings of a kind of equipment, from the server's table when it has one. */

@@ -2211,6 +2211,7 @@ const catalogue: Record<string, string> = {
 "alarm_solar_battery_fault": "Una batería solar tiene un fallo de su electrónica (BMS)",
 "alarm_solar_battery_alarm": "Una batería solar informa de una alarma",
 "alarm_solar_offline": "Un equipo solar dejó de responder",
+"alarm_solar_chain_cut": "Las baterías dejaron de responder desde una posición (corte en la cadena)",
 "alarm_electrical_alarm": "Un contador de la red eléctrica avisa de una alarma",
 "alarm_electrical_voltage": "La tensión de red está fuera de rango",
 "alarm_electrical_grid_lost": "Se ha perdido el suministro de la red",

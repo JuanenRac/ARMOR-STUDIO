@@ -2233,6 +2233,7 @@ const catalogue: Record<string, string> = {
 "alarm_solar_battery_fault": "太阳能电池报告其电路（BMS）故障",
 "alarm_solar_battery_alarm": "太阳能电池报告报警",
 "alarm_solar_offline": "太阳能设备不再响应",
+"alarm_solar_chain_cut": "从某个位置起的电池不再响应（链路中断）",
 "alarm_electrical_alarm": "电网的电表报告了告警",
 "alarm_electrical_voltage": "市电电压超出范围",
 "alarm_electrical_grid_lost": "电网供电已中断",
