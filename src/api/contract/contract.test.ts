@@ -28,6 +28,7 @@ import type { ElectricalReadings as ClientElectricalReadings } from "../electric
 import type { EnergyAlarmSettings as ClientEnergyAlarmSettings } from "../solar";
 import type { FirmwareUpload as ClientFirmwareUpload } from "../firmware";
 import type { ScreenPushJob as ClientScreenPushJob, ScreenPushScreen as ClientScreenPushScreen, ScreenPushState as ClientScreenPushState } from "../screenPush";
+import type { NoticeMine as ClientNoticeMine, NoticeSettings as ClientNoticeSettings } from "../notices";
 import type { PortSettingsOrder as ClientPortSettingsOrder, PortSettingsRequest as ClientPortSettingsRequest } from "../portSettings";
 import type { CountLine as ClientCountLine } from "../cameras";
 import type { IgnoreZone as ClientIgnoreZone, DetectionZone as ClientDetectionZone } from "../cameras";
@@ -108,6 +109,8 @@ type Checked = {
   NodeControlOperation: Fits<Rest.NodeControlOperation, ClientNodeControlOperation>;
   NodeControlRequest: Fits<Rest.NodeControlRequest, ClientNodeControlRequest>;
   NodePanel: Fits<Rest.NodePanel, ClientNodePanel>;
+  NoticeMine: Fits<Rest.NoticeMine, ClientNoticeMine>;
+  NoticeSettings: Fits<Rest.NoticeSettings, ClientNoticeSettings>;
   RadarEventList: Fits<Rest.RadarEventList, ClientRadarEventList>;
   RemoteTls: Fits<Rest.RemoteTls, ClientRemoteTls>;
   Rules: Fits<Rest.Rules, ClientRules>;
@@ -169,6 +172,8 @@ export const checked: Checked = {
   ScreenPushJob: true,
   ScreenPushScreen: true,
   ScreenPushState: true,
+  NoticeMine: true,
+  NoticeSettings: true,
   PortSettingsRequest: true,
   PortSettingsOrder: true,
   CountLine: true,

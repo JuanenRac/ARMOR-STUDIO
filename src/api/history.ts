@@ -17,7 +17,7 @@ export type ArmorEvent = { id: number; at: string } & (
   | { type: "camera"; camera_id: string; from: Reachability; to: Reachability }
   | { type: "mode"; mode: "armed" | "disarmed" }
   | { type: "device"; device_id: string; kind: string; field: string; from: boolean | number | null; to: boolean | number }
-  | { type: "alarm"; alarm_id: string; state: "raised" | "acknowledged" | "cleared"; severity: "critical" | "high" | "warning"; source: string; source_type: AlarmSourceType; code: string }
+  | { type: "alarm"; alarm_id: string; state: "raised" | "acknowledged" | "cleared"; severity: "critical" | "high" | "warning"; source: string; source_type: AlarmSourceType; code: string; level?: number; /** A summary of repeated alarms: how many, and from how many places. */ count?: number; devices?: number }
   /** A client that connects to the server. The address and the user agent come only to an administrator. */
   | { type: "connection"; action: ConnectionAction; client_kind: ClientKind; client_id: string; user?: string; origin?: "local" | "remote"; two_factor?: boolean; app_version?: string; subject?: string; ip?: string; agent?: string }
   /** The system itself: a node, the broker, a setting (who and what, never the value), a service, an update, the alarm. */

@@ -6,6 +6,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { notificationsStatus, notificationsTest, type NotificationsStatus, type NotificationTestResult } from "./api";
 import { errorText } from "./apiErrorText";
+import { NoticesSection } from "./NoticesSection";
 
 type Translate = (key: string) => string;
 type Props = { t: Translate; origin: string; isAdmin: boolean };
@@ -21,7 +22,10 @@ export function NotificationsPanel({ t, origin, isAdmin }: Props) {
   const [message, setMessage] = useState("");
   const load = useCallback(async () => { try { setStatus(await notificationsStatus(origin)); } catch (error) { setMessage(explain(t, error)); } }, [origin]);   // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (isAdmin) void load(); }, [isAdmin, load]);
-  if (!isAdmin) return <article className="stack-card"><h3>{t("nt_title")}</h3><p className="muted">{t("cs_admin_only")}</p></article>;
+  if (!isAdmin) return <div className="fw-page">
+    <NoticesSection t={t} origin={origin} isAdmin={false} />
+    <article className="stack-card"><h3>{t("nt_title")}</h3><p className="muted">{t("cs_admin_only")}</p></article>
+  </div>;
 
   const test = async (channel?: string) => {
     setBusy(channel ?? "all"); setMessage("");
@@ -33,6 +37,7 @@ export function NotificationsPanel({ t, origin, isAdmin }: Props) {
   const anything = status !== null && PLACES.some(place => status[place]);
 
   return <div className="fw-page">
+    <NoticesSection t={t} origin={origin} isAdmin />
     <article className="stack-card fw-head"><h3>{t("nt_title")}</h3><p className="muted">{t("nt_help")}</p></article>
     <div className="fw-grid">
       <div className="fw-col">

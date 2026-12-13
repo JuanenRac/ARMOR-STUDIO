@@ -7,6 +7,8 @@ export type Alarm = {
   false_alarm?: boolean; false_alarm_by?: string;
   /** The facts the server attached (which device, which port, what the numbers were). */
   detail?: Record<string, string | number | boolean>;
+  /** The notice level, 1 to 10 (10 the most serious). */
+  level?: number;
   /** Battery alarms only: it must not call for attention (no sound, voice, pop-up, blinking or red), only a discreet mark. */
   quiet?: "new" | "known" | "silenced";
 };

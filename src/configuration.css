@@ -71,6 +71,9 @@
 .fw-target header small { color: #8fb1b9; flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
 .fw-badge { font-size: .68rem; padding: .1rem .5rem; border-radius: 999px; border: 1px solid #315e6b; color: #c7edf0; background: #0b202a; }
 .fw-target p { margin: 0; line-height: 1.35; }
+.notice-kinds { list-style: none; margin: 0; padding: 0; max-height: 26rem; overflow-y: auto; }
+.notice-kinds li { display: flex; justify-content: space-between; align-items: center; gap: .6rem; padding: .2rem 0; }
+.notice-kinds li.changed span { font-weight: 600; }
 @media (max-width: 980px) { .fw-grid, .fw-targets { grid-template-columns: minmax(0, 1fr); } }
 /* The same buttons inside a row of Configuration > Services and of the broker card. */
 .adm-actions.svc-actions { margin: 0; padding: 0; border: 0; flex-wrap: nowrap; }

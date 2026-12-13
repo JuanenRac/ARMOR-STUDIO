@@ -37,6 +37,7 @@ export function describeEvent(event: ArmorEvent, t: (key: string) => string): st
   if (event.type === "camera") return `${event.camera_id}: ${t(`status_${event.from}`)} → ${t(`status_${event.to}`)}`;
   if (event.type === "mode") return event.mode === "armed" ? t("armed") : t("disarmed");
   if (event.type === "device") return `${event.device_id}: ${event.field} ${event.from === null ? "" : `${String(event.from)} → `}${String(event.to)}`;
+  if (event.type === "alarm" && (event.count ?? 0) > 1) return `${t("nl_summary").replace("{0}", String(event.count)).replace("{1}", String(event.devices ?? 1))} · ${t(`alarm_${event.code}`)}`;
   if (event.type === "alarm") return `${t(`alarm_${event.code}`)} · ${event.source} · ${t(event.state === "raised" ? "alarmRaised" : event.state === "acknowledged" ? "alarmAcknowledged" : "alarmCleared")}`;
   if (event.type === "alert") return `${event.node_id}: ${t(`level_${event.from}`)} → ${t(`level_${event.to}`)} (${event.targets} ${t("targetsShort")})`;
   if (event.type === "connection") {

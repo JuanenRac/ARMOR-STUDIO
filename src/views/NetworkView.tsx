@@ -131,6 +131,10 @@ function DeviceDetail({ t, origin, node, device, isAdmin, reload, now, close, st
       <button className={note?.watch ? "on" : ""} onClick={() => void act(() => saveDeviceNote(origin, device.id, { watch: !note?.watch }))}>{note?.watch ? t("no_unwatch") : t("no_watch")}</button>
     </div>
     {note?.watch && <p className="hint">{t("no_watching")}</p>}
+    {isAdmin && note?.trusted && <>
+      <div className="net-order-buttons"><button type="button" className={note.mute_ports ? "on" : ""} onClick={() => void act(() => saveDeviceNote(origin, device.id, { mute_ports: !note.mute_ports }))}>{note.mute_ports ? t("nl_unmute") : t("nl_mute")}</button></div>
+      <p className="hint">{note.mute_ports ? t("nl_muted") : t("nl_mute_help")}</p>
+    </>}
     <form className="net-form" onSubmit={event => { event.preventDefault(); void save(); }}>
       <label>{t("net_name")}<input value={name} maxLength={48} onChange={event => setName(event.target.value)} /></label>
       <label>{t("net_notes")}<textarea value={notes} maxLength={300} rows={3} onChange={event => setNotes(event.target.value)} /></label>
