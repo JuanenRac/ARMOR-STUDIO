@@ -29,6 +29,7 @@
 .solar-pill { display: inline-block; padding: .18rem .65rem; border: 1px solid #276272; border-radius: 999px; font-size: .74rem; color: #b6d3dc; background: #0c2028; font-variant-numeric: tabular-nums; }
 .solar-pill.ok { border-color: #2f8c78; color: #5df0c4; background: #0b2620; }
 .solar-pill.warn { border-color: #8a6a1c; color: #ffc85a; background: #261e0a; }
+.solar-pill.bypass { border-color: #ffb020; color: #1b1204; background: #ffb020; font-weight: 800; }
 .solar-pill.bad { border-color: #8a3540; color: #ff8d98; background: #2a1016; }
 .solar-ranges { display: flex; gap: .35rem; }
 

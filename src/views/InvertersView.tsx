@@ -15,6 +15,7 @@ import { SolarNodes } from "../SolarNodes";
 import type { NetworkOverview } from "../networkModel";
 import "./solar.css";
 import "./batteries.css";
+import { ModePill } from "./ModePill";
 import { ExamplesBar } from "./ExamplesBar";
 import { hasInverterExtras, InverterExtrasCards } from "../SolarExtras";
 import { EnergyAccounting } from "../EnergyAccounting";
@@ -75,14 +76,16 @@ function InvFleet({ t, inverters, current, choose }: { t: Translate; inverters: 
     return [...byNode.entries()].sort(([a], [b]) => a.localeCompare(b));
   }, [inverters]);
   return <section className="bat-fleet inv-fleet" data-tour="inv-fleet" aria-label={t("inverters")}>
-    <div className="bat-row head" role="row"><span>{t("bat_node_col")}</span><span>{t("inverters")}</span><span>{t("solarMode")}</span><span>{t("solarPv")}</span><span>{t("solarLoad")}</span><span>{t("solarBattery")}</span><span>{t("solarGrid")}</span><span>{t("solarHeatsink")}</span><span>{t("solarWarnings")}</span></div>
+    <div className="bat-row head" role="row"><span>{t("bat_node_col")}</span><span>{t("inverters")}</span><span>{t("solarMode")}</span><span>{t("solarAcOutput")}</span><span>{t("solarPvField")}</span><span>{t("solarPv")}</span><span>{t("solarLoad")}</span><span>{t("solarBattery")}</span><span>{t("solarGrid")}</span><span>{t("solarHeatsink")}</span><span>{t("solarWarnings")}</span></div>
     {groups.map(([node, items]) => <div key={node} className="bat-group" role="rowgroup">
       {items.map((item, index) => {
         const key = `${item.node_id}/${item.device}`, r = item.reading;
         return <button type="button" key={key} role="row" aria-pressed={item === current} className={`bat-row ${item === current ? "on" : ""} ${item.stale ? "is-stale" : ""} ${r.mode === "fault" ? "is-fault" : ""}`} onClick={() => choose(key)}>
           <span className="bat-node">{index === 0 ? <><b>{node}</b><small>{items.length} {t("inverters").toLowerCase()}</small></> : null}</span>
           <span className="bat-name"><b>{displayName(item)}</b>{item.stale && <i className="solar-stale-dot" title={t("solarStale")} />}{item.example && <span className="solar-pill warn">{t("solarExampleBadge")}</span>}</span>
-          <span><span className={`solar-pill ${r.mode === "fault" ? "bad" : r.mode === "battery" ? "warn" : "ok"}`}>{t(`solarMode_${r.mode}`)}</span></span>
+          <span><ModePill t={t} reading={r} /></span>
+          <span>{hasAcSide(r) ? outputLine(r) : "--"}</span>
+          <span className="inv-fields">{pvFields(r).map(field => <small key={field.field}>{field.field}: {field.volts.toFixed(1)} V · {field.amps.toFixed(1)} A</small>)}</span>
           <span>{formatPower(r.pv_w)}</span>
           <span className="bat-soc"><span className="solar-bar"><i style={{ width: `${Math.min(100, Math.round(r.load_percent))}%`, background: r.load_percent > 85 ? SOLAR_COLOURS.bad : SOLAR_COLOURS.load }} /></span><b>{formatPower(r.out_w)}</b></span>
           <span>{Math.round(r.battery_percent)} % · {r.battery_v.toFixed(1)} V</span>
@@ -110,8 +113,7 @@ function InverterPanel({ t, inverter, now, history, minutes, setMinutes }: { t: 
       <div className="solar-card-head">
         <h3>{displayName(inverter)} <small>{inverter.node_id}</small></h3>
         {inverter.example && <span className="solar-pill warn">{t("solarExampleBadge")}</span>}
-        <span className={`solar-pill ${r.mode === "fault" ? "bad" : r.mode === "battery" ? "warn" : "ok"}`}>{t(`solarMode_${r.mode}`)}</span>
-        {r.reported_mode && <span className="solar-pill" data-testid="reported-mode">{t(`solx_rmode_${r.reported_mode}`)}</span>}
+        <ModePill t={t} reading={r} />
         <span className="muted">{inverter.stale ? t("solarStale") : `${t("solarUpdated")} ${age} s`}</span>
       </div>
       <div className="inv-top">

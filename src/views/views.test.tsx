@@ -180,6 +180,13 @@ describe("the menus render with data in every language", () => {
     expect(render("en", views.inverters).html).not.toContain("PV field 2");     // an inverter with one input shows none
     expect(render("es", views.inverterParallel).html).toContain("Campo FV 2");
   });
+  it("an inverter in bypass stands out and tells its output current", () => {
+    const reading = { ...(solarDevices[0].reading as SolarInverterReading), reported_mode: "bypass" as const, out_a: 7.4 };
+    const { html } = render("en", t => createElement(InvertersView, { t, origin: "http://x", devices: [{ ...solarDevices[0], reading }], waiting: [], catalog: solarCatalog, reload: noop, totals: solarTotals, now: NOW, unreachable: false }));
+    expect(html).toContain("solar-pill bypass");
+    expect(html).toContain("230.0 V · 7.4 A · 1200 W · 50.0 Hz");
+    expect(render("en", views.inverters).html).toContain("230.0 V · -- · 1200 W · 50.0 Hz");   // no current is made up for a unit that does not say it
+  });
   it("the batteries menu shows capacities, cells one by one and the absent module", () => {
     const { html } = render("en", views.batteries);
     expect(html).toContain("91.2 / 148.0 Ah");
