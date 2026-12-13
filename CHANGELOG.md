@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- The README files were regenerated: the figures and the descriptions follow the code.
 - Studio follows the current shared contract: the words of the alarm `solar_chain_cut` (a cut in the chain of a battery group) in the eight languages and the current HTTP types (firmware of the solar screen).
 - The list of equipment protocols includes the PACE, DALY, JK and Seplos V3 batteries over Modbus RTU (simulator only).
 - **The inverters at a glance:** the overview lists each inverter with its mode, AC output and panel fields, the table of the Inverters menu has a column for the output and one for the panel fields, and bypass is highlighted wherever the finer mode is shown. Display only.
