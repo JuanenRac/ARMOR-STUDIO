@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **Switch to ask for a PIN to disarm by voice:** Security has the option "PIN to disarm by voice" (off as delivered, shown with a warning while it is off), in the eight languages. Needs a server that offers it.
+
 - **Help and step-by-step tours up to date:** notice levels, battery service mode, battery settings, the store of firmware packages and the send to the solar screen, the app updates from this machine, the switches that are off by default and the inverters at a glance, in the eight languages.
 
 ## [0.8.4.4] - Alarm levels, firmware for the solar screen and the inverters at a glance

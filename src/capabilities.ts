@@ -119,6 +119,8 @@ export type SecurityOptions = {
   "electrical.set_aside_old_readings": boolean;
   "voice.multipart_turn": boolean;
   "voice.wake_word": boolean;
+  /** Disarming by voice asks for a PIN (off by default). */
+  "voice.disarm_pin_required": boolean;
   /** A phone of a signed-in operator or administrator may speak to the voice gateway (off by default). */
   "voice.mobile_turn": boolean;
   /** The secret panic phrase of each person raises the silent duress alarm (off by default), and the quiet time in seconds after one (10 to 3600, 60). */
