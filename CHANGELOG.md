@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **Help and step-by-step tours up to date:** notice levels, battery service mode, battery settings, the store of firmware packages and the send to the solar screen, the app updates from this machine, the switches that are off by default and the inverters at a glance, in the eight languages.
+
 ## [0.8.4.4] - Alarm levels, firmware for the solar screen and the inverters at a glance
 
 - **Notice levels (1 to 10):** Configuration > Notifications sets the minimum level of the alarms sent to the phones and the other places, how repeated lesser alarms are summed up and the level of each kind; everyone chooses the minimum of their own phones. A device of the network marked as known can be silenced so the ports it opens raise no notice, and the history writes the summaries with their counts. Needs a server with notice levels.

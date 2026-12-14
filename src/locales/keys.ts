@@ -464,6 +464,14 @@ export const MENU_STEP_LAYOUT: Readonly<Record<string, readonly StepLayout[]>> =
    "placement": "bottom"
   },
   {
+   "target": "tab-security",
+   "placement": "bottom"
+  },
+  {
+   "target": "tab-notifications",
+   "placement": "bottom"
+  },
+  {
    "target": "tab-notifications",
    "placement": "bottom"
   },
@@ -473,6 +481,14 @@ export const MENU_STEP_LAYOUT: Readonly<Record<string, readonly StepLayout[]>> =
   },
   {
    "target": "tab-firmware",
+   "placement": "bottom"
+  },
+  {
+   "target": "tab-firmware",
+   "placement": "bottom"
+  },
+  {
+   "target": "tab-batteries",
    "placement": "bottom"
   },
   {
