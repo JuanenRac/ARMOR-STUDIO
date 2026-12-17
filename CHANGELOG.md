@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The System menu draws the traffic of each network card and the use of each disk:** under the totals of the live view of the machine there is now a chart for what each card receives and sends and one for how full each disk is, with the real figures of the server's `/api/v1/system/metrics` (a card or disk the server does not list, or a rate it could not measure yet, is a gap, never a made-up value). The short history is kept in the memory of the window only (up to the last five minutes since it was opened), never saved. In the eight languages, with the help answer and the tour of the System menu.
+
 - **Switch to ask for a PIN to disarm by voice:** Security has the option "PIN to disarm by voice" (off as delivered, shown with a warning while it is off), in the eight languages. Needs a server that offers it.
 
 - **Help and step-by-step tours up to date:** notice levels, battery service mode, battery settings, the store of firmware packages and the send to the solar screen, the app updates from this machine, the switches that are off by default and the inverters at a glance, in the eight languages.

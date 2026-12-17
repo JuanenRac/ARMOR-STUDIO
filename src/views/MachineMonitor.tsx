@@ -3,7 +3,9 @@
  * disk, an NVMe over PCIe), with charts of the last five minutes. The numbers come from ARMOR-SERVER's /api/v1/system/metrics, sampled every two seconds.
  * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
  */
+import { useEffect, useState } from "react";
 import { readMetrics, type MachineMetrics } from "../api";
+import { appendMachineSample, cardsToDraw, emptyMachineHistory, type MachineHistory } from "../machineHistory";
 import type { Translate } from "../components/camera";
 import { usePolled } from "../hooks";
 import { axisStart, formatBps, lastOf, linePath } from "../networkModel";
@@ -44,6 +46,9 @@ function Meter({ label, used, total, detail }: { label: string; used: number; to
 export function MachineMonitor({ t, origin }: { t: Translate; origin: string }) {
   const poll = usePolled(() => readMetrics(origin), 2000, origin);
   const metrics: MachineMetrics | null = poll.data;
+  // What this window has seen since it was opened: the traffic of each card and the use of each disk (the server's history holds only the totals).
+  const [log, setLog] = useState<MachineHistory>(emptyMachineHistory);
+  useEffect(() => { if (metrics) setLog(previous => appendMachineSample(previous, metrics)); }, [metrics]);
   if (!metrics) return <article className="stack-card machine-card"><h3>{t("sm_title")}</h3><p className="muted">{poll.failed ? t("sm_unavailable") : t("sm_collecting")}</p></article>;
   const history = metrics.history;
   const hottest = metrics.temperatures.length ? Math.max(...metrics.temperatures.map(item => item.celsius)) : null;
@@ -54,6 +59,8 @@ export function MachineMonitor({ t, origin }: { t: Translate; origin: string }) 
   const times = history.map(point => point.t);
   const now = t("sm_now");
   const empty = t("sm_collecting");
+  const drawnCards = cardsToDraw(log, new Set(metrics.network.filter(card => card.up).map(card => card.name)));
+  const drawnDisks = Object.keys(log.disks);
   return <article className="stack-card machine-card" data-tour="sys-machine">
     <h3>{t("sm_title")}</h3>
     <p className="hint">{t("sm_help")}</p>
@@ -81,6 +88,17 @@ export function MachineMonitor({ t, origin }: { t: Translate; origin: string }) 
       <LiveChart title={`${t("sm_network")} · ${t("sm_rx")}`} values={history.map(point => point.rx_bps)} times={times} now={now} unit="" colour="#5df0c4" text={formatBps} empty={empty} />
       <LiveChart title={`${t("sm_network")} · ${t("sm_tx")}`} values={history.map(point => point.tx_bps)} times={times} now={now} unit="" colour="#f472b6" text={formatBps} empty={empty} />
     </div>
+    {(drawnCards.length > 0 || drawnDisks.length > 0) && <section className="machine-local" data-testid="machine-local">
+      <h4>{t("sm_local_title")}</h4>
+      <p className="hint">{t("sm_local_help")}</p>
+      <div className="machine-charts">
+        {drawnCards.flatMap(name => [
+          <LiveChart key={`${name}-rx`} title={`${name} · ${t("sm_rx")}`} values={log.cards[name].rx} times={log.times} now={now} unit="" colour="#5df0c4" text={formatBps} empty={empty} />,
+          <LiveChart key={`${name}-tx`} title={`${name} · ${t("sm_tx")}`} values={log.cards[name].tx} times={log.times} now={now} unit="" colour="#f472b6" text={formatBps} empty={empty} />,
+        ])}
+        {drawnDisks.map(device => <LiveChart key={device} title={`${t("sm_disk_use")} · ${log.mounts[device]}`} values={log.disks[device]} times={log.times} now={now} unit="%" colour="#fbbf24" max={100} empty={empty} />)}
+      </div>
+    </section>}
     <div className="machine-columns">
       <section>
         <h4>{t("sm_disks")}</h4>
