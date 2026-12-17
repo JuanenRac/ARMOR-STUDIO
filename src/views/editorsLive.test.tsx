@@ -46,6 +46,24 @@ describe("the monitor of the machine", () => {
     await view.unmount();
   });
 
+  it("draws, from what the window has received, the traffic of each card and the use of each disk, and nothing for a machine that lists neither", async () => {
+    fakeServer({ "GET /api/v1/system/metrics": metrics() });
+    const view = await mount(createElement(MachineMonitor, { t, origin: O }));
+    const local = view.host.querySelector("[data-testid='machine-local']");
+    expect(local).not.toBeNull();
+    expect(local?.textContent).toContain(t("sm_local_title"));
+    expect(local?.textContent).toContain(`eth0 · ${t("sm_rx")}`);
+    expect(local?.textContent).toContain(`eth0 · ${t("sm_tx")}`);
+    expect(local?.textContent).toContain(`${t("sm_disk_use")} · /`);
+    expect(local?.textContent).toContain("37.5 %");   // 12 GB used of 32 GB
+    expect(local?.textContent).toContain(formatBps(1200));   // what eth0 was receiving
+    await view.unmount();
+    fakeServer({ "GET /api/v1/system/metrics": metrics({ network: [], disks: [] }) });
+    const bare = await mount(createElement(MachineMonitor, { t, origin: O }));
+    expect(bare.host.querySelector("[data-testid='machine-local']")).toBeNull();
+    await bare.unmount();
+  });
+
   it("adds up the real cards itself when the server sends no history", async () => {
     const network = [{ name: "eth0", up: true, rx_bps: 1000, tx_bps: 400, rx_bytes: 1, tx_bytes: 1 }, { name: "docker0", up: true, rx_bps: 1000, tx_bps: 400, rx_bytes: 1, tx_bytes: 1 }];
     fakeServer({ "GET /api/v1/system/metrics": metrics({ network, history: [] }) });
