@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- A test of the battery history replaces every quote of a text (not only the first) when it compares it with the page that was drawn, so that the check cannot pass on a text that holds more than one.
+
 - The types of the HTTP contract follow ARMOR-COMMON again: `src/api/contract/armor-rest.ts` carries the battery notices route of the solar screen that the shared contract gained.
 
 - **The coverage floor follows what the tests reach:** `docs/coverage_threshold.json` goes to 80.6 % of lines, 74.9 % of statements, 67.1 % of functions and 68.0 % of branches (measured by the continuous integration run on `main`; every file under `src/` counts, whether a test loads it or not).
