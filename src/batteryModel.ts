@@ -15,9 +15,13 @@ export const emptyForm = (): BatteryForm => ({ which: "event", group: "module_vo
 
 export const GROUP_ORDER = ["clock", "maintenance", "soc", "limits", "outputs", "eeprom", "firmware", "expert"] as const;
 
+/** Operations the screen never offers, whatever a server lists: no node and no server sends firmware to a battery (the answer to such an order is the stable code `disabled`). */
+export const BLOCKED_OPS: readonly string[] = ["firmware_update"];
+export const isBlockedOp = (id: string): boolean => BLOCKED_OPS.includes(id);
+
 /** The operations of the table by group, in the order a person looks for them. */
 export function operationGroups(catalog: BatteryCatalog): { group: string; ops: BatteryOpSpec[] }[] {
-  return GROUP_ORDER.map(group => ({ group, ops: catalog.ops.filter(item => item.group === group) })).filter(item => item.ops.length > 0);
+  return GROUP_ORDER.map(group => ({ group, ops: catalog.ops.filter(item => item.group === group && !isBlockedOp(item.id)) })).filter(item => item.ops.length > 0);
 }
 
 export const specOf = (catalog: BatteryCatalog, id: string): BatteryOpSpec | undefined => catalog.ops.find(item => item.id === id);

@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import type { BatteryCatalog, BatteryOperation } from "./api/battery";
 import { campaignCodeKey } from "./BatteryCampaign";
 import { BatteryMaintenance, dynamicKeys, limitLabel } from "./BatteryMaintenance";
-import { GROUP_ORDER, batteryNodes, buildParams, emptyForm, errorKey, isActive, operationGroups, percentOf, readLimit, scaleOf, serialLooksRight, showLimit } from "./batteryModel";
+import { GROUP_ORDER, batteryNodes, buildParams, emptyForm, errorKey, isActive, isBlockedOp, operationGroups, percentOf, readLimit, scaleOf, serialLooksRight, showLimit } from "./batteryModel";
 import { locales, text } from "./i18n";
 
 // The table the server hands out. When ARMOR-COMMON is next to this repository the real one is used, so the screen can never drift from it.
@@ -136,9 +136,9 @@ describe("what the screen shows of an operation", () => {
   const operation = (fields: Partial<BatteryOperation>): BatteryOperation => ({ id: "a1b2c3d4e5f60718", node: "solar-1", port: 2, op: "set_clock", params: {}, actor: "ana", created_at: "2026-01-01T00:00:00Z", updated_at: "2026-01-01T00:00:00Z", stage: "running", ...fields });
   it("groups the operations in the order a person looks for them", () => {
     const groups = operationGroups(fixture);
-    expect(groups.map(item => item.group)).toEqual(GROUP_ORDER.filter(name => fixture.ops.some(item => item.group === name)));
+    expect(groups.map(item => item.group)).toEqual(GROUP_ORDER.filter(name => fixture.ops.some(item => item.group === name && !isBlockedOp(item.id))));
     expect(fixture.ops.every(item => (GROUP_ORDER as readonly string[]).includes(item.group))).toBe(true);
-    expect(groups.flatMap(item => item.ops).length).toBe(fixture.ops.length);
+    expect(groups.flatMap(item => item.ops).length).toBe(fixture.ops.filter(item => !isBlockedOp(item.id)).length);
   });
   it("knows when an operation is still going", () => {
     for (const stage of ["arming", "armed", "starting", "running"] as const) expect(isActive(operation({ stage }))).toBe(true);
@@ -162,6 +162,33 @@ describe("what the screen shows of an operation", () => {
     expect(limitLabel(t, "pslp")).toBe("Sleep voltage (PSLP)");
     expect(limitLabel(t, "cot")).toBe("Over-temperature protection (COT)");
     expect(limitLabel(t, "cutr")).toBe("Under-temperature protection · release (CUTR)");
+  });
+});
+
+describe("sending firmware to a battery is blocked", () => {
+  it("is never offered, whatever the table of the server lists", () => {
+    expect(fixture.ops.some(item => item.id === "firmware_update")).toBe(true);
+    expect(isBlockedOp("firmware_update")).toBe(true);
+    expect(isBlockedOp("set_clock")).toBe(false);
+    expect(operationGroups(fixture).flatMap(item => item.ops.map(op => op.id))).not.toContain("firmware_update");
+    expect(operationGroups(fixture).map(item => item.group)).not.toContain("firmware");
+  });
+  it("explains why in every language and answers the stable code `disabled` with the same reason", () => {
+    for (const locale of locales) {
+      const known = (key: string) => text(locale, key) !== key;
+      expect(errorKey("disabled", known), locale).toBe("bm_ref_disabled");
+      expect(text(locale, "bm_ref_disabled"), locale).not.toMatch(/writing turned off|escritura desactivada/i);
+      expect(known("bm_firmware_blocked"), locale).toBe(true);
+      expect(text(locale, "bm_opd_firmware_update"), locale).not.toMatch(/XMODEM/);
+    }
+  });
+  it("shows the reason on the screen and no firmware file chooser or campaign", () => {
+    for (const locale of locales) {
+      const html = plain(renderToStaticMarkup(createElement(BatteryMaintenance, { t: key => text(locale, key), origin: "http://x", isAdmin: true })));
+      expect(html, locale).toContain(text(locale, "bm_firmware_blocked"));
+      expect(html, locale).not.toContain(text(locale, "bm_image_file"));
+      expect(html, locale).not.toContain(text(locale, "bc_title"));
+    }
   });
 });
 
