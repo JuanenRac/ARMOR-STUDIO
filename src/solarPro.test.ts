@@ -105,6 +105,10 @@ describe("faults", () => {
     expect([isLfp({ model: "US3000C" }), isLfp({}, "pylontech-us3000"), isLfp({ model: "US3000C" }, "ant-bms-16s-100a"), isLfp({})]).toEqual([true, true, false, false]);
   });
 
+  it("take a Dyness B4850 / Turbo Energy for lithium iron phosphate by what it was declared as or by the maker and model its node's port names (it says neither over RS-485)", () => {
+    expect([isLfp({}, "dyness-b4850"), isLfp({ model: "B4850 / Series 2.4 kWh" }), isLfp({ manufacturer: "Dyness / Turbo Energy" }), isLfp({ manufacturer: "Turbo Energy" }), isLfp({}, "ant-bms-16s-100a"), isLfp({ manufacturer: "Daly" })]).toEqual([true, true, true, true, false, false]);
+  });
+
   it("name the battery and the cell, put faults before warnings and blink only what still reports", () => {
     const hot = module(2, 50, { temperature_c: 61, soh_abnormal: [3], health_percent: 40, cells_v: Array.from({ length: 15 }, (_, i) => (i === 4 ? 3.72 : 3.3)) });
     const devices = [socket("bank-a", [module(1, 50), hot]), socket("quiet", [module(1, 50, { temperature_c: 99 })], { stale: true })];

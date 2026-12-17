@@ -23,9 +23,11 @@ export type Fault = {
 };
 
 /** Whether the cells of a battery are lithium iron phosphate ones (Pylontech), by what it was declared as or what it says it is. A battery nobody knows is not judged by its window. */
-export function isLfp(module: Pick<SolarModuleReading, "model">, declared?: string): boolean {
+export function isLfp(module: Pick<SolarModuleReading, "model"> & Partial<Pick<SolarModuleReading, "manufacturer">>, declared?: string): boolean {
   if (declared && /^ant-bms/i.test(declared)) return false;
-  if (declared && /^pylontech/i.test(declared)) return true;
+  if (declared && /^(pylontech|dyness)/i.test(declared)) return true;
+  // a Dyness B4850 / Turbo Energy says neither its model nor its maker over RS-485: what the node's port or the declaration names it is what tells
+  if (/^(Dyness|Turbo ?Energy)/i.test(module.manufacturer ?? "") || /^B4850/i.test(module.model ?? "")) return true;
   return /^(US\d|UP\d|UF\d|FB|FORCE|PHANTOM)/i.test(module.model ?? "");
 }
 
