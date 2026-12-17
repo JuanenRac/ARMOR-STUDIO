@@ -4,20 +4,15 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.8.4.5] - Battery maintenance, network and disk charts, voice disarm PIN switch and help
+
 - A test of the battery history replaces every quote of a text (not only the first) when it compares it with the page that was drawn, so that the check cannot pass on a text that holds more than one.
-
 - The types of the HTTP contract follow ARMOR-COMMON again: `src/api/contract/armor-rest.ts` carries the battery notices route of the solar screen that the shared contract gained.
-
 - **The coverage floor follows what the tests reach:** `docs/coverage_threshold.json` goes to 80.6 % of lines, 74.9 % of statements, 67.1 % of functions and 68.0 % of branches (measured by the continuous integration run on `main`; every file under `src/` counts, whether a test loads it or not).
-
 - The comparison of the battery sticker codes with the file of the node screen runs only where that repository is next to this one: the workflow of the family fetches the shared contract and not the screen, so the run no longer turns red for a repository it never brings.
 - **The System menu draws the traffic of each network card and the use of each disk:** under the totals of the live view of the machine there is now a chart for what each card receives and sends and one for how full each disk is, with the real figures of the server's `/api/v1/system/metrics` (a card or disk the server does not list, or a rate it could not measure yet, is a gap, never a made-up value). The short history is kept in the memory of the window only (up to the last five minutes since it was opened), never saved. In the eight languages, with the help answer and the tour of the System menu.
 - **Battery maintenance never offers to send firmware to a battery:** the firmware operation, the file chooser and the campaign of a stack are gone from the screen whatever the server lists (the transfer is blocked in the node and the server); a short note says why and that a battery is updated with the maker's own tool. The server's answer `disabled` now reads "Sending firmware to a battery is blocked" instead of "the node has writing turned off", and the help answer says the same, in the eight languages.
-- The comparison of the battery sticker codes with the file of the node screen runs only where that repository is next to this one: the workflow of the family fetches the shared contract and not the screen, so the run no longer turns red for a repository it never brings.
-- **The System menu draws the traffic of each network card and the use of each disk:** under the totals of the live view of the machine there is now a chart for what each card receives and sends and one for how full each disk is, with the real figures of the server's `/api/v1/system/metrics` (a card or disk the server does not list, or a rate it could not measure yet, is a gap, never a made-up value). The short history is kept in the memory of the window only (up to the last five minutes since it was opened), never saved. In the eight languages, with the help answer and the tour of the System menu.
-
 - **Switch to ask for a PIN to disarm by voice:** Security has the option "PIN to disarm by voice" (off as delivered, shown with a warning while it is off), in the eight languages. Needs a server that offers it.
-
 - **Help and step-by-step tours up to date:** notice levels, battery service mode, battery settings, the store of firmware packages and the send to the solar screen, the app updates from this machine, the switches that are off by default and the inverters at a glance, in the eight languages.
 
 ## [0.8.4.4] - Alarm levels, firmware for the solar screen and the inverters at a glance
