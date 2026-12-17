@@ -7,6 +7,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { ApiError, followScreenPush, passwordCanTravel, readScreenPush, startScreenPush, type ScreenPushJob, type ScreenPushState, type StoreEntry } from "./api";
 import { askConfirm } from "./askConfirm";
+import { PasswordInput } from "./components/PasswordInput";
 
 type Translate = (key: string) => string;
 
@@ -83,7 +84,7 @@ export function ScreenPushSection({ t, origin, held }: { t: Translate; origin: s
         </select>
       </label>
       <label className="pin-field">{t("sp_user")}<input type="text" autoComplete="off" data-testid="screen-push-user" value={user} disabled={running} onChange={event => setUser(event.target.value)} /></label>
-      <label className="pin-field">{t("sp_password")}<input type="password" autoComplete="off" data-testid="screen-push-password" value={password} disabled={running} onChange={event => setPassword(event.target.value)} /></label>
+      <label className="pin-field">{t("sp_password")}<PasswordInput t={t} autoComplete="off" data-testid="screen-push-password" value={password} disabled={running} onChange={event => setPassword(event.target.value)} /></label>
       <div className="mt-buttons"><button type="button" data-testid="screen-push-send" disabled={!ready} onClick={() => void send()}>{t(running ? "sp_sending" : "sp_send")}</button></div>
       {job && job.state !== "done" && job.state !== "failed" && <p className="muted small" role="status" data-testid="screen-push-progress">{jobLine(t, job)}</p>}
     </>}
