@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- The types of the HTTP contract follow ARMOR-COMMON again: `src/api/contract/armor-rest.ts` carries the battery notices route of the solar screen that the shared contract gained.
+
 - **The coverage floor follows what the tests reach:** `docs/coverage_threshold.json` goes to 80.6 % of lines, 74.9 % of statements, 67.1 % of functions and 68.0 % of branches (measured by the continuous integration run on `main`; every file under `src/` counts, whether a test loads it or not).
 
 - The comparison of the battery sticker codes with the file of the node screen runs only where that repository is next to this one: the workflow of the family fetches the shared contract and not the screen, so the run no longer turns red for a repository it never brings.
