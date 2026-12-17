@@ -52,7 +52,7 @@ describe("reading the history a battery keeps itself", () => {
 
   it("shows the button and nothing read before anyone asks", () => {
     const html = renderToStaticMarkup(createElement(BatteryLogCard, { t: key => text("en", key), origin: "http://armor.local", node: "solar-1", modules: [{ n: 1, console_port: 2 }] }));
-    expect(html).toContain(text("en", "bh_read").replace("'", "&#x27;"));
+    expect(html).toContain(text("en", "bh_read").replaceAll("'", "&#x27;"));
     expect(html).toContain('<option value="2" selected="">2</option>');
     expect(html).not.toContain("battery-log-state");
   });
