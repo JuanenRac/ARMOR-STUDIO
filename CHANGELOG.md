@@ -5,6 +5,7 @@ All notable changes to this project are documented here.
 ## [Unreleased]
 
 ## [0.8.4.5] - Battery maintenance, network and disk charts, voice disarm PIN switch and help
+- A Dyness B4850 / Turbo Energy is now judged by the window of its cells like a Pylontech one: it says neither its model nor its maker over RS-485, so a battery declared as `dyness-b4850`, or whose node's port names the maker Dyness or Turbo Energy or the model B4850, counts as lithium iron phosphate and its cells over or under the usual window are reported (the limits of the node's port still stand in place of the window when it has them). Before, such a battery was never judged. Covered by a new test of `isLfp`.
 
 - A test of the battery history replaces every quote of a text (not only the first) when it compares it with the page that was drawn, so that the check cannot pass on a text that holds more than one.
 - The types of the HTTP contract follow ARMOR-COMMON again: `src/api/contract/armor-rest.ts` carries the battery notices route of the solar screen that the shared contract gained.
