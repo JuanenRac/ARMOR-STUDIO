@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The console's stand-in table of equipment protocols has the Growatt BMS mode again in step with the shared one:** `src/solarProtocols.ts` now lists `growatt-bms` (a Pylontech-style battery set to the Growatt BMS mode, 9600 baud, simulator proof) as the shared catalogue of ARMOR-COMMON does, so the battery list offers it when the server does not hand out its own table. A new test compares the stand-in table with `solar_protocols.json` of ARMOR-COMMON (same ids, port, dialect, speed, message and proof) and fails when they drift apart.
+
 ## [0.8.4.5] - Battery maintenance, network and disk charts, voice disarm PIN switch and help
 - A Dyness B4850 / Turbo Energy is now judged by the window of its cells like a Pylontech one: it says neither its model nor its maker over RS-485, so a battery declared as `dyness-b4850`, or whose node's port names the maker Dyness or Turbo Energy or the model B4850, counts as lithium iron phosphate and its cells over or under the usual window are reported (the limits of the node's port still stand in place of the window when it has them). Before, such a battery was never judged. Covered by a new test of `isLfp`.
 

@@ -1,5 +1,6 @@
 // The sums, faults, histories and "Verify" of the Batteries menu, with several sockets of Pylontech batteries.
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { samplesToCsv, seriesStats, thresholdsInView } from "./solarChartData";
 import { bankFaults, blinking, cellFault, isLfp, moduleFaults } from "./solarFaults";
@@ -167,13 +168,22 @@ describe("verify", () => {
 
 describe("the protocols a node speaks", () => {
   it("lists every protocol of the shared catalogue once, by the message it becomes, and follows the server's table when there is one", () => {
-    expect(new Set(SOLAR_PROTOCOLS.map(item => item.id)).size).toBe(29);
+    expect(new Set(SOLAR_PROTOCOLS.map(item => item.id)).size).toBe(30);
     expect(likelyProtocol("inverter", "voltronic-no-crc", "pi00", SOLAR_PROTOCOLS)?.id).toBe("pi00");
     expect(likelyProtocol("inverter", "infinisolar-lv6k-wp", "pi17", SOLAR_PROTOCOLS)?.id).toBe("pi17");
     expect(likelyProtocol("inverter", "victron-phoenix", "inverter", SOLAR_PROTOCOLS)?.id).toBe("vedirect-inverter");
     expect(protocolsFor("inverter").map(item => item.id)).toEqual(["pi30", "pi00", "pi17", "pi30-revo", "pi18", "pi41", "pi34", "modbus-smg2", "modbus-srne-hybrid", "modbus-srne-mppt", "modbus-srne-mppt-table", "vedirect-mppt", "vedirect-inverter", "modbus-growatt"]);
-    expect(protocolsFor("battery").map(item => item.id)).toEqual(["vedirect-monitor", "vedirect-monitor-hex", "pylontech-console", "pylontech-rs485", "pylontech-rs485-system", "ant-bms", "daly-uart", "jbd", "jk-rs485", "seplos-rs485", "pace-rs485", "pace-modbus", "daly-modbus", "jk-modbus", "seplos-v3"]);
+    expect(protocolsFor("battery").map(item => item.id)).toEqual(["vedirect-monitor", "vedirect-monitor-hex", "pylontech-console", "pylontech-rs485", "pylontech-rs485-system", "growatt-bms", "ant-bms", "daly-uart", "jbd", "jk-rs485", "seplos-rs485", "pace-rs485", "pace-modbus", "daly-modbus", "jk-modbus", "seplos-v3"]);
     expect(protocolsFor("battery", [{ id: "x", port_kind: "x", dialect: "", baud: 1, message: "battery" }]).map(item => item.id)).toEqual(["x"]);
+  });
+
+  const sharedProtocols = path.join(process.cwd(), "..", "ARMOR-COMMON", "src", "armor_common", "solar_protocols.json");
+  it.skipIf(!existsSync(sharedProtocols) && process.env.ARMOR_REQUIRE_SIBLINGS !== "1")("the stand-in table holds the same protocols as the shared table of ARMOR-COMMON and with the same port, dialect, speed, message and proof", () => {
+    expect(existsSync(sharedProtocols), "ARMOR-COMMON must be next to this repository when ARMOR_REQUIRE_SIBLINGS is set").toBe(true);
+    const shared = JSON.parse(readFileSync(sharedProtocols, "utf8")).protocols as { id: string; port_kind: string; dialect: string; baud: number; message: string; evidence: { level: string } }[];
+    const byId = (a: { id: string }, b: { id: string }) => a.id.localeCompare(b.id);
+    expect([...SOLAR_PROTOCOLS].sort(byId).map(({ id, port_kind, dialect, baud, message, evidence }) => ({ id, port_kind, dialect, baud, message, level: evidence?.level })))
+      .toEqual([...shared].sort(byId).map(({ id, port_kind, dialect, baud, message, evidence }) => ({ id, port_kind, dialect, baud, message, level: evidence.level })));
   });
 
   it("orders a list for a person without losing an entry: the usual make first, then by name, the others last", () => {

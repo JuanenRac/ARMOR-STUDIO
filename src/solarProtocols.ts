@@ -28,6 +28,7 @@ export const SOLAR_PROTOCOLS: readonly SolarProtocol[] = [
   { id: "pylontech-console", port_kind: "pylontech", dialect: "", baud: 115200, message: "battery", label: "Pylontech console", evidence: { level: "hardware" } },
   { id: "pylontech-rs485", port_kind: "pylontech", dialect: "rs485", baud: 115200, message: "battery", label: "Pylontech RS485", evidence: { level: "published_capture" } },
   { id: "pylontech-rs485-system", port_kind: "pylontech", dialect: "rs485-system", baud: 9600, message: "battery", label: "Pylontech RS485 system (US5000, Force)", evidence: { level: "simulator" } },
+  { id: "growatt-bms", port_kind: "pylontech", dialect: "growatt-bms", baud: 9600, message: "battery", label: "Growatt BMS mode (Pylontech-style battery)", evidence: { level: "simulator" } },
   { id: "ant-bms", port_kind: "ant", dialect: "", baud: 19200, message: "battery", label: "ANT-BMS", evidence: { level: "published_capture" } },
   { id: "daly-uart", port_kind: "daly", dialect: "", baud: 9600, message: "battery", label: "Daly UART", evidence: { level: "simulator" } },
   { id: "jbd", port_kind: "jbd", dialect: "", baud: 9600, message: "battery", label: "JBD", evidence: { level: "simulator" } },
