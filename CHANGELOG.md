@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The update of the solar screen from the server has its switch in Configuration, Security** (`panel.firmware`): off by default; turning it on asks first and needs a new proof of identity. With it on, the account of a wall panel may ask the firmware store for a newer version of the solar screen and download it, read only. It is shown where the server announces it, in the eight languages.
+
 - **The console's stand-in table of equipment protocols has the Growatt BMS mode again in step with the shared one:** `src/solarProtocols.ts` now lists `growatt-bms` (a Pylontech-style battery set to the Growatt BMS mode, 9600 baud, simulator proof) as the shared catalogue of ARMOR-COMMON does, so the battery list offers it when the server does not hand out its own table. A new test compares the stand-in table with `solar_protocols.json` of ARMOR-COMMON (same ids, port, dialect, speed, message and proof) and fails when they drift apart.
 
 ## [0.8.4.5] - Battery maintenance, network and disk charts, voice disarm PIN switch and help

@@ -295,6 +295,7 @@ const OPTIONS: Array<{ key: OptionKey; id: string; values: Array<string | boolea
   { key: "admin.firmware_rollout", id: "fwrollout", values: [false, true], calm: true, optional: true },   // off by default; it only makes an update gentler
   { key: "panel.preflight", id: "panelpreflight", values: [false, true], optional: true },   // off by default; on lets the account of a wall panel read the check before arming, so it asks first
   { key: "panel.solar", id: "panelsolar", values: [false, true], optional: true },   // off by default; on lets the account of a wall screen read the solar equipment, so it asks first
+  { key: "panel.firmware", id: "panelfirmware", values: [false, true], optional: true },   // off by default; on lets the account of a wall screen download the kept firmware image of the solar screen, so it asks first
   { key: "panel.solar_serials", id: "panelsolarserials", values: [false, true], optional: true },   // off by default; on gives the serial numbers of the equipment to a wall screen, so it asks first
   { key: "solar.panel_battery_ops", id: "panelbattery", values: [false, true], optional: true },   // off by default; on lets the account of a wall screen reset the counters of a battery, so it asks first
   { key: "solar.wifi_dongle", id: "wifidongle", values: [false, true], optional: true },   // off by default; on opens a port of the server for a device with no authentication, so it asks first

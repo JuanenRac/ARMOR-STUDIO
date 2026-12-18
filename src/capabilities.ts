@@ -81,6 +81,8 @@ export type SecurityOptions = {
   "panel.camera_view": boolean;
   /** The account of a wall panel may read the solar equipment cut down for a small screen (off by default). */
   "panel.solar": boolean;
+  /** The account of a wall panel may ask the firmware store for a newer version of the solar screen and download it, read only (off by default). */
+  "panel.firmware": boolean;
   /** The details of one solar device given to a wall panel also carry the serial numbers (off by default). */
   "panel.solar_serials": boolean;
   /** The account of a wall panel may reset the counters of a battery with its PIN, while writing to batteries is on (off by default). */
