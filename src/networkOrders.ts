@@ -43,28 +43,33 @@ export function useNetworkOrders(origin: string, onDone?: () => void): { states:
   const [states, setStates] = useState<Record<string, OrderState>>({});
   const timers = useRef(new Map<string, number>());
   const alive = useRef(true);
+  const latest = useRef(new Map<string, number>());   // per key, which giving of the order counts: what arrives about an earlier one is dropped
   const done = useRef(onDone);
   done.current = onDone;
   useEffect(() => { alive.current = true; const held = timers.current; return () => { alive.current = false; held.forEach(timer => window.clearTimeout(timer)); held.clear(); }; }, []);
   const set = useCallback((key: string, state: OrderState) => { if (alive.current) setStates(current => ({ ...current, [key]: state })); }, []);
 
-  const poll = useCallback((key: string, id: string, tries: number) => {
+  const poll = useCallback((key: string, id: string, tries: number, run: number) => {
     timers.current.set(key, window.setTimeout(async () => {
       try {
         const order = await readNetworkOrder(origin, id);
+        if (latest.current.get(key) !== run) return;
         if (order.status === "done") { set(key, { status: "done", order }); done.current?.(); return; }
         if (order.status === "expired") { set(key, { status: "failed", order, error: "expired" }); return; }
       } catch { /* a hiccup: the next look tries again */ }
-      if (tries >= GIVE_UP_AFTER) set(key, { status: "failed", error: "expired" }); else poll(key, id, tries + 1);
+      if (latest.current.get(key) !== run) return;
+      if (tries >= GIVE_UP_AFTER) set(key, { status: "failed", error: "expired" }); else poll(key, id, tries + 1, run);
     }, POLL_MS));
   }, [origin, set]);
 
   const give = useCallback((key: string, order: { type: NetworkOrderType; device_id?: string; port?: number; login?: boolean }) => {
     const earlier = timers.current.get(key);
     if (earlier) window.clearTimeout(earlier);
+    const run = (latest.current.get(key) ?? 0) + 1;
+    latest.current.set(key, run);
     set(key, { status: "sending" });
-    void sendNetworkOrder(origin, order).then(view => { set(key, { status: "waiting", order: view }); poll(key, view.id, 0); })
-      .catch(error => set(key, { status: "failed", error: error instanceof ApiError ? error.code : "generic" }));
+    void sendNetworkOrder(origin, order).then(view => { if (latest.current.get(key) !== run || !alive.current) return; set(key, { status: "waiting", order: view }); poll(key, view.id, 0, run); })
+      .catch(error => { if (latest.current.get(key) === run) set(key, { status: "failed", error: error instanceof ApiError ? error.code : "generic" }); });
   }, [origin, poll, set]);
   return { states, give };
 }
