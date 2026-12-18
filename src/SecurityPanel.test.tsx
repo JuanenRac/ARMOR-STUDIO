@@ -303,14 +303,15 @@ describe("the security screen", () => {
     const here = dirname(fileURLToPath(import.meta.url));
     const css = readFileSync(join(here, "security.css"), "utf8");
     const source = readFileSync(join(here, "SecurityPanel.tsx"), "utf8");
+    const browser = readFileSync(join(here, "SecurityOptionsBrowser.tsx"), "utf8");
     expect(css).toMatch(/\.sec-options-grid\s*\{[^}]*grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/);
     expect(css).toMatch(/max-width:\s*1100px\)\s*\{\s*\.sec-options-grid\s*\{\s*grid-template-columns:\s*repeat\(2/);
     expect(css).toMatch(/max-width:\s*640px\)[^}]*\.sec-options-grid\s*\{\s*grid-template-columns:\s*minmax\(0,\s*1fr\)/);
     expect(css).toMatch(/\.sec-options-grid > \.sec-option select\s*\{[^}]*max-width:\s*16rem/);
     // the grid wraps the same list of settings as before (one cell for each, none added or dropped) and each selector points at its help
     expect(source.match(/OPTIONS\.filter\(option => !option\.optional/g)).toHaveLength(1);
-    expect(source).toContain('className="sec-options-grid"');
-    expect(source).toContain("aria-describedby={`sec-opt-help-${option.id}`}");
-    expect(source).toContain("id={`sec-opt-help-${option.id}`}");
+    expect(browser).toContain('className="sec-options-grid"');
+    expect(browser).toContain("aria-describedby={helpId}");
+    expect(browser).toContain("const helpId = `sec-opt-help-${option.id}`");
   });
 });
