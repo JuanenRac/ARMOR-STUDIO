@@ -19,6 +19,8 @@ import { errorText } from "./apiErrorText";
 import { changeSecurityOptions, readSecurityOptions, type SecurityOptionsState } from "./api/security";
 import type { SecurityOptions } from "./capabilities";
 import { useCapabilities } from "./sessionContext";
+import { SecurityOptionsBrowser } from "./SecurityOptionsBrowser";
+import { isLowering, type OptionValue, type ProfileChange, type ProfileId } from "./securityGroups";
 
 type Props = { t: (key: string) => string; origin: string; isAdmin: boolean };
 type Say = (text: string, bad?: boolean) => void;
@@ -336,7 +338,7 @@ const OPTIONS: Array<{ key: OptionKey; id: string; values: Array<string | boolea
 ];
 const valueName = (t: (key: string) => string, id: string, value: string | boolean) => typeof value === "boolean" ? t(value ? "sec_opt_on" : "sec_opt_off") : t(`sec_opt_${id}_${value}`);
 /** The options an administrator turns on and off: only where the server announced them. Lowering one asks first; the one the environment fixes cannot be moved from here. */
-export const isLowering = (values: Array<string | boolean>, from: string | boolean | undefined, to: string | boolean): boolean => values.indexOf(to) > values.indexOf(from ?? values[0]!);
+export { isLowering, OPTIONS as SECURITY_OPTIONS };
 
 /** The two sizes of a spoken turn: the ranges the server holds them to (its own ceilings). */
 export const VOICE_LIMITS = {
@@ -633,35 +635,32 @@ ${t(`sec_opt_${option.id}_warn`)}`, t))) return;
     finally { setBusy(false); }
   };
   if (!state) return message.text ? <Message message={message} /> : null;
+  const options = OPTIONS.filter(option => !option.optional || state.settings[option.key] !== undefined);
+  const applyProfile = async (profile: ProfileId, changes: ProfileChange[]): Promise<boolean> => {
+    const lowers = changes.filter(item => item.lowers);
+    const question = `${t("sec_org_profile_confirm").replace("{profile}", t(`sec_org_profile_${profile}`))}\n${lowers.map(item => `- ${t(`sec_opt_${item.id}`)}: ${valueName(t, item.id, item.to)}`).join("\n")}`;
+    if (lowers.length > 0 && !(await askConfirm(question, t))) return false;
+    return applyLimits(Object.fromEntries(changes.map(item => [item.key, item.to])) as Partial<SecurityOptions>, false);
+  };
+  const extras = {
+    voice: typeof state.settings["alarm_audio.custom_sounds"] === "boolean" ? <AlarmSounds t={t} origin={origin} spokenOn={state.settings["alarm_audio.spoken"] === true} customOn={state.settings["alarm_audio.custom_sounds"]} /> : null,
+    cameras: typeof state.settings["vision.semantic_search"] === "boolean" ? <VisionPersonal t={t} state={state} apply={applyLimits} busy={busy} /> : null,
+    access: state.settings["network.lan_ca"] === true ? <p><a href={`${origin}/api/v1/security/lan-ca`} download="armor-lan-ca.crt" data-testid="security-lanca-download">{t("sec_lanca_download")}</a></p> : null,
+    nodes: (state.ingest_shared_token_nodes ?? []).length > 0 ? <p className="notice" role="status" data-testid="security-shared-token-nodes">{fill(t("sec_opt_ingeststrict_nodes"), { nodes: (state.ingest_shared_token_nodes ?? []).map(item => item.node_id).join(", ") })}</p> : null,
+    advanced: <>
+      {typeof state.settings["voice.turn_max_bytes"] === "number" && <VoiceLimits t={t} state={state} apply={applyLimits} busy={busy} />}
+      {(typeof state.settings["media.retention_snapshot_days"] === "number" || typeof state.settings["vision.timeline_days"] === "number") && <RetentionLimits t={t} state={state} apply={applyLimits} busy={busy} />}
+      {typeof state.settings["vision.service_url"] === "string" && <VisionService t={t} state={state} apply={applyLimits} busy={busy} />}
+      {state.settings["client.trusted_devices"] === true && typeof state.settings["client.trusted_session_h"] === "number" && <TrustedHours t={t} state={state} apply={applyLimits} busy={busy} />}
+      {typeof state.settings["nodes.maintenance_max_s"] === "number" && <NodeMaintenanceLimit t={t} state={state} apply={applyLimits} busy={busy} />}
+      {typeof state.settings["reports.timeout_s"] === "number" && <ReportLimits t={t} state={state} apply={applyLimits} busy={busy} />}
+    </>,
+  };
   return <article className="stack-card sec-card" data-testid="security-options">
     <h3>{t("sec_group_options")}</h3>
     <p className="muted">{t("sec_opt_help")}</p>
-    <div className="sec-options-grid" data-testid="security-options-grid">
-    {OPTIONS.filter(option => !option.optional || state.settings[option.key] !== undefined).map(option => {
-      const current = state.settings[option.key];
-      const fixed = state.locked.includes(option.key);
-      const lowest = option.values[option.values.length - 1];
-      return <fieldset key={option.key} className="sec-option" data-testid={`security-option-${option.id}`} disabled={busy || fixed}>
-        <legend>{t(`sec_opt_${option.id}`)}</legend>
-        <p className="muted" id={`sec-opt-help-${option.id}`}>{t(`sec_opt_${option.id}_help`)}</p>
-        <select aria-describedby={`sec-opt-help-${option.id}`} aria-label={t(`sec_opt_${option.id}`)} value={String(current)} onChange={event => { const picked = option.values.find(value => String(value) === event.target.value); if (picked !== undefined) void change(option, picked); }}>
-          {option.values.map(value => <option key={String(value)} value={String(value)}>{valueName(t, option.id, value)}</option>)}
-        </select>
-        {current === lowest && !option.calm && <p className="notice bad" role="alert" data-testid={`security-option-${option.id}-warning`}>{t(`sec_opt_${option.id}_warn`)}</p>}
-        {fixed && <p className="muted">{t("sec_opt_fixed").replace("ARMOR_DISARM_PIN", option.fixedBy ?? "ARMOR_DISARM_PIN")}</p>}
-      </fieldset>;
-    })}
-    {(state.ingest_shared_token_nodes ?? []).length > 0 && <p className="notice" role="status" data-testid="security-shared-token-nodes">{fill(t("sec_opt_ingeststrict_nodes"), { nodes: (state.ingest_shared_token_nodes ?? []).map(item => item.node_id).join(", ") })}</p>}
-    {typeof state.settings["alarm_audio.custom_sounds"] === "boolean" && <AlarmSounds t={t} origin={origin} spokenOn={state.settings["alarm_audio.spoken"] === true} customOn={state.settings["alarm_audio.custom_sounds"]} />}
-    {typeof state.settings["voice.turn_max_bytes"] === "number" && <VoiceLimits t={t} state={state} apply={applyLimits} busy={busy} />}
-    {(typeof state.settings["media.retention_snapshot_days"] === "number" || typeof state.settings["vision.timeline_days"] === "number") && <RetentionLimits t={t} state={state} apply={applyLimits} busy={busy} />}
-    {typeof state.settings["vision.semantic_search"] === "boolean" && <VisionPersonal t={t} state={state} apply={applyLimits} busy={busy} />}
-    {state.settings["network.lan_ca"] === true && <p><a href={`${origin}/api/v1/security/lan-ca`} download="armor-lan-ca.crt" data-testid="security-lanca-download">{t("sec_lanca_download")}</a></p>}
-    {typeof state.settings["vision.service_url"] === "string" && <VisionService t={t} state={state} apply={applyLimits} busy={busy} />}
-    {state.settings["client.trusted_devices"] === true && typeof state.settings["client.trusted_session_h"] === "number" && <TrustedHours t={t} state={state} apply={applyLimits} busy={busy} />}
-    {typeof state.settings["nodes.maintenance_max_s"] === "number" && <NodeMaintenanceLimit t={t} state={state} apply={applyLimits} busy={busy} />}
-    {typeof state.settings["reports.timeout_s"] === "number" && <ReportLimits t={t} state={state} apply={applyLimits} busy={busy} />}
-    </div>
+    <SecurityOptionsBrowser t={t} options={options} state={state} busy={busy} valueName={(id: string, value: OptionValue) => valueName(t, id, value)} extras={extras} onProfile={applyProfile}
+      onChange={(picked, value) => { const option = OPTIONS.find(item => item.key === picked.key); if (option) void change(option, value); }} />
     <p className="muted">{t("sec_opt_node_pending")}</p>
     <Message message={message} />
   </article>;
