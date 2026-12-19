@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.8.4.7] - Balancing time in the solar alarm levels and security switches for the wall screen and device commands
+
 - **The solar alarm levels have the time a cell may be balanced** (Inverters, alarm levels; 0: never), and its own alarm has its words and help in the eight languages.
 
 - The copy of the HTTP contract types is taken again from ARMOR-COMMON: the long balancing alarm of the server starts at 120 minutes (0: never).
