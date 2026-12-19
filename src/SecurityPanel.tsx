@@ -299,6 +299,8 @@ const OPTIONS: Array<{ key: OptionKey; id: string; values: Array<string | boolea
   { key: "panel.solar", id: "panelsolar", values: [false, true], optional: true },   // off by default; on lets the account of a wall screen read the solar equipment, so it asks first
   { key: "panel.firmware", id: "panelfirmware", values: [false, true], optional: true },   // off by default; on lets the account of a wall screen download the kept firmware image of the solar screen, so it asks first
   { key: "panel.solar_serials", id: "panelsolarserials", values: [false, true], optional: true },   // off by default; on gives the serial numbers of the equipment to a wall screen, so it asks first
+  { key: "panel.voice", id: "panelvoice", values: [false, true], fixedBy: "ARMOR_PANEL_VOICE", optional: true },   // off by default; on lets the solar wall screen send what its microphone hears to be written down, so it asks first
+  { key: "panel.silence", id: "panelsilence", values: [false, true], fixedBy: "ARMOR_PANEL_SILENCE", optional: true },   // off by default; on lets the solar wall screen stop a battery notice from being announced, so it asks first
   { key: "solar.panel_battery_ops", id: "panelbattery", values: [false, true], optional: true },   // off by default; on lets the account of a wall screen reset the counters of a battery, so it asks first
   { key: "solar.wifi_dongle", id: "wifidongle", values: [false, true], optional: true },   // off by default; on opens a port of the server for a device with no authentication, so it asks first
   { key: "panel.camera_view", id: "panelcamera", values: [false, true], optional: true },   // off by default; on lets the account of a wall panel look at a camera, so it asks first
