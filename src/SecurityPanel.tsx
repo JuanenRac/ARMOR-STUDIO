@@ -275,6 +275,7 @@ const OPTIONS: Array<{ key: OptionKey; id: string; values: Array<string | boolea
   { key: "remote.gate_by_route", id: "remotegate", values: [true, false], optional: true },   // on by default; turning it off leaves administering from outside to the older list of paths, so it asks first
   { key: "server.alarm_state_signature_node_only", id: "alarmsignnode", values: [true, false], calm: true, optional: true },   // off by default; hardening, so only turning it off from on asks first
   { key: "admin.firmware_refuse_downgrade", id: "fwdowngrade", values: [true, false], optional: true },   // on by default; turning it off lets a release that moved back install an older firmware, so it asks first
+  { key: "devices.refuse_local_command_url", id: "localurl", values: [true, false], optional: true },   // on by default; turning it off lets a device order call the machine of the server itself, so it asks first
   { key: "cameras.allow_public_hosts", id: "camhosts", values: [false, true], optional: true },   // on by default, as it always was; the warning shows while it is on
   { key: "session.rotate_id", id: "rotateid", values: [true, false], calm: true, optional: true },   // off by default; hardening, so only turning it off asks first
   { key: "nodes.ingest_strict", id: "ingeststrict", values: [true, false], calm: true, optional: true },   // off by default so the boards in the field keep working; hardening, so only turning it off from on asks first
@@ -298,7 +299,6 @@ const OPTIONS: Array<{ key: OptionKey; id: string; values: Array<string | boolea
   { key: "panel.preflight", id: "panelpreflight", values: [false, true], optional: true },   // off by default; on lets the account of a wall panel read the check before arming, so it asks first
   { key: "panel.solar", id: "panelsolar", values: [false, true], optional: true },   // off by default; on lets the account of a wall screen read the solar equipment, so it asks first
   { key: "panel.firmware", id: "panelfirmware", values: [false, true], optional: true },   // off by default; on lets the account of a wall screen download the kept firmware image of the solar screen, so it asks first
-  { key: "panel.solar_serials", id: "panelsolarserials", values: [false, true], optional: true },   // off by default; on gives the serial numbers of the equipment to a wall screen, so it asks first
   { key: "panel.voice", id: "panelvoice", values: [false, true], fixedBy: "ARMOR_PANEL_VOICE", optional: true },   // off by default; on lets the solar wall screen send what its microphone hears to be written down, so it asks first
   { key: "panel.silence", id: "panelsilence", values: [false, true], fixedBy: "ARMOR_PANEL_SILENCE", optional: true },   // off by default; on lets the solar wall screen stop a battery notice from being announced, so it asks first
   { key: "solar.panel_battery_ops", id: "panelbattery", values: [false, true], optional: true },   // off by default; on lets the account of a wall screen reset the counters of a battery, so it asks first
