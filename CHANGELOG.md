@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- The copy of the HTTP contract types is taken again from ARMOR-COMMON: it now has the two routes a solar wall screen uses to silence a battery notice and to have a spoken order written down. No change in behaviour.
 - **An order to a network node given again is no longer overwritten by the earlier one:** pressing a device button (ping, ports, look at the page) a second time while the first was still being asked about could show the result of the first, or keep following it. Only the latest giving counts now. Tests of the whole life of an order added (done, expired, refused, a server that stops answering, the screen closed).
 - **Tests of saves and uploads that fail:** reading and saving each design when another screen saved first or the server fails, and sending an update or a firmware file when the server asks for a fresh proof of identity or refuses it.
 
