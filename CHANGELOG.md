@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- The README figures state the current number of automated tests.
+
 - **Spoken orders and notice silencing of the solar wall screen are switched in Security:** two new options among the wall panels, both off by default, with a warning and a confirmation before turning them on. When the server has `ARMOR_PANEL_VOICE` or `ARMOR_PANEL_SILENCE` set, the option is shown fixed by the environment. An older server does not show them.
 
 ## [0.8.4.6] - Security options by topic and the switch of the solar screen update
