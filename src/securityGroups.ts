@@ -24,7 +24,7 @@ export const TOPIC_OPTIONS: Record<SecurityTopic, string[]> = {
   voice: ids("voice voicedisarm mobilevoice wakeword voiceturn alspoken alsounds"),
   cameras: ids("rtsp camhosts captalarm vtimeline heatmap actevents aispatial ailearn presence"),
   nodes: ids("feed sign ordersig cmdsig ingeststrict nvs recording"),
-  panels: ids("panelsolar panelsolarserials panelbattery panelpreflight panelcamera panellive"),
+  panels: ids("panelsolar panelsolarserials panelvoice panelsilence panelbattery panelpreflight panelcamera panellive"),
   solar: ids("portsettings batteryservice batterywrite loadshed balance oldread"),
   updates: ids("fwdowngrade firmwarestore firmwarescreenpush firmwarebench panelfirmware appupdates cm5update updatebundle fwrollout backup"),
   reports: ids("dailysummary metrics heartbeat livenotices"),

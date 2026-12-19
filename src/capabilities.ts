@@ -85,6 +85,10 @@ export type SecurityOptions = {
   "panel.firmware": boolean;
   /** The details of one solar device given to a wall panel also carry the serial numbers (off by default). */
   "panel.solar_serials": boolean;
+  /** The solar wall screen may have a spoken order written down (off by default). */
+  "panel.voice": boolean;
+  /** The solar wall screen may silence a battery notice with the PIN of its account (off by default). */
+  "panel.silence": boolean;
   /** The account of a wall panel may reset the counters of a battery with its PIN, while writing to batteries is on (off by default). */
   "solar.panel_battery_ops": boolean;
   /** The server listens for an inverter's Wi-Fi dongle and reads it (off by default). */
