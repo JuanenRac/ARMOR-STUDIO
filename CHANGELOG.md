@@ -4,6 +4,12 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The solar alarm levels have the time a cell may be balanced** (Inverters, alarm levels; 0: never), and its own alarm has its words and help in the eight languages.
+
+- **The security switch for the serial numbers on a wall screen is gone:** the solar screen is always given them.
+
+- **Configuration, Security has the switch that refuses device commands aimed at the server itself** (on by default; only new or changed commands).
+
 - The README figures state the current number of automated tests.
 
 - **Spoken orders and notice silencing of the solar wall screen are switched in Security:** two new options among the wall panels, both off by default, with a warning and a confirmation before turning them on. When the server has `ARMOR_PANEL_VOICE` or `ARMOR_PANEL_SILENCE` set, the option is shown fixed by the environment. An older server does not show them.

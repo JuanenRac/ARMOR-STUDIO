@@ -83,8 +83,8 @@ export type SecurityOptions = {
   "panel.solar": boolean;
   /** The account of a wall panel may ask the firmware store for a newer version of the solar screen and download it, read only (off by default). */
   "panel.firmware": boolean;
-  /** The details of one solar device given to a wall panel also carry the serial numbers (off by default). */
-  "panel.solar_serials": boolean;
+  /** A device command URL aimed at the machine of the server itself is refused when made or changed (on by default). */
+  "devices.refuse_local_command_url": boolean;
   /** The solar wall screen may have a spoken order written down (off by default). */
   "panel.voice": boolean;
   /** The solar wall screen may silence a battery notice with the PIN of its account (off by default). */

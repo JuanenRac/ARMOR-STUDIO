@@ -20,11 +20,11 @@ const ids = (text: string): string[] => text.split(/\s+/).filter(Boolean);
 /** The ids of the options of each topic. Every option is in exactly one. */
 export const TOPIC_OPTIONS: Record<SecurityTopic, string[]> = {
   alarm: ids("pin modes modepin modesched modelower panelsync sirenfault panic panicgesture duresstrail vacation hash"),
-  access: ids("netlogin country rotateid trusted lock enrolment publicaccess lanca"),
+  access: ids("netlogin country rotateid trusted lock enrolment publicaccess lanca localurl"),
   voice: ids("voice voicedisarm mobilevoice wakeword voiceturn alspoken alsounds"),
   cameras: ids("rtsp camhosts captalarm vtimeline heatmap actevents aispatial ailearn presence"),
   nodes: ids("feed sign ordersig cmdsig ingeststrict nvs recording"),
-  panels: ids("panelsolar panelsolarserials panelvoice panelsilence panelbattery panelpreflight panelcamera panellive"),
+  panels: ids("panelsolar panelvoice panelsilence panelbattery panelpreflight panelcamera panellive"),
   solar: ids("portsettings batteryservice batterywrite loadshed balance oldread"),
   updates: ids("fwdowngrade firmwarestore firmwarescreenpush firmwarebench panelfirmware appupdates cm5update updatebundle fwrollout backup"),
   reports: ids("dailysummary metrics heartbeat livenotices"),
