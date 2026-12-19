@@ -6,6 +6,8 @@ All notable changes to this project are documented here.
 
 - **The solar alarm levels have the time a cell may be balanced** (Inverters, alarm levels; 0: never), and its own alarm has its words and help in the eight languages.
 
+- The copy of the HTTP contract types is taken again from ARMOR-COMMON: the long balancing alarm of the server starts at 120 minutes (0: never).
+
 - **The security switch for the serial numbers on a wall screen is gone:** the solar screen is always given them.
 
 - **Configuration, Security has the switch that refuses device commands aimed at the server itself** (on by default; only new or changed commands).
