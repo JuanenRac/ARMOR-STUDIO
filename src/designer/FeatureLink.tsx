@@ -2,7 +2,7 @@
  * The tie of a drawn object to another menu of Studio: a video intercom to a camera of the Cameras menu, its indoor monitor to the intercom it answers, an alarm panel or keypad to a real
  * panel of the Alarm panels menu, and a stair light to a device of the Devices menu. The select offers what exists, says what the thing it is tied to reports now (a panel guarding or
  * sounding, a device on or off), and a button goes to the menu itself. It is part of the properties of the object, so the tie is kept in the design.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { AlarmNodeView, StudioDevice } from "../api";
 import type { FeatureLink, FeatureLinkKind, SiteFeature } from "../domain";

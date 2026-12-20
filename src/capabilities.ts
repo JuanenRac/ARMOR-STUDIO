@@ -1,7 +1,7 @@
 /**
  * What the signed-in person may do and what the server offers, from one place. A server that announces its capabilities (the `capabilities` field of the session) is believed;
  * an older one does not send the field, and then everything the role allowed before stays allowed (and what needs a feature only the new server has stays hidden).
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { Role } from "./api/users";
 

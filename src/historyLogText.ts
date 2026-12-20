@@ -1,7 +1,7 @@
 /**
  * The words of the tabs of the History, of the list of connections and of the connection and system events, one row per phrase: en, es, de, fr, it, ja, zh. Portuguese is in ptCatalogue.ts
  * like every other phrase.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { Locale } from "./i18n";
 

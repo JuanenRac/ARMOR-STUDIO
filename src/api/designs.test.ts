@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ApiError } from "./transport";
 import { deleteDesignVersion, deleteDesignVersions, listDesignVersions, readAlarmDesign, readDesignVersion, readElectrical, readNetworkDesign, readSite, readSolarDesign, saveSolarDesign, saveAlarmDesign, saveElectrical, saveNetworkDesign, saveSite, type DesignKind } from "./designs";

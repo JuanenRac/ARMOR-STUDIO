@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 import { userCall } from "./transport";
 /** The notice levels (1 to 10) and which of them reach the phones and the other places alarms are sent (see ARMOR-SERVER's notices.ts). */
 export type NoticeMine = { min_level: number | null; server_min_level: number; effective_min_level: number };

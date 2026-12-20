@@ -1,7 +1,7 @@
 /**
  * The way out of the example readings: a made-up reading tries a menu before a gateway node reports, and when the real ones are wanted this takes every example away, so that the devices
  * wait for their first real reading. Nothing is drawn when there is no example. Operators and administrators only.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useState } from "react";
 import { removeSolarExamples } from "../api";

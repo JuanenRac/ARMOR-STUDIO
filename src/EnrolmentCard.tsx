@@ -2,7 +2,7 @@
  * Configuration > Security: the QR that sets up an app on a phone. An administrator keeps the installations they set up (a name and an https address each, in this browser only), picks one
  * and makes a QR with the address, the fingerprint of the local authority and a code of one use for five minutes. The QR holds no password and opens no session. The code ends by itself and the
  * picture goes away with it. It works once the server option "set-up code for apps" is on; off, the server answers 404 and the card says so.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { makeEnrolmentCode } from "./api/enrolment";

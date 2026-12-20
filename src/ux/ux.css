@@ -1,3 +1,5 @@
+/* Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+   GPL-3.0-or-later - see LICENSE */
 /* The skip link, the hidden announcement of the open menu and the warning under the password field (src/ux). */
 .skip-link { position: absolute; left: .5rem; top: -4rem; z-index: 1000; padding: .55rem .9rem; border-radius: 8px; background: #0e2632; color: #e9ffff; border: 2px solid #51e6d0; text-decoration: none; font-weight: 600; }
 .skip-link:focus, .skip-link:focus-visible { top: .5rem; outline: none; }

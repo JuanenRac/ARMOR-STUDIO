@@ -2,7 +2,7 @@
  * The preferences of the person at the console: how the help is given (guided tours, hover hints), how the page moves and how dense it is, where it opens and what it announces.
  * They belong to the browser (a phone and a desk do not want the same), are read with the same suspicion as the rest of the browser's storage, and are applied to the page as attributes
  * of <html> so that every style sheet can follow them. The store is a plain module, read from anywhere and watched by components.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useSyncExternalStore } from "react";
 import type { View } from "./domain";

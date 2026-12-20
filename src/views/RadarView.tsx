@@ -1,7 +1,7 @@
 /**
  * The radar view: the operator's own site design (terrain, buildings, cameras, radars with their coverage) with the targets the
  * radars report right now drawn where they stand, their recent path, and the ignore zones; and the field nodes beside it.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { askConfirm } from "../askConfirm";
 import { useEffect, useMemo, useRef, useState } from "react";

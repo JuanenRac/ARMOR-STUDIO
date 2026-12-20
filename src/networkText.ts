@@ -2,7 +2,7 @@
  * Interface text of the Network menu and the Network Designer, one row per phrase: English, Spanish, German, French, Italian, Japanese, Chinese.
  * `net_` phrases are the menu, `netkind_` the kinds of device, `netev_` the events (with {0}, {1} ... for the names and figures), `netstate_` the state of the
  * internet, `alarm_network_` the alarms the server raises about the network, and `nd_` the Network Designer.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { cataloguesFromRows, type Row, type RowCatalogues } from "./catalogueRows";
 

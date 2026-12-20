@@ -1,7 +1,7 @@
 /**
  * Network Designer operations: every edit the designer makes, as a pure function from one design to the next, so they are testable and the undo history is simply the list of
  * designs.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { shiftWires } from "../cable/wire";
 import { nextId } from "../designer/ops";

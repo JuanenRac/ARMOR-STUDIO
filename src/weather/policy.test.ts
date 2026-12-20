@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 import { describe, expect, it } from "vitest";
 import { WEATHER_ORIGINS } from "./api";
 import headers from "../../nginx/security_headers.conf?raw";

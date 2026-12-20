@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 import { describe, expect, it, vi } from "vitest";
 import { ensureLocale, isLocaleLoaded, locales, requiredUiKeys, text } from "./i18n";
 import { sourceCatalogues, HINT_PREFIX } from "./i18nSources";

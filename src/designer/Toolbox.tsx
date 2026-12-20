@@ -2,7 +2,7 @@
  * A floating tool panel: icons only, a tooltip with the name, what it does and its key, grouped by purpose, and
  * movable - drag it by its grip anywhere inside the canvas; each panel remembers where it was left. The 2D plan and
  * the 3D view each have their own panel with their own tools.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { ICON } from "./icons";

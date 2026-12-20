@@ -2,7 +2,7 @@
  * The dialog that arms the system in a mode (Away, Home or Night), switches between them, or disarms. It only exists while the server has the arming modes on. A mode that defends nothing
  * asks to be confirmed (the server answers `no_zones_assigned`), and a change to a mode that defends less than the one in force asks for the PIN, like a disarm (the server answers with a
  * PIN error and the dialog asks; it never guesses which change lowers the defence). Disarming has its own PIN dialog and keeps its way.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useState, type ReactNode } from "react";
 import "./arming-modes.css";

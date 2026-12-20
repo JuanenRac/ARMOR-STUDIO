@@ -2,7 +2,7 @@
  * The words of the menu tours, in the eight languages: the first step of each tour is the opening of the Help, so the tour and the book never say different things, and the next ones
  * are written in menuStepsMonitor.ts, menuStepsEnergyHouse.ts, menuStepsDesign.ts and menuStepsAdmin.ts. The console reads these words from the language tables that
  * tools/build_locales.mjs writes; this file is only read by that tool and by the tests.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { HELP_SECTIONS, HELP_PT } from "../helpText";
 import { LANGUAGE_ORDER, type RowCatalogues } from "../catalogueRows";

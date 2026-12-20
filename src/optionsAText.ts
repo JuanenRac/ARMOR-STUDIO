@@ -2,7 +2,7 @@
  * Interface text of the security switches for: the cameras that capture evidence when an alarm sounds, the live notices of the console channel, the vacation mode, the signed
  * commands, the encrypted backups, the load shedding and the energy balance (Configuration > Security).
  * One row per phrase: English, Spanish, German, French, Italian, Japanese, Chinese; Portuguese (of Portugal) follows in PT.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { cataloguesFromRows, type Row, type RowCatalogues } from "./catalogueRows";
 

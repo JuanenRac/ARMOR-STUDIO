@@ -1,7 +1,7 @@
 /**
  * The settings of the cameras, inside the Cameras menu: the list, the connection of each one (address, ports, stream, user and password), the search for cameras on the network
  * and the removal of one.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { CameraTraits } from "./api/cameras";
 import { PasswordInput } from "./components/PasswordInput";

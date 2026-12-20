@@ -1,7 +1,7 @@
 /**
  * The parsers that ARMOR-COMMON generates from its JSON Schemas (armor-parsers.ts, a copy of the generated file) against the seeded cases of the shared contracts: the valid vectors and
  * mutations of them, each with the verdict of the Python validator. The copy must be what ARMOR-COMMON generates now, and the parsers must say what the Python validator says.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import fs from "node:fs";
 import path from "node:path";

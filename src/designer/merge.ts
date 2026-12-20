@@ -2,7 +2,7 @@
  * Merging buildings: two buildings whose walls touch become one built mass. Where their walls lie on the same line the wall is made once (the taller building keeps it, the other leaves
  * a gap there), and a door, a window or any opening in that wall - whichever of the two buildings it was drawn on - is cut through it and seen from both faces.
  * Kept apart from the drawing so it is tested on its own.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { Building, Opening, Point } from "../domain";
 import { edgeOf, floorBottom, totalHeight } from "./geometry";

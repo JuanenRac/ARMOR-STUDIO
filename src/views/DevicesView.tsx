@@ -1,7 +1,7 @@
 /**
  * The Devices menu: every sensor and actuator besides the cameras and radars. Cards coloured by kind with their live state, commands for
  * the ones that can be switched, a form to add or edit one (with presets for common ecosystems), and a way to try it out by hand.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { askConfirm } from "../askConfirm";
 import { useMemo, useState, type FormEvent } from "react";

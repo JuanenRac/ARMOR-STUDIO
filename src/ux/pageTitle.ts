@@ -1,7 +1,7 @@
 /**
  * The title of the browser tab says which menu is open ("Alarms · A.R.M.O.R. Studio"), so a tab bar, the history and a screen reader's window list tell the tabs apart. While the alarm
  * announcer blinks a "(2) ⚠ " in front of the title, that prefix is kept.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useEffect } from "react";
 import { UX } from "./config";

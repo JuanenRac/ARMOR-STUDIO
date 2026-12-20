@@ -1,6 +1,6 @@
 /**
  * Small phrases of the console's frame (top bar, sidebar), in seven languages (the eighth, Portuguese, is in ptCatalogue.ts).
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { cataloguesFromRows, type Row } from "./catalogueRows";
 

@@ -1,7 +1,7 @@
 /**
  * Characterization of the interface text modules: every catalogue written one row per phrase has the same keys in the seven languages, no empty phrase and the same {n} placeholders in
  * every language; where Portuguese is present it has the same keys as English.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { describe, expect, it } from "vitest";
 

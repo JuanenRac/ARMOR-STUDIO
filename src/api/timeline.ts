@@ -1,7 +1,7 @@
 /**
  * The review timeline of the vision service (GET and DELETE /api/v1/vision/timeline): the events of the alert zones and the detection zones, newest first, with the evidence taken when
  * they were seen. It is kept only while the security option vision.timeline is on; operators and administrators read it, administrators delete.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { userCall } from "./transport";
 import type { VisionTimeline, VisionTimelineDeleted, VisionTimelineItem } from "./contract/armor-rest";

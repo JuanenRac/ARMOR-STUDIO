@@ -2,7 +2,7 @@
  * The battery service mode as the console needs it: the order of the phases (the same table the node and the server follow), the two codes of the stickers (the one on a battery and
  * the one on the slot of a group), what the person is warned of before taking a module away, which groups and modules can be chosen, and what the node's questions allow answering.
  * Pure: tested on a computer. Nothing here talks to a battery.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { SolarBatteryReading, SolarDeviceView } from "./solarModel";
 import type { ServiceSessionLive } from "./api/batteryService";

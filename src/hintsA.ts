@@ -1,7 +1,7 @@
 /**
  * Hover hints, part 1: the menus, the alarms, the cameras and the controls every screen shares. One row per label key, in the order
  * en, es, de, fr, it, ja, zh. See hoverHints.ts.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D)
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 export type Hint = readonly [string, string, string, string, string, string, string];

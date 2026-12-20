@@ -2,7 +2,7 @@
  * Starting points for the alarm drawing (a flat, a shop, a warehouse with its perimeter). Each one is a data file (templates/*.json) checked against templates/template.schema.json; there is
  * no drawing logic here, only the check of a file against its schema and the way a template becomes a design: the texts are keys that the console translates, and the result goes through
  * the same reader as any design that comes back from the server, so it can never hold what a design may not.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import schema from "./templates/template.schema.json";
 import flat from "./templates/flat.json";

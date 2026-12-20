@@ -1,7 +1,7 @@
 /**
  * The Automations menu: "when this happens, do that". Each automation is drawn as a sentence; the form builds one from a trigger
  * (a device reaching a state, an alarm, the mode), an optional mode limit and up to six actions.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { askConfirm } from "../askConfirm";
 import { useState, type FormEvent } from "react";

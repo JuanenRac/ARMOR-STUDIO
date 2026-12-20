@@ -2,7 +2,7 @@
  * What the Weather menu asks of the Internet, and of whom: Open-Meteo (the forecast, the air quality and pollen, the search of a place by name, and the past radiation the Solar Designer's estimate reads; no key, the data is CC BY 4.0), RainViewer (the
  * rain radar of the last two hours) and EUMETSAT (the infrared image of the clouds from the Meteosat satellite), plus the tiles of Esri's base map. Nothing is asked until the person turns the
  * menu on, and what leaves is only the coordinates of the place they chose. The addresses are listed in one place so that the page's security policy allows exactly these.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { parseAirQuality, parseForecast, parsePlaces, parseRadarFrames, type AirQuality, type Forecast, type Frame, type Place } from "./model";
 

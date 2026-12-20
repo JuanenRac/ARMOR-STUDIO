@@ -2,7 +2,7 @@
  * Starting points for the site plan: a building that brings its own floor plan (its footprint, the height of each floor, its doors and windows) and the radars on each floor, with the floor
  * of every radar set. A template only adds to the plan; nothing already drawn is touched, and the new pieces are put to the east of what is there so they never overlap it.
  * The numbers are a typical building to be adjusted to the real one, not a design.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { clamp, DEFAULT_ROOF, fitDimensions, nextId, rescaleDevices, round2, type SiteModel } from "../designer/ops";
 import { toPercent } from "../designer/model";

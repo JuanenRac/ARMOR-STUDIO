@@ -1,7 +1,7 @@
 /**
  * What the equipment itself counts and says besides its readings: the totals and limits of a battery stack, the energy an inverter counts, its options, factory
  * settings, accepted charge currents and the battery it hears, and the cell gap of each full charge. All of it is read only, and shown only when it was said.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { ReactNode } from "react";
 import { readFullCharges } from "./api";

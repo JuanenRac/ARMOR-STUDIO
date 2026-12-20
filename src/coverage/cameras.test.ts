@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 // Q: the camera looked at like a radar: its own floor (read safely from the stored design), the 3D check with a vertical field that errs on the small side, the cones, and a plan imported
 // from a JSON file that is read strictly. Written as a characterization of what the check said about a camera before, then the new things.
 import { describe, expect, it } from "vitest";

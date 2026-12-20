@@ -1,6 +1,6 @@
 /**
  * The pairing code of a node, for the form that adds a node: shown as a QR code (the id of the node and the address of the server, no secret) and read from the camera or from a picture.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
 import jsQR from "jsqr";

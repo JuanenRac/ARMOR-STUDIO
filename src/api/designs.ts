@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 import { ApiError, endpoint, localSession, timedFetch, userCall } from "./transport";
 export type SiteDocument = { revision: number; updated_at: string | null; updated_by: string | null; site: Record<string, unknown> | null };
 export const readSite = (origin: string) => userCall<SiteDocument>(origin, "GET", "/api/v1/site");

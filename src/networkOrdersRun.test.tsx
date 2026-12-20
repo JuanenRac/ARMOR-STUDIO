@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 // @vitest-environment jsdom
 /** A manual order to a network node and what becomes of it: sent, waited for, done, expired, refused, a server that stops answering, and an order given again. */
 import { act } from "react";

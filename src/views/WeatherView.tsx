@@ -1,7 +1,7 @@
 /**
  * The Weather menu: the weather of the place where the installation is - now, the rain of the next hour, the warnings the forecast implies, a live radar of rain and clouds, the next 48 hours
  * and ten days, the air and the pollen, the sun and the moon. It asks the Internet (see weather/api.ts) only after the person turns it on, and only while it is open.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { Translate } from "../components/camera";

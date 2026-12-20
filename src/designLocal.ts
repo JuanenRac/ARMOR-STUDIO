@@ -2,7 +2,7 @@
  * The copy of a drawing (electrical, network, alarm) that this browser keeps for ONE server. It is there when the server is not, and it remembers what the server's revision was when the
  * copy was last in step with it and whether there are changes that never reached it - so an edit made while the connection was down is put back and sent when it returns, and the
  * drawing of one installation is never offered to another (the key carries the address of the server) nor the unsent edit of one person to the next who signs in (it carries the user).
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { forUser, lastUser, ownKeys, storageUser } from "./storageScope";
 import { onSessionCleared } from "./sessionMemory";

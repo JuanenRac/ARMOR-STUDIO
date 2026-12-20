@@ -1,7 +1,7 @@
 /**
  * The guided tours of Studio: each one is a list of steps, and a step says which menu to open, which part of the page to light up and which picture to show. The words of a step are in
  * tourText.ts under `tour_<id>_<n>_t` (title) and `tour_<id>_<n>_b` (body), so a step cannot exist without its sentences in the eight languages.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { View } from "../domain";
 import type { ArtId } from "./TourArt";

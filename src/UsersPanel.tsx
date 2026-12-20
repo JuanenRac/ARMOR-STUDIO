@@ -1,7 +1,7 @@
 /**
  * Configuration > Users: your own account (name and password) for everyone, and for an administrator the list of Studio users
  * with creation, renaming, new passwords, roles and removal. Passwords are only ever typed here; the server keeps a hash.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { PasswordInput } from "./components/PasswordInput";
 import { askConfirm } from "./askConfirm";

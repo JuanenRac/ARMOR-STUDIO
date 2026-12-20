@@ -1,6 +1,6 @@
 /**
  * The System menu: the server's version, uptime and mode, what it holds and how full it is, how it connects, and the audit trail.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useMemo, useState } from "react";
 import { CopyButton } from "../components/CopyButton";

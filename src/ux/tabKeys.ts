@@ -2,7 +2,7 @@
  * Arrow keys across the tabs of every tab list of the console: Left and Right move to the previous and the next tab, Home and End to the first and the last, and the tab that
  * receives the keyboard is opened (a tab list is a single place to stop with the keyboard, and the arrows move inside it). Tabs that are off (disabled) are skipped. One listener
  * serves every `role="tablist"`, so the tab lists need nothing of their own.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useEffect } from "react";
 

@@ -3,7 +3,7 @@
  * System menu draws the traffic of each network card and the use of each disk (the server's own history holds only the totals). Nothing is made up: a card or a disk that
  * a sample does not list has a gap there, a rate the server could not measure yet (the first sample) is a gap, and nothing is stored anywhere but in the memory of this window.
  * Plain data and pure functions, tested apart from React.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { MachineMetrics } from "./api";
 

@@ -1,7 +1,7 @@
 /**
  * The live channel of the status: the server pushes the whole state down a WebSocket whenever something changes (a burst of changes is one message), so the console shows an
  * alarm or a node coming back at once and asks far less often. The pieces that do not need a browser are here, to be tested alone.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { SystemState } from "./types";
 

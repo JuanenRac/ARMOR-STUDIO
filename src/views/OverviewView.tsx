@@ -1,7 +1,7 @@
 /**
  * The overview: one screen for the whole perimeter. A hero with the state of the system and the arm / disarm switch, a tile for every part
  * of A.R.M.O.R. in its own colour the live map of the site design, what needs attention, and the latest events.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { CSSProperties, ReactNode } from "react";
 import { listHistory, readSystem, type AlarmNodes, type Alarm, type ArmorEvent, type ElectricalReadings, type SolarOverview, type StudioDevice } from "../api";

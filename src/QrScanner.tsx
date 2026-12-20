@@ -1,7 +1,7 @@
 /**
  * Reads a QR sticker with the camera of the computer or from a picture of it, whatever it says: the caller decides what to do with the text. The battery service mode reads two stickers
  * with it (the one on a battery and the one on the slot of a group). The camera is released as soon as something is read or the card is closed.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import type { Translate } from "./components/camera";

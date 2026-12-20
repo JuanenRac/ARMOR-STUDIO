@@ -1,7 +1,7 @@
 /**
  * Where an alarm takes the person, and what is said about it. The place depends on what raised it: an intruder seen by a camera opens that camera, one seen by a radar opens the
  * camera that covers it when there is one (and the radar's map when there is not), a panel's alarm opens the panels, a solar fault the inverters or the batteries, and so on.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { Alarm } from "../api";
 import type { View } from "../domain";

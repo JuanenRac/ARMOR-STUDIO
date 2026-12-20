@@ -3,7 +3,7 @@
  * matches the start of a word of the question, a Japanese or Chinese term matches anywhere), a sample question (`q`, shown as a suggestion and used by the tests) and a short answer with
  * the steps (`a`). Every list is in the order English, Spanish, German, French, Italian, Japanese, Chinese, Portuguese. The Help text of every menu is searched as well (engine.ts), so
  * what is not here is still answered from the Help.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { View } from "../domain";
 import { topics_1 } from "./topics/topics1";

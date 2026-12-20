@@ -1,3 +1,5 @@
+/* Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+   GPL-3.0-or-later - see LICENSE */
 /* The Network menu. */
 .network-view { margin-top: .85rem; display: grid; gap: 1rem; }
 .net-empty { padding: 1.4rem; text-align: center; }

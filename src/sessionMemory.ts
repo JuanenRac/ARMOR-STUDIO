@@ -1,7 +1,7 @@
 /**
  * What a menu keeps in memory while the tab lives (the output of the root console, the state of a firmware update, ...) belongs to the person who was signed in. Signing out does not
  * reload the page, so the next person to sign in on the same tab would find it. Each of those memories registers here how to forget itself, and signing out calls them all.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 const forgetters = new Set<() => void>();
 

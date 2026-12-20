@@ -2,7 +2,7 @@
  * Alarm Designer checks: what a reader of the drawing would notice (a sensor nobody listens to, a panel with more loops joined than it has zones, a panel with no siren or no supply, a wireless
  * sensor without a battery, two elements tied to the same zone) and, when the panels have reported, how the drawing compares with what they really have (a zone that is drawn and not on the
  * panel, one that is on the panel and not drawn). A guide for reviewing the drawing, not a proof that the house is protected.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { AlarmNodeView } from "../api";
 import { kindDef, numberProp, portOf, textProp, type Design, type Element } from "./model";

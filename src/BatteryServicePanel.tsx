@@ -3,7 +3,7 @@
  * for broken. An administrator opens a session for a group (choosing the module from the list or by the sticker on it), follows the node's phases step by step (switch the group off, take
  * the module out, change the cables, switch it on, check), answers the questions of the node (a new serial, one missing, a different count, a different voltage, the cable, the time),
  * registers a new battery only by reading its sticker, and reads the book of batteries by serial number. Nothing is ever sent to a battery. See ARMOR-SERVER src/battery_service.ts.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ApiError, listSolar, readBatteryBook, readService, sendService, type BatteryBookEntry, type ServiceBoard, type ServiceRequest, type ServiceSessionLive } from "./api";

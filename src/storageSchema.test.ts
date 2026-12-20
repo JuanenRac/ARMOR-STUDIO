@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 import { describe, expect, it } from "vitest";
 import { CURRENT_STORAGE_SCHEMA, STEPS, STORAGE_SCHEMA_KEY, migrateStorage, type KeyValueStore } from "./storageSchema";
 

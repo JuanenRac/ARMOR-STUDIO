@@ -1,7 +1,7 @@
 /**
  * Interface text of the card "Programs of the machine from the phone" (Configuration > Updates): the state of the switch that lets administrators check and update the programs of this
  * machine from the phone apps, why it is off, how it is turned on and the latest activity. One row per phrase in seven languages; the eighth, Portuguese (Portugal), is PT below.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { cataloguesFromRows, type Row, type RowCatalogues } from "./catalogueRows";
 

@@ -1,6 +1,6 @@
 /**
  * Line icons of the site designer: one 24 x 24 drawing per tool and per control, in the console's cyan.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { ReactNode } from "react";
 import type { Tool } from "./model";

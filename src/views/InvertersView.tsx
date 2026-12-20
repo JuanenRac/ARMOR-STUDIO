@@ -1,7 +1,7 @@
 /**
  * The Inverters menu: every solar inverter the gateway nodes read, with an animated picture of where the power goes, gauges and readings, the warnings in
  * words and the history of the power and of the battery. Read-only.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useEffect, useMemo, useState } from "react";
 import { readEnergyAlarms, saveEnergyAlarms, solarEnergy, solarHistory, type EnergyAlarmSettings } from "../api";

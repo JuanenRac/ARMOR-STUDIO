@@ -1,6 +1,6 @@
 /**
  * Camera tile, PTZ pad and the maximized camera dialog.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { createCameraStreamUrl, type Reachability } from "../api";
 import { useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";

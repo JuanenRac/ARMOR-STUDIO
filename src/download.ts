@@ -1,7 +1,7 @@
 /**
  * Saves text as a file through the browser; nothing is uploaded anywhere. The address of the file is released a little later, not in the same breath as the click: some browsers (an old
  * Firefox, Safari) start the download after the click returns and found the file already gone.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 export function downloadText(filename: string, text: string, mime: string): void {
   downloadBlob(filename, new Blob([text], { type: mime }));

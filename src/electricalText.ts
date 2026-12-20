@@ -2,7 +2,7 @@
  * Interface text of the Electrical Designer, one row per phrase: English, Spanish, German, French, Italian, Japanese, Chinese.
  * `el_<kind>` names the kinds of element, `elc_<category>` their groups, `elp_<key>` their properties, `eli_<code>` what the checks say
  * (with {0}, {1} ... for the figures) and `elerr_<code>` why two ports cannot be joined.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { cataloguesFromRows, type Row, type RowCatalogues } from "./catalogueRows";
 

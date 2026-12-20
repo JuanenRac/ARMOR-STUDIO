@@ -1,6 +1,6 @@
 /**
  * The small charts of the Weather menu, drawn as plain SVG (no chart library): lines for the temperature and the wind, bars for the rain and the clouds, with a mark for now.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { ReactNode } from "react";
 

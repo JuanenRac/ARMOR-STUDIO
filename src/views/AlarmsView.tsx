@@ -2,7 +2,7 @@
  * The Alarms menu: what needs a person right now, how serious it is, where it came from and what it is about (the device, its address and
  * MAC, the port, the numbers of the line), with the controls to act on it by hand - acknowledge, look at the details, delete one, clear the
  * record - and a filter to find one. The state of the system (armed or not) is here too, because an alarm only makes sense against it.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useMemo, useState } from "react";
 import { acknowledgeAlarm, acknowledgeAllAlarms, ApiError, clearAlarmRecord, deleteAlarm, markFalseAlarm, saveDeviceNote, type Alarm, type StudioDevice } from "../api";

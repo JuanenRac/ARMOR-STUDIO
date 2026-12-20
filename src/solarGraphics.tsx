@@ -1,7 +1,7 @@
 /**
  * The drawings of the solar menus: the logos, the animated energy flow of an inverter, the battery with its liquid level, the gauges, the line charts
  * and the bars of the cells of a module. Plain SVG and CSS animation (solar.css), no library; the numbers come from solarModel.ts.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useId, useMemo, useState } from "react";
 import type { Translate } from "./components/camera";

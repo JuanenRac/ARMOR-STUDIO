@@ -1,7 +1,7 @@
 /**
  * Configuration > Security > the sounds of the alarms on the wall panel: whether the spoken alarm is ready, and, for each origin of alarm, the short sound an administrator uploaded
  * (listen to it, replace it, remove it). The file picked is converted here to the 16 kHz mono WAVE the server accepts (see alarmSoundWav.ts).
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useCallback, useEffect, useRef, useState } from "react";
 import { askConfirm } from "./askConfirm";

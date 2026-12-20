@@ -3,7 +3,7 @@
  * choose the battery and the operation; fill in its values (checked against the table of the server); confirm by typing the battery's serial number and let the node read the battery and
  * check everything (it answers with exactly what it will do); then do it, watch it, and read what changed. Nothing is a free command, nothing is sent before the person has seen what the
  * node will do, and what the battery said before and after is shown next to the difference. See ARMOR-SERVER src/battery_write.ts.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
 import {

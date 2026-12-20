@@ -1,7 +1,7 @@
 /**
  * The rules of the Diagnostics tab, as pure functions: what a token request may hold, the state a token is really in, which tasks to show first in a package, how soon a node may be asked
  * again and which words an error of the server gets. Tested without a screen.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { ApiError, TOKEN_LABEL_MAX, TOKEN_TTL_DEFAULT_S, TOKEN_TTL_MAX_S, TOKEN_TTL_MIN_S, type DiagnosticPackage, type DiagnosticTokenInfo, type DiagnosticTokenRequest, type PackageTask, type TokenStatus } from "./api";
 

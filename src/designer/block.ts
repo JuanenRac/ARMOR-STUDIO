@@ -3,7 +3,7 @@
  * for every flat, and the equipment of a block - the video intercom at the street door and a monitor (the "telefonillo") in every flat, the alarm panel and its keypad in the hall, the lights of
  * the stairs and the mailboxes. The pieces are ordinary objects of the design (walls, stairs, lift...), made together in a group, so they can be moved, changed or deleted one by one,
  * and making the block again replaces the pieces it made before.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { Building, SiteFeature, SiteFeatureKind } from "../domain";
 import { bounds, edgeOf, floorBottom } from "./geometry";

@@ -1,7 +1,7 @@
 /**
  * The list of the batteries by serial number: one row per module that is there in every stack the gateway nodes read (example readings left out), and that list as CSV. The serial
  * numbers are private data: they are shown to signed-in users only, and the file is made here, in the browser, when somebody asks for it.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { displayName, type SolarBatteryReading, type SolarDeviceView, type SolarModuleReading } from "./solarModel";
 

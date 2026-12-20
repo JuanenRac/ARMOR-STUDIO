@@ -1,7 +1,7 @@
 /**
  * The cards of the encrypted backups (Configuration > Administration), the load shedding and the energy balance (Electrical menu). Each is off until its security option is on, and says so;
  * an administrator sets them, an operator reads. The passphrase of the backups is typed here, sent once and never shown again.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useCallback, useEffect, useState } from "react";
 import { PasswordInput } from "./components/PasswordInput";

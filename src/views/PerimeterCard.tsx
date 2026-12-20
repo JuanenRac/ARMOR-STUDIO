@@ -2,7 +2,7 @@
  * Radar > Perimeter of the node: the state of the perimeter engine of every radar node (from its health report), the recent events the engine raised and a button that opens the panel of the
  * node. The zones themselves (rotated detection zones, exclusion zones, tripwires, loitering) are edited in the panel of the node, which already has the editor; Studio does not repeat it
  * here, it explains it and links to it.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useState } from "react";
 import { readNodeHealth, readRadarEvents, type NodeHealthItem, type RadarEvent } from "../api";

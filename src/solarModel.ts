@@ -2,7 +2,7 @@
  * The arithmetic of the solar menus, apart from React so it can be tested: the cells of a battery module, the flows of an inverter (which arrow
  * moves, how fast), the scale and the paths of a history chart, and the words of numbers. Types mirror what ARMOR-SERVER sends (ARMOR-COMMON's
  * solar_inverter and solar_battery messages).
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 
 import type { SolarProtocol } from "./solarProtocols";

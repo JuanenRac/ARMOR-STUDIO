@@ -1,7 +1,7 @@
 /**
  * Where an alarm is on the site design: the camera that raised it, the placed device, or the radar wired to the node that reported it. An alarm whose source is not drawn (a network, a
  * solar or an alarm-panel alarm, a device that was never placed) has no place and is left to the list. Only alarms nobody has acknowledged are drawn.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { Alarm } from "../api";
 import type { SiteModel } from "../designer/ops";

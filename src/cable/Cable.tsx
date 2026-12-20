@@ -2,7 +2,7 @@
  * How a cable of a designer is drawn: the line (with a wide invisible one over it that picks it) and, for the chosen one, its handles. The two are separate pieces so that a designer puts
  * the handles above everything else in the drawing, where the pointer can reach them. A designer starts a drag from `onGrab` and takes the pointer only once it moves, so that a double
  * click still removes a point.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useEffect, useRef, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
 import { CABLE_STEP, cableMiddle, cablePath, type CableHandle, type CablePoint } from "./geometry";

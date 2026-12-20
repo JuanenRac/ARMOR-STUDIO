@@ -1,7 +1,7 @@
 /**
  * The live view of the machine the server runs on, as a task manager shows it: the processor, the memory, the temperatures, the network cards and the disks (the card, a USB
  * disk, an NVMe over PCIe), with charts of the last five minutes. The numbers come from ARMOR-SERVER's /api/v1/system/metrics, sampled every two seconds.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useEffect, useState } from "react";
 import { readMetrics, type MachineMetrics } from "../api";

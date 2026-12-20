@@ -2,7 +2,7 @@
  * Configuration > Administration > Key of a node for the signed commands: an administrator types the id of a node and reads its `command_key` (the key the node checks the signature of the
  * critical commands with), to paste it in the settings of that node (`server.command_key` of an alarm panel, `command_key` of an electrical node). It is there only while the security option
  * `commands.require_sig` is on; it is shown for a minute and then forgotten by the screen, never stored, and the master key of the server is never in it.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useEffect, useState } from "react";
 import { ApiError, readNodeKey } from "./api";

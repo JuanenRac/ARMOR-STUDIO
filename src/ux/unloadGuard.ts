@@ -1,7 +1,7 @@
 /**
  * Closing or reloading the tab while a drawing has not reached the server (still saving, or the server not answering) asks the browser to confirm. The statuses that count are in
  * ux.config.json. The browser shows its own words; Studio does not write them.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useEffect } from "react";
 import { UX } from "./config";

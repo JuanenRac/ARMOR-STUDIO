@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 // @vitest-environment jsdom
 /** The two permissions of the solar wall screen on the Security screen: off, a confirmation before turning one on, and shown as fixed when the environment of the server decides. */
 import { act, createElement } from "react";

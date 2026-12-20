@@ -1,7 +1,7 @@
 /**
  * What the card of the proposed areas to ignore shows, made from the answer of the server: one entry per camera with its rectangles (fractions of the picture), and the rectangles
  * scaled to a small drawing. A rectangle that is not inside the picture, and a camera without any, are left out.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { IgnoreProposals } from "./api/contract/armor-rest";
 

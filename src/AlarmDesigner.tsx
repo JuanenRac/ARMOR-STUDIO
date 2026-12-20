@@ -3,7 +3,7 @@
  * join their ports with links, group them in rooms or floors, tie a drawn panel to a real panel and a drawn sensor to one of its zones, and read what the checks say. Tied elements show
  * live what their panel reports (a zone that is open, a panel that is guarding or sounding). This component owns the editing session (tools, selection, undo and redo, zoom and pan,
  * the keyboard); the model, the operations, the checks and the storage of the drawing are in ./alarm.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { CableHandles, CableLine, CableNotes } from "./cable/Cable";
 import { cableHandles, dragCable, removeCablePoint, type CableHandle } from "./cable/geometry";

@@ -1,7 +1,7 @@
 /**
  * The alarm pop-ups: small cards in a corner of the console that slide in when an alarm comes, pulse while it waits, never cover the work (the page under them stays usable) and close
  * with a click, a key or by themselves. A click on one takes the person to where that alarm is handled.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { alarmSentence } from "./route";
 import { useAlerts } from "./settings";

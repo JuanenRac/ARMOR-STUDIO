@@ -2,7 +2,7 @@
  * How the console's own calls to the server are doing: per route (its first four parts, so no id, camera name or query is ever kept), how many calls, how many were refused (4xx) or failed
  * on the server (5xx) or never got an answer, and how long they took. Kept in memory only, for this tab, and cleared with it; it is read by Configuration > Diagnostics so that somebody
  * helping from afar can say whether the server is slow, refusing or out of reach.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 export type CallRecord = { at: number; method: string; route: string; status: number; ms: number };
 export type RouteStats = { route: string; method: string; calls: number; clientErrors: number; serverErrors: number; failures: number; avgMs: number; maxMs: number };

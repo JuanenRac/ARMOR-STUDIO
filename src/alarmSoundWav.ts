@@ -1,7 +1,7 @@
 /**
  * Turns the sound a person picks into what the server accepts for an alarm origin: a WAVE file of 16 kHz, 16-bit, mono PCM. The browser decodes the file (any format it knows);
  * this module mixes the channels to one, brings the rate to 16 kHz and writes the file. Pure functions apart from `prepareSound`, which asks the browser to decode.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 export const TARGET_RATE = 16_000;
 

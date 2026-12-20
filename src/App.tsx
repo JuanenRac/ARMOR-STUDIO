@@ -1,6 +1,6 @@
 /**
  * A.R.M.O.R. Studio operational console.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D)
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 import { downloadText } from "./download";

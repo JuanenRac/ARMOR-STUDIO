@@ -3,7 +3,7 @@
  * chosen for the current that flows behind it, a cable for the breaker in front of it, two sources never feed the same line without a transfer
  * switch, a load has protection and a supply) and they are a guide to review the drawing with, not a substitute for the regulations or for an installer.
  * The figures for cable sections are the usual maximum protection ratings of copper cables in a typical installation; they can be wrong for a real one.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { currentOf, dcVoltageOf, kindDef, numberProp, type Design, type Element, type PortRef, type Wire } from "./model";
 

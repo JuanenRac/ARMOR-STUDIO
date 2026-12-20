@@ -1,7 +1,7 @@
 /**
  * What the keys of the designers (alarm, electrical and network) do to the view: the zoom that the plus and minus keys give, around the middle of the drawing area, and the keys that must
  * leave a text field alone.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 export type DesignerView = { x: number; y: number; k: number };
 export type Area = { width: number; height: number };

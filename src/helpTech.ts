@@ -1,6 +1,6 @@
 /**
  * The technical level of the Help: for each menu, what it reads from the server and how often. The same in every language (routes and numbers), so it is a table and not a text.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 export type HelpTech = { routes: readonly string[]; every?: string; role?: "admin" | "operator" };
 

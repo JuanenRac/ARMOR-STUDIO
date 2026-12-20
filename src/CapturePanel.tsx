@@ -1,7 +1,7 @@
 /**
  * Configuration > Automatic capture: what the server takes by itself when a camera sees something while the perimeter is armed - whether it is on, the photos (how many and how far
  * apart), the video (how long) and how long a camera is left alone afterwards - and the latest things it captured. Everybody who may look sees the values; an administrator sets them.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useEffect, useState } from "react";
 import { readCaptureSettings, saveCaptureSettings, type CaptureRecord, type CaptureSettings } from "./api";

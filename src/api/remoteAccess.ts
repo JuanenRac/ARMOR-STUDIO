@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 import { userCall } from "./transport";
 // ---- the way in from outside the house: the VPN, the dynamic DNS name and the addresses of the panels of the nodes -------------------------------------
 export type VpnPeer = { name: string; address: string; full_tunnel: "yes" | "no" };

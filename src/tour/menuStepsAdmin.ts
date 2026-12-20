@@ -1,6 +1,6 @@
 /**
  * The detailed steps of the tours of the Administration menus: system, services and every tab of Configuration.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { MenuSteps } from "./menuStepsTypes";
 

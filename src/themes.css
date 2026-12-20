@@ -2,7 +2,7 @@
  * The themes of the whole interface, not only two colours: each one sets a handful of variables (the page, the panels, the lines, the text, the accent, the corners, the
  * letters) and one shared block below paints the sidebar, the top bar, every card, the buttons, the fields, the tabs and the status bar with them. "Armor" is the
  * original look and is left as it is; every other theme goes through this file.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 html[data-armor-theme="Aqua"]       { --t-bg: radial-gradient(circle at 85% -10%, #0e5a66 0, transparent 34rem), #06222a; --t-side: linear-gradient(180deg, #0a3a45, #052029); --t-panel: #0b3640; --t-panel2: #0f4a57; --t-line: #1f7d8a; --t-text: #e6fdff; --t-muted: #8fcfd8; --t-a1: #5ff0ff; --t-a2: #1597b8; --t-on: #02242b; --t-radius: 14px; --t-font: "Space Grotesk", "Segoe UI", system-ui, sans-serif; --t-glow: 0 0 16px rgba(95, 240, 255, .25); }
 html[data-armor-theme="Midnight"]   { --t-bg: radial-gradient(circle at 20% -10%, #14205c 0, transparent 34rem), #020611; --t-side: linear-gradient(180deg, #0a0e2a, #03040d); --t-panel: #0a1030; --t-panel2: #101a48; --t-line: #26357f; --t-text: #e8ecff; --t-muted: #8e9ad8; --t-a1: #8da2ff; --t-a2: #4256d6; --t-on: #050a26; --t-radius: 14px; --t-font: "Space Grotesk", "Segoe UI", system-ui, sans-serif; --t-glow: 0 0 16px rgba(141, 162, 255, .22); }

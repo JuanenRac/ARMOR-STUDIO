@@ -2,7 +2,7 @@
  * Configuration > Updates > Automatic security updates: the switch, what the machine does when an update needs a reboot (never by itself, or only inside a window of the night and
  * when nothing is armed), the window, what was applied, how the services were after the last run, and which keys the helper trusts for the packages. The work is the maintenance
  * helper's; this card only shows its state and sends the changes.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useEffect, useState } from "react";
 import { changeAutoUpdates, readAutoUpdates, type AutoUpdates, type AutoUpdatesChange } from "./api";

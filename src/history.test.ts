@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 import { describe, expect, it } from "vitest";
 import type { ArmorEvent, Zone } from "./api";
 import { csvCell, DEFAULT_FILTERS, DEFAULT_ZONE_VIEW, describeEvent, emptyZoneDraft, eventsToCsv, formatUptime, historyQuery, localDayBound, pixelToMm, rectFromDrag, zoneFromDraft } from "./history";

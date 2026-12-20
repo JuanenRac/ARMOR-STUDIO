@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 import { ApiError, endpoint, localSession, timedFetch, userCall } from "./transport";
 // ---- Firmware of the field nodes (the server updates them, one at a time, with the login of their own panel) --------------------------------------------
 

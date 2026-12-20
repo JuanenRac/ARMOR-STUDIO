@@ -2,7 +2,7 @@
  * The 3D bodies of the objects of the inside of a building: walls (solid, with a door, a double door, a window, a large window or an opening), fireplaces (against a wall, in a corner
  * or in the middle of a room), stairs, the kitchen, the bathroom fittings and the furniture (bed, wardrobe, sofa, armchair, dining table, television on the wall or on a piece of
  * furniture). Each is drawn at its own origin on the floor, facing +Z (south) at rotation 0, from the width, depth and height of the object.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useMemo } from "react";
 import * as THREE from "three";

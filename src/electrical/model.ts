@@ -3,7 +3,7 @@
  * panels) and the catalogue of what can be drawn: sources, storage, converters, protections, switches, distribution, measurement and loads, for the
  * 230 V AC side and the DC side of the solar system. Everything here is plain data and pure functions.
  * Nothing in the diagram switches anything: it is a drawing and a set of checks; the nodes that will read and switch real equipment are a separate step.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 
 import { cableRoute, type CableEnd, type CablePoint } from "../cable/geometry";

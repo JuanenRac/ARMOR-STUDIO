@@ -1,7 +1,7 @@
 /**
  * Interface text of Configuration > Security (the second factor, the sessions of the person, using the server from outside the house) and of the two-step sign-in, one row per phrase in
  * seven languages; the eighth, Portuguese, is SECURITY_PT below.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { cataloguesFromRows, type Row } from "./catalogueRows";
 

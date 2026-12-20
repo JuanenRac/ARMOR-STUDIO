@@ -1,6 +1,6 @@
 /**
  * The arithmetic of the detailed history charts: the figures of a series, the levels worth drawing and the CSV of the samples.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { ChartSeries, SolarSample } from "./solarModel";
 

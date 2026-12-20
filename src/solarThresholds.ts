@@ -1,7 +1,7 @@
 /**
  * The figures the solar menus judge by, in one place. The levels an operator can change (spread of the cells, temperatures, health) come from the server's energy alarm settings; the
  * ones here are what the server has no setting for.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 export const SOLAR_THRESHOLDS = {
   /** A lithium iron phosphate cell (the Pylontech ones) below or above this is a fault. Other chemistries are not judged by it. */

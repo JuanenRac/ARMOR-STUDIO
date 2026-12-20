@@ -1,7 +1,7 @@
 /**
  * Solar Designer examples: an empty drawing, and a small installation with two hybrid inverters in parallel, two rack batteries, a solar node, a wall screen and the server.
  * The figures are round example values, not the ones of any real equipment.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { EMPTY_DESIGN, type Design, type PropValue } from "./model";
 import { addElement, addFrame, connect, setProp } from "./ops";

@@ -1,7 +1,7 @@
 /**
  * Configuration > Updates > Try a new server before switching: whether an update of the server first starts the new one on the side and asks if it answers (the maintenance
  * helper's ARMOR_MAINT_STAGING), before the running server is replaced. Off by default. The work is the helper's; this card only shows the choice and sends it.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useEffect, useState } from "react";
 import { changeStaging, readStaging, type StagingState } from "./api";

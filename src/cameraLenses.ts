@@ -1,7 +1,7 @@
 /**
  * A camera whose single stream carries two lenses (one above the other) is shown in the camera monitor as two windows, each one a camera of its own in the grid, tied to the
  * same real camera: the picture, the state, the buttons and the recording are the ones of the real camera, and each window is one half of the picture.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { Camera } from "./domain";
 

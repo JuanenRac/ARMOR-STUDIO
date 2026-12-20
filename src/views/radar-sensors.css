@@ -1,3 +1,5 @@
+/* Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+   GPL-3.0-or-later - see LICENSE */
 /* The radar sensor configuration list. */
 .radar-sensors { gap: .7rem; } .rs-head { display: flex; justify-content: space-between; align-items: flex-start; gap: .8rem; } .rs-head h3 { margin: 0; }
 .rs-card { border: 1px solid #1f4a57; border-radius: 14px; background: #071b24; overflow: hidden; } .rs-card.open { border-color: #3aa6b8; background: linear-gradient(160deg, #0b2530, #071a22); }

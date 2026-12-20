@@ -1,7 +1,7 @@
 /**
  * The 2D plan symbols of the objects of ExtraFeatures: the same objects as in the 3D view, seen from above, at the same size, drawn about the object's centre with the front (+Z in 3D, down on
  * the plan) at the bottom. The fill is the object's colour (the one the operator chose, or the kind's own).
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { ReactNode } from "react";
 import type { SiteFeature } from "../domain";

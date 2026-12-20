@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 import { ApiError, endpoint, localSession, timedFetch, userCall } from "./transport";
 import type { BootReport, MemoryGate } from "./nodeHealth";
 // ---- diagnostics of the nodes: the packages and logs they hand over, and the read-only tokens an administrator issues so that somebody else can look at some nodes ------------------

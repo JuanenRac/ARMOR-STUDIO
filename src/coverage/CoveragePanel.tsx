@@ -1,7 +1,7 @@
 /**
  * The coverage check of the site plan as a card over the plan: the figures, what to look at (each with what to do about it), the safety margin, a switch for the blind spots on the plan,
  * and the report as JSON or CSV. Shown only when the design aids are on; it reads the plan and changes nothing in it.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useMemo, useState } from "react";
 import type { SiteModel } from "../designer/ops";

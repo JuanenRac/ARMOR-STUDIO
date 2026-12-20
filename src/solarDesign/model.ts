@@ -2,7 +2,7 @@
  * Solar Designer: the model of the solar installation (the panels, the inverters and charge controllers, the batteries, the solar nodes, the wall screen, the protections and the loads),
  * the cables that join their ports and the frames that group them, and the catalogue of what can be drawn. Everything here is plain data and pure functions.
  * It is a drawing that can be tied to the equipment A.R.M.O.R. reads: nothing here writes to or switches any equipment.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { cableRoute, type CableEnd, type CablePoint, type CableSide } from "../cable/geometry";
 import type { SolarKind } from "../solarModel";

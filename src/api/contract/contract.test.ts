@@ -2,7 +2,7 @@
  * The contract between this console and ARMOR-SERVER, checked by the compiler: what the server says in the HTTP contract (generated/armor-rest.ts of ARMOR-COMMON, generated from its
  * OpenAPI document) must be accepted by the type this console reads it with. A field renamed, made optional or given another kind in the contract makes `npm run typecheck` fail here.
  * The two files next to this one are copies of the generated ones; the test below fails when they are not what ARMOR-COMMON generates now.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import fs from "node:fs";
 import path from "node:path";

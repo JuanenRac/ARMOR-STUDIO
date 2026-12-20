@@ -1,7 +1,7 @@
 /**
  * Interface text of the card "Android apps" (Configuration > Updates), of the apps a signed update file brings and of the security option that allows it. One row per phrase in
  * seven languages; the eighth, Portuguese (Portugal), is PT below.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { cataloguesFromRows, type Row, type RowCatalogues } from "./catalogueRows";
 

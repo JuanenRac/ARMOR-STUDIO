@@ -3,7 +3,7 @@
  * what is unsaved in it: a form half filled, a tab, a selection, a filter, a message. The menus where that matters stay open once they have been visited, hidden
  * while another one is shown, and they come back exactly as they were. Their own refreshing pauses while they are hidden (see useViewActive) and the heavy ones - live video, the
  * 3D plan, the weather map - are not kept: they are rebuilt when opened, as they always were.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { createContext, useContext, type ReactNode } from "react";
 import type { View } from "./domain";

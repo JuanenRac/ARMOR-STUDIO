@@ -1,6 +1,6 @@
 /**
  * The detailed steps of the tours of the four designers: site, alarm, electrical and network.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { MenuSteps } from "./menuStepsTypes";
 

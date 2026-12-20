@@ -1,7 +1,7 @@
 /**
  * The top of the Batteries menu: the whole bank in figures (sockets, batteries, cells, charge, capacity, current, power, the lowest and highest cell and where they are) and the list of
  * what is wrong right now, each with its place, its value and a button to verify it.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { Translate } from "./components/camera";
 import { fill } from "./FirmwarePanel";

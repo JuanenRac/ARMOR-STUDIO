@@ -2,7 +2,7 @@
  * Configuration > Cameras: the counting lines of a camera, the segments over its picture that the observation service counts a crossing of (a gate, a door, a path). The live picture is
  * shown with the lines drawn over it; dragging on the picture draws a new one, each line can be removed, and an administrator saves them. Nothing is drawn on the video. Everybody who
  * may look sees the lines; the page cannot change them.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useEffect, useRef, useState } from "react";
 import { createCameraStreamUrl, readCountLines, readLineCounts, saveCountLines, type CountLine } from "./api";

@@ -1,7 +1,7 @@
 /**
  * What an element of the electrical drawing says about the solar device it is tied to, besides its figures: who made it (saying when that was deduced) and, for a battery, the worst
  * thing it says of itself in the three levels of the Batteries screen: a fault of its electronics, a protection or alarm, or a notice.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { makerText, stateLevel, type SolarDeviceView } from "../solarModel";
 

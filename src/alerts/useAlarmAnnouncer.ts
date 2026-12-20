@@ -2,7 +2,7 @@
  * Announces the alarms that come in: the sound of their severity, the spoken sentence, a pop-up that does not block anything, a browser notification for a critical one, a blinking tab
  * title while something waits for a person and, if the person asked for it, a jump to the menu where the alarm is handled. Alarms already on the list when the console opens are
  * not announced again, and an alarm that is acknowledged or cleared takes its pop-up away.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Alarm, Severity } from "../api";

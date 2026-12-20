@@ -1,7 +1,7 @@
 /**
  * The text of the provisioning QR code: the id of a node and the address of the server, nothing else (the same text the shared Python library writes and reads).
  * The code carries no password, no token and no certificate; reading it refuses anything that could hold a secret.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import qrcode from "qrcode-generator";
 

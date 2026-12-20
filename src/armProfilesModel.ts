@@ -1,7 +1,7 @@
 /**
  * The arming modes (profiles) as the editor handles them: the names of the three that exist from the start, a new mode, the rules the server will apply (so Save is not offered for a list it
  * would refuse) and a one-line summary of a mode. Pure functions, tested without a screen.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { ArmProfile, ArmProfileZone } from "./api";
 

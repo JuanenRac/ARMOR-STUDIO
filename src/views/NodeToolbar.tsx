@@ -2,7 +2,7 @@
  * The buttons of a field node in a list (radar, inverters, batteries, electrical): every one is an icon with its name as the tooltip and the label for a reader of the screen. They open the node's
  * own panel (straight at its address, in another tab: never through the server), show the details of its health, give it an order (restart, pause, resume, standby, identify, diagnostics)
  * and forget it.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { ReactNode } from "react";
 import type { ControlOperationName, NodeHealthItem } from "../api";

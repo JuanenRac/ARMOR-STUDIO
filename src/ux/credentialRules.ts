@@ -1,7 +1,7 @@
 /**
  * What can be said about a new password or a new PIN before it is sent: too short for the minimum the server announced, the same as the user name, not repeated the same, a PIN of
  * the wrong length, a duress PIN that equals the PIN. The server still decides; these are the reasons it would give, shown while the person types instead of after.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { UX } from "./config";
 

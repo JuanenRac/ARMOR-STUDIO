@@ -1,7 +1,7 @@
 /**
  * A small way to run a component for real in the tests (jsdom): it is mounted, its effects run, a stand-in for the server answers what it asks, and the test can click and read it.
  * Used only by the tests; it is left out of the coverage of the application.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { act, type ReactElement } from "react";
 import { createRoot } from "react-dom/client";

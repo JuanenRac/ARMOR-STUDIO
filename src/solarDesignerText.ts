@@ -2,7 +2,7 @@
  * Interface text of the Solar Designer, one row per phrase: English, Spanish, German, French, Italian, Japanese, Chinese; the Portuguese (of Portugal) ones follow in SOLAR_DESIGNER_PT.
  * `sold_el_<kind>` names the kinds of element, `sold_c_<category>` their groups, `sold_p_<prop>` their properties, `sold_i_<code>` what the checks say (with {0}, {1} ... for the
  * figures) and `sold_err_<code>` why two ports cannot be joined.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { cataloguesFromRows, type Row, type RowCatalogues } from "./catalogueRows";
 

@@ -1,7 +1,7 @@
 /**
  * A critical alarm that comes in is heard and, when the browser allows it, shown as a notification, so that an alarm raised while the console is
  * on another tab or another view is not missed. Alarms already on the list when the console opens are not announced again.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useEffect, useRef } from "react";
 import type { Alarm } from "./api";

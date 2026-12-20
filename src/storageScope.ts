@@ -2,7 +2,7 @@
  * What this browser keeps for the person who is signed in. A second person who signs in on the same browser must not find the drawings the first one left (an unsent edit of the
  * site, a copy of a design), so those keys carry the id of the user: `armor-studio-electrical-copy:http://house:8080#u:ab12`. The id is known only after the server has said who is
  * signed in, so the screens that read or write those copies wait for it (see App.tsx); until then nothing is read and nothing is written.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 let current: string | null = null;
 

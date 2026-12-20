@@ -2,7 +2,7 @@
  * The reports of the server in History, for administrators and operators only (the console does not even offer them to anybody else, and the server refuses them anyway): the summary of
  * a day, with its counts, its patterns and its text, and the activity heat map of a camera as a picture. Each is off until an administrator turns it on in Configuration > Security, and
  * what the server answers when it is off, not set up, busy or failing is told in words that say what to do. A report is for a person to read: it changes nothing.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useEffect, useRef, useState } from "react";
 import { readDailySummary, readHeatmap, readHeatmapPicture, reportRefusal, SUMMARY_LANGUAGES, type SummaryReport, type HeatmapFormat, type HeatmapMap, type SummaryLanguage } from "../api/reports";

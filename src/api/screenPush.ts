@@ -3,7 +3,7 @@
  * screen with the account and password given for this one job, hands it the image over HTTPS pinned to the certificate trusted for its panel and waits for the new version. The page
  * of Studio never calls the screen, so no CORS comes into it. Administrators only; the option `admin.firmware_screen_push` and the store must be on. Nothing is kept here: the
  * password lives in the call that starts the job.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { ApiError, userCall } from "./transport";
 

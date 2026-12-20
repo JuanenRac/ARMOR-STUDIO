@@ -2,7 +2,7 @@
  * Interface text of the diagnostics of the nodes: the Diagnostics tab of the Configuration (the package and the log of a node, the read-only tokens), what the health card says about
  * how a node last started, its memory gate, its core dump and the sensors of a radar node, and the perimeter card of the Radar menu. One row per phrase: English, Spanish, German, French,
  * Italian, Japanese, Chinese; Portuguese follows in PT.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { cataloguesFromRows, type Row, type RowCatalogues } from "./catalogueRows";
 

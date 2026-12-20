@@ -6,7 +6,7 @@
  * Changes that have not reached the server (it was off, the network was down, the session had ended) are also kept in this browser as a draft.
  * The next time Studio starts, a draft whose server copy has not changed since is put back and saved; one whose server copy has moved on is kept
  * aside and offered in the Versions dialog - so the server's copy never silently replaces work that only this browser had.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useEffect, useRef, useState } from "react";
 import { readSite, saveSite } from "./api";

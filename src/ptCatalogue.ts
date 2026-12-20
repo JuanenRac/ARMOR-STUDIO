@@ -1,6 +1,6 @@
 /**
  * The interface text in Portuguese, one entry per phrase. The menu tours and the Help are built from helpPtA.ts and helpPtB.ts.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 export const PT_CATALOGUE: Record<string, string> = {
  "login_checking": "A verificar a sessão do Studio…",

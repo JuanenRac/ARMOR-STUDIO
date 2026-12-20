@@ -2,7 +2,7 @@
  * Interface text of the three switches that used to exist only as environment variables of the server: the strict ingest mode (each node with its own token), the writing to
  * batteries and the update of the machine from Studio (Configuration > Security), and the line that names the nodes still using the shared token.
  * One row per phrase: English, Spanish, German, French, Italian, Japanese, Chinese; Portuguese (of Portugal) follows in PT.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { cataloguesFromRows, type Row, type RowCatalogues } from "./catalogueRows";
 

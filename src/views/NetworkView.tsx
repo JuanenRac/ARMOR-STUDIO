@@ -3,7 +3,7 @@
  * provider's or this side's), the public connection, every device found with what is known about it and the services that can be used on it, the traffic, and what changed.
  * From here an operator can sweep the network now, ping, trace the route to, wake up, or look at the ports and the web page of a device (the node does it and reports), name
  * devices, hide them from the list and ask to be told when one comes back; an administrator marks the ones that are known, which quiets the alarm of a new device.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { PasswordInput } from "../components/PasswordInput";
 import { useEffect, useMemo, useState } from "react";

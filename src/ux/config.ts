@@ -1,7 +1,7 @@
 /**
  * The tuned values of the small comforts and checks of the console (sign-in address, password and PIN rules, shortcuts, page title, warning on closing), read from ux.config.json and
  * clamped so that an edited file can never switch a protection off by accident.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import raw from "./ux.config.json";
 

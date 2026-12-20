@@ -1,7 +1,7 @@
 /**
  * The colour of designer objects: a colour is stored as "#rrggbb" or not at all (then the object keeps its own look), and the
  * colours the objects wear by default are kept here so the colour picker can start from what is on screen.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { floorColourOf } from "./floors";
 import type { SiteFeatureKind } from "../domain";

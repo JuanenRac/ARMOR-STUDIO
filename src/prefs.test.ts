@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 import { beforeEach, describe, expect, it } from "vitest";
 import { DEFAULT_PREFS, LIMITS, PREFS_KEY, applyPrefs, getPrefs, markTour, openingView, parsePrefs, reloadPrefs, resetPrefs, serializePrefs, setPrefs } from "./prefs";
 

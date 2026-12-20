@@ -1,7 +1,7 @@
 /**
  * Updating the machine from one signed file, without GitHub (an administrator): the file is uploaded, the maintenance helper checks it and says what it would change, and only then is it
  * installed. See ARMOR-SERVER src/routes/update_bundle.ts.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { askElevation, endpoint, localSession, refusal, timedFetch, userCall } from "./transport";
 

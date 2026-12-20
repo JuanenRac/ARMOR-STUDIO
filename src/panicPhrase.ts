@@ -1,7 +1,7 @@
 /**
  * The rules of the silent panic phrase, as the server holds them (a phrase is checked here only to say what is wrong before asking; the server decides). The phrase is typed, sent
  * once over the account route and forgotten: this file never stores it and nothing here writes it anywhere.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 export const PANIC_MIN_WORDS = 3;
 export const PANIC_MIN_CHARS_UNSPACED = 8;

@@ -2,7 +2,7 @@
  * How the solar drawing is tied to the rest of A.R.M.O.R., apart from React: what the server says of the equipment an element stands for (its reading, whether it is old, its open
  * alarms), what is declared and not drawn yet, the panels drawn on the roofs of the site and where else, in the other designers, the same node or equipment appears. Everything here only
  * reads.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { RoofItem } from "../domain";
 import type { Design as ElectricalDesign } from "../electrical/model";

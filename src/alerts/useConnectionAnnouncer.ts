@@ -2,7 +2,7 @@
  * Says aloud when something connects: a field node, a device, a camera, an alarm panel, a solar or an electrical node. It only speaks about what CHANGED while Studio was open - the first
  * look just learns what is there - and only when it went from not answering to answering (or appeared for the first time). A source that could not be read (the server did not answer)
  * says nothing about anything: it is not taken as "everything went offline" and then "everything came back".
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useEffect, useRef } from "react";
 import { speak } from "./sounds";

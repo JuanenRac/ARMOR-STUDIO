@@ -2,7 +2,7 @@
  * Orders for the nodes, on the health card (administrators only): the menu of actions of a node, the orders for all the nodes at once, the dialog that explains an order, warns about what it
  * leaves unwatched and asks for the name (or the word) to be typed, and the view that follows an order node by node (sent, acknowledged, offline, back). Nothing here powers a node off or
  * erases it: standby is the node's work switched off while it stays connected. The server asks for a fresh proof of identity when it needs one (the usual re-authentication of the console).
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useState, type FormEvent } from "react";
 import {

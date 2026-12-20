@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 import type { SolarSample } from "../solarModel";
 import type { DeviceKind, DeviceProtocol, DeviceRisk } from "./devices";
 import { endpoint, localSession, timedFetch, userCall } from "./transport";

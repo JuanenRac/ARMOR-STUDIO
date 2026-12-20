@@ -2,7 +2,7 @@
  * Configuration > Battery maintenance > Firmware of a whole stack: one module at a time, with the console cable moved to each one. The list is the one read from the first battery of the
  * stack; for each module the person moves the cable, asks to check it (nothing is written), types its serial number and confirms; a module that fails stops the campaign; at the end the
  * cable goes back to the first battery. The server and the node apply every lock; nothing here can force a module. See ARMOR-SERVER src/battery_campaign.ts.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useCallback, useEffect, useState, type ChangeEvent } from "react";
 import { ApiError, batteryImageUpload, listSolar } from "./api";

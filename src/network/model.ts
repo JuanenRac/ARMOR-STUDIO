@@ -2,7 +2,7 @@
  * Network Designer: the model of the house's network drawing (elements with ports, the links between them, and the frames that group them into a network or a room) and the
  * catalogue of what can be drawn: the provider's line, the modem, the router, switches and access points, and every kind of device that hangs from them. Plain data and pure
  * functions. It is a drawing and a set of checks: nothing here configures a router or a device; what the nodes find on the network can be compared with it and drawn into it.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { cableRoute, type CableEnd, type CablePoint } from "../cable/geometry";
 import { endsOf, type WireEnds } from "../cable/wire";

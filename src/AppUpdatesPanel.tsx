@@ -2,7 +2,7 @@
  * Configuration > Updates > Android apps: the APKs this machine offers to the phone app and the watch app on the local network, so that they update without GitHub. An
  * administrator uploads an APK here (or it arrives inside the signed update file of the machine); the server reads which app it is and its version from the file. Nothing is
  * installed from here: each phone says there is a newer version and installs it only when its person asks.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useCallback, useEffect, useState } from "react";
 import { ApiError, readAppReleases, removeAppRelease, uploadAppRelease, type AppRelease, type AppReleases } from "./api";

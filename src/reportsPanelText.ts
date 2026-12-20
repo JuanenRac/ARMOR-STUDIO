@@ -1,6 +1,6 @@
 /**
  * The words of the reports in History (the summary of a day and the activity heat map), in the eight languages (Portuguese of Portugal apart).
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { cataloguesFromRows, type Row } from "./catalogueRows";
 

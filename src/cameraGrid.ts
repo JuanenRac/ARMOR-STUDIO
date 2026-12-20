@@ -1,7 +1,7 @@
 /**
  * How the camera monitor fills its frame: for 1, 2, 4, 6, 8, 9, 12 or 16 views, the rows and columns that make every 16:9 tile as
  * large as the window allows, so the whole matrix is visible without scrolling and no picture is cropped.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 export const TILE_ASPECT = 16 / 9;
 

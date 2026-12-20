@@ -1,7 +1,7 @@
 /**
  * Interface text of the silent panic phrase (the card of Configuration > Security where a person sets or removes theirs, the server option that turns it on and its quiet time), one row
  * per phrase in seven languages; the eighth, Portuguese (Portugal), is PANIC_PHRASE_PT below.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { cataloguesFromRows, type Row } from "./catalogueRows";
 

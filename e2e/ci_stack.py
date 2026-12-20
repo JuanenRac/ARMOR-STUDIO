@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Studio as it is deployed, in a real browser: the nginx of the container image in front of a real ARMOR-SERVER, and the Playwright tests of this folder against them.
 
-Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 
 What it starts, all on 127.0.0.1 and in a folder of its own that is deleted at the end:
   * ARMOR-SERVER (`node dist/server.mjs` of the sibling checkout, built beforehand) with a throw-away data folder and an administrator made for the run;

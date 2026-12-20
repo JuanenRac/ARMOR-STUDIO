@@ -1,7 +1,7 @@
 /**
  * The two reports of the server for administrators and operators: the summary of a day (`GET /api/v1/summary/daily`) and the activity heat map of a camera (`GET /api/v1/vision/heatmap`).
  * Each is off until an administrator turns it on in Configuration > Security; a viewer and a wall panel are refused. The answers are reports for a person: they authorize nothing.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { DailySummaryReport as ContractSummary, HeatmapReport as ContractHeatmap } from "./contract/armor-rest";
 import { ApiError, endpoint, localSession, timedFetch, userCall } from "./transport";

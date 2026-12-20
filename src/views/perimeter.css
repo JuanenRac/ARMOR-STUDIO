@@ -1,3 +1,5 @@
+/* Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+   GPL-3.0-or-later - see LICENSE */
 /* Radar > Perimeter of the node. */
 .pm-card { display: grid; gap: .7rem; }
 .pm-nodes, .pm-events { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }

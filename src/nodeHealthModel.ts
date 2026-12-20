@@ -1,7 +1,7 @@
 /**
  * What the health report of a node means to a person: sizes and times in words, how good a Wi-Fi signal is, which reasons for a restart are a fault, and the line a history is drawn
  * with. Pure functions of the report, so they are tested without a screen.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { BootReport, ConfigCheck, HealthFamily, HealthSample, HealthWarning, NodeHealthItem, SensorHealth } from "./api";
 

@@ -1,3 +1,5 @@
+/* Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+   GPL-3.0-or-later - see LICENSE */
 /* The Batteries menu, organised for many nodes with up to eight packs each: a table of every stack, the detail of the chosen one, modules that unfold, charts side by side, and sections that fold.
    It fits a 1080p screen without a long scroll and tightens itself on a 768p one (short screens) and on narrow ones. */
 .bat-view { gap: .65rem; }

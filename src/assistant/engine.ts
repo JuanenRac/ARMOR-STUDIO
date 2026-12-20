@@ -2,7 +2,7 @@
  * How the assistant answers a question typed in words, with no server and no model: the question is normalised (capitals, accents and punctuation gone, so "¿Cómo ARMO la alarma?"
  * and "como armo la alarma" are the same), matched against the words of every task in knowledge.ts in every language at once (so a question in another language than the interface's
  * still finds its task, and the answer comes in the interface's language), and, when no task fits, against the paragraphs of the Help of every menu. It says plainly when it found nothing.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { Locale } from "../i18n";
 import { TOPICS, type Topic } from "./knowledge";

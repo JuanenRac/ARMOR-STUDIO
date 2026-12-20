@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 export type AlertLevel = "normal" | "review" | "high";
 /** A target as the radar reported it, in the radar's own frame (millimetres); `counted` is false inside an ignore zone. */
 export type RadarTarget = { sensor_id: number; track_id: number; x_mm: number; y_mm: number; speed_mm_s: number; counted: boolean };

@@ -1,3 +1,5 @@
+/* Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+   GPL-3.0-or-later - see LICENSE */
 .alarm-popups { position: fixed; top: 64px; right: 14px; z-index: 900; display: grid; gap: .55rem; width: min(360px, calc(100vw - 28px)); pointer-events: none; }
 .alarm-popups > * { pointer-events: auto; }
 .alarm-popups-all { justify-self: end; padding: .2rem .6rem; font-size: .7rem; }

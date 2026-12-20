@@ -2,7 +2,7 @@
  * The wall-panel mode of the console (kiosk): one large screen for a tablet on the wall, opened with ?kiosk=1 or from the installed app. It shows whether the system is armed, the alarms
  * waiting for a person, the buttons to arm, disarm and acknowledge (as far as the session may), rests with a dim clock after some time without a touch, and says so when the connection is lost.
  * It signs in as any other client does; nothing of it works without a session.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { acknowledgeAlarm, listAlarms } from "../api/alarms";

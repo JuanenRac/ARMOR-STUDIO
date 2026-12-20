@@ -1,7 +1,7 @@
 /**
  * Interface text of the Alarm panels menu (the ARMOR-NODE-ALARM nodes), one row per phrase: English, Spanish, German, French, Italian, Japanese, Chinese.
  * `apPhase_*`, `apMode_*`, `apKind_*`, `apState_*`, `apEvent_*`, `apRefusal_*` and `apErr_*` are the words of the contract's values and of the codes the server answers with.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { cataloguesFromRows, type Row, type RowCatalogues } from "./catalogueRows";
 

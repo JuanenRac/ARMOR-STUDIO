@@ -2,7 +2,7 @@
  * Network Designer checks: what a reader of the drawing would notice (two elements with one address, one outside the network of the router, one with no link, a switch with more
  * cables than ports, a camera that draws more power than the switch gives) and, when the nodes have reported, how the drawing compares with what is really on the network (a
  * device that is drawn and not there, one that is there and not drawn). A guide for reviewing the drawing, not a proof of anything about the network.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { NetworkDevice } from "../networkModel";
 import { kindDef, portOf, numberProp, textProp, type Design, type Element } from "./model";

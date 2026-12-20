@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 // The sums, faults, histories and "Verify" of the Batteries menu, with several sockets of Pylontech batteries.
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";

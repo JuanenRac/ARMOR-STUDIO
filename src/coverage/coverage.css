@@ -1,3 +1,5 @@
+/* Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+   GPL-3.0-or-later - see LICENSE */
 .cov-panel { position: absolute; right: 12px; bottom: 12px; z-index: 5; width: min(360px, calc(100% - 24px)); max-height: 70%; overflow: auto; padding: 12px 14px; border-radius: 10px; background: var(--panel, #10161d); color: var(--text, #e6edf3); border: 1px solid var(--border, #2a3642); box-shadow: 0 8px 28px rgba(0, 0, 0, .35); font-size: .86rem; }
 .cov-panel header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .cov-panel h3 { margin: 0; font-size: 1rem; }

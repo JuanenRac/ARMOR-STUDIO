@@ -1,6 +1,6 @@
 /**
  * How many nodes of every kind there are and how many answer: the count of the bottom bar and of the overview.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  *
  * The radar nodes arrive on the live telemetry stream; every kind of node (radar, solar, electrical, alarm and hmi) reports its health to the server. The census takes both: a node that
  * is on the stream is counted with what the stream says, one that only reports its health with what the health says, and one that is in both is online when either says so.

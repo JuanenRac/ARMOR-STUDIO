@@ -1,7 +1,7 @@
 /**
  * The battery service mode of the server (ARMOR-SERVER src/routes/battery_service.ts): the sessions in which a module of a battery group is taken away, replaced or added, the orders
  * that move them along and the book of the battery modules by serial number. Nothing is ever sent to a battery. Administrators and operators (the server decides which cases an operator may open).
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { BatteryBook, BatteryBookEntry, ServiceOrder, ServiceRequest, ServiceSession, SolarServiceList } from "./contract/armor-rest";
 import { userCall } from "./transport";

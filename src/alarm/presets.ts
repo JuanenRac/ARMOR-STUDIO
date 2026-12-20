@@ -2,7 +2,7 @@
  * Alarm Designer starting points: an empty drawing, a typical house (a panel with its supply and battery, a siren, a keypad and the sensors of the doors, the windows and the hall), and
  * the way to draw what the panels already have: every panel that is not in the drawing is added, tied to its node, and every zone it reports is added as a sensor tied to that zone and
  * joined to the next free loop of the panel.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { AlarmNodeView, AlarmZoneReading } from "../api";
 import { EMPTY_DESIGN, LOOPS, kindDef, type Design } from "./model";

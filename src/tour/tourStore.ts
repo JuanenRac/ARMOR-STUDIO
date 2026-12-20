@@ -1,7 +1,7 @@
 /**
  * Which guided tour is running and at which step: a small store, so the Help, the Preferences, the first visit and the keyboard can all start one without passing it through the
  * components, and the tour window (TourHost) watches it.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useSyncExternalStore } from "react";
 import { getPrefs, markTour } from "../prefs";

@@ -3,7 +3,7 @@
  * and the server publishing again, signed, the state of the alarm panels - opened or closed from here. They are off until an administrator turns on the security option
  * "admin.acl_relays"; every change then takes two confirmations (the question, and the name of what changes typed again) and the one-time code of the authenticator, which the admin
  * agent checks. The code is typed here, used for one call and forgotten.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useCallback, useEffect, useState } from "react";
 import { adminRelays, adminSetRelay, ApiError, type AdminRelayKind, type RelaysState } from "./api";

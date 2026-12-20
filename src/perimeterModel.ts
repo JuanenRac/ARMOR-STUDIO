@@ -1,6 +1,6 @@
 /**
  * How the events of the perimeter engine of a radar node read: a label for the kind and the details the node gave (zone, sensor, target, direction, movement, who). Pure functions.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { RadarEvent, RadarEventKind } from "./api";
 import { fillAll } from "./nodeHealthModel";

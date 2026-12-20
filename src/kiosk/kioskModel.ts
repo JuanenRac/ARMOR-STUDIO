@@ -1,6 +1,6 @@
 /**
  * The wall-panel mode (kiosk) of the console, without any screen: when it is wanted, when the panel rests, and which alarms it shows. The numbers are in kiosk.config.json.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import config from "./kiosk.config.json";
 import type { Alarm } from "../api/alarms";

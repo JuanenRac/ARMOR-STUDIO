@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 // The bars of the cells of a module mark the ones the BMS is balancing, and only when the battery says which.
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";

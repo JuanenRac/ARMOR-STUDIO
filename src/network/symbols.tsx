@@ -1,7 +1,7 @@
 /**
  * Network Designer symbols: a small drawing for every kind of element, in the colour of its group (the line and the modem in amber, the core equipment in cyan, what hangs from it in
  * green, the A.R.M.O.R. side in violet). Simplified pictures, not the exact ones of any standard.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { ReactNode } from "react";
 import { CATEGORY_COLOUR, kindDef } from "./model";

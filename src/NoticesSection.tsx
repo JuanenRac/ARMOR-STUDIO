@@ -1,7 +1,7 @@
 /**
  * The level of the notices (1 to 10, 10 the most serious) in Configuration > Notifications: everyone chooses the minimum of their own phones; an administrator also sets the
  * minimum of the server, how repeated lesser alarms are summed up and the level of each kind of notice. What is under a minimum is still raised, kept and shown here.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useCallback, useEffect, useState } from "react";
 import { readMyNotices, readNotices, saveMyNotices, saveNotices, type NoticeMine, type NoticeSettings } from "./api";

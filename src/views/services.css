@@ -1,3 +1,5 @@
+/* Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+   GPL-3.0-or-later - see LICENSE */
 /* The Services menu. */
 .services-view { margin-top: .85rem; display: grid; gap: 1rem; align-content: start; }
 .svc-banner { margin: 0; padding: .6rem .9rem; border-radius: 10px; font-size: .78rem; }

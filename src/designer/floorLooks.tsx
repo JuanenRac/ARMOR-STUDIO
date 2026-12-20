@@ -1,6 +1,6 @@
 /**
  * The drawing of floors: a texture for the 3D view (painted on a canvas once per finish and colour: planks, tiles, marble veins, carpet, terrazzo chips...) and an SVG pattern for the plan.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { ReactElement } from "react";
 import * as THREE from "three";

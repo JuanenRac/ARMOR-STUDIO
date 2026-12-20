@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 // @vitest-environment jsdom
 // "Verify" and the fault list, mounted: nothing is written unless the server's switch is on, the battery was read again and a person confirmed.
 import { createElement } from "react";

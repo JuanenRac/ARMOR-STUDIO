@@ -1,7 +1,7 @@
 /**
  * The floors of the buildings: what a floor can be made of, how big one repeat of its pattern is, the colour each has by default, and which floor of a building a point at a height belongs to.
  * Kept apart from the drawing (floorLooks.tsx) so it is tested on its own.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { FLOOR_STYLES, type Building, type FloorStyle, type Point } from "../domain";
 import { floorBottom, pointInPolygon } from "./geometry";

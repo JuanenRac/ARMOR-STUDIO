@@ -2,7 +2,7 @@
  * The equipment protocols a gateway node speaks: the id every part of A.R.M.O.R. uses, the port setting that selects it on the node and its serial line (8N1 in all of them). A server
  * that hands out the shared table (catalog.protocols) is followed; this copy stands in otherwise. Whatever the protocol, the readings arrive as the same two messages, the inverter's
  * (also a solar charger's) or the battery's.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 /** How much a protocol has been proved: only "hardware" may be shown as read on real equipment. */
 export type SolarProof = "hardware" | "published_capture" | "simulator";

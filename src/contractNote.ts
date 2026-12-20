@@ -1,7 +1,7 @@
 /**
  * Whether the contracts a node says its firmware was checked against are the ones the server says it was checked against. Both numbers are versions of the shared contracts
  * (three or four numbers). A node that does not say it (older firmware) or a server that does not (not signed in, or an older server) is "unknown": nothing is warned about
- * what is not known. Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * what is not known. Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 export type ContractState = "same" | "different" | "unknown";
 

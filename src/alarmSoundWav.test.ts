@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 import { describe, expect, it } from "vitest";
 import { encodeWave16k, mixToMono, prepareSound, resample, samplesFromPcm16, SoundFileError } from "./alarmSoundWav";
 import { alarmAudioCatalogues, ALARM_AUDIO_PT } from "./alarmAudioText";

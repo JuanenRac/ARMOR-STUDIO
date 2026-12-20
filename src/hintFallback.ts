@@ -2,7 +2,7 @@
  * The hint of a control that has none in the catalogue: what kind of thing it is (a tool of a designer, a tab, a filter, a field, a switch…) and what it is called, said in the language of
  * the interface. A control with its own row in the catalogue (hintText.ts) or its own title keeps that; this only fills the gaps, so no control is left without saying what it is and what
  * it does, whatever is added to Studio next.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { Locale } from "./i18n";
 

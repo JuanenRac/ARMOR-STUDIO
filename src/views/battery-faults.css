@@ -1,3 +1,5 @@
+/* Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+   GPL-3.0-or-later - see LICENSE */
 /* Faults of batteries and cells: a blink of one second (1 Hz, under the 2 Hz that photosensitive people can be asked to bear), always with an icon and words beside the colour,
    and a still, heavier border when the person asked for less motion. */
 .sl-blink-fault { animation: sl-fault-blink 1s ease-in-out infinite; }

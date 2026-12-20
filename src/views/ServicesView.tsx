@@ -1,7 +1,7 @@
 /**
  * The Services menu: every program of the system and every field node, running or not, grouped by family, with a summary, a search and the state of each one - the same shape as
  * HYDRA-UMC's services menu. An administrator can also start, stop, restart, pause and resume each program of this machine from its card.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { adminServiceAction, adminServices, ApiError, readServices, type AdminService, type ServiceInfo, type ServiceState } from "../api";

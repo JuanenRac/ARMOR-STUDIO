@@ -1,6 +1,6 @@
 /**
  * The service worker of the wall-panel mode: registered only when the panel is shown, taken away (with its copies) when the person leaves the panel.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 
 /** Registers /sw.js; false when the browser has no service workers or refuses (the panel works without it, only not offline). */

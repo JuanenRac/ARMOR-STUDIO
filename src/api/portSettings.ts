@@ -1,6 +1,6 @@
 /**
  * Changing the settings a solar node keeps for a battery port (chemistry, nominal voltage, cell limits). Nothing is sent to the battery. See ARMOR-SERVER src/routes/port_settings.ts.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { userCall } from "./transport";
 

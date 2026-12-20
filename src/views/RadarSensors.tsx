@@ -2,7 +2,7 @@
  * The configuration of the radars (LD2450 or LD2461) of the site: each one's name, which field node and channel reports for it, where it stands,
  * how high, which way it faces and how it is tilted, with the ignore zones that belong to it. The same data the designer edits, here
  * as a list because a radar is a piece of equipment to set up, not only a symbol on a plan. Adding and deleting work here too.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { askConfirm } from "../askConfirm";
 import { useState } from "react";

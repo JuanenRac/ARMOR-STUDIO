@@ -1,7 +1,7 @@
 /**
  * Which floor of the buildings a radar or a camera is on, for the coverage check that looks at the floors one by one. A floor set by hand wins; otherwise the floor follows from the mounting
  * height inside the building under it; with neither, the ground floor is assumed (and the check says so when the building has more than one floor).
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { SiteModel } from "../designer/ops";
 import { floorBottom } from "../designer/geometry";

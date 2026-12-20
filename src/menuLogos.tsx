@@ -1,7 +1,7 @@
 /**
  * The animated logos of Studio: the A.R.M.O.R. shield of the sidebar and one small drawing per menu (a bell that swings, a lens that blinks, a radar that
  * sweeps, a rack whose lights run...). Plain SVG moved by CSS (anim.css); every movement stops under prefers-reduced-motion.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useId } from "react";
 import "./anim.css";

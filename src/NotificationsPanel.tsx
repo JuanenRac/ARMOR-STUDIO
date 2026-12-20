@@ -1,7 +1,7 @@
 /**
  * Configuration > Notifications: where the alarms are sent (the signed webhook, MQTT, Telegram, Home Assistant) - which are set up, never their secrets - and a test of each,
  * so a wrong token or a wrong address shows up now and not on the night of an alarm. How to set Telegram and Home Assistant up is on the right. An administrator's.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useCallback, useEffect, useState } from "react";
 import { notificationsStatus, notificationsTest, type NotificationsStatus, type NotificationTestResult } from "./api";

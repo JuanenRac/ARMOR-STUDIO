@@ -1,3 +1,5 @@
+/* Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+   GPL-3.0-or-later - see LICENSE */
 /* Orders for the nodes (System menu, administrators): the group buttons, the menu of a node, the state chips, the dialog and the progress of an order. */
 .node-health .nc-group { display: grid; gap: .3rem; margin: .4rem 0 .6rem; padding: .6rem .8rem; border: 1px solid #193341; border-radius: 12px; background: #09161e; }
 .node-health .nc-group-buttons { display: flex; flex-wrap: wrap; gap: .4rem; }

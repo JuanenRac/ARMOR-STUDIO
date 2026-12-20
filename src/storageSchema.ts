@@ -8,7 +8,7 @@
  *
  * 1  every key as it was before the layout had a number.
  * 2  the copy of a drawing, which belonged to the whole browser, belongs to the person who last signed in to that server.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 export const STORAGE_SCHEMA_KEY = "armor-studio-storage-schema";
 export const CURRENT_STORAGE_SCHEMA = 2;

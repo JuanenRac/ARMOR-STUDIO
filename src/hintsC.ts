@@ -1,6 +1,6 @@
 /**
  * Hover hints, part 3: the designers (site, electrical, network), the radar settings, the users and the configuration. See hintsA.ts and hoverHints.ts.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D)
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 import type { Hint } from "./hintsA";

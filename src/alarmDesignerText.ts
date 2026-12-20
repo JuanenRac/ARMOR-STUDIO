@@ -2,7 +2,7 @@
  * Interface text of the Alarm Designer, one row per phrase: English, Spanish, German, French, Italian, Japanese, Chinese.
  * `adk_` are the kinds of element, `adc_` their groups, `adp_` their properties, `adv_` the values of a choice, `adi_` the checks (with {0}, {1} ... for the names and figures),
  * `aderr_` why two ports cannot be joined, `adx_` the names of the example, and `ad_` the rest of the designer.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { cataloguesFromRows, type Row, type RowCatalogues } from "./catalogueRows";
 

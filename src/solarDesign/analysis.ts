@@ -1,7 +1,7 @@
 /**
  * What can be said of a solar drawing by reading it: ports left unconnected, strings with more voltage than their inverter takes, batteries of another voltage than what charges them,
  * inverters wrongly put in parallel and data cables that do not match who reads what. It is help while drawing, not a project check: the makers' manuals and an installer decide.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { arrayPeakW, bankAh, bankVolts, kindDef, numberProp, stringVoc, textProp, wireDomain, type Design, type Domain, type Element } from "./model";
 

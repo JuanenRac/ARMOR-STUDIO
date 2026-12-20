@@ -1,7 +1,7 @@
 /**
  * The check before arming: asks the server what would leave the perimeter blind or noisy (a radar that does not answer, a silent panel, an open zone, a camera that is down, an open door or
  * window, an alarm nobody has seen) and shows it before the person arms. Blocking findings change the button into "Arm anyway"; nothing is armed until the person confirms.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useEffect, useState } from "react";
 import "./preflight.css";

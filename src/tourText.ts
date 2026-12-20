@@ -1,7 +1,7 @@
 /**
  * The sentences of the guided tours (the window, the tours and every step), one row per phrase: English, Spanish, German, French, Italian, Japanese, Chinese.
  * Generated from the tour definitions in tour/tours.ts; a test checks that every step has its title and its body.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { cataloguesFromRows, type Row, type RowCatalogues } from "./catalogueRows";
 

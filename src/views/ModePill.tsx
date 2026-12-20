@@ -1,6 +1,6 @@
 /**
  * The mode of an inverter as pills: the common mode and, when the unit says more, the finer one it reports; bypass stands out. Display only.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { Translate } from "../components/camera";
 import type { SolarInverterReading } from "../solarModel";

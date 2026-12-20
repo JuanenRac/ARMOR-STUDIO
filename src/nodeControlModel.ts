@@ -2,7 +2,7 @@
  * Giving orders to the nodes from the health card: which orders a node offers in the state it is in, the word that must be typed to confirm, the length of a pause or a maintenance window,
  * the warnings that go with an order, the way the server's errors and the nodes' refusals are told, and the steps an order goes through on each node (sent, acknowledged, offline, back).
  * Pure functions of what the server sends, so they are tested without a screen. Standby is the node's work switched off while it stays connected; nothing here powers a node off or erases it.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { ControlMode, ControlOperationName, ControlStage, ControlState, HealthFamily, NodeControlAllRequest, NodeControlLine, NodeControlOperation, NodeControlRequest, NodeHealthItem } from "./api";
 

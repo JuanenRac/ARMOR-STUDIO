@@ -1,7 +1,7 @@
 /**
  * Calibration of the estimate of the Solar Designer: how much of the production the estimate expects the installation really gives, from what the energy accounting recorded of the
  * inverters or from a figure typed by a person. The result is the `calibration` assumption, in percent. Pure functions.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { EnergyBucket } from "../api/contract/armor-rest";
 import { arrayPeakW, type Design } from "./model";

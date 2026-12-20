@@ -1,3 +1,5 @@
+/* Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+   GPL-3.0-or-later - see LICENSE */
 /* Electrical Designer: palette, canvas, inspector and checks, in the family look (near-black, cyan, amber). */
 .electrical-designer { display: flex; flex-direction: column; gap: .8rem; min-height: 0; }
 .electrical-designer .ed-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }

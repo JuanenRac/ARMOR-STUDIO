@@ -1,7 +1,7 @@
 /**
  * Event history and alert rules: what changed and when, and the two rules an
  * operator can tune (how long a condition must last, and zones to ignore).
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { downloadText } from "./download";
 import { ViewTabs } from "./components/ViewTabs";
