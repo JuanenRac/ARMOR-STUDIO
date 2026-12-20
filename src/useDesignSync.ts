@@ -7,7 +7,7 @@
  *  - the drawing is read again only when the SERVER changes, not each time the session check flickers (a minute without answer must not read the server's copy over what has been edited meanwhile);
  *  - the copy kept in this browser belongs to one server and remembers the revision it was made from, so changes that never arrived are put back and sent, and never reach another installation;
  *  - a save that comes due while a read is under way waits for it instead of being dropped (the status would stay on "saving" until the next edit).
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useEffect, useRef, useState } from "react";
 import { readLocalCopy, writeLocalCopy } from "./designLocal";

@@ -1,7 +1,7 @@
 /**
  * The window of the guided tours: dims the page, lights up the part a step explains with a pulsing outline, and puts a card with a picture, the words and the buttons next to it.
  * It opens the menu a step belongs to by itself, waits for the part to be on the screen, follows it if the window is resized and works from the keyboard (arrows, Enter, Esc).
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { View } from "../domain";

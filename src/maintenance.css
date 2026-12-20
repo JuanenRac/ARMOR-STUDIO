@@ -1,3 +1,5 @@
+/* Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+   GPL-3.0-or-later - see LICENSE */
 /* Configuration > Updates and Configuration > Console. */
 .mt-panel { display: grid; gap: 1rem; }
 .mt-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }

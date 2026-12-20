@@ -2,7 +2,7 @@
  * Configuration > Diagnostics (administrators only): ask a node for its diagnostic package or its log and read what it handed over, and give somebody else temporary read-only access to
  * look at some nodes. Studio only issues, lists and revokes the tokens; it never uses one, and the secret of a token is shown once, in this screen, and is gone when the screen is closed
  * (it is not kept in the browser's storage). A token reads the health, the package and the log of the nodes it covers and can never give an order.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import {

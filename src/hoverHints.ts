@@ -2,7 +2,7 @@
  * Hover hints for the whole console. Pausing the pointer over a button, a field or a menu entry shows a short explanation in the language
  * of the interface. The hints live in one catalogue (hintText.ts) keyed by the same keys as the labels, and this file finds, for every
  * control on the screen, the key its label belongs to - so a new screen needs no extra code, only a row in the catalogue.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D)
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 import { locales, text, type Locale } from "./i18n";

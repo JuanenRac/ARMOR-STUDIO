@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 import { expect, test } from "@playwright/test";
 
 // The tests of the nginx of the container image, with the real server behind it. They run only when Studio is served by that nginx (ARMOR_E2E_NGINX=1), because on the dev server of Vite

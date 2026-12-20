@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { getPrefs, reloadPrefs, resetPrefs, setPrefs } from "../prefs";
 import { activeTour, shouldAutoStart, startTour, stepTour, stopTour, subscribeTour } from "./tourStore";

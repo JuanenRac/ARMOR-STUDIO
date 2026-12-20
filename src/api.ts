@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 /**
  * The calls of the console to the server, by area. Everything is re-exported from here, so the rest of the console keeps importing "./api".
  */

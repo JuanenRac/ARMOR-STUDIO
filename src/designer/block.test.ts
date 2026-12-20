@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 import { describe, expect, it } from "vitest";
 import { liveOfLink } from "./FeatureLink";
 import { BLOCK_LIMITS, blockFits, blockGroup, generateApartmentBlock } from "./block";

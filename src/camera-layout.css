@@ -1,3 +1,5 @@
+/* Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+   GPL-3.0-or-later - see LICENSE */
 /* Camera monitor: preserve every operational control at 1080p, including
    compact 4/8-view layouts. The grid itself scrolls before a tile can clip
    its metadata or its Power / Snapshot / Record controls. */

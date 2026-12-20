@@ -2,7 +2,7 @@
  * Configuration > Node firmware > Firmware packages > Send firmware to the solar screen: the person picks a package of the solar screen held by the server, one of the screens whose
  * panel the server has registered with its certificate trusted, and gives the screen's own account and password for this one job. The server does the rest over HTTPS pinned to that
  * certificate (see api/screenPush.ts); Studio only says how the job goes and what the screen answered. Off unless the server's option "Firmware to the solar screen" is on.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useCallback, useEffect, useState } from "react";
 import { ApiError, followScreenPush, passwordCanTravel, readScreenPush, startScreenPush, type ScreenPushJob, type ScreenPushState, type StoreEntry } from "./api";

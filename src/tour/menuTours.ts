@@ -2,7 +2,7 @@
  * One guided tour for every menu: the first step lights up the menu in the list, and the next ones light up the parts of the page itself, one control or one area at a time.
  * Where each step points (which part of the page, on which side the card goes) is the same in every language and is read from src/locales/keys.ts; what each step says is in the
  * language tables (see menuToursText.ts, which writes them). A menu without detailed steps falls back to three steps built from the Help.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { View } from "../domain";
 import type { Tour, TourStep } from "./tours";

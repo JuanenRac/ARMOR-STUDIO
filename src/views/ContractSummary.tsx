@@ -1,7 +1,7 @@
 /**
  * System > Health of the nodes: which version of the shared contracts each node says its firmware was checked against, beside the one the server speaks (GET /api/v1/contract). A node
  * that is behind the server needs its firmware updated; one that is ahead is told apart from one that does not say. Nothing is warned about a node that does not say its version.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useEffect, useState } from "react";
 import { readContractStatus } from "../api";

@@ -1,7 +1,7 @@
 /**
  * The Batteries menu: every battery stack the gateway nodes read, with its charge as a liquid level, the capacities, the modules one by one, the cells of each
  * module as bars, and the history of charge, voltage, current, temperature and cell range. Read-only.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { readEnergyAlarms, readIngest, solarHistory } from "../api";

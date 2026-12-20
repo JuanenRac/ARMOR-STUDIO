@@ -1,3 +1,5 @@
+/* Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+   GPL-3.0-or-later - see LICENSE */
 /* Battery alarms told once and discreet (or a silenced battery): nothing blinks and nothing is a big red block; the words and figures stay. */
 .bat-discreet .sl-blink-fault, .bat-discreet .sl-blink-fault * { animation: none !important; box-shadow: none !important; }
 .bat-discreet .is-fault, .bat-discreet .bat-module.abnormal, .bat-discreet .bat-faults li.fault { border-color: var(--line, #5a6470) !important; background: transparent !important; }

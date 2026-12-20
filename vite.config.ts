@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import { existsSync, readFileSync } from "node:fs";

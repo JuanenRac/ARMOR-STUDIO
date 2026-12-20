@@ -1,7 +1,7 @@
 /**
  * Configuration > Diagnostics: how the console's own calls to the server are doing (calls a minute, refusals, server errors, calls that got no answer, and the slowest routes), measured
  * here in the browser by the one function every call goes through. Nothing is sent anywhere: a person helping from afar can ask for the copied text.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useEffect, useState } from "react";
 import { callReport, clearCalls, summarizeCalls, type CallSummary } from "./callStats";

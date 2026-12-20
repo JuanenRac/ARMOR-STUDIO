@@ -2,7 +2,7 @@
  * The arming modes in the Alarm Designer: what Home and Night defend (whole zones, single sensors, radar nodes and cameras), the exit and entry delays of each mode and the timetable that
  * changes the mode by itself. Home and Night start with nothing. The document is saved as a whole with the revision that was read (another change in between is a conflict); editing
  * arms nothing. Only an administrator saves; everybody else reads.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useEffect, useMemo, useState } from "react";
 import "./arming-modes.css";

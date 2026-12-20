@@ -1,7 +1,7 @@
 /**
  * The energy accounting of the batteries and inverters menus: choose what (a module, a stack, an inverter, a grid meter or a total), the range and the step, and see what it took and gave
  * as stacked bars and tables, against the period before, and save it as CSV. Every figure says where it comes from and how much of the time readings covered.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useState } from "react";
 import { readEnergyCsv, readEnergyHistory, readEnergySubjects, readEnergyTopology, type EnergyQuestion } from "./api";

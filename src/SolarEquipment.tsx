@@ -1,7 +1,7 @@
 /**
  * The equipment of the solar menus: declare an inverter or a battery stack (name, model, connection, gateway node), see what is declared and whether
  * its gateway node has reported yet, try the menu with example readings, edit and forget. A declared device waits until the first real reading.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { askConfirm } from "./askConfirm";
 import { useState, type FormEvent } from "react";

@@ -1,7 +1,7 @@
 /**
  * The Network menu, without the screen: the shapes the server sends about the local network, and the small functions that turn them into what a person reads (a name for a
  * device, "3 min", "1.2 Mbit/s", the sentence of an event) and into lines for the charts. Plain data and pure functions, tested apart from React.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 
 export const NETWORK_KINDS = ["router", "computer", "phone", "tv", "printer", "camera", "iot", "server", "nas", "network", "unknown"] as const;

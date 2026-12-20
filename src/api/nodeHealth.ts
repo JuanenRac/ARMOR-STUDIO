@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 import { userCall } from "./transport";
 // ---- the health of the nodes: the same report for every family ------------------------------------------------------------------------------------
 export type ControlState = "running" | "paused" | "standby";

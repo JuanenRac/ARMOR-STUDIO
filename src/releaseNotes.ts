@@ -1,7 +1,7 @@
 /**
  * The notes of a release (the CHANGELOG section of its version, as the release carries it) turned into lines to show: a "- " line is a point of the list, anything else a paragraph.
  * Nothing in the notes is ever treated as markup or a link: they are text from the internet, shown as text.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 export type NoteLine = { kind: "item" | "text"; text: string };
 

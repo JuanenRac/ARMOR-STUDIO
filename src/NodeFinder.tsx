@@ -2,7 +2,7 @@
  * Finding nodes on the network, for the Inverters, Batteries and Radar menus: what the network node has found on the local network that looks like an ARMOR node (its host name
  * starts with "armor-", which is what a node calls itself, or its maker is Espressif) and that is not yet one of the nodes this menu knows. From the list the node's own panel is
  * opened, and in the solar menus its name goes into the form of a new equipment.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { PasswordInput } from "./components/PasswordInput";
 import { useContext, useEffect, useMemo, useState, type FormEvent } from "react";

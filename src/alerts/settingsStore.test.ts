@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ALERT_KEY, DEFAULT_ALERTS, getAlerts, isSoundChoice, parseAlerts, reloadAlerts, resetAlerts, setAlerts, subscribeAlerts, voicedFor } from "./settings";

@@ -2,7 +2,7 @@
  * What a solar drawing can be expected to give: the energy of the battery bank, what the declared loads take, what the panels make, how long the bank lasts and what it would take to
  * cover the consumption. Every figure is an ESTIMATE from the numbers typed in the drawing and from assumptions a person can see and change (the shipped ones are in assumptions.json);
  * nothing here is measured, and nothing is read from or written to any equipment. Pure functions, apart from React.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import shipped from "./assumptions.json";
 import { arrayPeakW, bankAh, bankVolts, numberProp, textProp, type Design, type Element } from "./model";

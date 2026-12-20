@@ -2,7 +2,7 @@
  * The kind of an A.R.M.O.R. node, from what it says about itself: the title of its own web panel ("A.R.M.O.R. radar", "...solar", "...electrical", "...alarm", "...HMI") that the network node
  * reads when it probes port 80 or 443, and failing that its host name ("armor-nodo-radar-1" is a radar node) - a node that is switched off has no banner. The firmware screen and the
  * search for new nodes both ask this, so they can no longer disagree.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { FirmwareKind } from "./api";
 

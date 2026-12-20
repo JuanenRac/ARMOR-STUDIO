@@ -2,7 +2,7 @@
  * The address of the server typed at the sign-in, checked before anything is sent: an empty or malformed address, a scheme that is not http(s) and an address that carries a user name or a
  * password (they would end up in the history and in the logs) are refused with a reason of their own, and a plain-http address on another network is told apart so the screen can warn
  * that the password would travel in clear (or refuse it, when the person chose so in Preferences).
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { UX } from "./config";
 

@@ -1,7 +1,7 @@
 /**
  * Interface text of the estimate of the Solar Designer, one row per phrase: English, Spanish, German, French, Italian, Japanese, Chinese; the Portuguese (of Portugal) ones follow in
  * SOLAR_ESTIMATE_PT. `soles_a_<key>` names the assumptions and `soles_f_<code>` what the estimate warns of (with {0}, {1} for the figures).
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { cataloguesFromRows, type Row, type RowCatalogues } from "./catalogueRows";
 

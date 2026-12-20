@@ -2,7 +2,7 @@
  * Configuration > MQTT broker > Local authority of the LAN: orders the admin agent to make the local authority and the certificate of the machine's address, to renew the certificate or to
  * replace the authority, and warns when either is near its end. Off until the security option "network.lan_ca" is on; every order takes a confirmation, the word typed again and the
  * one-time code of the authenticator, which the admin agent checks. The code is typed here, used for one call and forgotten; no key is ever shown.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useCallback, useEffect, useState } from "react";
 import { adminLanCa, adminLanCaOrder, ApiError, type LanCaState } from "./api";

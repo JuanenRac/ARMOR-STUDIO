@@ -1,3 +1,5 @@
+/* Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+   GPL-3.0-or-later - see LICENSE */
 /* The Weather menu. */
 .weather-view { margin-top: .85rem; display: grid; gap: 1rem; align-content: start; }
 .wx-consent { display: grid; gap: .8rem; padding: 1.2rem 1.4rem; border: 1px solid #285a66; border-radius: 16px; background: linear-gradient(155deg, rgba(16, 40, 51, .94), rgba(7, 23, 32, .94)); max-width: 760px; }

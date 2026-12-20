@@ -1,7 +1,7 @@
 /**
  * What every designer does with the cables of a design: where their ends are, the points a person gave them, and the single `bend` that designs saved before a cable could have several
  * points. A stored `bend` becomes its two corners when it is read; a route that is still no more than that is also written as `bend`, so that an older Studio keeps drawing it.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { CABLE_LIMIT, cleanPoints, shiftPoints, stubOf, type CableEnd, type CablePoint, type CableSide } from "./geometry";
 

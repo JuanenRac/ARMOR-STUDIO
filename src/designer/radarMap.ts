@@ -1,7 +1,7 @@
 /**
  * Puts live radar targets on the site the operator designed: which radar of the design produces which node's reports, where each
  * reported target stands on the ground, and where the ignore zones lie. Pure functions, so the map and its tests share them.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { Dimensions, Point, Sensor } from "../domain";
 import type { NodeState } from "../types";

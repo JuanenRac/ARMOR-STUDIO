@@ -2,7 +2,7 @@
  * The hover hints of the whole console, drawn by the page instead of the browser: after the pointer rests on a control (or the keyboard reaches it) a small card appears next to it
  * with the explanation and, in the rich mode, a drawing that moves. The text is the `title` the control already has (hoverHints.ts writes it from the catalogue), which is taken off while the
  * card is shown so the browser does not show a second one, and put back afterwards. The preferences choose off, text or rich, and the delay.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { VIEWS, usePrefs } from "../prefs";

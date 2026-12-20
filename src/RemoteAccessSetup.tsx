@@ -2,7 +2,7 @@
  * Configuration > Security, for an administrator: the way in from outside the house made with choices instead of files - the VPN (WireGuard: set it up, add a phone with a QR code,
  * remove it), the name that follows the house (dynamic DNS) and the panels of the nodes reached through the server (register the node, look at its certificate, trust it, open it).
  * The work is done by the maintenance helper; this only asks for it and says what happened in plain words.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { PasswordInput } from "./components/PasswordInput";
 import { useCallback, useEffect, useState, type FormEvent } from "react";

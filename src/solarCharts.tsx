@@ -1,7 +1,7 @@
 /**
  * The detailed history chart of the battery menu: several series that can be switched off in the legend, the lowest, highest and last value of each, the levels drawn as dashed lines,
  * a cursor that reads the nearest sample, a stretch dragged with the pointer to zoom into it, and the samples on screen saved as CSV. Plain SVG, like the other drawings.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useState, type PointerEvent as ReactPointerEvent } from "react";
 import type { Translate } from "./components/camera";

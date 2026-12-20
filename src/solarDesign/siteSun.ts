@@ -2,7 +2,7 @@
  * The sun hours of the place of the installation, for the estimate of the Solar Designer. The place is the one chosen in the Weather menu (kept in the server, or in this browser);
  * without one nothing is asked of the Internet. The radiation of the last three whole years comes from Open-Meteo (the archive), day by day, and is turned into peak sun hours a day
  * (3.6 MJ a square metre is one hour) for each month, the year and its worst month. It is the radiation on a horizontal surface.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useEffect, useState } from "react";
 import { getPreferences } from "../api";

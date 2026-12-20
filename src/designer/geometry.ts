@@ -1,7 +1,7 @@
 /**
  * Site designer geometry: polygons (terrain and building footprints) and roofs. Pure functions, in metres,
  * x to the east and y to the north; the 2D plan and the 3D viewport are both drawn from these.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { Point, Roof } from "../domain";
 

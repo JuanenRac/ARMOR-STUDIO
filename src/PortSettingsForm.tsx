@@ -1,6 +1,6 @@
 /**
  * The form that changes the chemistry, the nominal voltage and the cell limits of a battery port in the settings of its node (an administrator). Nothing is written to the battery.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useEffect, useState } from "react";
 import { CHEMISTRY_LIMITS, limitsInOrder, readPortSettings, sendPortSettings, type PortChemistry, type PortLimits, type PortSettingsOrder, type PortSettingsRequest } from "./api/portSettings";

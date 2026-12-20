@@ -1,7 +1,7 @@
 /**
  * Keyboard shortcuts of one key without a modifier ("?" opens the Help, "b" folds or opens the menu). They never act while a field, a list, a button or a dialog has the keyboard, they
  * are ignored with Ctrl, Alt or the system key held, and they can be switched off in Preferences (a single-key shortcut must be able to be turned off).
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useEffect } from "react";
 import { UX } from "./config";

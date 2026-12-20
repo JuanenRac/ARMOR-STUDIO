@@ -1,7 +1,7 @@
 /**
  * Pure helpers of the history view: how an event reads, and how the zone form
  * becomes a validated zone. Kept apart from React so they are unit-tested.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { AlertLevel, ArmorEvent, ClientKind, EventType, HistoryQuery, SystemCategory, Zone } from "./api";
 

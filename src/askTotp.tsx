@@ -2,7 +2,7 @@
  * The code of the administrator's authenticator, asked in the page as a promise: `const code = await askTotp(t)` gives the six digits, or null when the person gave up. The maintenance
  * agent asks for it on the changes that can lock the house out or give its way in away (peers of the VPN, putting a previous version back, refreshing the dynamic DNS name).
  * The dialog is drawn by <TotpHost/>, mounted once in the app, and the code is only handed on: it is not kept.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useEffect, useState } from "react";
 import { useDialogFocus } from "./components/useDialogFocus";

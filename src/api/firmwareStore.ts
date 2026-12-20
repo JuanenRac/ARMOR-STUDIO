@@ -1,7 +1,7 @@
 /**
  * The store of firmware packages of the server (ARMOR-SERVER src/routes/firmware_store.ts): the signed images it keeps for the nodes, the solar screen and its radio chip, uploading one,
  * archiving and restoring a version and reading the folder of the machine. Administrators only.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { ApiError, askElevation, endpoint, localSession, refusal, timedFetch, userCall } from "./transport";
 

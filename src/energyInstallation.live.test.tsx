@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 // @vitest-environment jsdom
 import { act, createElement } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";

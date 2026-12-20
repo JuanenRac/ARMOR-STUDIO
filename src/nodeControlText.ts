@@ -2,7 +2,7 @@
  * Interface text of the orders given to the nodes from the health card (System menu), one row per phrase: English, Spanish, German, French, Italian, Japanese, Chinese; Portuguese follows in PT.
  * `nc_op_*` and `nc_d_*` are the orders and what each one does, `nc_st_*` the steps an order goes through, `nc_refusal_*` the reasons a node refuses and `nc_err_*` the errors of the server.
  * Standby is always told as "work off, still connected": never as a power-off.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { cataloguesFromRows, type Row, type RowCatalogues } from "./catalogueRows";
 

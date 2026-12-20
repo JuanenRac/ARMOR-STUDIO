@@ -1,7 +1,7 @@
 /**
  * Interface text of what the battery service mode added to move a battery from one group or node to another (two linked sessions), the made-up keys of batteries with no readable serial and the
  * question of a serial that is somewhere else. One row per phrase in seven languages; the eighth, Portuguese (Portugal), is PT below.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { cataloguesFromRows, type Row, type RowCatalogues } from "./catalogueRows";
 

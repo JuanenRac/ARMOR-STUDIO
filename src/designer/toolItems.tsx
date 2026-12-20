@@ -2,7 +2,7 @@
  * The tool panel content shared by the 2D plan and the 3D view: every tool in the same groups and order, with the ones the current
  * view cannot use greyed out (and saying where they work). The panel is arranged by `arrangeToolbox`: select, move and turn first, then undo, redo, delete and the view's
  * own controls, then the objects.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { ICON, toolIcon } from "./icons";
 import { BRANCHES, TOOL_GROUPS, toolKeyOf, type Tool, type ToolMode } from "./model";

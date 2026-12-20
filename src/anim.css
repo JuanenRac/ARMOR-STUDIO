@@ -1,3 +1,5 @@
+/* Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+   GPL-3.0-or-later - see LICENSE */
 /* The animations of the sidebar shield and of the small logo of every menu. They stop under prefers-reduced-motion. */
 .menu-title { display: flex; align-items: center; gap: .85rem; min-width: 0; }
 .menu-title-text { min-width: 0; }

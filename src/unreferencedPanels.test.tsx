@@ -1,7 +1,7 @@
 /**
  * Characterization of panels and helpers no other test reaches: the root console only opens for an administrator, the copy button falls back when the clipboard is refused, the words for
  * a sound that cannot be used and the first drawing of the panels that read from the server.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";

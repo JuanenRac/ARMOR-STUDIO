@@ -2,7 +2,7 @@
  * The Estimate tab of the Solar Designer: the battery bank, the declared consumption and its load, what the panels are expected to make, how long the bank lasts and what would cover
  * the consumption, what a year of the panels would be worth and how the estimate is calibrated, with every assumption in view and editable. The sun hours are the ones of the weather of
  * the site where they can be read, and the screen says which are used. It is an estimate, said as such at the top; the arithmetic is in simulate.ts.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useRef, useState } from "react";
 import { readEnergyHistory } from "../api";

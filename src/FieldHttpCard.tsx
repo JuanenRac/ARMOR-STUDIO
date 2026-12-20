@@ -3,7 +3,7 @@
  * HTTP, for the nodes that report without the broker (Studio's own port is never opened to it). Off until an administrator turns on the security option "admin.field_http"; every
  * change then takes two confirmations (the question, and the word typed again) and the one-time code of the authenticator, which the admin agent checks. The code is typed here,
  * used for one call and forgotten.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useCallback, useEffect, useState } from "react";
 import { adminFirewall, adminSetFieldHttp, ApiError, type FirewallState } from "./api";

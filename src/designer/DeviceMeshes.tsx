@@ -2,7 +2,7 @@
  * The 3D bodies of the devices placed in the design: a smoke detector on the ceiling, a door contact on its frame, a plug, a bulb, a siren.
  * Each shows its live state: a triggered alarm sensor glows and pulses red, a light or plug that is on glows warm, a device that is offline is grey.
  * Every device is drawn at its own origin, its back to the surface it is fixed to.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useFrame } from "@react-three/fiber";
 import { useRef } from "react";

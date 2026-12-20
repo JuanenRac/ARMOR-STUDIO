@@ -1,7 +1,7 @@
 /**
  * Configuration > Installation: the whole installation as one file, to keep or to move to another machine (see ARMOR-SERVER's installation.ts). An administrator downloads the file
  * (it holds no password, token or key), or chooses one, ticks the parts to import and reads what was done: what was applied, what was left alone and what did not check out.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useRef, useState } from "react";
 import { downloadText } from "./download";

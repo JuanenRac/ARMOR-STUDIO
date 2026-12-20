@@ -1,7 +1,7 @@
 /**
  * The words for every refusal code of the server (ApiErrorCode), one row per phrase in seven languages; the eighth, Portuguese, is PT below. A screen that has no text of its own for a code
  * says this one (see apiErrorText.ts) instead of its generic phrase.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { cataloguesFromRows, type Row, type RowCatalogues } from "./catalogueRows";
 

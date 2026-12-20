@@ -1,6 +1,6 @@
 /**
  * The detailed steps of the tours of the Monitor and Security menus: the overview, the weather, the alarms, the alarm panels, the cameras, the radar, the recordings and the history.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { MenuSteps } from "./menuStepsTypes";
 

@@ -2,7 +2,7 @@
  * Interface text of the part of the card "Firmware packages" that has the server send a package of the store to the solar screen (Configuration > Node firmware): the screen, the
  * package, the screen's account and password for the job, how the job goes and the refusals of the server and of the screen. One row per phrase in seven languages; the eighth,
  * Portuguese (Portugal), is PT below.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { cataloguesFromRows, type Row, type RowCatalogues } from "./catalogueRows";
 

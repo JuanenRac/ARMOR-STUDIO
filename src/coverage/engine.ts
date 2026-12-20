@@ -3,7 +3,7 @@
  * It is a flat (2D) check at the height of the plan, deterministic, and meant to err on the safe side: a point counts as seen only when it lies inside the radar's field shrunk by a margin,
  * every sample of its cell is seen by one same radar, and no wall of any building lies on the way. Radars and walls at other heights, furniture and the real materials are not known, so the
  * result is a guide for placing sensors, never a proof that the building is protected.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import config from "./coverage.config.json";
 import type { SiteModel } from "../designer/ops";

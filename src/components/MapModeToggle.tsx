@@ -1,7 +1,7 @@
 /**
  * Two small icon buttons to see a map of the site as a plan (2D) or as the model (3D). The choice of each place is kept in the browser (and is only a convenience: the map shows
  * in 2D when the browser keeps nothing).
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useState } from "react";
 import "./map-mode.css";

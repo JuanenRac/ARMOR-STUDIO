@@ -2,7 +2,7 @@
  * What the alarm panels did about the arming mode in force (the setting alarm.mode_panel_sync): waiting for them, confirmed by all of them, or not confirmed with the reason of each
  * panel that did not. The mode of the server applies whatever the panels do, so a failure is a warning to check the panels, never a reason to show the system as unarmed; and "confirmed"
  * is said only when the server reports every panel as having answered accepted.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { PanelSync } from "../api/contract/armor-rest";
 import type { Translate } from "../components/camera";

@@ -1,7 +1,7 @@
 /**
  * The state of the optional copy of the node traffic (System menu, administrators): whether it is on, how big the file is, how many messages were taken and refused, and a download of each file.
  * The switch itself is in Configuration > Security; the server answers the download only while the copy is on and writes every download in the audit trail.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useState } from "react";
 import { downloadIngestRecording, readIngestRecording } from "../api";

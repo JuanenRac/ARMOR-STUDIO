@@ -1,3 +1,5 @@
+/* Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+   GPL-3.0-or-later - see LICENSE */
 /* The sidebar in groups, and the badge of alarms waiting. */
 .nav-group { display: grid; gap: .3rem; } .sidebar nav { gap: 1rem; }
 .nav-group-title { display: flex; align-items: center; gap: .35rem; width: 100%; padding: .1rem .8rem; border: 0; background: none; cursor: pointer; text-align: left; color: #5d8590; font: 700 .55rem "DM Mono", ui-monospace, monospace; letter-spacing: .26em; text-transform: uppercase; }

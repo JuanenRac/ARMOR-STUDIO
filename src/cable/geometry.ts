@@ -2,7 +2,7 @@
  * The route of a cable between two ports, apart from React so it is unit-tested and any designer can use it. With no points of its own a cable runs by itself in right angles; a person
  * gives it as many points as they like (drag the middle of a stretch to make one, drag a point to move it, remove it), and those places of the drawing are kept with the design: the ends
  * follow the elements when they move, the points stay where they were put.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 export type CablePoint = { x: number; y: number };
 export type CableSide = "left" | "right" | "top" | "bottom";

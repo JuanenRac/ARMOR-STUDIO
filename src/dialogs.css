@@ -1,3 +1,5 @@
+/* Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+   GPL-3.0-or-later - see LICENSE */
 /* Dialogs of the console: the confirmation and the versions of a design. */
 /* The list of the versions of a design (DesignVersionsDialog). */
 .versions-dialog { text-align: left; max-height: min(80vh, 640px); overflow: auto; }

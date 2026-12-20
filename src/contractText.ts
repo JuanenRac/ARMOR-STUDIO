@@ -1,7 +1,7 @@
 /**
  * The words of the warning about the contracts of a node (Radar > Nodes), one row per phrase: en, es, de, fr, it, ja, zh. Portuguese is in ptCatalogue.ts like every other phrase.
  * "{node}" and "{server}" are replaced by the two versions.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { Locale } from "./i18n";
 

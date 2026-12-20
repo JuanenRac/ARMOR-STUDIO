@@ -1,6 +1,6 @@
 /**
  * Which cameras the monitor shows and how many at once: the number of views and the camera of each place, kept in this browser so the screen is as it was left.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { GRID_SIZES, type GridSize } from "./domain";
 

@@ -1,7 +1,7 @@
 /**
  * The "Verify" panel of a high or odd figure of a battery (see solarVerify.ts): first it is read again; only what the maker documents can then be cleared in the battery, through the
  * same guided, confirmed and recorded operation as Configuration > Battery maintenance, with the server's switch that is off by default.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ApiError, batteryArm, batteryCancel, batteryCatalog, batteryExecute, batteryOperation, type BatteryCatalog, type BatteryOperation } from "./api";

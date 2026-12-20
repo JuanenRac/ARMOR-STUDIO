@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 import type { SolarCatalog, SolarDeviceView, SolarKind, SolarRegistration, SolarSample, SolarTotals } from "../solarModel";
 import { endpoint, localSession, timedFetch, userCall } from "./transport";
 // ---- solar (inverters and batteries read by the gateway nodes) ---------------------------------------------------------------------------

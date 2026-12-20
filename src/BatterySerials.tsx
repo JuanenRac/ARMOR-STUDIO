@@ -1,6 +1,6 @@
 /**
  * Batteries by serial number: every module with its serial number, model, chip, Board and specification, and the button that saves the list as a CSV file.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { Translate } from "./components/camera";
 import { downloadText } from "./download";

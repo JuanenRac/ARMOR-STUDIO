@@ -1,7 +1,7 @@
 /**
  * Keeps the solar drawing on the server, the way the other drawings are kept (see useDesignSync): loads it when Studio starts (the first browser to open uploads its own), saves every
  * change a moment after it is made, and picks up what another browser saved. A server from before the Solar Designer has no such route: the drawing then stays in this browser.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { readSolarDesign, saveSolarDesign } from "../api";
 import { useDesignSync, type DesignAdapter, type SyncStatus } from "../useDesignSync";

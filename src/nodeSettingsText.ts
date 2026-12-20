@@ -1,7 +1,7 @@
 /**
  * Interface text of the settings of a node that Studio sets from a screen (today: how many wrong passwords per minute the node lets through before it locks sign-in), one row per phrase:
  * English, Spanish, German, French, Italian, Japanese, Chinese; Portuguese follows in PT. `ns_why_*` are the reasons the node's own panel gave and `ns_err_*` the answers of the server.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { cataloguesFromRows, type Row, type RowCatalogues } from "./catalogueRows";
 

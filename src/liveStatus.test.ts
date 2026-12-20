@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 import { describe, expect, it } from "vitest";
 import { emitNotice, eventsUrl, LIVE_POLL_MS, NOTICE_TYPES, noticeOf, onNotice, POLL_MS, retryDelay, stateOf } from "./liveStatus";
 

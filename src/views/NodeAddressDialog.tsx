@@ -1,7 +1,7 @@
 /**
  * The address of the panel of a node, to be said by hand: the server reaches the panel of a node (to configure it from anywhere, through /api/v1/nodes/<id>/panel/) only at an address an administrator
  * registered, and the link "open the panel" uses it before the one the node told. For a node whose address changed, or that has not told it, this is the way to fix it.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useState, type FormEvent } from "react";
 import { ApiError, saveNodePanel } from "../api";

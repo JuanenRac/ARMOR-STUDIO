@@ -1,7 +1,7 @@
 /**
  * A question asked in the page, as a promise: `if (!(await askConfirm(text, t))) return;` replaces the browser's own confirm(), which a browser can switch off ("stop this page from
  * creating dialogs") and then every button that asked simply did nothing. The dialog is drawn by <ConfirmHost/>, mounted once in the app.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useEffect, useState } from "react";
 import { ConfirmDialog } from "./components/chrome";

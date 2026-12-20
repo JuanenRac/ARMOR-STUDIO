@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 /** What the console does with the answers that are not a success: a drawing somebody saved first, a save that fails, an upload that asks for the password again or is refused. */
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ApiError, firmwareUpload, readElectrical, saveElectrical, saveSolarDesign } from "./api";

@@ -3,7 +3,7 @@
  * of a new zone (3 to 12), closing it keeps the zone, and an administrator saves them. Below, one profile per mode (away, home, night, disarmed): which zones are watched, how
  * sensitive the detection is and whether it is told to the people the alarms go to. A mode without a profile watches every zone. Nothing is drawn on the video. Everybody who may
  * look sees the zones; the page cannot change them.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useEffect, useRef, useState } from "react";
 import { createCameraStreamUrl, readDetectionZones, saveDetectionZones, type DetectionProfile, type DetectionSensitivity, type DetectionZone, type DetectionZonesBody } from "./api";

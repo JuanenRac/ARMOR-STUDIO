@@ -1,7 +1,7 @@
 /**
  * The Android apps this machine offers to the phones and watches of the house, without GitHub: what is held, uploading an APK (an administrator) and removing one.
  * See ARMOR-SERVER src/routes/app_updates.ts.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { askElevation, endpoint, localSession, refusal, timedFetch, userCall } from "./transport";
 

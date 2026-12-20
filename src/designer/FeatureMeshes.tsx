@@ -1,7 +1,7 @@
 /**
  * The 3D bodies of the garden and farm objects: trees (oak, pine, palm, bush), fences (mesh, picket, rail, wire, wall), gates (iron, wood,
  * modern, stone), fountains, dog kennels and chicken coops. Each is drawn at its own origin on the ground, facing +Z (south) at rotation 0.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useMemo } from "react";
 import * as THREE from "three";

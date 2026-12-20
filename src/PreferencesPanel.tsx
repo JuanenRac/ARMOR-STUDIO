@@ -1,7 +1,7 @@
 /**
  * Configuration > Preferences: how Studio helps (the guided tours and the hover hints), how it looks and moves (animations, density, size of the text), where it opens and how it announces
  * a new critical alarm. Every change is saved at once in this browser and applied to the page at once.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { askConfirm } from "./askConfirm";
 import { ASSISTANT_SIZES, LIMITS, MOTION_MODES, DENSITIES, TOOLTIP_MODES, VIEWS, markTour, resetPrefs, setPrefs, usePrefs, type StartView } from "./prefs";

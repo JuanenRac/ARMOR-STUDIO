@@ -1,6 +1,6 @@
 /**
  * The calls of the backup card, the load shedding card and the energy balance card (all behind security options that are off by default).
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { BackupResult, BackupSettingsRequest, BackupState, EnergyBalance, EnergyBalanceSettings, LoadShedding, LoadSheddingSettings } from "./contract/armor-rest";
 import { userCall } from "./transport";

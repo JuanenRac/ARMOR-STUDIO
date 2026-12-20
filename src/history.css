@@ -1,3 +1,5 @@
+/* Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+   GPL-3.0-or-later - see LICENSE */
 /* History and alert rules: the same near-black surfaces, cyan accent and amber/red states as the rest of Studio. */
 .history-workspace { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); margin-top: .85rem; align-items: start; }
 .history-card { padding: 1.25rem; border: 1px solid #214858; border-radius: 14px; background: linear-gradient(155deg, rgba(16, 40, 51, .94), rgba(7, 23, 32, .94)); box-shadow: 0 17px 42px rgba(0, 0, 0, .15); min-width: 0; }

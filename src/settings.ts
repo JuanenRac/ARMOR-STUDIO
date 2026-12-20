@@ -1,7 +1,7 @@
 /**
  * Browser-local Studio settings: strict parsing of what is stored, so a
  * damaged or hand-edited value can never break Studio or inject a bad shape.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { snapshotHasLogin } from "./snapshotLogin";
 import { readColour } from "./designer/colors";

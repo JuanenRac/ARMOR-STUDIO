@@ -2,7 +2,7 @@
  * What Studio knows about each kind of device: how it looks (an icon and a colour), what it reports, what it can be told, and the
  * presets that fill in how it talks (its own MQTT topics, Zigbee2MQTT, Tasmota, Shelly, plain HTTP). The server owns what is allowed;
  * this is the friendly face of it.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { ReactNode } from "react";
 import type { DeviceCommandsInput, DeviceKind, DeviceProtocol, DeviceSource, DeviceState, StudioDevice } from "./api";

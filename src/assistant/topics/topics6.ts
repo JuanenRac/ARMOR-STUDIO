@@ -1,7 +1,7 @@
 /**
  * The assistant's tasks about the designers: the routes of their cables, their use from the keyboard, the electrical and network drawings and the savings of the solar estimate.
  * Same shape and order of languages as the other files of tasks (see ../knowledge.ts).
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { Topic } from "../knowledge";
 

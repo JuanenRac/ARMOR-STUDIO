@@ -3,7 +3,7 @@
  * dimensions, snapping and typed lengths), then place doors and windows on any floor, lamps on walls and posts on the
  * ground, chimneys, solar panels and antennas on roofs, and the cameras and radars anywhere. Everything is drawn from
  * the same model as the 3D view and can be selected, dragged, rotated and have its corners moved.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type WheelEvent as ReactWheelEvent } from "react";
 import { INTERIOR_KINDS } from "../domain";

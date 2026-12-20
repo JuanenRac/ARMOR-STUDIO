@@ -1,6 +1,6 @@
 /**
  * The Help in Portuguese, second part: one entry per menu, as [title, body]; a blank line starts a new paragraph.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D)
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 export const HELP_PT_B: Record<string, readonly [string, string]> = {

@@ -2,7 +2,7 @@
  * The settings of one node that are kept in the node itself and that Studio sets from a screen: today, how many wrong passwords per minute the node lets through before it locks sign-in
  * (system.login_limit_per_minute: 30 by default, 0 for no limit, at most 120). The server reads and writes it through the node's own panel with the login given here, which is used once and
  * never kept; the value takes effect in the node at once, without a restart. Administrators only.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useState, type FormEvent } from "react";
 import { adminNodeSettings, ApiError } from "../api";

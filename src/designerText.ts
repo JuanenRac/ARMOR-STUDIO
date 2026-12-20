@@ -1,7 +1,7 @@
 /**
  * Interface text of the site designer, one row per phrase: English, Spanish, German, French, Italian, Japanese, Chinese.
  * Keeping the seven translations on one row means a phrase cannot be added in one language and forgotten in another.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { cataloguesFromRows, type Row, type RowCatalogues } from "./catalogueRows";
 import { rows_1 } from "./designerRows/rows1";

@@ -1,7 +1,7 @@
 /**
  * Configuration > Preferences > alarm sounds, voice and pop-ups: a sound for each severity and kind of source (with a play button), sounds uploaded from the browser, the spoken voice
  * (language, male or female, age), the pop-ups and where an alarm takes the person. Every change is saved at once.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useEffect, useRef, useState } from "react";
 import type { AlarmSourceType, Alarm, Severity } from "../api";

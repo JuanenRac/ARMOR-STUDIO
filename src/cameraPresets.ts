@@ -1,7 +1,7 @@
 /**
  * The kinds of camera the form offers, from a single fixed lens to a motorised body with several lenses. A kind only fills in what the camera can do (its layout and whether it pans, tilts
  * and zooms); every value can still be changed by hand afterwards.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { CameraTraits } from "./api/cameras";
 

@@ -1,7 +1,7 @@
 /**
  * Configuration > Security: your own silent panic phrase. It raises the silent duress alarm when it is said or typed to the voice assistant (like the duress PIN) once an administrator
  * turns the option on. The password is asked to set or remove it; the phrase is sent once and is never shown again nor kept here: the field is emptied the moment the server answers.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useId, useState, type FormEvent } from "react";
 import { PasswordInput } from "./components/PasswordInput";

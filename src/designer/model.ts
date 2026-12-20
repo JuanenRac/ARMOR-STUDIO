@@ -2,7 +2,7 @@
  * Site designer definitions shared by the 2D plan and the 3D viewport: the tools, their keys, the radar and camera
  * fields, and small helpers. Sites are measured in metres, x to the east and y to the north; a camera or a radar is
  * stored as a percentage of the work area so that resizing the area keeps them in place.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { Camera, Dimensions, Point, Sensor } from "../domain";
 

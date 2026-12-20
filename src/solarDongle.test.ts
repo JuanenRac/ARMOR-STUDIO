@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 // The line that says why nothing arrives from an inverter's Wi-Fi dongle.
 import { describe, expect, it } from "vitest";
 import { dongleLine } from "./SolarNodes";

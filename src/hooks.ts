@@ -1,6 +1,6 @@
 /**
  * Studio data hooks: everything that talks to ARMOR-SERVER on a timer.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useCallback, useEffect, useState, type Dispatch, type SetStateAction } from "react";
 import { createCameraPreviewUrl, createCameraStreamUrl, listCameraStatus, listCameraViews, listConfiguredCameras, readInfo, remoteCheck, readStatus, sessionUserState, type Reachability, type ServerInfo, type StudioUser } from "./api";

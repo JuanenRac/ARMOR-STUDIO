@@ -1,7 +1,7 @@
 /**
  * The arming modes of the server (Away, Home, Night) as the editor and the arming dialog handle them: the references a mode defends (`zone:`, `device:`, `node:`, `camera:`), the rules the
  * server will apply (so Save is not offered for a document it would refuse) and the words for a mode. Pure functions, tested without a screen.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { ArmedMode, ArmingMode, ArmingModesDocument } from "./api";
 

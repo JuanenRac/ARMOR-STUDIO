@@ -1,7 +1,7 @@
 /**
  * The 3D bodies of the objects that complete a house and its garden: bench, garden table with chairs, barbecue, pergola, garden shed, hedge, mailbox, bins, water tank, air-conditioning
  * unit, electrical cabinet and a parked car. Each is drawn at its own origin on the ground, facing +Z (south) at rotation 0, from the width, depth and height of the object.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { SiteFeature } from "../domain";
 import { shade } from "./colors";

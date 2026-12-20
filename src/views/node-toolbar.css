@@ -1,3 +1,5 @@
+/* Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+   GPL-3.0-or-later - see LICENSE */
 /* The icon buttons of a field node in the radar view (views/NodeToolbar.tsx). */
 .nt-bar { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; }
 .nt-bar .nt-btn:not(#ui) {

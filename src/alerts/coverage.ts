@@ -1,7 +1,7 @@
 /**
  * Which camera looks at the place a radar watches: an intruder seen by a radar opens that camera, not only the radar's map. The answer comes from the plan the person drew (where the
  * radar and the cameras stand, where each camera faces, how wide and how far it sees) - it is the same fan that the plan draws for a camera.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { Camera, Sensor } from "../domain";
 

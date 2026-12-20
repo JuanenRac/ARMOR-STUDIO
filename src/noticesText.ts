@@ -1,7 +1,7 @@
 /**
  * Interface text of the notice levels (the section of Configuration > Notifications, the silencing of a network device and the summaries of the history), one row per phrase in seven
  * languages; the eighth, Portuguese (Portugal), is NOTICES_PT below.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { cataloguesFromRows, type Row } from "./catalogueRows";
 

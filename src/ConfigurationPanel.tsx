@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 import { Fragment, useEffect, useState } from "react";
 import { readConnection, saveConnection, type ConnectionState } from "./api";
 import { parseServerOrigin } from "./config";

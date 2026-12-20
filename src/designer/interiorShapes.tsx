@@ -1,7 +1,7 @@
 /**
  * The 2D plan symbols of the objects of the inside of a building, seen from above at the same size as in the 3D view (see InteriorFeatures), drawn about the object's centre with the front at
  * the bottom. A wall shows its door (with the swing), its window or its opening as a gap in the line.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { ReactNode } from "react";
 import type { SiteFeature } from "../domain";

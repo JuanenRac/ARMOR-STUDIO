@@ -7,7 +7,7 @@
  *
  * Only what the maker's console documents is offered for writing: `statc` ("Clear statistic") for the counters of `stat`. No documented command clears the health count of a cell, and a
  * measured value is not something stored that could be cleared.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { cellFault, implausibleTemperature, type Fault } from "./solarFaults";
 import { cellStats, type SolarModuleReading } from "./solarModel";

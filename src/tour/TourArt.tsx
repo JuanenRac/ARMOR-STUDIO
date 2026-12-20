@@ -1,7 +1,7 @@
 /**
  * The small animated pictures of the guided tours and of the rich hover hints: drawn in the page (no image files), with the colours of the theme, and still when the person
  * asked for less motion. Each one explains with a movement what the words say: a radar that sweeps, a camera that looks, a blueprint that draws itself.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { ReactNode } from "react";
 import type { View } from "../domain";

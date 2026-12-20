@@ -1,7 +1,7 @@
 /**
  * Interface text of the design aids: the starting points of the alarm drawing (`tpl_`), the coverage check of the site plan (`cov_`) and the option that turns them on (`pf_design_aids`),
  * one row per phrase in seven languages; the eighth, Portuguese, is COVERAGE_PT below. `{0}`, `{1} ...` are filled with names and figures.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { cataloguesFromRows, type Row } from "./catalogueRows";
 

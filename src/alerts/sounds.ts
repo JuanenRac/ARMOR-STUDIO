@@ -1,7 +1,7 @@
 /**
  * The sounds of the alarms: a few made by Studio itself (no files to download), the ones the person uploads from the browser (kept in this browser's IndexedDB) and the spoken voice
  * of the browser. Nothing here needs the server, and a browser that does not allow a sound before the first click simply stays quiet: the pop-ups and the badge still tell.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { AlertSettings, Age, Gender } from "./settings";
 import { STYLE_VOICE, speechParts } from "./voiceStyle";

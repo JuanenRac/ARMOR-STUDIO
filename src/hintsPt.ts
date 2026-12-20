@@ -1,6 +1,6 @@
 /**
  * The hover hints in Portuguese, keyed like the others (see hoverHints.ts).
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 export const hintsPt: Record<string, string> = {
  "nav:overview": "Resumo: o estado do perímetro, das câmaras e dos nós num relance.",

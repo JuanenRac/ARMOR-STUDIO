@@ -1,7 +1,7 @@
 /**
  * The changes a person makes to the installation of the energy accounting (battery groups, inverters and their paths), as plain functions: each one returns a new topology and leaves
  * the old one as it was. A source is in one place only: giving it to another takes it from where it was, so that nothing is ever added twice.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { EnergyTopology, EnergyTopologySource } from "./api/contract/armor-rest";
 

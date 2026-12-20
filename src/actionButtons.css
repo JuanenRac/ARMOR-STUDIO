@@ -1,3 +1,5 @@
+/* Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+   GPL-3.0-or-later - see LICENSE */
 /* Buttons with a picture and a name, in the colour of the theme: "Search now", "Open panel", "Adopt". A solid one is the main action of its block. */
 .act-btn { --c: var(--t-a1, #22d3ee); display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .48rem .95rem; cursor: pointer; text-decoration: none; white-space: nowrap;
   font: 700 .74rem "Space Grotesk", "Segoe UI", system-ui, sans-serif; letter-spacing: .05em; color: var(--c); border: 1px solid color-mix(in srgb, var(--c) 50%, transparent); border-radius: var(--t-radius, 10px);

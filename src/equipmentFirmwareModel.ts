@@ -1,7 +1,7 @@
 /**
  * Preparing a firmware update of a battery or an inverter, without sending anything: what is installed, what a chosen file is, and whether the description that comes
  * with it fits the equipment. There is no function here, and none in the console, that sends a file to the server or to a device.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { SolarDeviceView, SolarKind } from "./solarModel";
 

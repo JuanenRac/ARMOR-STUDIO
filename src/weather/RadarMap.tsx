@@ -1,7 +1,7 @@
 /**
  * The live radar of the Weather menu: a map (Leaflet) with the rain radar of the last two hours from RainViewer, played as an animation, and the infrared image of the clouds from the Meteosat
  * satellite (EUMETSAT) laid over it on demand. The map and its layers are plain objects kept in refs; React only draws the controls.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useCallback, useEffect, useRef, useState } from "react";
 import L from "leaflet";

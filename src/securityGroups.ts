@@ -1,7 +1,7 @@
 /**
  * How the security options of the server are arranged on the Security screen: the topic each one belongs to, the ones kept in the hidden Advanced part, the quick profiles, the search,
  * the counts of a section and the traffic light of the whole page. Pure functions, so the screen only draws what they work out.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 
 /** What the arrangement needs to know of an option: its key, its id (the words are `sec_opt_<id>`), its values from the safest to the least safe and whether the least safe one is only a calm choice. */

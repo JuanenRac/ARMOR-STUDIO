@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 import type { SecurityOptions } from "../capabilities";
 import { userCall } from "./transport";
 // ---- security: the second factor, the sessions of the person, using the server from outside the house ------------------------------------------------

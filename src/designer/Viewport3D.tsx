@@ -4,7 +4,7 @@
  * ground, lift, and put chimneys, panels, antennas, pillars, lamps, masts, cameras and radars where you click.
  * Walls have real openings at their floor and height, roofs are the real planes computed for the plan, and every
  * camera and radar shows what it covers, at the height it is mounted.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import { Edges, Grid, Html, Line, OrbitControls } from "@react-three/drei";

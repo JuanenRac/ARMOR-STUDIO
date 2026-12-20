@@ -2,7 +2,7 @@
  * The health of the nodes, in the System menu: the same report from every radar, solar, electrical, alarm and wall-panel node (how long it has been up and why it last restarted, its memory,
  * its link, how often it lost the broker, the last error it logged), what the server makes of it (the warnings) and, for one node, the history of its memory and signal and its restarts.
  * Reading never moves anything; an administrator can forget a node that was taken away.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useEffect, useRef, useState } from "react";
 import { ApiError, forgetNodeHealth, readInfo, readNodeControlOperation, readNodeHealth, readNodeHealthDetail, type HealthFamily, type NodeControlOperation, type NodeHealthDetail, type NodeHealthItem, type NodeHealthLevels } from "../api";

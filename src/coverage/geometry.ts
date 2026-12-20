@@ -1,6 +1,6 @@
 /**
  * Plain 2D geometry for the coverage check: points and polygons in metres. Every function is pure and deterministic.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 export type P = { x: number; y: number };
 

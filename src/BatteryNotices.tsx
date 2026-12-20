@@ -1,7 +1,7 @@
 /**
  * How battery alarms call for attention (once and discreet, or as any alarm) and which batteries are silenced, kept by the server: the card of the Batteries view, the
  * button that silences one battery or module, and what was left out of today's widest gap with the button that starts the day again.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useState } from "react";
 import { readBatteryNotices, resetDayCells, saveBatteryNotices, silenceBattery, type NoticesState } from "./api/solar";

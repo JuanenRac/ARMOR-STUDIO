@@ -2,7 +2,7 @@
  * The completeness of the language tables, one line per language: how many phrases English has, how many the language lacks, how many it leaves as English (a phrase that is the same as
  * English is often a name, but a long one is usually a phrase nobody translated), and the short labels (buttons, tabs) whose translation is much longer than the English one and may
  * not fit where the English did. Pure: it reads catalogues and writes nothing; tools/i18n_report.mjs prints it.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 export type LanguageReport = { code: string; total: number; missing: number; sameAsEnglish: number; longLabels: Array<{ key: string; english: string; text: string }> };
 

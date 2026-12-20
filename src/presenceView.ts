@@ -1,6 +1,6 @@
 /**
  * What the card "Who is at home" shows, made from the answer of the server: the sum in words, and the people with home first, then by name. Nothing here knows a position, only the word.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { PresenceSummary } from "./api/contract/armor-rest";
 

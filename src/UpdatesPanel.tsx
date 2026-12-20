@@ -2,7 +2,7 @@
  * Configuration > Updates: what is installed on this machine against the newest release of each A.R.M.O.R. program on GitHub (the server, Studio, the network watcher, the
  * observation service, the voice gateway and the helper scripts), update one, some or all of them, put the previous version back, and keep the operating system up to date
  * (look for its updates, update it, reboot). Whatever is running shows its steps with a bar each, a total bar and the log line by line, as the maintenance helper does it.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { parseReleaseNotes } from "./releaseNotes";
 import { useCallback, useEffect, useRef, useState } from "react";

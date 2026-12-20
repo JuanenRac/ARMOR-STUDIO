@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 import type { EnergyCheckAnswer, EnergyHistoryAnswer, EnergySubjects, EnergyTopology, EnergyTopologyView } from "./contract/armor-rest";
 import { endpoint, localSession, refusal, timedFetch, userCall } from "./transport";
 // ---- the long-term energy accounting (what batteries, inverters and grid meters took and gave) ---------------------------------------------

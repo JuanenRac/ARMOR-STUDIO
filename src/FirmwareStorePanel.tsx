@@ -2,7 +2,7 @@
  * Configuration > Node firmware > Firmware packages: the signed images the server keeps for the nodes, the solar screen and its radio chip (see ARMOR-SERVER src/firmware_store.ts).
  * An administrator adds a package (the .bin and its .sig2), moves a version to the archive or brings it back, and reads the folder of the machine; below, every node that was asked
  * for its version appears with what it runs, what the server holds for it and how the last update went. A node only says there is a newer version: nothing is installed from here.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useCallback, useEffect, useState } from "react";
 import { ApiError, archiveStorePackage, readFirmwareStore, restoreStorePackage, scanStoreFolder, uploadStorePackage, type FirmwareProbe, type StoreEntry, type StoreScanResult, type StoreState } from "./api";

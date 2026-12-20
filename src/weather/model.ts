@@ -2,7 +2,7 @@
  * The weather of a place, as the Weather menu holds it: the data Open-Meteo returns (read value by value, never trusted), and everything that is worked out from it - what the
  * weather code means, the compass point of the wind, the bands of the UV index, the air quality and the pollen, the phase of the moon, the rain of the next hour and the warnings
  * the forecast itself implies. Pure functions of their input: nothing here asks the network.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 
 export type Place = { name: string; region?: string; country?: string; latitude: number; longitude: number };

@@ -2,7 +2,7 @@
  * What the health card adds for the newer firmware: why the node last started when that was a fault, the gate that keeps it from taking work when its memory is short, whether it holds a
  * core dump, what its settings check did and, for a radar node, its sensors (with the state of their Bluetooth) and the state of its perimeter engine. Every part is drawn only when the node
  * told it. The Bluetooth address of a sensor is shown to administrators only.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { NodeHealthReport, RadarFacts } from "../api";
 import type { Translate } from "../components/camera";

@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 import { userCall } from "./transport";
 // ---- maintenance (an administrator): the programs against GitHub, the operating system's updates, and the root console ----
 export type MaintStatus = "up_to_date" | "update_available" | "not_installed" | "unknown" | "ahead";

@@ -1,7 +1,7 @@
 /**
  * The mascot of the assistant and of the guided tours, drawn as a small vector figure. It lives in a file of its own because the tours draw it too, while the assistant (with everything it
  * knows how to answer) is fetched separately.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import "./assistant.css";
 

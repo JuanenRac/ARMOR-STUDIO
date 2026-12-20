@@ -2,7 +2,7 @@
  * Writing to a Pylontech battery, what the screen needs to know that is not drawing: how the operations are grouped, how the values the person types become the values the server
  * takes (volts and degrees to milli-units, whole groups only), and when a step may go on. The ranges are the server's table (ARMOR-COMMON battery_ops.json); the server and the node
  * check them again, so this only saves the person a refusal.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { BatteryCatalog, BatteryImage, BatteryLimitGroup, BatteryOpSpec, BatteryOperation } from "./api/battery";
 

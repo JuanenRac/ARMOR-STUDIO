@@ -2,7 +2,7 @@
  * History > Review: the timeline of what the vision service saw in the alert zones and the detection zones, newest first, with filters (since, level, camera) and, for an administrator,
  * deleting one entry or all of them. It is empty and says so until an administrator turns on the option "Timeline of the vision service" in Configuration > Security. The evidence is shown as the
  * names of the photo and the recording in the evidence library; nothing is played or downloaded from here.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useCallback, useEffect, useState } from "react";
 import { ApiError, deleteVisionTimeline, readVisionTimeline, sinceFromLocal, type VisionTimeline, type VisionTimelineItem } from "../api";

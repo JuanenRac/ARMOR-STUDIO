@@ -1,7 +1,7 @@
 /**
  * Interface text of Configuration > Updates and Configuration > Console, one row per phrase: English, Spanish, German, French, Italian, Japanese, Chinese.
  * `mt_` is the updates screen (programs from GitHub and the operating system), `mc_` the maintenance console.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { cataloguesFromRows, type Row, type RowCatalogues } from "./catalogueRows";
 

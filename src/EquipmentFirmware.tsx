@@ -2,7 +2,7 @@
  * Configuration > Node firmware, last section: preparing a firmware update of the batteries and inverters. Off until the person turns it on in this browser. It shows what
  * is installed, reads a chosen file here (hash and size), checks the description that comes with it and can play a simulation. NOTHING IS SENT: the file never leaves the
  * browser and the only request made is the reading of the solar equipment.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useEffect, useState } from "react";
 import { listSolar } from "./api";

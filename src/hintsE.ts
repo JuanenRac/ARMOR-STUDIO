@@ -1,6 +1,6 @@
 /**
  * Hover hints, part 5: the administration screens (services, broker accounts, settings files) and adopting a node. See hintsA.ts and hoverHints.ts.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D)
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 import type { Hint } from "./hintsA";

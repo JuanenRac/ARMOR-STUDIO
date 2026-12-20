@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 import { describe, expect, it } from "vitest";
 import type { HealthSample, NodeHealthItem } from "./api";
 import { fillAll, formatBytes, formatUptime, heapMeter, heapSeries, isAbnormalReset, resetText, signalLevel, signalSeries, sparkline, statusClass, visibleNodes } from "./nodeHealthModel";

@@ -2,7 +2,7 @@
  * Configuration > Security > the options of the server, arranged: a traffic light for the whole page, quick profiles that show what they would change before anything is saved, a search box
  * and one folding section per topic (with how many options it holds and how many are on). Each option has a short phrase, a help that opens with an "i" and a mark when its value lowers the security.
  * The values still go through the same change function as before (PUT /api/v1/security/settings, which asks for the second factor when the server wants it).
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useState, type ReactNode } from "react";
 import { isRelaxed, matchesSearch, PROFILES, profileChanges, countSection, SECURITY_TOPICS, summarize, TOPIC_OPTIONS, type OptionLike, type OptionValue, type ProfileChange, type ProfileId, type SecurityTopic } from "./securityGroups";

@@ -1,7 +1,7 @@
 /**
  * The Screen menu: the wall panels (ARMOR-NODE-HMI, the touch screens on the wall). A wall panel has no panel of its own in Studio like the other nodes, so this lists every one that has
  * reported its health and gives each the buttons of a field node: its own page, its parameters through the server, the details of its health, the orders and forgetting.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { forgetNodeHealth } from "../api";
 import { askConfirm } from "../askConfirm";

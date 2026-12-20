@@ -1,7 +1,7 @@
 /**
  * Configuration > Security: the second factor of the account (set up, recovery codes, turn off), the open sessions of the person (and ending the ones they do not know), how the server sees
  * a request (to check an outside-the-house set-up from a phone on mobile data) and, for an administrator, the settings of that access in the form of a few choices instead of a file.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { PasswordInput } from "./components/PasswordInput";
 import { useCallback, useEffect, useState, type FormEvent } from "react";

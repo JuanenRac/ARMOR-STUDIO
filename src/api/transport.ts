@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 import manifest from "../../package.json";
 import { recordCall } from "../callStats";
 export const endpoint = (origin: string, suffix: string) => origin.replace(/\/$/, "") + suffix;

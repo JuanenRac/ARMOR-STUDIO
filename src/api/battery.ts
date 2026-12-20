@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 import { ApiError, askElevation, endpoint, localSession, timedFetch, userCall } from "./transport";
 import type * as Rest from "./contract/armor-rest";
 // ---- writing to a Pylontech battery (the server asks the gateway node; see ARMOR-SERVER src/battery_write.ts) ------------------------------------------------------------

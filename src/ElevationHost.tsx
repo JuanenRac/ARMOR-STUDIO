@@ -1,7 +1,7 @@
 /**
  * The new proof of identity that critical actions ask for when the session came from outside the house: the server answers `elevation_required`, this dialog asks for the password (or a code
  * of the app), `POST /api/v1/studio/elevate` makes the session good for a few minutes, and the action that was refused is tried again by itself. Mounted once in the app.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { PasswordInput } from "./components/PasswordInput";
 import { useEffect, useState, type FormEvent } from "react";

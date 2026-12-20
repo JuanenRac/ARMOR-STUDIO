@@ -3,7 +3,7 @@
  * (the server's and the maintenance helper's), why not when it is off, how it is turned on, the programs the helper can update and the latest activity of the audit trail. The switch lives in
  * the environment of the server and of the helper: this card only shows it and explains it, it never changes it. The update itself is done from the apps; see ARMOR-SERVER
  * src/routes/machine_update.ts.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useCallback, useEffect, useState } from "react";
 import { readAudit, readMachineUpdate, type AuditEntry, type MachineUpdateInfo } from "./api";

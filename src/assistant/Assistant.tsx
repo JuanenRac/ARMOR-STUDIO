@@ -2,7 +2,7 @@
  * The assistant: a small animated mascot that floats next to the menu the person is in and says, in a bubble, what that menu is for. It offers to show the menu step by step (the menu's
  * guided tour), to say the next thing about it, or to get out of the way. It follows the person from menu to menu, it is switched on or off in Preferences, and it never covers the
  * work: the bubble can be closed and the mascot itself can be put away until the next menu.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { View } from "../domain";

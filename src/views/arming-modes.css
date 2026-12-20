@@ -1,3 +1,5 @@
+/* Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+   GPL-3.0-or-later - see LICENSE */
 /* The arming modes: the dialog that arms in a mode and the editor in the Alarm Designer. */
 .am-choices { display: grid; gap: 8px; margin: 12px 0; }
 .am-choice { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; padding: 10px 12px; }

@@ -2,7 +2,7 @@
  * Configuration > Cameras: the parts of a camera's picture that the observation service must not look at (a tree, a road, a screen). The live picture is shown with the zones drawn over
  * it as rectangles; dragging on the picture draws a new one, each zone can be removed, and an administrator saves them. Nothing is cut from the video: only the movement detection
  * leaves those pixels out. Everybody who may look sees the zones; the page cannot change them.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useEffect, useRef, useState } from "react";
 import { createCameraStreamUrl, readIgnoreZones, saveIgnoreZones, type IgnoreZone } from "./api";

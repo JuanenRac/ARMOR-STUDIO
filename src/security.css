@@ -1,3 +1,5 @@
+/* Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+   GPL-3.0-or-later - see LICENSE */
 /* Configuration > Security: three sections (your account, how the server sees you, reaching the house from outside), cards of one row side by side and aligned at the top,
    forms laid out in a grid so a field and its label never stretch across the whole page. */
 .sec-page { display: flex; flex-direction: column; gap: 1.4rem; }

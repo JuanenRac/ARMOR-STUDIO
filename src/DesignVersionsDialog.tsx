@@ -1,6 +1,6 @@
 /**
  * The versions of a design the server keeps (and the unsaved copy this browser kept), to look at and take back.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useEffect, useState } from "react";
 import { deleteDesignVersion, deleteDesignVersions, listDesignVersions, readCurrentDesign, readDesignVersion, type DesignKind, type DesignVersion } from "./api";

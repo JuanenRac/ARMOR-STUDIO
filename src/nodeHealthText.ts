@@ -1,7 +1,7 @@
 /**
  * Interface text of the health of the nodes (System menu), one row per phrase: English, Spanish, German, French, Italian, Japanese, Chinese; Portuguese follows in PT.
  * `nh_reset_*` are the reasons a node restarted (the contract's values), `alarm_node_*` the warnings the server raises about a node and `fact_*` the labels of their details.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { cataloguesFromRows, type Row, type RowCatalogues } from "./catalogueRows";
 

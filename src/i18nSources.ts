@@ -2,7 +2,7 @@
  * The source of every phrase of the console: the tables written one row per phrase in the eight languages, merged into one catalogue per language.
  * The console itself does not read this file: tools/build_locales.mjs reads it and writes src/locales/<language>.ts, and those are what the console loads (English at start, every
  * other language the first time it is chosen). The tests read it to prove that what was written is what the sources say.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D)
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 import { designerCatalogues } from "./designerText";

@@ -1,3 +1,5 @@
+/* Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+   GPL-3.0-or-later - see LICENSE */
 /* Site designer: CAD plan, 3D viewport and the floating tool panel, in the family look (near-black, cyan, amber). */
 .designer-canvas.pro-canvas { position: relative; overflow: hidden; padding: 0; border: 1px solid #1d4b56; border-radius: 14px; background: #060d13; min-height: 560px; }
 .pro-canvas > .plan2d, .pro-canvas > .viewport3d, .pro-canvas > .viewport-loading { position: absolute; inset: 0; }

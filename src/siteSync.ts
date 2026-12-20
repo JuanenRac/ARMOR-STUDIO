@@ -1,7 +1,7 @@
 /**
  * The site design as one document the server keeps for every browser and the phone: what goes into it, and how one that came back is
  * checked and put on top of the local state. Kept apart from React so it is unit-tested.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { Camera } from "./domain";
 import { parseStudioSettings, type StudioSettings } from "./settings";

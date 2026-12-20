@@ -1,7 +1,7 @@
 /**
  * Keeps the keyboard inside a dialog while it is open: focus moves into it when it opens, Tab and Shift+Tab go round its controls instead of out to the page behind it, and focus goes
  * back to the control that opened it when it closes. (A modal dialog that lets Tab wander off to the hidden page is a trap of its own for someone who does not use a mouse.)
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useEffect, useRef, useState, type KeyboardEvent, type RefObject } from "react";
 

@@ -1,6 +1,6 @@
 /**
  * A password field with an eye button to see what was typed or to hide it again (asterisks).
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  *
  * It takes the attributes of an input (except the type) plus the translator for the label of the button. `secret={false}` is a plain text field without the button: a field
  * whose content is a secret only for some settings (the properties of a node of the network designer) uses one component for both.

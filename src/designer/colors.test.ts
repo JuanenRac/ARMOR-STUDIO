@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 import { describe, expect, it } from "vitest";
 import { INITIAL_BUILDINGS, INITIAL_CAMERAS, INITIAL_FEATURES, INITIAL_OPENINGS, INITIAL_ROOF_ITEMS, INITIAL_TERRAIN, INITIAL_WALL_LAMPS, type SiteFeatureKind } from "../domain";
 import { parseStudioSettings } from "../settings";

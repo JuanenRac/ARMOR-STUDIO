@@ -4,7 +4,7 @@
  * (plus or minus 45) fill the same 270 degrees exactly, 90 degrees apart, with no overlap.
  * This builds the three sensors of such a node, already wired to it: same place, facings a quarter turn short of each other,
  * channels 1, 2 and 3 (the radar number the node reports).
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { Sensor } from "../domain";
 import { RADAR, RADAR_MODELS } from "./model";

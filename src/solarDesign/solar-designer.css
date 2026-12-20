@@ -1,3 +1,5 @@
+/* Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+   GPL-3.0-or-later - see LICENSE */
 /* Solar Designer: what it adds to the look of the electrical designer, whose classes it shares: the live card of an element and the buttons that go elsewhere. */
 .solar-designer .sd-live { border: 1px solid #1d4b56; border-left-width: 3px; border-radius: 10px; padding: .5rem .6rem; display: flex; flex-direction: column; gap: .35rem; }
 .solar-designer .sd-live.on { border-left-color: #34d399; }

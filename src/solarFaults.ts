@@ -2,7 +2,7 @@
  * What is wrong with a battery or a cell right now, worked out from its latest reading: voltages out of the window of its chemistry, figures that cannot be, the cells' health as the
  * console calls it, the spread of the cells, temperatures, health, and the alarm the stack raises. A fault (something is wrong) blinks; a warning only wears its colour.
  * What the battery says of itself comes in three levels: a notice, a protection or alarm, and a fault of its electronics, which stands out in red without blinking.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { SOLAR_THRESHOLDS, type SolarLevels } from "./solarThresholds";
 import { type CellLimitsReading, cellStats, displayName, stateLevel, type SolarModuleReading } from "./solarModel";

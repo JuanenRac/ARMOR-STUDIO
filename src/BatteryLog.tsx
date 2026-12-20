@@ -1,7 +1,7 @@
 /**
  * The history a Pylontech battery keeps itself (one point every half hour, kept inside the battery), read once when somebody presses the button: the server asks the gateway node,
  * the node reads the battery's console between two of its readings and the points are drawn here. Nothing is read on a schedule and nothing is ever written to the battery.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useEffect, useState } from "react";
 import { ApiError } from "./api/transport";

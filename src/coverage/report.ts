@@ -1,6 +1,6 @@
 /**
  * The coverage result as files (JSON and CSV) and as sentences. The files carry codes and numbers, never translated text, so they read the same in every language.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { CoverageReport, CoverageWarning } from "./engine";
 

@@ -2,7 +2,7 @@
  * The installation of the energy accounting: which battery sources make up a group, which inverters work with it and by which paths each inverter is heard. The sources the server has
  * heard are given to their place by choosing it; what nobody owns stays "unassigned". A change takes effect from a full hour on and does not rewrite what was recorded. Below, what the
  * inverters say of their battery against the sum of their groups, and a copy of the whole energy history.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useState } from "react";
 import { ApiError, readEnergyCheck, readEnergyExport, readEnergyTopology, saveEnergyTopology } from "./api";

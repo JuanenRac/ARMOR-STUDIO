@@ -1,7 +1,7 @@
 /**
  * The optional view of the charts by cell: one small chart for each cell, all on the same scale, each with its latest, lowest and highest voltage. A cell whose latest reading is a
  * fault blinks (the same one-second blink as everywhere in the menu, still when less motion is asked for). Off until the person ticks it; the browser remembers the tick.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useState } from "react";
 import type { Translate } from "./components/camera";

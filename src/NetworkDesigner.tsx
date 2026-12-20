@@ -3,7 +3,7 @@
  * with links, group them in networks or rooms, tie a drawn element to the device the nodes found, and read what the checks say. It can also draw what the nodes found: every device
  * that is on the network and not in the drawing is added, tied to the device it is. This component owns the editing session (tools, selection, undo and redo, zoom and pan, the
  * keyboard); the model, the operations, the checks and the storage of the drawing are in ./network.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { PasswordInput } from "./components/PasswordInput";
 import { CableHandles, CableLine, CableNotes } from "./cable/Cable";

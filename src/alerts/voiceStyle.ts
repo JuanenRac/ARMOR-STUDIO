@@ -2,7 +2,7 @@
  * The styles of the spoken voice: how fast and how high it speaks and the lines it adds before and after what it says. "Action hero" is quick, bright and sure of itself, with a touch of
  * sarcasm; "dark lord" is slow, deep and imposing; "theatrical" whispers coldly and then breaks into dramatic peaks, never the same way twice. The lines are our own, in the eight languages of the interface; no real person's voice or catchphrase is imitated. The browser's voice
  * is still the one the person picked, the style only changes its pace and pitch.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { VoiceStyle } from "./settings";
 

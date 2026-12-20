@@ -1,7 +1,7 @@
 /**
  * A small live map of the site design for the overview: terrain, buildings, roads, trees and fences, the cameras, the radars with their
  * coverage and the targets they see now, and every placed device with its state (a triggered one pulses red).
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Alarm, StudioDevice } from "../api";

@@ -1,7 +1,7 @@
 /**
  * Generated cases against the rules this console shares with the contracts: the pattern of a node id, the list of node commands and the limits of the radar, each compared with
  * what the JSON schemas of ARMOR-COMMON say. The cases come from a small generator with a fixed seed, so a run is the same everywhere and no extra library is needed.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import fs from "node:fs";
 import path from "node:path";

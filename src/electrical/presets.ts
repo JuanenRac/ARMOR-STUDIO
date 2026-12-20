@@ -2,7 +2,7 @@
  * Electrical Designer starting points: an empty drawing, and a house with solar: the grid, its meter and main protections, a distribution board with
  * a few circuits, and two hybrid inverters each with its PV field and its battery bank. It is a sketch to edit, drawn from a description of an
  * installation, with plausible figures where the description had none: check every number before trusting it.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { connect, addElement, addFrame, setProp, updateFrame, updateWire } from "./ops";
 import { EMPTY_DESIGN, portPosition, type Design, type FrameColour, type Element } from "./model";

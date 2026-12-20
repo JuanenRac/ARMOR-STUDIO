@@ -2,7 +2,7 @@
  * The words of Configuration > MQTT broker > Switches of the broker rules (the two lines of the broker rules that no install turns on), of the code of the administrator's authenticator
  * and of the security option that keeps those switches off, one row per phrase: en, es, de, fr, it, ja, zh, pt (European Portuguese).
  * "{state}", "{node}" and "{target}" are replaced by the screen.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { Locale } from "./i18n";
 

@@ -1,7 +1,7 @@
 /**
  * Interface text of the installation of the energy accounting (which batteries and inverter paths are whose), one row per phrase: English, Spanish, German, French, Italian, Japanese,
  * Chinese; the Portuguese (of Portugal) ones follow in ENERGY_INSTALLATION_PT.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { cataloguesFromRows, type Row, type RowCatalogues } from "./catalogueRows";
 

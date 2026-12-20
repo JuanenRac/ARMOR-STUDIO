@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 import type { DeviceNote, NetworkOverview, NetworkPort, NetworkSample } from "../networkModel";
 import { userCall } from "./transport";
 export const listNetwork = (origin: string, hidden = false) => userCall<NetworkOverview>(origin, "GET", `/api/v1/network${hidden ? "?hidden=1" : ""}`);

@@ -4,7 +4,7 @@
  * The phrases are written once, one row per phrase in every language, in the files named *Text.ts, and tools/build_locales.mjs turns them into one file per language in
  * src/locales. English is part of the page (it is what any phrase a language lacks falls back to); every other language is a file of its own that is fetched the first time
  * it is chosen (see ensureLocale), so a person who reads the console in one language never downloads the other six.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D)
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 import en from "./locales/en";

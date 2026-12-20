@@ -2,7 +2,7 @@
  * The properties panel of the site designer: the work area, and whatever is selected - the terrain, a building (its floors,
  * its roof, its sides), a door or window, a lamp, something on a roof or the ground, a camera or a radar - and the list of
  * everything on the site to select from.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useEffect, useState } from "react";
 import type { StudioDevice } from "../api";

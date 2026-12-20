@@ -1,7 +1,7 @@
 /**
  * What the nodes send, per topic: how many messages the server took and refused, the fields of a newer firmware it ignores and the last refusal with the start of what was sent.
  * It is what to look at when a node does not show up in its menu.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { readIngest } from "../api";
 import type { Translate } from "../components/camera";

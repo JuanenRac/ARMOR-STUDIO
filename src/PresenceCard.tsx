@@ -1,7 +1,7 @@
 /**
  * Configuration > Security: who is at home. An administrator sees the people whose phone told the server a word of the last day (home or away) and the sum the automations with a presence
  * trigger follow. It reads the server every half minute and on demand; while the option "presence by person" is off the server answers 404 and the card says how to turn it on.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useCallback, useEffect, useState } from "react";
 import { getPresence } from "./api/presence";

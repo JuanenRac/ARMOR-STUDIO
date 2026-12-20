@@ -1,7 +1,7 @@
 /**
  * How an alarm is announced: the sound of each severity (and, if wanted, of each kind of source), the spoken voice, the pop-ups and where an alarm takes the person.
  * Kept in this browser like the rest of the preferences, read with the same suspicion, and watched by components through a small store.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useSyncExternalStore } from "react";
 import type { AlarmSourceType, Severity } from "../api";

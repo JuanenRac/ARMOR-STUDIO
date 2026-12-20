@@ -3,7 +3,7 @@
  * and the power that feeds them, the links between them (a wired loop, a radio link, the siren output, the data bus, the supply) and the frames that group them into a room or a floor.
  * Plain data and pure functions. It is a drawing and a set of checks: nothing here arms, disarms or sounds anything; a drawn panel or sensor can be tied to a real panel and zone of the
  * Alarm panels menu, and then it shows what that panel says.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { cableRoute, type CableEnd, type CablePoint } from "../cable/geometry";
 import { endsOf, type WireEnds } from "../cable/wire";

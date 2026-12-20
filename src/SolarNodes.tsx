@@ -2,7 +2,7 @@
  * The solar nodes of the Inverters and Batteries menus: the ESP32-S3 gateways that sit beside the equipment, read it through their serial ports and send what they read.
  * One card per node says what it reads (how many inverters and battery stacks) and whether it is reporting, so the role of a node - the one that reads - is not mixed up
  * with the role of the equipment - what is read. A node is known by what it reads: it appears once equipment is declared for it or has reported.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useEffect, useMemo, useState } from "react";
 import type { Translate } from "./components/camera";

@@ -2,7 +2,7 @@
  * The alarm design as one document the server keeps for every browser: what goes into it, and how one that came back (or was imported from a file) is checked and cleaned
  * before it replaces what is on the screen. Nothing here trusts what it is given: unknown kinds, ports that do not exist, numbers outside what a property allows and links between
  * different media are dropped. Kept apart from React so it is unit-tested.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { documentWires, storedPoints } from "../cable/wire";
 import { FRAME_COLOURS, type FrameColour } from "../electrical/model";

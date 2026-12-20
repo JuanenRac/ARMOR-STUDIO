@@ -2,7 +2,7 @@
  * The site designer: draw the terrain and the buildings on a 2D CAD plan, put doors, windows, lamps, roof equipment and
  * ground objects where they belong, place the cameras and radars anywhere, and see and edit the same model in 3D.
  * This component owns the editing session: selection, tools, undo and redo, and the keyboard.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import type { Dimensions, RoofItemKind, SiteFeatureKind } from "./domain";

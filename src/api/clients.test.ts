@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   ApiError, captureSnapshot, closeStudioSession, completeStudioSession, createCameraPreviewUrl, createCameraStreamUrl, deleteDesignVersion, deleteDesignVersions, deleteHistory, deleteMedia, forgetNode, getPreferences, listCameraStatus,

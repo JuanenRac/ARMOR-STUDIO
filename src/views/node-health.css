@@ -1,3 +1,5 @@
+/* Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+   GPL-3.0-or-later - see LICENSE */
 /* The health of the nodes (System menu): one card per node, a bar for the memory, a small line for each history. */
 .node-health .nh-totals { display: flex; flex-wrap: wrap; gap: .4rem; }
 .node-health .nh-filter { display: block; margin: .3rem 0 .6rem; }

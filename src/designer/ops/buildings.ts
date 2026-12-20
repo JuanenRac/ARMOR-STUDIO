@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 import type { Building, Dimensions, Point, Terrain } from "../../domain";
 import { bounds, edgeOf, ensureCounterClockwise, floorBottom, isSimplePolygon, rectangle } from "../geometry";
 import { DEFAULT_ROOF, EDGE_MARGIN, FLOOR_HEIGHT_M, clamp, nextId, round2 } from "./shared";

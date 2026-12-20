@@ -1,7 +1,7 @@
 /**
  * The history of the Batteries menu at four depths: the whole bank, one socket's stack, one battery and its cells. All of them come from the server's history, which also keeps each
  * battery and its cells.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useState } from "react";
 import { batteryHistory, solarHistory } from "./api";

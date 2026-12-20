@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 import { describe, expect, it } from "vitest";
 import type { CableEnd } from "./geometry";
 import { bendFromPoints, documentWires, endsOf, pointsFromBend, setWirePoints, shiftWires, storedPoints, type RoutedWire } from "./wire";

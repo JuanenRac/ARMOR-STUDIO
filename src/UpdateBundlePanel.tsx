@@ -2,7 +2,7 @@
  * Configuration > Updates > Update from a file: the signed file made on the maintainer's computer is uploaded, the maintenance helper checks it and the card shows which program goes from
  * which version to which and what changes. Nothing is installed until Install is pressed; going back to an older version asks for the password again. While it installs, the server itself
  * may restart: the card keeps what it knows and asks again. When a service was not well afterwards the machine goes back by itself, and the card says so.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useCallback, useEffect, useState } from "react";
 import { ApiError, installUpdateBundle, readUpdateBundle, uploadUpdateBundle, type UpdateBundleReport, type UpdateBundleState } from "./api";

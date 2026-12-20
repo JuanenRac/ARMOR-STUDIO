@@ -1,7 +1,7 @@
 /**
  * Interface text of the battery service mode (Configuration > Battery maintenance > Service mode) and of its security option: taking a battery module away, replacing it or adding one,
  * the steps, the questions of the node, the stickers and the book of batteries. One row per phrase in seven languages; the eighth, Portuguese (Portugal), is PT below.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { cataloguesFromRows, type Row, type RowCatalogues } from "./catalogueRows";
 

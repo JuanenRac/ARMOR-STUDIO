@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 // @vitest-environment jsdom
 // The reports in History: the summary of a day and the heat map, only for administrators and operators, with the refusals of the server told in words that say what to do.
 import { act, createElement } from "react";

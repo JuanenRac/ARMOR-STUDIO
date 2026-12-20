@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 // The cells are judged and drawn by the limits of the node's port, and what the node adds to a message is written out.
 import { describe, expect, it } from "vitest";
 

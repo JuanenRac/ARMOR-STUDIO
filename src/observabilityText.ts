@@ -2,7 +2,7 @@
  * Interface text of the two outward-facing options of Configuration > Security (the numbers page for Prometheus and the dead-man ping, both off by default), of the dry run of an
  * installation import and of the comparison of a kept version of a design with the current one. One row per phrase: English, Spanish, German, French, Italian, Japanese, Chinese;
  * Portuguese (of Portugal) follows in PT.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { cataloguesFromRows, type Row, type RowCatalogues } from "./catalogueRows";
 

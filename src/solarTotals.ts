@@ -2,7 +2,7 @@
  * The sums of the Batteries menu, computed from what each socket's stack reports battery by battery: how many sockets, batteries and cells there are, what they hold, what flows, and
  * where the lowest and highest cell and temperature are. The rules for the capacity and the charge are the server's (ARMOR-SERVER src/solar_totals.ts): charge left and full capacity
  * from the same batteries, the charge weighted by capacity, stale stacks left out, an example only while nothing real is there.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { SolarBatteryReading, SolarDeviceView, SolarModuleReading, SolarSample } from "./solarModel";
 

@@ -1,7 +1,7 @@
 /**
  * Electrical Designer symbols: a small drawing for every kind of element, in the colour of its group. They are simplified pictures in the spirit of
  * the usual single-line symbols (a switch blade, a battery's cells, a resistor), not the exact ones of a standard.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { ReactNode } from "react";
 import { CATEGORY_COLOUR, kindDef } from "./model";

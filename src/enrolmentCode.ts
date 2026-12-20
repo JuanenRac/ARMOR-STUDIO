@@ -3,7 +3,7 @@
  * five minutes. The code holds no password and opens no session: the person still types their user and password. The apps read exactly this text and refuse anything else.
  *   armor-enrol:{"ca":"<64 hex or empty>","code":"<base64url>","origin":"https://host[:port]","v":1}
  * The installation profiles (a name and an https address each, no secret) are kept in this browser only.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import qrcode from "qrcode-generator";
 

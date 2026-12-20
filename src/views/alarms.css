@@ -1,3 +1,5 @@
+/* Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+   GPL-3.0-or-later - see LICENSE */
 /* Alarms and automations. */
 .alarms-view, .automations-view { margin-top: .85rem; display: grid; gap: 1rem; }
 .alarm-hero { display: grid; grid-template-columns: auto 1fr auto; gap: 1.2rem; align-items: center; padding: 1.4rem 1.6rem; border: 1px solid #1f6b5f; border-radius: 22px; background: radial-gradient(circle at 0 0, rgba(46, 230, 170, .18), transparent 55%), linear-gradient(155deg, #0c2a2c, #08181f); }

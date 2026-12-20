@@ -1,3 +1,5 @@
+/* Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+   GPL-3.0-or-later - see LICENSE */
 .kiosk{min-height:100vh;display:grid;align-content:center;justify-items:center;gap:1.5rem;padding:2rem;text-align:center;background:#030c12;color:#ecffff}
 .kiosk.armed{background:radial-gradient(circle at 50% 0,#12503f 0,transparent 55%),#030c12}
 .kiosk.disarmed{background:radial-gradient(circle at 50% 0,#5a4513 0,transparent 55%),#030c12}

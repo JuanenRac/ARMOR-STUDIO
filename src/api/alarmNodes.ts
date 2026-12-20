@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 import { userCall } from "./transport";
 // ---- the alarm nodes (ARMOR-NODE-ALARM) -------------------------------------------------------------------------------------------------------
 export type AlarmPhase = "disarmed" | "exit_delay" | "armed" | "entry_delay" | "alarm";

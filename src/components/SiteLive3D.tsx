@@ -2,7 +2,7 @@
  * The site in 3D for the overview and the radar menu: the same lit model of the designer (terrain, buildings with their floors and roofs, cameras, radars with their coverage, the placed
  * devices) that can be orbited, with the targets the radars see now drawn where they stand. It only shows: nothing in it can be moved, drawn or deleted. The 3D engine is loaded the first time
  * this is shown, so a person who never asks for 3D never downloads it.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { lazy, Suspense, useMemo, useState } from "react";
 import type { StudioDevice } from "../api";

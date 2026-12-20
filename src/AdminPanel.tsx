@@ -2,7 +2,7 @@
  * Configuration > Services, MQTT broker and Files: what an administrator can do from Studio instead of looking for files on the machine - see the A.R.M.O.R.
  * services and start, stop or restart them, edit their settings files, and make or remove the accounts of the MQTT broker (one for every node, of any kind).
  * The privileged work is done by the admin agent behind the server; when it is not installed these screens say so and change nothing.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { PasswordInput } from "./components/PasswordInput";
 import { useCallback, useEffect, useState, type FormEvent } from "react";

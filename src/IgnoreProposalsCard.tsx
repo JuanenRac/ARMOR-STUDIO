@@ -1,7 +1,7 @@
 /**
  * Configuration > Security: the areas to ignore that the observation service proposes while the option to study the pictures is on. An administrator sees, for each camera, the rectangles
  * proposed on a small drawing of its picture and accepts or rejects them. Nothing is applied before; a rejected proposal is not made again.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useCallback, useEffect, useState } from "react";
 import { decideIgnoreProposal, getIgnoreProposals } from "./api/ignoreProposals";

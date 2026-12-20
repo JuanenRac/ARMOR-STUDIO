@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 import { describe, expect, it } from "vitest";
 import {
   BRANCHES, clampPanel, fitTransform, TOOL_GROUPS, toolWorksIn, formatMetres, headingOf, inSector, niceScaleLength, PLAN_TOOL_GROUPS, RADAR, sameSelection, sectorPoints, snapTo, targetToSite, toMetres, toolForKey, toolKeyOf, toolLabelKey, toPercent, VIEW_TOOL_GROUPS,

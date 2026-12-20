@@ -1,3 +1,5 @@
+/* Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+   GPL-3.0-or-later - see LICENSE */
 /* The overview: deep slate cards, a glow of their own colour, big rounded corners. */
 .overview { margin-top: .85rem; display: grid; gap: 1.1rem; }
 .ov-hero { display: flex; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; align-items: center; padding: 1.6rem 1.8rem; border-radius: 28px; border: 2px solid #1f6b8a;

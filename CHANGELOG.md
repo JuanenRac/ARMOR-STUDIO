@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- The name and e-mail of the author are now in the file headers and at the start of the README.
+
 ## [0.8.4.7] - Balancing time in the solar alarm levels and security switches for the wall screen and device commands
 
 - **The solar alarm levels have the time a cell may be balanced** (Inverters, alarm levels; 0: never), and its own alarm has its words and help in the eight languages.

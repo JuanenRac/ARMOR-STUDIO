@@ -1,7 +1,7 @@
 /**
  * The words of the retention of photos and recordings by kind (Configuration > Security). One row per phrase: English, Spanish, German, French, Italian, Japanese, Chinese;
  * Portuguese (of Portugal) follows in PT.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { cataloguesFromRows, type Row, type RowCatalogues } from "./catalogueRows";
 

@@ -3,7 +3,7 @@
  * on GitHub, to one node or to every node of a type, one after another. The server does the work (see ARMOR-SERVER src/firmware.ts); this screen picks the nodes, takes the
  * login of the nodes' own panel (used for the update only, never kept) and shows, for the whole job and for every node, a bar and what is happening at that moment.
  * Laid out in two columns: the nodes on the left; the firmware, the access and the start on the right; the progress under both.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { PasswordInput } from "./components/PasswordInput";
 import { onSessionCleared } from "./sessionMemory";

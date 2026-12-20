@@ -1,6 +1,6 @@
 /**
  * What can be used on a device of the network (from the ports the node found open) and the hook that gives the node a manual order and waits for its result.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ApiError, readNetworkOrder, sendNetworkOrder, type NetworkOrderType, type NetworkOrderView } from "./api";

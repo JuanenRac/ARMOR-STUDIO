@@ -2,7 +2,7 @@
  * Configuration > Console: commands as root on the machine, for the day something is wrong and there is no other way in. It is shut twice: the maintenance helper has it off unless it
  * was turned on in its environment, and here the administrator gives the password again (from outside the house, also a code of the second factor) before the first command (and again after ten minutes without use). One command at a time,
  * with a time limit; the folder is remembered from one command to the next; the output comes in as it is printed; a running command can be stopped. Every command is in the audit trail.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { PasswordInput } from "./components/PasswordInput";
 import { onSessionCleared } from "./sessionMemory";

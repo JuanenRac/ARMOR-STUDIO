@@ -1,6 +1,6 @@
 /**
  * Hover hints, part 2: devices, automations, the network, solar energy, history, the system and the weather. See hintsA.ts and hoverHints.ts.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D)
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 import type { Hint } from "./hintsA";

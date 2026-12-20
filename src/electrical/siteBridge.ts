@@ -2,7 +2,7 @@
  * The crossing of the Site Designer with the Electrical Designer: what the site has that takes power - the motor of a gate, of a garage door and of a roller shutter, the electric water heater,
  * the pump of a solar circuit and the solar water heater of a roof - becomes loads of the diagram. Each load remembers the object it came from (`site_ref`), so drawing again adds only what is new
  * and an element the person already drew by hand or edited is never touched. Nothing is wired: the person (or the preset) joins the loads to their breakers.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { Opening, RoofItem, SiteFeature } from "../domain";
 import { addElement, setProp } from "./ops";

@@ -1,7 +1,7 @@
 /**
  * Network Designer starting points: an empty drawing, a typical house (the line, the modem, the router, a switch, an access point and what hangs from them), and the way to draw
  * what the nodes found on the network: every device that is not yet in the drawing is added, tied to the device it is, and joined to the router, a switch or an access point.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { NetworkDevice } from "../networkModel";
 import { kindOf } from "../networkModel";

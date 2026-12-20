@@ -1,7 +1,7 @@
 /**
  * What every list of field nodes shares to offer the buttons of a node (radar, inverters, batteries, electrical): the health the server has of each node, the details that are open, the dialog of
  * an order and the view that follows it. One hook per view, a toolbar per node, and a footer for the dialog, the order under way and the health card of the node whose details are open.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useState } from "react";
 import { forgetNodeHealth, listNodePanels, readNodeHealth, type NodeControlOperation, type NodeHealthItem, type NodePanel } from "../api";

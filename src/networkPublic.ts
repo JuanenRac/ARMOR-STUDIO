@@ -2,7 +2,7 @@
  * What can be read off the public address the network node reports, to show it plainly: the network number and the provider's name apart (`AS12430 VODAFONE ESPANA S.A.U.`), the
  * country by its name in the language of the interface and its flag, the time there, and whether it is an IPv4 or an IPv6 address. Nothing here is asked of the Internet: it is all
  * worked out from the block the node already sent.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { NetworkPublic } from "./networkModel";
 

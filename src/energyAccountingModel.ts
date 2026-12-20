@@ -1,7 +1,7 @@
 /**
  * What the energy accounting screen shows of an answer of the server: which figures each kind has, how they are written, and the geometry of the stacked bars (what a subject gave
  * above the line, what it took below it). A figure nobody reported stays a dash: it is never drawn nor written as zero.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import type { EnergyBucket, EnergyHistoryAnswer, EnergySubject, EnergyTopology } from "./api/contract/armor-rest";
 

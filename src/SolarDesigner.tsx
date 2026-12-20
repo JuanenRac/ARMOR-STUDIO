@@ -3,7 +3,7 @@
  * can be routed as one likes, tie the equipment to what the server reads to see it live, and jump to the menus and the other designers it belongs with. This component owns the editing
  * session (tools, selection, undo and redo, zoom and pan, the keyboard); the model, the operations, the checks, the ties and the storage are in ./solarDesign.
  * It only reads: nothing here writes to or switches any equipment.
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { askConfirm } from "./askConfirm";

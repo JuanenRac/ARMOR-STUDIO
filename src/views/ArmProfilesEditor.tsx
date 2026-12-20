@@ -2,7 +2,7 @@
  * The editor of the arming modes (Away, Home, Night and the owner's own) in the Alarm panels menu, for an administrator: the name of each mode, what it behaves like, the delays, whether the
  * siren sounds, how loudly the server tells people and the zones that differ from their kind. The list is saved as a whole; editing a mode arms nothing and changes nothing on a panel
  * that is already armed. A mode never changes the PIN, the lockout or the smoke, panic and tamper zones (the node sees to that).
- * Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+ * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { useEffect, useState } from "react";
 import { ApiError, saveArmProfiles, type ArmProfile, type ArmProfileZone, type ArmProfiles } from "../api";
