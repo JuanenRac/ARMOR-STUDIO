@@ -12,6 +12,8 @@ All notable changes to this project are documented here.
 
 ### Tests
 
+- **Edge cases of the diagnostic downloads, the energy file calls and the critical alarm announcer:** the text of a package or log kept as it came (final line break, empty file), the 404 and the other failures of each download, the CSV route with a zero, negative or fractional start and with the compare switch on and off, the refusal codes of the CSV and of the export, and the announcer with an empty set, an empty list, an alarm that goes away and comes back, and a repeated id.
+
 - **Edge cases of the site designer operations:** strips (too short, not a number), placing a device, ids, openings and wall lamps that must stay inside their wall, roof items outside the footprint, turning cameras and sensors (tilt limits, headings), a corner added on the closing side, and the lens and pan limits of a camera.
 
 ### Fixed
