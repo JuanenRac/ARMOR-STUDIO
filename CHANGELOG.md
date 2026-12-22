@@ -6,6 +6,8 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- The shared CI and end-to-end workflows use actions/setup-node 7.2.0, as their template does.
+
 - **The workflows that fetch other repositories try a failed clone again:** up to three attempts with a short wait, so a network hiccup no longer turns the run red.
 
 - The test counts in the eight README files are updated to the current ones (2386 unit tests).
