@@ -18,4 +18,14 @@ describe("newCriticalAlarms", () => {
     expect(step.fresh.map(item => item.id)).toEqual(["b"]);
     expect(newCriticalAlarms(step.known, [alarm("a", "critical"), alarm("b", "critical")]).fresh).toEqual([]);
   });
+  it("tells an empty set that already looked from the first look, and learns an empty list", () => {
+    expect(newCriticalAlarms(new Set(), [alarm("a", "critical")]).fresh.map(item => item.id)).toEqual(["a"]);
+    expect(newCriticalAlarms(null, [])).toEqual({ fresh: [], known: new Set() });
+    expect(newCriticalAlarms(new Set(["a"]), []).known.size).toBe(0);
+  });
+  it("forgets an alarm that went away, so that it is announced again when it comes back, and counts a repeated id once", () => {
+    const gone = newCriticalAlarms(new Set(["a"]), []);
+    expect(newCriticalAlarms(gone.known, [alarm("a", "critical")]).fresh.map(item => item.id)).toEqual(["a"]);
+    expect(newCriticalAlarms(new Set(), [alarm("a", "critical"), alarm("a", "critical")]).known.size).toBe(1);
+  });
 });
