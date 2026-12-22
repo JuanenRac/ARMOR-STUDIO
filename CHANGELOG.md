@@ -7,6 +7,7 @@ All notable changes to this project are documented here.
 ### Changed
 
 - The name and e-mail of the author are now in the file headers and at the start of the README.
+- The coverage report now also lists the coverage of each file (a text reporter next to the summary), so the least covered files can be seen in the log. The floors are unchanged.
 
 ## [0.8.4.7] - Balancing time in the solar alarm levels and security switches for the wall screen and device commands
 
