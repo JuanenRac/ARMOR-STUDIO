@@ -10,18 +10,22 @@ export const emptyZoneDraft = (): ZoneDraft => ({ name: "", node_id: "", sensor_
 
 const slug = (name: string): string => name.toLowerCase().normalize("NFKD").replace(/\p{M}/gu, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 32);
 
+/** A number as it is typed in the form: plain decimal digits with an optional minus and fraction (no "0x10", "1e3", "+5" or spaces inside). */
+const PLAIN_NUMBER = /^-?[0-9]+(\.[0-9]+)?$/;
+
 /** A zone from the form, with a unique id derived from its name; null when anything is missing or out of range. */
 export function zoneFromDraft(draft: ZoneDraft, existing: Zone[]): Zone | null {
   const name = draft.name.trim();
-  const numbers = [draft.x_min_mm, draft.x_max_mm, draft.y_min_mm, draft.y_max_mm].map(value => (value.trim() === "" ? NaN : Number(value)));
+  const numbers = [draft.x_min_mm, draft.x_max_mm, draft.y_min_mm, draft.y_max_mm].map(value => (PLAIN_NUMBER.test(value.trim()) ? Number(value) : NaN));
   if (!name || name.length > 80 || numbers.some(value => !Number.isFinite(value) || Math.abs(value) > 100_000)) return null;
   const [xMin, xMax, yMin, yMax] = numbers;
   if (xMin >= xMax || yMin >= yMax) return null;
   const node = draft.node_id.trim().toLowerCase();
   if (node && !/^[a-z0-9][a-z0-9_-]{0,63}$/.test(node)) return null;
   const sensorText = draft.sensor_id.trim();
+  if (sensorText !== "" && !/^[0-9]+$/.test(sensorText)) return null;
   const sensor = sensorText === "" ? undefined : Number(sensorText);
-  if (sensor !== undefined && (!Number.isInteger(sensor) || sensor < 1 || sensor > 3)) return null;
+  if (sensor !== undefined && (sensor < 1 || sensor > 3)) return null;
   const base = slug(name) || "zone";
   let id = base;
   for (let index = 2; existing.some(zone => zone.id === id) && index < 100; index += 1) id = `${base.slice(0, 36)}-${index}`;
