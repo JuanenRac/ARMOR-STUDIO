@@ -8,6 +8,10 @@ All notable changes to this project are documented here.
 
 - The name and e-mail of the author are now in the file headers and at the start of the README.
 
+### Fixed
+
+- **A fence or sidewalk strip is no longer made from a point that is not a number:** a gap with a missing or infinite coordinate used to give a strip with an invalid position and length in the design; it is now refused like a strip that is too short.
+
 ## [0.8.4.7] - Balancing time in the solar alarm levels and security switches for the wall screen and device commands
 
 - **The solar alarm levels have the time a cell may be balanced** (Inverters, alarm levels; 0: never), and its own alarm has its words and help in the eight languages.
