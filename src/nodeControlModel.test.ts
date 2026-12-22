@@ -50,6 +50,10 @@ describe("the length of a pause, a maintenance window and an identification", ()
     expect(durationSeconds("identify", "4")).toBeNull();
     expect(durationSeconds("restart", "5")).toBeNull();
   });
+  it("refuses a length that JavaScript would read as a number but that is not plain digits", () => {
+    for (const typed of ["0x3c", "1e1", "+5", "5.0", "-5", "5 5", "Infinity", "NaN"]) expect(durationSeconds("identify", typed), typed).toBeNull();
+    expect(durationSeconds("identify", " 30 ")).toBe(30);
+  });
   it("starts from the defaults: an hour of pause (it always resumes by itself), an hour of maintenance and thirty seconds of identification", () => {
     expect(defaultDuration("pause")).toBe("60");
     expect(defaultDuration("maintenance_on")).toBe("60");

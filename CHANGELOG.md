@@ -8,7 +8,21 @@ All notable changes to this project are documented here.
 
 - **The workflows that fetch other repositories try a failed clone again:** up to three attempts with a short wait, so a network hiccup no longer turns the run red.
 
+- The test counts in the eight README files are updated to the current ones (2386 unit tests).
 - The name and e-mail of the author are now in the file headers and at the start of the README.
+- The coverage report now also lists the coverage of each file (a text reporter next to the summary), so the least covered files can be seen in the log. The floors are unchanged.
+
+### Tests
+
+- **Edge cases of the diagnostic downloads, the energy file calls and the critical alarm announcer:** the text of a package or log kept as it came (final line break, empty file), the 404 and the other failures of each download, the CSV route with a zero, negative or fractional start and with the compare switch on and off, the refusal codes of the CSV and of the export, and the announcer with an empty set, an empty list, an alarm that goes away and comes back, and a repeated id.
+
+- **Edge cases of the site designer operations:** strips (too short, not a number), placing a device, ids, openings and wall lamps that must stay inside their wall, roof items outside the footprint, turning cameras and sensors (tilt limits, headings), a corner added on the closing side, and the lens and pan limits of a camera.
+
+### Fixed
+
+- **The length of a pause, a maintenance window or an identification, and the coordinates and sensor of a detection zone, are read only as plain numbers:** the form used to hand the typed text to `Number()`, which also takes `0x3c`, `1e2` and other spellings of a number, so a length or a coordinate nobody typed as a decimal was accepted. Anything but plain digits (with a minus and a fraction for the coordinates) is now refused, with two regression tests.
+
+- **A fence or sidewalk strip is no longer made from a point that is not a number:** a gap with a missing or infinite coordinate used to give a strip with an invalid position and length in the design; it is now refused like a strip that is too short.
 
 ## [0.8.4.7] - Balancing time in the solar alarm levels and security switches for the wall screen and device commands
 

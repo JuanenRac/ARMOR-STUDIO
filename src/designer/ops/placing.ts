@@ -130,7 +130,7 @@ export function addFeature(model: SiteModel, kind: SiteFeatureKind, x: number, y
 /** A strip (a fence, a sidewalk) between two points: a feature as long as the gap, lying along it. */
 export function addStrip(model: SiteModel, kind: "fence" | "sidewalk", from: Point, to: Point): { model: SiteModel; id: string } | null {
   const length = Math.hypot(to.x - from.x, to.y - from.y);
-  if (length < 0.3) return null;
+  if (!Number.isFinite(length) || length < 0.3) return null;
   const id = nextId(kind, model.features.map(item => item.id));
   const feature: SiteFeature = { id, kind, x: round2((from.x + to.x) / 2), y: round2((from.y + to.y) / 2), z: 0, ...FEATURE_DEFAULTS[kind], width: round2(length), rotation: round2(Math.atan2(to.y - from.y, to.x - from.x) * 180 / Math.PI) };
   return { model: { ...model, features: [...model.features, feature] }, id };
