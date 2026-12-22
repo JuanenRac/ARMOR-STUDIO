@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.8.4.8] - Workflows that retry a failed clone, newer Node setup and more tests
+
 ### Changed
 
 - The shared CI and end-to-end workflows use actions/setup-node 7.2.0, as their template does.
