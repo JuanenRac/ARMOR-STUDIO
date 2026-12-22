@@ -36,8 +36,10 @@ jobs:
       # the script looks for these four next to Studio (ARMOR_SERVER_DIR, ARMOR_SIMULATOR_DIR, ARMOR_VISION_DIR and ARMOR_SERVER_AI_DIR name another place)
       - name: Fetch the repositories it runs with
         run: |
+          # a clone that fails on the network is tried again, three times in all
+          retry() { attempt=1; until "$@"; do if [ "$attempt" -ge 3 ]; then return 1; fi; attempt=$((attempt + 1)); echo "::warning::$1 $2 failed, attempt $attempt of 3 in $((attempt * 10)) s"; sleep $((attempt * 10)); done; }
           for name in ARMOR-SERVER ARMOR-SIMULATOR ARMOR-VISION ARMOR-SERVER-AI; do
-            git clone --depth 1 "https://github.com/JuanenRac/${name}.git" "../${name}"
+            retry git clone --depth 1 "https://github.com/JuanenRac/${name}.git" "../${name}"
           done
 
       - name: Set up Node.js
