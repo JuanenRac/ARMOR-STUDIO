@@ -18,6 +18,8 @@ All notable changes to this project are documented here.
 
 ### Fixed
 
+- **The length of a pause, a maintenance window or an identification, and the coordinates and sensor of a detection zone, are read only as plain numbers:** the form used to hand the typed text to `Number()`, which also takes `0x3c`, `1e2` and other spellings of a number, so a length or a coordinate nobody typed as a decimal was accepted. Anything but plain digits (with a minus and a fraction for the coordinates) is now refused, with two regression tests.
+
 - **A fence or sidewalk strip is no longer made from a point that is not a number:** a gap with a missing or infinite coordinate used to give a strip with an invalid position and length in the design; it is now refused like a strip that is too short.
 
 ## [0.8.4.7] - Balancing time in the solar alarm levels and security switches for the wall screen and device commands

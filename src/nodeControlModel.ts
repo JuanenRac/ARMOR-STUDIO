@@ -41,8 +41,8 @@ export const durationInMinutes = (operation: ControlOperationName): boolean => o
 export function durationSeconds(operation: ControlOperationName, typed: string): number | null {
   const rule = durationRule(operation);
   if (!rule) return null;
+  if (!/^[0-9]{1,6}$/.test(typed.trim())) return null;   // plain digits only: "0x3c", "1e2", "+5", "5.0" and a blank are not a length
   const value = Number(typed.trim());
-  if (typed.trim() === "" || !Number.isInteger(value)) return null;
   const seconds = durationInMinutes(operation) ? value * 60 : value;
   return seconds >= rule.min && seconds <= rule.max ? seconds : null;
 }

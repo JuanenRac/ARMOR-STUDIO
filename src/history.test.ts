@@ -28,6 +28,14 @@ describe("zone form", () => {
       draft({ x_max_mm: "1e9" }), draft({ sensor_id: "4" }), draft({ sensor_id: "1.5" }), draft({ node_id: "../x" }), draft({ name: "x".repeat(81) }),
     ]) expect(zoneFromDraft(bad, [])).toBeNull();
   });
+
+  it("refuses a coordinate or a sensor that JavaScript would read as a number but that is not plain decimal", () => {
+    for (const bad of [
+      draft({ x_max_mm: "0x10" }), draft({ x_max_mm: "1e3" }), draft({ x_max_mm: "+3000" }), draft({ x_max_mm: "30 00" }), draft({ x_max_mm: "3000." }),
+      draft({ sensor_id: "0x2" }), draft({ sensor_id: "2e0" }), draft({ sensor_id: "+2" }), draft({ sensor_id: "2.0" }),
+    ]) expect(zoneFromDraft(bad, []), JSON.stringify(bad)).toBeNull();
+    expect(zoneFromDraft(draft({ x_min_mm: "-500", x_max_mm: "1200.5", sensor_id: " 3 " }), [])).toMatchObject({ x_min_mm: -500, x_max_mm: 1200.5, sensor_id: 3 });
+  });
 });
 
 describe("event descriptions", () => {
