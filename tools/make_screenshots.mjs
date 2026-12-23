@@ -165,7 +165,7 @@ try {
   // ---- the newer windows: the summary of a day and the heat map, the coverage check with floor-plan templates, the arming modes and a false alarm
   const turnOn = await api("PUT", "/api/v1/security/settings", { "summary.daily": true, "vision.heatmap": true, "alarm.arming_modes": true });
   if (!turnOn.ok) throw new Error(`the options were refused: ${turnOn.status} ${await turnOn.text()}`);
-  const camera = await api("POST", "/api/v1/cameras/configure", { id: "cam-front", name: "Front camera", host: "192.0.2.10" });
+  const camera = await api("POST", "/api/v1/cameras/configure", { id: "cam-front", name: "Front camera", host: "10.0.0.10" });
   if (!camera.ok) throw new Error(`the camera was refused: ${camera.status} ${await camera.text()}`);
   // one alarm is said to have been a false one, so the summary has something to count
   let firstAlarm;
