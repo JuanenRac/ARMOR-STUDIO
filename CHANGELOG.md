@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- **The pictures of the README are taken again:** they showed an earlier version; they are Studio with a server and made-up data. The script that takes them now gives the camera an address of a private network, which the server requires.
+
 ## [0.8.4.8] - Workflows that retry a failed clone, newer Node setup and more tests
 
 ### Changed
