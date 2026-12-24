@@ -276,6 +276,7 @@ const OPTIONS: Array<{ key: OptionKey; id: string; values: Array<string | boolea
   { key: "server.alarm_state_signature_node_only", id: "alarmsignnode", values: [true, false], calm: true, optional: true },   // off by default; hardening, so only turning it off from on asks first
   { key: "admin.firmware_refuse_downgrade", id: "fwdowngrade", values: [true, false], optional: true },   // on by default; turning it off lets a release that moved back install an older firmware, so it asks first
   { key: "devices.refuse_local_command_url", id: "localurl", values: [true, false], optional: true },   // on by default; turning it off lets a device order call the machine of the server itself, so it asks first
+  { key: "devices.allow_loopback", id: "loopback", values: [false, true], optional: true },   // off by default; on lets a camera or a device point at the machine of the server itself (simulators, tests), so it asks first
   { key: "cameras.allow_public_hosts", id: "camhosts", values: [false, true], optional: true },   // on by default, as it always was; the warning shows while it is on
   { key: "session.rotate_id", id: "rotateid", values: [true, false], calm: true, optional: true },   // off by default; hardening, so only turning it off asks first
   { key: "nodes.ingest_strict", id: "ingeststrict", values: [true, false], calm: true, optional: true },   // off by default so the boards in the field keep working; hardening, so only turning it off from on asks first

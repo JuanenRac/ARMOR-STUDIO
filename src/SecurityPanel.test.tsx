@@ -85,7 +85,7 @@ describe("the security screen", () => {
   });
 
   it("offers the options that close node panels over http, administering from outside, unsigned alarm states, older firmware and cameras outside the house, in every language", () => {
-    const ids = ["proxyhttp", "remotegate", "alarmsignnode", "fwdowngrade", "camhosts"].flatMap(id => [`sec_opt_${id}`, `sec_opt_${id}_help`, `sec_opt_${id}_warn`]);
+    const ids = ["proxyhttp", "remotegate", "alarmsignnode", "fwdowngrade", "camhosts", "localurl", "loopback"].flatMap(id => [`sec_opt_${id}`, `sec_opt_${id}_help`, `sec_opt_${id}_warn`]);
     for (const id of ids) {
       const english = text("en", id);
       for (const locale of locales) {
