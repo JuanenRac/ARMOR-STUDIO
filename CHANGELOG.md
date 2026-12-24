@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- **A switch in Configuration > Security to allow cameras and devices at the server itself** (`devices.allow_loopback`, off by default), in the eight languages, for simulators and tests on the same machine. It asks before it is turned on, and a camera refused for that reason says so. The text of the switch for device command addresses now speaks of the link-local addresses, which are what it keeps deciding.
+
 ### Changed
 
 - **The pictures of the README are taken again:** they showed an earlier version; they are Studio with a server and made-up data. The script that takes them now gives the camera an address of a private network, which the server requires.
