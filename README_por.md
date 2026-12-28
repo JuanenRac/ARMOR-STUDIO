@@ -35,7 +35,7 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**Verificação de honestidade - o que funciona hoje:** O Studio fala com o [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) e está coberto por 2386 testes unitários (leitura de definições, fusão de câmaras, a aritmética dos gráficos solares, a geometria e as verificações dos desenhadores, o anunciador de alarmes, o dicionário do assistente, cada menu desenhado nos oito idiomas, o servidor estático) e por testes no navegador. Funciona em uso diário contra a bancada de testes do CM5 com o servidor real, câmaras IP reais e um nó radar na sua placa; as imagens da Ajuda são feitas com dados de exemplo. O que **não** foi provado é o vídeo em direto e o PTZ com todas as câmaras possíveis, os menus solar, elétrico, de centrais de alarme e de painel tátil com equipamentos reais (só existe o nó radar) e uma revisão formal de acessibilidade ou usabilidade. Enquanto o servidor não é alcançado, o Studio mostra dados de demonstração e di-lo na barra superior.
+**Verificação de honestidade - o que funciona hoje:** O Studio fala com o [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) e está coberto por 2386 testes unitários (leitura de definições, fusão de câmaras, a aritmética dos gráficos solares, a geometria e as verificações dos desenhadores, o anunciador de alarmes, o dicionário do assistente, cada menu desenhado nos oito idiomas, o servidor estático) e por testes no navegador. Corre contra a bancada CM5 com o servidor real, câmaras IP reais, um nó radar na sua placa e um nó solar que lê baterias reais; as imagens da Ajuda são feitas com dados de exemplo. O que **não** está comprovado é o vídeo em direto e o PTZ com qualquer câmara possível, os menus elétrico, das centrais de alarme e do painel tátil com equipamentos reais e uma revisão formal de acessibilidade ou usabilidade. Enquanto o servidor não é alcançado, o Studio mostra dados de demonstração e di-lo na barra superior.
 
 ---
 
@@ -51,7 +51,7 @@ GPL-3.0-or-later - see LICENSE
 | Contrato | Só fala com o ARMOR-SERVER (HTTP `/api/v1/*` com sessão HttpOnly, WebSocket `/api/v1/events`) |
 | Escuta em | `127.0.0.1:5178` (`tools/serve.mjs`) |
 | Funciona em | Um navegador; os ficheiros são servidos por `tools/serve.mjs` ou pelo nginx do contentor |
-| Em hardware real | Usado diariamente contra a bancada de testes do CM5 (servidor real, câmaras IP reais, um nó radar real); os menus solar, elétrico, de centrais de alarme e de painel tátil esperam nós reais |
+| Em hardware real | Usado contra a bancada CM5 (servidor real, câmaras IP reais, um nó radar real, baterias solares reais); os menus elétrico, das centrais de alarme e do painel tátil aguardam dados reais |
 | Licença | GPL-3.0-or-later |
 
 **Ir para:** [Visão geral](#-visão-geral) · [Arquitetura](#-arquitetura) · [Segurança](#-segurança-e-proteção) · [Interfaces](#-interfaces) · [Configuração](#-configuração) · [Início rápido](#-início-rápido) · [Testes](#-testes) · [Problemas](#-resolução-de-problemas) · [Estrutura](#-estrutura-do-repositório) · [Relacionados](#-projetos-relacionados)
@@ -64,10 +64,10 @@ Cada linha é uma parte deste repositório e a luz diz até onde chega hoje. É 
 
 | Área | Estado | O que significa aqui |
 |---|---|---|
-| Software | 🟢 | A consola funciona todos os dias contra o servidor real da bancada de testes CM5. |
+| Software | 🟢 | A consola corre contra o servidor real da bancada CM5. |
 | Testes | 🟢 | Passam 2386 testes unitários (`npm test`) e correm os testes de navegador: definições, fusão das câmaras, gráficos solares, geometria e verificações dos desenhadores, anunciador de alarmes, dicionário do assistente e cada menu nos oito idiomas. |
 | Interface | 🟡 | O vídeo em direto e o PTZ não estão provados com todas as câmaras possíveis, não houve uma revisão formal de acessibilidade ou usabilidade, e as imagens da Ajuda são feitas com dados de exemplo. |
-| Hardware | 🟠 | É usada todos os dias com o servidor real, câmaras IP reais e um nó radar real; os menus solar, elétrico, de painel de alarme e de painel tátil esperam nós reais. |
+| Hardware | 🟠 | É usada com o servidor real, câmaras IP reais, um nó radar real e baterias solares reais; os menus elétrico, das centrais de alarme e do painel tátil aguardam nós reais. |
 | Segurança | 🟠 | As sessões, os papéis e a recusa de credenciais de câmara nos endereços estão cobertos por testes; não houve revisão independente. |
 | Integração | 🟠 | Enquanto o servidor não puder ser alcançado, o Studio mostra dados de demonstração e di-lo na barra superior. |
 | Documentação | 🟢 | Oito idiomas, a Ajuda integrada e os percursos guiados, as notas de segurança e o registo de alterações estão atualizados. |
@@ -224,7 +224,7 @@ Capturadas numa bancada de testes com dados de exemplo inventados e sem qualquer
 
 **Só a meteorologia chega a outros serviços.** Os tipos de letra são locais e nada mais pede algo a terceiros. O menu do Tempo, e só numa conta com um local guardado, carrega Open-Meteo (previsão, geocodificação, qualidade do ar), RainViewer (radar), EUMETSAT (nuvens) e ArcGIS (mosaicos do mapa). A estimativa do Desenhador solar, também só com um local guardado, lê a radiação solar passada da Open-Meteo. A pesquisa de um local envia à Open-Meteo o texto escrito ao premir Pesquisar, mesmo antes de guardar um local. O servidor estático envia `Content-Security-Policy: default-src 'self'` limitado ao servidor configurado e a esses serviços, `frame-ancestors 'none'`, `nosniff` e `no-referrer`.
 
-**Interruptores.** *Configuração > Segurança* tem um controlo para cada uma das 81 proteções que o ARMOR-SERVER deixa um administrador ajustar (PIN de desarme, silenciar por voz, assinatura do desenho de alarme, feed de zonas, túnel das câmaras, credenciais de rede, aviso de início de sessão de um novo país, pôr de parte leituras elétricas antigas, eventos em direto do painel de parede, bloqueio de dispositivo, cifra do armazenamento dos nós e os limites de áudio), cada uma com um valor predefinido conservador; o servidor deixa na auditoria que se baixe uma. Detalhes em [docs/SECURITY_MODEL.md](docs/SECURITY_MODEL.md). Não houve revisão de segurança independente.
+**Interruptores.** *Configuração > Segurança* tem um controlo para cada uma das 82 proteções que o ARMOR-SERVER deixa um administrador ajustar (PIN de desarme, silenciar por voz, assinatura do desenho de alarme, feed de zonas, túnel das câmaras, credenciais de rede, aviso de início de sessão de um novo país, pôr de parte leituras elétricas antigas, eventos em direto do painel de parede, bloqueio de dispositivo, cifra do armazenamento dos nós e os limites de áudio), cada uma com um valor predefinido conservador; o servidor deixa na auditoria que se baixe uma. Detalhes em [docs/SECURITY_MODEL.md](docs/SECURITY_MODEL.md). Não houve revisão de segurança independente.
 
 ## 🔌 Interfaces
 
@@ -346,7 +346,7 @@ ARMOR-STUDIO/
 **Limites conhecidos hoje**
 
 * O vídeo em direto e o PTZ não estão provados com todas as câmaras possíveis.
-* Os menus solar, elétrico, de painel de alarme e de painel tátil não estão provados com equipamento real.
+* Os menus elétrico, das centrais de alarme e do painel tátil não foram comprovados com equipamentos reais.
 * Não houve revisão formal de acessibilidade nem de usabilidade, e as imagens da Ajuda usam dados de exemplo.
 * Sem revisão de segurança independente.
 
@@ -369,7 +369,7 @@ O **A.R.M.O.R.** (Autonomous Radar & Multimodal Observation Range) é um sistema
 * **[ARMOR-NODE-ELECTRICAL](https://github.com/JuanenRac/ARMOR-NODE-ELECTRICAL)** - Nó elétrico: contadores, a mensagem das leituras da rede e as regras de comutação
 * **[ARMOR-NODE-ALARM](https://github.com/JuanenRac/ARMOR-NODE-ALARM)** - Nó e painel de alarme: zonas, armar, atrasos, sirene e PIN, com o servidor ou sem ele
 * **[ARMOR-NODE-HMI](https://github.com/JuanenRac/ARMOR-NODE-HMI)** - Painel tátil: o estado do sistema num ecrã de parede, armar e reconhecer, e a casa do assistente de voz
-* **[ARMOR-NODE-SOLAR-HMI](https://github.com/JuanenRac/ARMOR-NODE-SOLAR-HMI)** - Ecrã tátil solar: as baterias e os inversores tal como o ARMOR-SERVER os conhece (funciona na sua placa real; a atualização pela rede ainda não foi experimentada nela)
+* **[ARMOR-NODE-SOLAR-HMI](https://github.com/JuanenRac/ARMOR-NODE-SOLAR-HMI)** - Ecrã tátil solar: as baterias e os inversores tal como o ARMOR-SERVER os conhece (funciona na sua placa real)
 * **[ARMOR-NETWORK](https://github.com/JuanenRac/ARMOR-NETWORK)** - A rede local: os seus dispositivos, a internet e o que muda
 * **[ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER)** - Coordenador central: telemetria, alarmes, dispositivos, leituras solares e câmaras
 * **ARMOR-STUDIO** (este repositório) - Consola web: câmaras, radar, alarmes, energia solar e o desenhador 2D/3D do local
