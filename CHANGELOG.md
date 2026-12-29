@@ -6,6 +6,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- **New screenshots:** the pictures of the README and of the guides were taken again from the current version, on made-up sample data.
 - **What has been proven on real hardware:** the manifest says bench evidence; the README states the real solar batteries seen on the bench.
 
 ### Added
