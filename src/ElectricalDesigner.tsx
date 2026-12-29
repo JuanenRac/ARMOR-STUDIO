@@ -159,6 +159,10 @@ export function ElectricalDesigner({ t, design, setDesign, status, nodeIds, sola
     setSelection({ kind: "wire", id: result.id });
     setWireFrom(null); setNotice("");
   };
+  // a cable half drawn is let go when the piece it comes out of is deleted or undone
+  useEffect(() => {
+    if (wireFrom && !design.elements.some(element => element.id === wireFrom.element)) { setWireFrom(null); setNotice(""); }
+  }, [design, wireFrom]);
   const onPortDown = (event: ReactPointerEvent, ref: PortRef) => {
     event.stopPropagation();
     if (event.button !== 0) return;
@@ -406,7 +410,7 @@ export function ElectricalDesigner({ t, design, setDesign, status, nodeIds, sola
   const pointerTarget = wireFrom ? designRef.current.elements.find(element => element.id === wireFrom.element) : undefined;
   const wireStart = pointerTarget ? portPosition(pointerTarget, wireFrom!.port) : undefined;
   const wireEndPort = wireFrom && hoverPort ? canConnect(design, wireFrom, hoverPort) : undefined;
-  const chosenDomain = wireFrom ? portOf(pointerTarget!, wireFrom.port)?.domain : undefined;
+  const chosenDomain = wireFrom && pointerTarget ? portOf(pointerTarget, wireFrom.port)?.domain : undefined;
 
   // ---- drawing ----
   const wireDomain = (wire: Wire) => { const element = design.elements.find(item => item.id === wire.from.element); return (element && portOf(element, wire.from.port)?.domain) ?? "ac"; };

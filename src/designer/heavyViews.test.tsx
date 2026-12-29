@@ -28,6 +28,7 @@ const planProps = (extra: Partial<Parameters<typeof Plan2D>[0]> = {}): Parameter
 describe("the 2D plan", () => {
   it("draws the terrain, the buildings and the cameras of the demo site as one SVG", () => {
     const html = renderToStaticMarkup(<Plan2D {...planProps()} />);
+    expect(renderToStaticMarkup(<Plan2D {...planProps({ selection: { kind: "terrain" } })} />)).toContain("p-wall-handle");
     expect(html).toContain("<svg");
     // Every outline the model holds is a path or polygon of the drawing: there is at least one per building plus the terrain.
     const shapes = (html.match(/<(path|polygon)\b/g) ?? []).length;

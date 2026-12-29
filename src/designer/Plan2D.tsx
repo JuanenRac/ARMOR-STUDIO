@@ -434,11 +434,12 @@ export function Plan2D(props: PlanProps) {
   };
 
   /** The handle that pushes a wall in or out (a short bar along the wall, a quarter of the way along it): dragging it moves the wall across, and the walls beside it follow, so the right angles stay. */
-  const wallHandle = (index: number, points: readonly Point[], keyPrefix: string, target: DragTarget, selectionOf: Selection) => {
+  // a function declaration: the terrain above draws with it
+  function wallHandle(index: number, points: readonly Point[], keyPrefix: string, target: DragTarget, selectionOf: Selection) {
     const { a, ux, uy, length } = edgeOf(points, index), at = { x: a.x + ux * length * 0.25, y: a.y + uy * length * 0.25 }, half = 8 * inv;
     return <line key={`${keyPrefix}${index}`} x1={at.x - ux * half} y1={Y(at.y - uy * half)} x2={at.x + ux * half} y2={Y(at.y + uy * half)} className="p-wall-handle"
       onPointerDown={event => beginDrag(target, selectionOf, event)}><title>{t("moveWall")}</title></line>;
-  };
+  }
 
   /** The doors and windows of a building, drawn after every building so that a neighbour's wall never covers them. */
   const buildingOpenings = (building: Building) => {

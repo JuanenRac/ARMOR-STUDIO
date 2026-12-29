@@ -1,7 +1,7 @@
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // GPL-3.0-or-later - see LICENSE
 // @vitest-environment jsdom
-import { act, createElement } from "react";
+import { act, createElement, useState } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { text } from "./i18n";
@@ -15,11 +15,11 @@ import { housePreset as networkHouse } from "./network/presets";
 
 /** Each designer is mounted whole in a browser-like page, and the keys are pressed on the window as a person does. */
 const t = (key: string) => text("en", key);
-type Case = { name: string; wire: string; select: string; design: { elements: unknown[] }; mount: (setDesign: (next: never) => void) => ReturnType<typeof createElement> };
+type Case = { name: string; wire: string; select: string; design: { elements: unknown[] }; mount: (setDesign: (next: never) => void, design?: unknown) => ReturnType<typeof createElement> };
 const cases: Case[] = [
-  { name: "alarm", wire: "ad_tool_link", select: "elToolSelect", design: alarmHouse(t), mount: setDesign => createElement(AlarmDesigner, { t, design: alarmHouse(t), setDesign: setDesign as never, status: "saved", panels: null }) },
-  { name: "electrical", wire: "elToolWire", select: "elToolSelect", design: electricalHouse(t), mount: setDesign => createElement(ElectricalDesigner, { t, design: electricalHouse(t), setDesign: setDesign as never, status: "saved", nodeIds: [], solarDevices: [], solarWaiting: [] }) },
-  { name: "network", wire: "nd_tool_link", select: "elToolSelect", design: networkHouse(t), mount: setDesign => createElement(NetworkDesigner, { t, design: networkHouse(t), setDesign: setDesign as never, status: "saved", overview: null }) },
+  { name: "alarm", wire: "ad_tool_link", select: "elToolSelect", design: alarmHouse(t), mount: (setDesign, design) => createElement(AlarmDesigner, { t, design: (design ?? alarmHouse(t)) as never, setDesign: setDesign as never, status: "saved", panels: null }) },
+  { name: "electrical", wire: "elToolWire", select: "elToolSelect", design: electricalHouse(t), mount: (setDesign, design) => createElement(ElectricalDesigner, { t, design: (design ?? electricalHouse(t)) as never, setDesign: setDesign as never, status: "saved", nodeIds: [], solarDevices: [], solarWaiting: [] }) },
+  { name: "network", wire: "nd_tool_link", select: "elToolSelect", design: networkHouse(t), mount: (setDesign, design) => createElement(NetworkDesigner, { t, design: (design ?? networkHouse(t)) as never, setDesign: setDesign as never, status: "saved", overview: null }) },
 ];
 
 let root: Root | null = null;
@@ -95,6 +95,22 @@ describe.each(cases)("the keyboard of the $name designer, mounted whole", item =
     press("Delete");
     expect(setDesign).toHaveBeenCalled();
     expect((setDesign.mock.calls.at(-1)![0] as { elements: unknown[] }).elements.length).toBe(item.design.elements.length - 1);
+  });
+
+  it("deleting the piece a half drawn cable comes out of leaves the designer on screen", async () => {
+    function Live() {
+      const [design, setDesign] = useState(item.design);
+      return item.mount(setDesign as never, design);
+    }
+    await show(createElement(Live), true);
+    const element = container.querySelector<SVGGElement>("svg g[style*='cursor: grab']")!;
+    await act(async () => { element.dispatchEvent(new MouseEvent("pointerdown", { bubbles: true, button: 0, clientX: 10, clientY: 10 })); });
+    await act(async () => { window.dispatchEvent(new MouseEvent("pointerup", { bubbles: true })); });
+    const port = element.querySelector<SVGGElement>("[data-editor='port']") ?? container.querySelector<SVGGElement>("[data-editor='port']")!;
+    await act(async () => { port.dispatchEvent(new MouseEvent("pointerdown", { bubbles: true, button: 0 })); });
+    press("Delete");
+    expect(container.querySelector("svg")).not.toBeNull();
+    expect(container.querySelector("[data-editor='draft']")).toBeNull();
   });
 
   it("F and the plus and minus keys move the view and nothing else", async () => {

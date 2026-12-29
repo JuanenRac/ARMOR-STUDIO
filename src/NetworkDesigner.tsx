@@ -161,6 +161,10 @@ export function NetworkDesigner({ t, design, setDesign, status, overview, camera
     setSelection({ kind: "wire", id: result.id });
     setWireFrom(null); setNotice("");
   };
+  // a cable half drawn is let go when the piece it comes out of is deleted or undone
+  useEffect(() => {
+    if (wireFrom && !design.elements.some(element => element.id === wireFrom.element)) { setWireFrom(null); setNotice(""); }
+  }, [design, wireFrom]);
   const onPortDown = (event: ReactPointerEvent, ref: PortRef) => {
     event.stopPropagation();
     if (event.button !== 0) return;
@@ -386,7 +390,7 @@ export function NetworkDesigner({ t, design, setDesign, status, overview, camera
   const pointerTarget = wireFrom ? designRef.current.elements.find(element => element.id === wireFrom.element) : undefined;
   const wireStart = pointerTarget ? portPosition(pointerTarget, wireFrom!.port) : undefined;
   const wireEndPort = wireFrom && hoverPort ? canConnect(design, wireFrom, hoverPort) : undefined;
-  const chosenMedium = wireFrom ? portOf(pointerTarget!, wireFrom.port)?.medium : undefined;
+  const chosenMedium = wireFrom && pointerTarget ? portOf(pointerTarget, wireFrom.port)?.medium : undefined;
 
   // ---- drawing ----
   const wireMedium = (wire: Wire) => { const element = design.elements.find(item => item.id === wire.from.element); return (element && portOf(element, wire.from.port)?.medium) ?? "eth"; };
