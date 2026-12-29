@@ -23,8 +23,8 @@ describe("finding nodes on the network", () => {
     const off = { nodes: [{ stale: false, devices: [
       device("192.168.0.70", { hostname: "armor-nodo-radar-1", online: false }),
       device("192.168.0.71", { hostname: "armor-solar-2", online: false }),
-      device("192.168.0.72", { hostname: "armor-56318f", online: false }),
-      device("192.168.0.73", { hostname: "armor-56318f", online: true }),
+      device("192.168.0.72", { hostname: "armor-a1b2c3", online: false }),
+      device("192.168.0.73", { hostname: "armor-a1b2c3", online: true }),
     ] }] } as unknown as NetworkOverview;
     expect(findNodeCandidates(off, [], [], "solar").map(item => item.ip)).toEqual(["192.168.0.73", "192.168.0.71"]);
     expect(findNodeCandidates(off, [], [], "radar").map(item => item.ip)).toEqual(["192.168.0.73", "192.168.0.70"]);

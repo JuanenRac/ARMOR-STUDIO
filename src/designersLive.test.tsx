@@ -59,12 +59,12 @@ describe("the Network menu, mounted whole", () => {
     nodes: [{ node_id: "network-1", received_at: "2030-01-01T10:00:00.000Z", stale: false, interface: { name: "eth0", ip: "192.168.0.10", cidr: "192.168.0.0/24", gateway: "192.168.0.1", rx_bps: 1_200_000, tx_bps: 300_000 },
       internet: { state, since_ms: NOW - 60_000, gateway_ok: state !== "lan_down", latency_ms: 24.5, loss_percent: 1, outages_24h: 1, downtime_24h_s: 300, probes: [{ target: "1.1.1.1:443", kind: "tcp", ok: true, latency_ms: 24 }, { target: "8.8.8.8", kind: "dns", ok: false }] },
       devices: [
-        device({ id: "14:2e:5e:86:d9:62", ip: "192.168.0.1", mac: "14:2e:5e:86:d9:62", vendor: "Sercomm", kind: "router", ports: [{ port: 80, proto: "tcp", service: "http" }], note: { trusted: true, name: "Main router", updated_ms: NOW } as never }),
-        device({ id: "96:b3:ed:0b:1c:18", ip: "192.168.0.12", mac: "96:b3:ed:0b:1c:18", randomized_mac: true, kind: "phone" }),
+        device({ id: "14:2e:5e:00:00:01", ip: "192.168.0.1", mac: "14:2e:5e:00:00:01", vendor: "Sercomm", kind: "router", ports: [{ port: 80, proto: "tcp", service: "http" }], note: { trusted: true, name: "Main router", updated_ms: NOW } as never }),
+        device({ id: "96:00:00:00:00:12", ip: "192.168.0.12", mac: "96:00:00:00:00:12", randomized_mac: true, kind: "phone" }),
         device({ id: "00:bc:99:aa:bb:01", ip: "192.168.0.203", mac: "00:bc:99:aa:bb:01", vendor: "Hikvision", kind: "camera", online: false, ports: [{ port: 554, proto: "tcp", service: "rtsp" }, { port: 23, proto: "tcp", service: "telnet" }] }),
       ], scan: { last_ms: NOW, hosts: 254 } }],
     totals: { nodes: 1, stale: 0, devices: 3, online: 2, unknown: 2, internet: state },
-    events: [{ id: "e1", kind: "new_device", at_ms: NOW - 5000, device_id: "96:b3:ed:0b:1c:18", node_id: "network-1" }, { id: "e2", kind: "internet_up", at_ms: NOW - 2000, outage_s: 240, node_id: "network-1" }, { id: "e3", kind: "port_opened", at_ms: NOW - 1000, device_id: "00:bc:99:aa:bb:01", port: 23, node_id: "network-1" }],
+    events: [{ id: "e1", kind: "new_device", at_ms: NOW - 5000, device_id: "96:00:00:00:00:12", node_id: "network-1" }, { id: "e2", kind: "internet_up", at_ms: NOW - 2000, outage_s: 240, node_id: "network-1" }, { id: "e3", kind: "port_opened", at_ms: NOW - 1000, device_id: "00:bc:99:aa:bb:01", port: 23, node_id: "network-1" }],
     outages: [{ node_id: "network-1", kind: "internet", started_ms: NOW - 600_000, ended_ms: NOW - 360_000, duration_s: 240 }],
   });
 

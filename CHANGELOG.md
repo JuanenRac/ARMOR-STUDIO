@@ -6,6 +6,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- **Sample data:** the tests and examples use invented names and addresses.
 - **New pictures in the Help:** the picture of each main menu was taken again from the current version, in the eight languages, on made-up sample data.
 - **New screenshots:** the pictures of the README and of the guides were taken again from the current version, on made-up sample data.
 - **What has been proven on real hardware:** the manifest says bench evidence; the README states the real solar batteries seen on the bench.
@@ -995,7 +996,7 @@ All notable changes to this project are documented here.
 
 ## [0.5.3] - The Weather menu
 
-- **Weather** (below Overview): the weather of a place you choose - by name, or by its coordinates - because guessing it from the internet address would put Yecla in Madrid. It shows the weather now, the rain of the next hour, the warnings the forecast implies, the next 24 hours, 48 hours of temperature, rain, clouds and wind, ten days, the air quality and pollen, and the sun and the moon, with a live radar of rain (last two hours, animated) and of clouds (Meteosat infrared) over a map. Data from Open-Meteo, RainViewer, EUMETSAT and Esri's map tiles; nothing is requested until a place is chosen, and only its coordinates leave. The static host and the nginx template allow just those origins. Texts in the seven languages.
+- **Weather** (below Overview): the weather of a place you choose - by name, or by its coordinates - because guessing it from the internet address would put a village in the capital. It shows the weather now, the rain of the next hour, the warnings the forecast implies, the next 24 hours, 48 hours of temperature, rain, clouds and wind, ten days, the air quality and pollen, and the sun and the moon, with a live radar of rain (last two hours, animated) and of clouds (Meteosat infrared) over a map. Data from Open-Meteo, RainViewer, EUMETSAT and Esri's map tiles; nothing is requested until a place is chosen, and only its coordinates leave. The static host and the nginx template allow just those origins. Texts in the seven languages.
 - **Tests:** weather model and policy tests added.
 
 ## [0.5.2] - The Services menu
