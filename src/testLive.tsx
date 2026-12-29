@@ -39,7 +39,8 @@ export function fakeServer(routes: Record<string, Answer>): Call[] {
     calls.push({ method, path, body });
     const answer = routes[`${method} ${path}`];
     if (answer === undefined) return new Response(JSON.stringify({ error: "not_found" }), { status: 404, headers: { "Content-Type": "application/json" } });
-    return new Response(JSON.stringify(typeof answer === "function" ? (answer as (body: unknown) => unknown)(body) : answer), { status: 200, headers: { "Content-Type": "application/json" } });
+    const given = typeof answer === "function" ? (answer as (body: unknown) => unknown)(body) : answer;
+    return given instanceof Response ? given.clone() : new Response(JSON.stringify(given), { status: 200, headers: { "Content-Type": "application/json" } });
   }));
   return calls;
 }

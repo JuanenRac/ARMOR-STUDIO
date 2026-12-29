@@ -6,7 +6,9 @@ All notable changes to this project are documented here.
 
 ### Fixed
 
-
+- **The result of arming and disarming is shown in every view:** a wrong or locked PIN, an ended session, a refusal or no answer no longer close the dialog without a word; a wrong PIN keeps it open with the reason.
+- **The wall panel shows the alarms that are over and that nobody acknowledged**, marked as over, and they keep it awake.
+- **The exported network design carries no password of the devices drawn in it.**
 - Choosing the terrain in the site designer (clicking the ground, picking it in the list of objects or finishing a drawn terrain) no longer leaves the whole console blank.
 - In the alarm, electrical and network designers, deleting or undoing the piece that a half drawn cable comes out of no longer leaves the console blank: the cable is let go.
 - **With the maintenance authenticator set up, the system actions ask for the code instead of failing:** system update and restart, automatic updates, the staged server, the console, the set-up of the VPN and of the dynamic DNS name and a forced update.

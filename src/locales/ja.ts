@@ -7145,6 +7145,7 @@ const catalogue: Record<string, string> = {
 "kiosk_disarm": "解除する",
 "kiosk_alarms": "対応待ちのアラーム",
 "kiosk_no_alarms": "対応待ちのアラームはありません",
+"kiosk_ended": "終了",
 "kiosk_ack": "確認",
 "kiosk_offline": "接続が切れました。再接続を試みています...",
 "kiosk_failed": "指示を送信できませんでした。もう一度お試しください。",

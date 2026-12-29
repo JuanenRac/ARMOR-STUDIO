@@ -7062,6 +7062,7 @@ const catalogue: Record<string, string> = {
 "kiosk_disarm": "Desarmar",
 "kiosk_alarms": "Alarmas pendientes",
 "kiosk_no_alarms": "Sin alarmas pendientes",
+"kiosk_ended": "terminada",
 "kiosk_ack": "Confirmar",
 "kiosk_offline": "Conexión perdida. Intentando reconectar...",
 "kiosk_failed": "La orden no se ha enviado. Inténtalo de nuevo.",

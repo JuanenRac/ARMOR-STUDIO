@@ -7180,6 +7180,7 @@ const catalogue: Record<string, string> = {
 "kiosk_disarm": "Disarm",
 "kiosk_alarms": "Alarms waiting",
 "kiosk_no_alarms": "No alarms waiting",
+"kiosk_ended": "over",
 "kiosk_ack": "Acknowledge",
 "kiosk_offline": "Connection lost. Trying to reconnect...",
 "kiosk_failed": "The order did not go through. Try again.",

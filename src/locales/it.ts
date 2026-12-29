@@ -7025,6 +7025,7 @@ const catalogue: Record<string, string> = {
 "kiosk_disarm": "Disattiva",
 "kiosk_alarms": "Allarmi in attesa",
 "kiosk_no_alarms": "Nessun allarme in attesa",
+"kiosk_ended": "terminato",
 "kiosk_ack": "Conferma",
 "kiosk_offline": "Connessione persa. Riconnessione in corso...",
 "kiosk_failed": "L'ordine non è partito. Riprova.",

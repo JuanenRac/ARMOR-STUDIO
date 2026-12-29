@@ -44,6 +44,17 @@ describe("Studio, started for real", () => {
     await view.unmount();
   });
 
+  it("says on screen that a wrong PIN did not disarm, and keeps the dialog open", async () => {
+    fakeServer(routes({ "GET /api/v1/status": { ...statusBody, mode: "armed" }, "POST /api/v1/mode": new Response(JSON.stringify({ error: "wrong PIN", code: "wrong_pin" }), { status: 403, headers: { "Content-Type": "application/json" } }) }));
+    const view = await mount(createElement(App));
+    await view.settle();
+    await view.click(view.host.querySelector("[data-tour=arm]"));
+    await view.click(view.host.querySelector(".confirm-dialog button[type=submit]"));
+    expect(view.host.querySelector(".confirm-dialog [role=alert]")?.textContent).toBe(t("mode_wrong_pin"));
+    expect(view.host.querySelector(".app-notice[role=alert]")?.textContent).toContain(t("mode_wrong_pin"));
+    await view.unmount();
+  });
+
   it("keeps a wall-panel account out of the console", async () => {
     fakeServer(routes({ "GET /api/v1/studio/session": { authenticated: true, user: { id: "p1", username: "panel", role: "panel" }, capabilities: null } }));
     const view = await mount(createElement(App));

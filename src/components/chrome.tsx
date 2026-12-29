@@ -175,7 +175,7 @@ export function ConfirmDialog({ title, text, confirmLabel, danger, confirm, canc
 }
 
 /** Disarming asks for the PIN: the field is there for everybody, and the server only insists for a user who has one (or when the installation requires it). */
-export function PinDialog({ title, text, confirmLabel, confirm, cancel, t }: { title: string; text: string; confirmLabel: string; confirm: (pin: string) => void; cancel: () => void; t: Translate }) {
+export function PinDialog({ title, text, confirmLabel, confirm, cancel, error, t }: { title: string; text: string; confirmLabel: string; confirm: (pin: string) => void; cancel: () => void; error?: string; t: Translate }) {
   const [pin, setPin] = useState("");
   const dialog = useDialogFocus<HTMLFormElement>();
   return <div className="modal-backdrop" role="presentation" onMouseDown={cancel} onKeyDown={event => { if (event.key === "Escape") cancel(); }}>
@@ -185,6 +185,7 @@ export function PinDialog({ title, text, confirmLabel, confirm, cancel, t }: { t
       <p id="pin-text">{text}</p>
       <label className="pin-field">{t("pinLabel")}<PasswordInput t={t} inputMode="numeric" autoComplete="one-time-code" maxLength={10} value={pin} autoFocus
         placeholder={t("pinPlaceholder")} onChange={event => setPin(event.target.value.replace(/[^0-9]/g, ""))} /></label>
+      {error && <p className="pin-error" role="alert">{error}</p>}
       <div className="confirm-actions">
         <button type="button" onClick={cancel}>{t("cancelAction")}</button>
         <button type="submit" className="danger">{confirmLabel}</button>
