@@ -16,8 +16,8 @@ import { applyNetworkDoc, buildNetworkDoc, networkKey, parseNetworkDoc } from ".
 
 const t = (key: string) => text("en", key);
 const device = (patch: Partial<NetworkDevice> & { id: string; ip: string }): NetworkDevice => ({ online: true, first_seen_ms: 1, last_seen_ms: 2, ...patch });
-const router = device({ id: "14:2e:5e:86:d9:62", ip: "192.168.0.1", mac: "14:2e:5e:86:d9:62", vendor: "Sercomm", kind: "router" });
-const phone = device({ id: "96:b3:ed:0b:1c:18", ip: "192.168.0.12", mac: "96:b3:ed:0b:1c:18", randomized_mac: true, kind: "phone" });
+const router = device({ id: "14:2e:5e:00:00:01", ip: "192.168.0.1", mac: "14:2e:5e:00:00:01", vendor: "Sercomm", kind: "router" });
+const phone = device({ id: "96:00:00:00:00:12", ip: "192.168.0.12", mac: "96:00:00:00:00:12", randomized_mac: true, kind: "phone" });
 const camera = device({ id: "00:bc:99:aa:bb:01", ip: "192.168.0.203", mac: "00:bc:99:aa:bb:01", vendor: "Hikvision", kind: "camera", ports: [{ port: 554, proto: "tcp" }] });
 const nas = device({ id: "00:11:32:11:22:33", ip: "192.168.0.60", mac: "00:11:32:11:22:33", vendor: "Synology", kind: "nas" });
 

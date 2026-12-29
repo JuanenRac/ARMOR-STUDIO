@@ -213,7 +213,7 @@ describe("the steps of an order on a node", () => {
     for (const stage of ["refused", "no_answer", "not_back"] as const) expect(lineFinished(line(stage), "restart")).toBe(true);
   });
   const order = (operation: NodeControlOperation["operation"], nodes: NodeControlLine[], state: NodeControlOperation["state"] = "running"): NodeControlOperation =>
-    ({ id: "abcd1234", scope: "all", operation, mode: "rolling", actor: "juan", created_at: created, updated_at: created, state, nodes });
+    ({ id: "abcd1234", scope: "all", operation, mode: "rolling", actor: "alex", created_at: created, updated_at: created, state, nodes });
   it("counts how many nodes did it, are still under way and failed, and ends when all have finished", () => {
     const mixed = order("restart", [line("back"), line("offline", { node_id: "b" }), line("refused", { node_id: "c" })]);
     expect(tally(mixed)).toEqual({ done: 1, waiting: 1, failed: 1 });

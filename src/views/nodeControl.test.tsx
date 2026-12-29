@@ -111,7 +111,7 @@ describe("the dialog of an order", () => {
 
 describe("the progress of an order", () => {
   const order: NodeControlOperation = {
-    id: "abcd1234", scope: "all", operation: "restart", mode: "rolling", actor: "juan", created_at: "2000-01-01T00:00:00Z", updated_at: "2000-01-01T00:01:00Z", state: "running",
+    id: "abcd1234", scope: "all", operation: "restart", mode: "rolling", actor: "alex", created_at: "2000-01-01T00:00:00Z", updated_at: "2000-01-01T00:01:00Z", state: "running",
     nodes: [
       { node_id: "radar-1", family: "radar", stage: "back", acknowledged_at: "2000-01-01T00:00:02Z", offline_at: "2000-01-01T00:00:05Z", back_at: "2000-01-01T00:00:40Z", back_after_s: 40, firmware_before: "0.6.8", firmware_after: "0.6.9" },
       { node_id: "solar-1", family: "solar", stage: "refused", refusal: "busy_battery" },
