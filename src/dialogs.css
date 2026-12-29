@@ -13,6 +13,9 @@
 .versions-done { color: #7ff4a0; }
 .versions-failed { color: #ff9b9b; }
 .confirm-dialog { text-align: center; }
+.pin-error { color: #ff8a80; }
+.app-notice { display: flex; align-items: center; justify-content: space-between; gap: .8rem; margin: .4rem 0; padding: .5rem .8rem; border: 1px solid currentColor; border-radius: 8px; }
+.app-notice.failed { color: #ff8a80; }
 .confirm-actions { display: flex; justify-content: center; gap: .8rem; margin-top: 1.2rem; }
 
 /* The small logo before the title of a dialog. */

@@ -173,7 +173,13 @@ function StudioConsole({ origin, setOrigin, onSignOut }: { origin: string; setOr
   const [loadedLocales, setLoadedLocales] = useState(0);
   useEffect(() => { if (!isLocaleLoaded(language)) { let live = true; void ensureLocale(language).then(() => { if (live) setLoadedLocales(count => count + 1); }); return () => { live = false; }; } return undefined; }, [language]);
   const t = useCallback((key: string, ...args: Array<string | number>) => args.reduce<string>((value, arg, index) => value.split(`{${index}}`).join(String(arg)), text(language, key)), [language, loadedLocales]);   // eslint-disable-line react-hooks/exhaustive-deps
-  const [notice, setNotice] = useState("");
+  // The result of what was just done; `failed` makes it an alert. It is shown over every view (see below), so a refused order is never lost.
+  const [shownNotice, setShownNotice] = useState({ text: "", failed: false });
+  const notice = shownNotice.text;
+  const setNotice = useCallback((text: string) => setShownNotice({ text, failed: false }), []);
+  const fail = useCallback((text: string) => setShownNotice({ text, failed: true }), []);
+  const [pinError, setPinError] = useState("");
+  const modeBusy = useRef(false);
 
   const { state, connection: connectionState, latencyMs, live: liveChannel, apply: applyState } = useServerStatus(origin, { live: true });
   // arming and disarming are two permissions: the button asks for the one of the step it would take
@@ -302,14 +308,14 @@ function StudioConsole({ origin, setOrigin, onSignOut }: { origin: string; setOr
   /** The designer hands back a whole model; only the parts that changed are stored again. */
   const design = useMemo(() => ({ dimensions, terrain, buildings, openings, roofItems, wallLamps, features, sensors, placements, cameras }), [dimensions, terrain, buildings, openings, roofItems, wallLamps, features, sensors, placements, cameras]);
   const siteSync = useSiteSync({
-    origin, enabled: restored && operatorUnlocked && signedIn, design, onConflict: () => setNotice(t("siteConflict")), onNotice: kind => setNotice(t(kind === "recovered" ? "versionsDraftRecovered" : "versionsDraftNotice")),
+    origin, enabled: restored && operatorUnlocked && signedIn, design, onConflict: () => fail(t("siteConflict")), onNotice: kind => setNotice(t(kind === "recovered" ? "versionsDraftRecovered" : "versionsDraftNotice")),
     apply: next => { setDimensions(next.dimensions); setTerrain(next.terrain); setBuildings(next.buildings); setOpenings(next.openings); setRoofItems(next.roofItems); setWallLamps(next.wallLamps); setFeatures(next.features); setSensors(next.sensors); setPlacements(next.placements); setCameras(next.cameras); },
   });
   // The three drawings are also kept in this browser (for this server), so they are there when the server is not.
-  const electricalStatus = useElectricalSync({ origin, enabled: restored && operatorUnlocked && signedIn, persist: restored && signedIn, design: electrical, apply: setElectrical, onConflict: () => setNotice(t("elConflict")) });
-  const networkStatus = useNetworkSync({ origin, enabled: restored && operatorUnlocked && signedIn, persist: restored && signedIn, design: networkDesign, apply: setNetworkDesign, onConflict: () => setNotice(t("elConflict")) });
-  const alarmDesignStatus = useAlarmDesignSync({ origin, enabled: restored && operatorUnlocked && signedIn, persist: restored && signedIn, design: alarmDesign, apply: setAlarmDesign, onConflict: () => setNotice(t("elConflict")) });
-  const solarDesignStatus = useSolarSync({ origin, enabled: restored && operatorUnlocked && signedIn, persist: restored && signedIn, design: solarDesign, apply: setSolarDesign, onConflict: () => setNotice(t("elConflict")) });
+  const electricalStatus = useElectricalSync({ origin, enabled: restored && operatorUnlocked && signedIn, persist: restored && signedIn, design: electrical, apply: setElectrical, onConflict: () => fail(t("elConflict")) });
+  const networkStatus = useNetworkSync({ origin, enabled: restored && operatorUnlocked && signedIn, persist: restored && signedIn, design: networkDesign, apply: setNetworkDesign, onConflict: () => fail(t("elConflict")) });
+  const alarmDesignStatus = useAlarmDesignSync({ origin, enabled: restored && operatorUnlocked && signedIn, persist: restored && signedIn, design: alarmDesign, apply: setAlarmDesign, onConflict: () => fail(t("elConflict")) });
+  const solarDesignStatus = useSolarSync({ origin, enabled: restored && operatorUnlocked && signedIn, persist: restored && signedIn, design: solarDesign, apply: setSolarDesign, onConflict: () => fail(t("elConflict")) });
   // Comforts of the keyboard and of the screen reader: the title of the tab follows the menu, one-key shortcuts (they can be turned off in Preferences) and a warning when the tab is closed with a drawing not yet on the server.
   usePageTitle(t(view));
   useTabKeys();   // the arrow keys move across the tabs of every tab list
@@ -350,31 +356,38 @@ function StudioConsole({ origin, setOrigin, onSignOut }: { origin: string; setOr
   // The question is asked in the page (ConfirmDialog), not with the browser's confirm(): a browser can switch that one off, and then the button did nothing at all.
   const toggleMode = () => { if (modesOn) setModeDialog(true); else setPendingMode(state.mode === "armed" ? "disarmed" : "armed"); };
   const changeMode = async (next: "armed" | "disarmed", pin?: string) => {
-    setPendingMode(null);
-    try { applyState(await setSystemMode(origin, next, pin)); setNotice(t(next === "armed" ? "modeArmedNotice" : "modeDisarmedNotice")); }
+    if (modeBusy.current) return;
+    modeBusy.current = true;
+    setPinError("");
+    if (next === "armed") setPendingMode(null);
+    try { applyState(await setSystemMode(origin, next, pin)); setPendingMode(null); setNotice(t(next === "armed" ? "modeArmedNotice" : "modeDisarmedNotice")); }
     catch (error) {
       // Say why: a ended session, a refusal, an error of the server or no answer at all are different things to do something about.
-      if (error instanceof ApiError && error.status === 401) { setNotice(t("modeSessionEnded")); sessionUser.refresh(); }
-      else if (error instanceof ApiError && (error.code === "wrong_pin" || error.code === "pin_locked" || error.code === "pin_not_set")) setNotice(t(`mode_${error.code}`));
-      else if (error instanceof ApiError && error.status === 403) setNotice(t("modeForbidden"));
-      else if (error instanceof ApiError && (error.status === 429 || error.code === "rate_limited")) setNotice(t("modeRateLimited"));
-      else if (error instanceof ApiError) setNotice(t("modeServerError").replace("{status}", String(error.status)));
-      else setNotice(t("modeNoAnswer"));
+      // A refused PIN keeps the dialog open, with the reason in it, so it can be typed again.
+      if (error instanceof ApiError && error.code === "wrong_pin") { setPinError(t("mode_wrong_pin")); fail(t("mode_wrong_pin")); return; }
+      setPendingMode(null);
+      if (error instanceof ApiError && error.status === 401) { fail(t("modeSessionEnded")); sessionUser.refresh(); }
+      else if (error instanceof ApiError && (error.code === "pin_locked" || error.code === "pin_not_set")) fail(t(`mode_${error.code}`));
+      else if (error instanceof ApiError && error.status === 403) fail(t("modeForbidden"));
+      else if (error instanceof ApiError && (error.status === 429 || error.code === "rate_limited")) fail(t("modeRateLimited"));
+      else if (error instanceof ApiError) fail(t("modeServerError").replace("{status}", String(error.status)));
+      else fail(t("modeNoAnswer"));
     }
+    finally { modeBusy.current = false; }
   };
-  const fullscreen = useFullscreen(() => setNotice(t("fullscreenUnavailable")));
+  const fullscreen = useFullscreen(() => fail(t("fullscreenUnavailable")));
   const fullScreen = fullscreen.toggle;
 
   const saveSnapshot = async (camera: Camera) => {
     try { await captureSnapshot(origin, camera.id); setNotice(t("snapshotSaved")); setView("record"); }
-    catch { setNotice(t("recordingFailed")); }
+    catch { fail(t("recordingFailed")); }
   };
   const toggleRecording = async (camera: Camera) => {
     const recording = recordingCameraIds.includes(camera.id);
     try {
       if (recording) { await stopCameraRecording(origin, camera.id); setRecordingCameraIds(current => current.filter(id => id !== camera.id)); setNotice(t("recordingStopped")); setView("record"); }
       else { await startCameraRecording(origin, camera.id); setRecordingCameraIds(current => [...new Set([...current, camera.id])]); setNotice(t("recordingStarted")); }
-    } catch { setNotice(t("recordingFailed")); }
+    } catch { fail(t("recordingFailed")); }
   };
   // Commands for one camera go out strictly in order: a "stop" must never overtake the move it ends.
   const ptzQueues = useRef<Record<string, Promise<unknown>>>({});
@@ -390,7 +403,7 @@ function StudioConsole({ origin, setOrigin, onSignOut }: { origin: string; setOr
       const found = await discoverCameras(origin);
       setDiscovered(found);
       setNotice(found.length ? `${found.length} ${t("camerasFound")}` : t("noCamerasFound"));
-    } catch { setNotice(t("discoveryFailed")); }
+    } catch { fail(t("discoveryFailed")); }
   };
   const expand = (id: string) => { setSelectedCamera(id); setExpandedCameraId(id); };
 
@@ -423,7 +436,7 @@ function StudioConsole({ origin, setOrigin, onSignOut }: { origin: string; setOr
         discovered={discovered} discover={() => void discoverLocalCameras()} />} />,
     record: <MediaLibrary origin={origin} cameras={cameras} t={t} />,
     history: <HistoryView origin={origin} t={t} reports={sessionUser.user?.role === "admin" || sessionUser.user?.role === "operator" ? { language, cameras: cameras.map(camera => ({ id: camera.id, name: camera.name })), canDelete: sessionUser.user?.role === "admin" } : undefined} />,
-    radar: <RadarView isAdmin={isAdmin} devices={devices} network={networkPoll.data} nodes={nodes} model={site} dimensions={dimensions} origin={origin} openZones={() => setView("history")} setSensors={setSensors} forget={id => void forgetNode(origin, id).then(() => setNotice(t("nodeForgotten"))).catch(() => setNotice(t("recordingFailed")))} t={t} />,
+    radar: <RadarView isAdmin={isAdmin} devices={devices} network={networkPoll.data} nodes={nodes} model={site} dimensions={dimensions} origin={origin} openZones={() => setView("history")} setSensors={setSensors} forget={id => void forgetNode(origin, id).then(() => setNotice(t("nodeForgotten"))).catch(() => fail(t("recordingFailed")))} t={t} />,
     siteDesigner: <SiteDesignerInteractive openVersions={() => setVersionsOf("site")} t={t} dimensions={dimensions} setDimensions={setDimensions} model={site} applyModel={applySite} selectedCamera={selectedCamera} setSelectedCamera={setSelectedCamera} notice={notice} setNotice={setNotice} save={saveSettings} nodeIds={nodes.map(node => node.node_id)} devices={devices} wantsToPlace={wantsToPlace} clearWantsToPlace={() => setWantsToPlace("")} openDevices={() => setView("devices")} cameras={cameras} alarmNodes={alarmNodesPoll.data?.nodes ?? []} openCameras={() => setView("cameras")} openAlarmPanels={() => setView("alarmPanels")} />,
     electricalDesigner: <ElectricalDesigner t={t} design={electrical} setDesign={setElectrical} status={electricalStatus} nodeIds={nodes.map(node => node.node_id)} solarDevices={solarPoll.data?.devices ?? []} solarWaiting={solarPoll.data?.waiting ?? []} electricalNodes={electricalPoll.data?.nodes ?? []} site={{ openings, features, roofItems }} />,
     network: <Ticking>{now => <NetworkView language={language} t={t} origin={origin} isAdmin={isAdmin} overview={networkPoll.data} reload={networkPoll.reload} now={now} />}</Ticking>,
@@ -449,6 +462,7 @@ function StudioConsole({ origin, setOrigin, onSignOut }: { origin: string; setOr
     <section className="main-stage" data-tour="stage" id="studio-main" tabIndex={-1}>
       <p className="ux-sr" role="status" aria-live="polite" data-testid="view-announcement">{t("ux_now_showing").replace("{0}", t(view))}</p>
       <TopBar view={view} revision={state.revision} mode={state.mode} armingMode={modesOn ? state.arming_mode : undefined} demo={connectionState === "demo"} siteStatus={siteSync.status} fullScreen={fullScreen} isFullScreen={fullscreen.active} openAbout={() => setAboutOpen(true)} openHelp={() => setHelpOpen(true)} toggleMode={toggleMode} readOnly={cannotToggle} checkPerimeter={() => setCheckOpen(true)} remote={remoteConnection} t={t} />
+      {notice && (shownNotice.failed || (view !== "cameras" && view !== "siteDesigner")) && <div className={shownNotice.failed ? "app-notice failed" : "app-notice"} role={shownNotice.failed ? "alert" : "status"}><span>{notice}</span><button type="button" onClick={() => setNotice("")} aria-label={t("close")}>×</button></div>}
       {modesOn && state.panel_sync && <PanelSyncNote t={t} sync={state.panel_sync} />}
       {viewsToDraw(VIEW_ORDER, view, visitedViews.current).map(shown => {
         // a hidden menu keeps the last thing it was given (the same element: React does not draw it again every second); it is refreshed when it is shown
@@ -466,7 +480,7 @@ function StudioConsole({ origin, setOrigin, onSignOut }: { origin: string; setOr
     {versionsOf && <DesignVersionsDialog kind={versionsOf} origin={origin} t={t} close={() => setVersionsOf(null)}
       draft={versionsOf === "site" ? siteSync.draft : null} restoreDraft={siteSync.restoreDraft}
       restore={design => { if (versionsOf === "site") siteSync.restoreDocument(design); else if (versionsOf === "electrical") setElectrical(current => applyElectricalDoc(design, current)); else if (versionsOf === "alarm") setAlarmDesign(current => applyAlarmDoc(design, current)); else if (versionsOf === "solar") setSolarDesign(current => applySolarDoc(design, current)); else setNetworkDesign(current => applyNetworkDoc(design, current)); }} />}
-    {pendingMode === "disarmed" && <PinDialog title={t("disarmSystem")} text={t("confirmDisarm")} confirmLabel={t("disarmSystem")} confirm={pin => void changeMode("disarmed", pin)} cancel={() => setPendingMode(null)} t={t} />}
+    {pendingMode === "disarmed" && <PinDialog title={t("disarmSystem")} text={t("confirmDisarm")} confirmLabel={t("disarmSystem")} confirm={pin => void changeMode("disarmed", pin)} cancel={() => { setPendingMode(null); setPinError(""); }} error={pinError} t={t} />}
     {checkOpen && <PreflightDialog origin={origin} names={{ cameras, devices }} infoOnly confirm={() => undefined} cancel={() => setCheckOpen(false)} t={t} />}
     {modeDialog && armingModes && <ArmingModeDialog t={t} origin={origin} modes={armingModes} armed={state.mode === "armed"}
       onDone={(next, armed) => { setModeDialog(false); applyState(next); armingPoll.reload(); setNotice(t("am_notice_changed").replace("{0}", t(`am_mode_${armed}`))); }}

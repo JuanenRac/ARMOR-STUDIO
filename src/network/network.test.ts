@@ -12,7 +12,7 @@ import { KINDS, kindDef, portOf, portPosition, portsOf, sizeOf, wirePath, type D
 import { addElement, addFrame, canConnect, connect, duplicateElement, elementsInFrame, moveElement, removeElement, removeFrame, fillFromDevice, replaceKind, rotateElement, setBinding, setProp, updateFrame, updateWire, nudgeElements, setWirePoints } from "./ops";
 import { pointsFromBend } from "../cable/wire";
 import { drawFound, emptyDesign, housePreset, isWireless } from "./presets";
-import { applyNetworkDoc, buildNetworkDoc, networkKey, parseNetworkDoc } from "./sync";
+import { applyNetworkDoc, buildNetworkDoc, networkKey, parseNetworkDoc, withoutPasswords } from "./sync";
 
 const t = (key: string) => text("en", key);
 const device = (patch: Partial<NetworkDevice> & { id: string; ip: string }): NetworkDevice => ({ online: true, first_seen_ms: 1, last_seen_ms: 2, ...patch });
@@ -422,5 +422,14 @@ describe("the findings of the network node", () => {
     expect(describeEvent(event({ kind: "rogue_dhcp", device_id: undefined, server: "192.168.0.77" }), devices, t)).toBe("Another DHCP server answers: 192.168.0.77");
     expect(eventTone(event({ kind: "risky_port", port: 23 }))).toBe("bad");
     expect(eventTone(event({ kind: "rogue_dhcp" }))).toBe("bad");
+  });
+});
+
+describe("the exported file of the network", () => {
+  it("carries no password of a device", () => {
+    const element = { id: "cam", kind: "camera", x: 0, y: 0, name: "Gate", props: { admin_user: "admin", admin_password: "drawn-s3cret" } };
+    const out = withoutPasswords({ elements: [element] });
+    expect(JSON.stringify(out)).not.toContain("drawn-s3cret");
+    expect(JSON.stringify(out)).toContain("admin_user");
   });
 });

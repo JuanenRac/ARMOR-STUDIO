@@ -2591,6 +2591,7 @@ const catalogue: Record<string, string> = {
 "kiosk_alarms": "Alarmes pendentes",
 "kiosk_no_alarms": "Sem alarmes pendentes",
 "kiosk_ack": "Confirmar",
+"kiosk_ended": "terminado",
 "kiosk_offline": "Ligação perdida. A tentar voltar a ligar...",
 "kiosk_failed": "A ordem não foi enviada. Tente novamente.",
 "kiosk_wake": "Toque no ecrã para o ativar",

@@ -7149,6 +7149,7 @@ const catalogue: Record<string, string> = {
 "kiosk_disarm": "撤防",
 "kiosk_alarms": "待处理警报",
 "kiosk_no_alarms": "没有待处理警报",
+"kiosk_ended": "已结束",
 "kiosk_ack": "确认",
 "kiosk_offline": "连接已断开，正在尝试重新连接...",
 "kiosk_failed": "指令未能发出，请重试。",

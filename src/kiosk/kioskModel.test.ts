@@ -38,17 +38,19 @@ describe("when the panel rests", () => {
 });
 
 describe("the alarms of the panel", () => {
-  it("lists the ones not cleared, those nobody has acknowledged first and the oldest first", () => {
+  it("lists the ones not cleared and the ones over that nobody acknowledged, those waiting first and the oldest first", () => {
     const list = alarmsToShow([
       alarm("seen", "2026-01-01T10:00:00Z", { acknowledged_at: "2026-01-01T10:05:00Z" }),
       alarm("late", "2026-01-01T12:00:00Z"),
       alarm("gone", "2026-01-01T09:00:00Z", { cleared_at: "2026-01-01T09:30:00Z" }),
       alarm("early", "2026-01-01T11:00:00Z"),
+      alarm("done", "2026-01-01T08:00:00Z", { cleared_at: "2026-01-01T08:30:00Z", acknowledged_at: "2026-01-01T08:40:00Z" }),
     ]);
-    expect(list.map(item => item.id)).toEqual(["early", "late", "seen"]);
+    expect(list.map(item => item.id)).toEqual(["gone", "early", "late", "seen"]);
   });
   it("tells that one waits for a person only while one is not acknowledged", () => {
     expect(alarmWaiting(undefined)).toBe(false);
+    expect(alarmWaiting([alarm("over", "2026-01-01T10:00:00Z", { cleared_at: "2026-01-01T10:00:01Z" })])).toBe(true);
     expect(alarmWaiting([alarm("a", "2026-01-01T10:00:00Z", { acknowledged_at: "x" })])).toBe(false);
     expect(alarmWaiting([alarm("a", "2026-01-01T10:00:00Z")])).toBe(true);
   });

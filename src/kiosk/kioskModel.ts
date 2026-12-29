@@ -25,9 +25,10 @@ export function isResting(nowMs: number, lastTouchMs: number, idleAfterS: number
   return nowMs - lastTouchMs >= idleAfterS * 1000;
 }
 
-/** The alarms the panel lists: those raised and not cleared, the ones nobody has acknowledged first, then the oldest first. */
+/** The alarms the panel lists: those still active or ended without anybody acknowledging them (an intrusion that is over is still news), the ones nobody has acknowledged first,
+ * then the oldest first. */
 export function alarmsToShow(active: readonly Alarm[] | undefined): Alarm[] {
-  return (active ?? []).filter(alarm => !alarm.cleared_at && !alarm.quiet)
+  return (active ?? []).filter(alarm => (!alarm.cleared_at || !alarm.acknowledged_at) && !alarm.quiet)
     .sort((a, b) => Number(Boolean(a.acknowledged_at)) - Number(Boolean(b.acknowledged_at)) || a.raised_at.localeCompare(b.raised_at));
 }
 

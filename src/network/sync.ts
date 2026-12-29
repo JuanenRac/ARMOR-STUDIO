@@ -18,6 +18,12 @@ const coordinate = (value: unknown): number | undefined => finite(value) ? Math.
 
 export const buildNetworkDoc = (design: Design): Record<string, unknown> => ({ schema: NETWORK_SCHEMA, elements: design.elements, wires: documentWires(design.wires, wire => wireEnds(design, wire)), frames: design.frames });
 
+/** The document without the passwords of the devices' administration pages: what a file that leaves this browser carries. */
+export const withoutPasswords = (doc: Record<string, unknown>): Record<string, unknown> => ({
+  ...doc,
+  elements: (doc.elements as Element[]).map(element => element.props.admin_password ? { ...element, props: { ...element.props, admin_password: "" } } : element),
+});
+
 /** A stable text of the design, to tell whether it changed since it was last saved. */
 export const networkKey = (design: Design): string => JSON.stringify(buildNetworkDoc(design), (_key, value: unknown) =>
   isRecord(value) ? Object.fromEntries(Object.entries(value).sort(([left], [right]) => left < right ? -1 : left > right ? 1 : 0)) : value);

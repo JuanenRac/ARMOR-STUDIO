@@ -23,7 +23,7 @@ import {
   fillFromDevice, replaceKind, rotateElement, setBinding, setProp, setWirePoints, updateFrame, updateWire, type ConnectError,
 } from "./network/ops";
 import { drawFound, emptyDesign, housePreset } from "./network/presets";
-import { buildNetworkDoc, parseNetworkDoc } from "./network/sync";
+import { buildNetworkDoc, parseNetworkDoc, withoutPasswords } from "./network/sync";
 import { ElementBody, KindSwatch } from "./network/symbols";
 import type { SyncStatus } from "./network/useNetworkSync";
 import { deviceName, sortByAddress, type NetworkOverview } from "./networkModel";
@@ -316,7 +316,7 @@ export function NetworkDesigner({ t, design, setDesign, status, overview, camera
     link.href = url; link.download = name; link.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 2000);
   };
-  const exportJson = () => { download("network-design.json", "application/json", JSON.stringify(buildNetworkDoc(designRef.current), null, 2)); say(t("elExported")); };
+  const exportJson = () => { download("network-design.json", "application/json", JSON.stringify(withoutPasswords(buildNetworkDoc(designRef.current)), null, 2)); say(t("elExported")); };
   const exportSvg = () => {
     const box = designBounds(designRef.current), svgNode = svgRef.current;
     if (!box || !svgNode) return;
