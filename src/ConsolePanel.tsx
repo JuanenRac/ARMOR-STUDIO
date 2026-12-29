@@ -8,6 +8,8 @@ import { PasswordInput } from "./components/PasswordInput";
 import { onSessionCleared } from "./sessionMemory";
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { ApiError, cancelConsoleJob, lockConsole, readConsole, readConsoleJob, runConsole, unlockConsole, type ConsoleJob, type ConsoleState } from "./api";
+import { withTotp } from "./api/withTotp";
+import { askTotp } from "./askTotp";
 import { CopyButton } from "./components/CopyButton";
 import "./maintenance.css";
 
@@ -104,7 +106,7 @@ export function ConsolePanel({ t, origin, isAdmin }: Props) {
     cursor.current = -1;
     setLine("");
     try {
-      const job: ConsoleJob = await runConsole(origin, text, cwd, limit);
+      const job: ConsoleJob = await withTotp(headers => runConsole(origin, text, cwd, limit, headers), wrong => askTotp(t, wrong));
       offsets.current[job.id] = job.offset;
       setEntries(current => [...current, { id: job.id, command: text, cwd, output: job.output, state: job.state, code: job.code }].slice(-80));
     } catch (error) {

@@ -135,7 +135,7 @@ export function UpdatesPanel({ t, origin, isAdmin }: Props) {
   const update = async (ids: string[], force = false) => {
     if (ids.length === 0 || running) return;
     if (!(await askConfirm(`${t("mt_confirm_update")} ${ids.map(label).join(", ")}`, t))) return;
-    try { begin(await startUpdates(origin, ids, force)); setPicked(new Set()); setMessage(""); }
+    try { begin(await withTotp(headers => startUpdates(origin, ids, force, headers), wrong => askTotp(t, wrong))); setPicked(new Set()); setMessage(""); }
     catch (error) { setMessage(explainMaintenance(t, error)); }
   };
   const rollback = async (item: MaintComponent) => {
@@ -148,7 +148,7 @@ export function UpdatesPanel({ t, origin, isAdmin }: Props) {
     if (action === "upgrade" && !(await askConfirm(t(mode === "full" ? "mt_confirm_full" : mode === "repair" ? "mt_confirm_repair" : "mt_confirm_system"), t))) return;
     if (action === "reboot" && !(await askConfirm(t("mt_confirm_reboot"), t))) return;
     try {
-      const next = await systemAction(origin, action, mode);
+      const next = await withTotp(headers => systemAction(origin, action, mode, headers), wrong => askTotp(t, wrong));
       if (action === "reboot") { setMessage(t("mt_rebooting")); return; }
       begin(next); setMessage("");
     } catch (error) { setMessage(explainMaintenance(t, error)); }

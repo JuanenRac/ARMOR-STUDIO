@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- **With the maintenance authenticator set up, the system actions ask for the code instead of failing:** system update and restart, automatic updates, the staged server, the console, the set-up of the VPN and of the dynamic DNS name and a forced update.
+
 ### Changed
 
 - **Sample data:** the tests and examples use invented names and addresses.
@@ -18,6 +22,7 @@ All notable changes to this project are documented here.
 ### Changed
 
 - **The pictures of the README are taken again:** they showed an earlier version; they are Studio with a server and made-up data. The script that takes them now gives the camera an address of a private network, which the server requires.
+
 
 ## [0.8.4.8] - Workflows that retry a failed clone, newer Node setup and more tests
 

@@ -5,6 +5,8 @@
  */
 import { useEffect, useState } from "react";
 import { changeStaging, readStaging, type StagingState } from "./api";
+import { withTotp } from "./api/withTotp";
+import { askTotp } from "./askTotp";
 import { explainMaintenance } from "./UpdatesPanel";
 
 export function StagingCard({ t, origin }: { t: (key: string) => string; origin: string }) {
@@ -19,7 +21,7 @@ export function StagingCard({ t, origin }: { t: (key: string) => string; origin:
   if (!state) return null;
   const send = async (enabled: boolean) => {
     setBusy(true); setMessage("");
-    try { setState(await changeStaging(origin, enabled)); setMessage(t("mt_au_saved")); }
+    try { setState(await withTotp(headers => changeStaging(origin, enabled, headers), wrong => askTotp(t, wrong))); setMessage(t("mt_au_saved")); }
     catch (error) { setMessage(explainMaintenance(t, error)); }
     finally { setBusy(false); }
   };
