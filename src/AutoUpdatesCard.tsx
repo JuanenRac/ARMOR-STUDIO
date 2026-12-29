@@ -6,6 +6,8 @@
  */
 import { useEffect, useState } from "react";
 import { changeAutoUpdates, readAutoUpdates, type AutoUpdates, type AutoUpdatesChange } from "./api";
+import { withTotp } from "./api/withTotp";
+import { askTotp } from "./askTotp";
 import { explainMaintenance } from "./UpdatesPanel";
 
 type Props = { t: (key: string) => string; origin: string; signatureMode?: string; fingerprints?: string[] };
@@ -25,7 +27,7 @@ export function AutoUpdatesCard({ t, origin, signatureMode, fingerprints }: Prop
   const dirty = Object.keys(draft).length > 0;
   const send = async (change: AutoUpdatesChange) => {
     setBusy(true); setMessage("");
-    try { const next = await changeAutoUpdates(origin, change); setState(next); setDraft({}); setMessage(t("mt_au_saved")); }
+    try { const next = await withTotp(headers => changeAutoUpdates(origin, change, headers), wrong => askTotp(t, wrong)); setState(next); setDraft({}); setMessage(t("mt_au_saved")); }
     catch (error) { setMessage(explainMaintenance(t, error)); }
     finally { setBusy(false); }
   };

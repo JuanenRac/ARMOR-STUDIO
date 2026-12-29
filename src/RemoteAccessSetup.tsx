@@ -55,7 +55,7 @@ function Vpn({ t, origin, state, reload }: Props & { state: RemoteSetupState; re
 
   const setup = (event: FormEvent) => {
     event.preventDefault();
-    void run(async () => { await vpnSetup(origin, { endpoint: form.endpoint.trim(), port: Number(form.port) || 51820, lan: form.lan.trim(), ...(form.route.trim() ? { route_lan: form.route.trim() } : {}) }); });
+    void run(async () => { await withTotp(headers => vpnSetup(origin, { endpoint: form.endpoint.trim(), port: Number(form.port) || 51820, lan: form.lan.trim(), ...(form.route.trim() ? { route_lan: form.route.trim() } : {}) }, headers), wrong => askTotp(t, wrong)); });
   };
   const add = (event: FormEvent) => {
     event.preventDefault();
@@ -108,7 +108,7 @@ function Ddns({ t, origin, state, reload }: Props & { state: RemoteSetupState; r
     event.preventDefault();
     const input: DdnsInput = provider === "duckdns" ? { provider, domain: form.domain.trim(), token: form.token.trim() }
       : provider === "cloudflare" ? { provider, zone: form.zone.trim(), record_name: form.record.trim(), token: form.token.trim() } : { provider, url: form.url.trim() };
-    void run(async () => { await ddnsSetup(origin, input); setForm({ domain: "", token: "", zone: "", record: "", url: "" }); });
+    void run(async () => { await withTotp(headers => ddnsSetup(origin, input, headers), wrong => askTotp(t, wrong)); setForm({ domain: "", token: "", zone: "", record: "", url: "" }); });
   };
   const ready = provider === "duckdns" ? form.domain.trim() !== "" && form.token.trim() !== "" : provider === "cloudflare" ? form.zone.trim() !== "" && form.record.trim() !== "" && form.token.trim() !== "" : form.url.trim() !== "";
   return <article className="stack-card sec-card" data-testid="remote-ddns">
