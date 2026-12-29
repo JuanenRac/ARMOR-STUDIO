@@ -6,6 +6,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- **New pictures in the Help:** the picture of each main menu was taken again from the current version, in the eight languages, on made-up sample data.
 - **New screenshots:** the pictures of the README and of the guides were taken again from the current version, on made-up sample data.
 - **What has been proven on real hardware:** the manifest says bench evidence; the README states the real solar batteries seen on the bench.
 
