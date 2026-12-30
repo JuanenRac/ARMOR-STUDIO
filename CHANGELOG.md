@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Security
+
+- The lock file takes `minimatch` 11.0.31 (development tools only) in place of 11.0.10, which has a medium severity denial of service advisory (GHSA-p9q2-3w37-w9wr).
+
 ### Fixed
 
 - **The result of arming and disarming is shown in every view:** a wrong or locked PIN, an ended session, a refusal or no answer no longer close the dialog without a word; a wrong PIN keeps it open with the reason.
