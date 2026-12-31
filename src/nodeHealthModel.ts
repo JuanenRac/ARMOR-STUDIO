@@ -119,6 +119,7 @@ export function warningExplanation(warning: HealthWarning, t: Translate): string
   const detail = warning.detail;
   if (warning.code === "node_sensor_bluetooth_open") return fillAll(text, String(detail.sensors ?? ""), String(detail.models ?? "").split(",").map(sensorModelName).join(", "));
   if (warning.code === "node_radar_masked") return fillAll(text, String(detail.events_buffered ?? 0));
+  if (warning.code === "node_sensor_lost") return fillAll(text, String(detail.sensors ?? ""));
   if (warning.code === "node_wifi_jam") return fillAll(text, String(detail.rssi_dbm ?? "?"));
   return text;
 }
