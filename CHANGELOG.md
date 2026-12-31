@@ -4,16 +4,11 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.8.4.9] - Lost sensor shown, arming results in every view and network designer fixes
+
 ### Fixed
 
 - **A radar sensor that stopped answering is shown** with its number on the node health page and in the alarms, with what to check.
-
-### Security
-
-- The lock file takes `minimatch` 11.0.31 (development tools only) in place of 11.0.10, which has a medium severity denial of service advisory (GHSA-p9q2-3w37-w9wr).
-
-### Fixed
-
 - **The result of arming and disarming is shown in every view:** a wrong or locked PIN, an ended session, a refusal or no answer no longer close the dialog without a word; a wrong PIN keeps it open with the reason.
 - **The wall panel shows the alarms that are over and that nobody acknowledged**, marked as over, and they keep it awake.
 - **The exported network design carries no password of the devices drawn in it.**
@@ -21,21 +16,21 @@ All notable changes to this project are documented here.
 - In the alarm, electrical and network designers, deleting or undoing the piece that a half drawn cable comes out of no longer leaves the console blank: the cable is let go.
 - **With the maintenance authenticator set up, the system actions ask for the code instead of failing:** system update and restart, automatic updates, the staged server, the console, the set-up of the VPN and of the dynamic DNS name and a forced update.
 
+### Security
+
+- The lock file takes `minimatch` 11.0.31 (development tools only) in place of 11.0.10, which has a medium severity denial of service advisory (GHSA-p9q2-3w37-w9wr).
+
 ### Changed
 
 - **Sample data:** the tests and examples use invented names and addresses.
 - **New pictures in the Help:** the picture of each main menu was taken again from the current version, in the eight languages, on made-up sample data.
 - **New screenshots:** the pictures of the README and of the guides were taken again from the current version, on made-up sample data.
 - **What has been proven on real hardware:** the manifest says bench evidence; the README states the real solar batteries seen on the bench.
+- **The pictures of the README are taken again:** they showed an earlier version; they are Studio with a server and made-up data. The script that takes them now gives the camera an address of a private network, which the server requires.
 
 ### Added
 
 - **A switch in Configuration > Security to allow cameras and devices at the server itself** (`devices.allow_loopback`, off by default), in the eight languages, for simulators and tests on the same machine. It asks before it is turned on, and a camera refused for that reason says so. The text of the switch for device command addresses now speaks of the link-local addresses, which are what it keeps deciding.
-
-### Changed
-
-- **The pictures of the README are taken again:** they showed an earlier version; they are Studio with a server and made-up data. The script that takes them now gives the camera an address of a private network, which the server requires.
-
 
 ## [0.8.4.8] - Workflows that retry a failed clone, newer Node setup and more tests
 
