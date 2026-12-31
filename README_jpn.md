@@ -28,14 +28,14 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/Language-TypeScript-3178c6.svg" alt="Language">
   <img src="https://img.shields.io/badge/UI-React%2019-61dafb.svg" alt="UI">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
-  <img src="https://img.shields.io/badge/Tests-2386%20passing-2ea44f.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-2407%20passing-2ea44f.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.8.4.9-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-established-2EA44F.svg" alt="Maturity">
 </p>
 
 ---
 
-**正直さのチェック - 今日動いているもの:** Studio は [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) と通信し、2386 件のユニットテスト（設定の解析、カメラの統合、ソーラーグラフの計算、設計ツールの幾何と検査、警報アナウンサー、アシスタントの辞書、8 言語での全メニューの描画、静的ホスト）とブラウザテストでカバーされています。CM5 テストベンチで、実際のサーバー、実際の IP カメラ、基板上のレーダーノード、実際のバッテリーを読む太陽光ノードと共に動作しています。**実証していない**のは、あらゆるカメラでのライブ映像と PTZ、実機での電気・警報盤・タッチパネルのメニュー、正式なアクセシビリティや使いやすさのレビューです。まだ**証明されていないもの：あらゆるカメラでのライブ映像と PTZ、実機でのソーラー・電気・警報盤・タッチパネルのメニュー、正式なアクセシビリティ・ユーザビリティ評価。サーバーに接続できない間、Studio はデモデータを表示し、上部バーでそれを示します。
+**正直さのチェック - 今日動いているもの:** Studio は [ARMOR-SERVER](https://github.com/JuanenRac/ARMOR-SERVER) と通信し、2407 件のユニットテスト（設定の解析、カメラの統合、ソーラーグラフの計算、設計ツールの幾何と検査、警報アナウンサー、アシスタントの辞書、8 言語での全メニューの描画、静的ホスト）とブラウザテストでカバーされています。CM5 テストベンチで、実際のサーバー、実際の IP カメラ、基板上のレーダーノード、実際のバッテリーを読む太陽光ノードと共に動作しています。**実証していない**のは、あらゆるカメラでのライブ映像と PTZ、実機での電気・警報盤・タッチパネルのメニュー、正式なアクセシビリティや使いやすさのレビューです。まだ**証明されていないもの：あらゆるカメラでのライブ映像と PTZ、実機でのソーラー・電気・警報盤・タッチパネルのメニュー、正式なアクセシビリティ・ユーザビリティ評価。サーバーに接続できない間、Studio はデモデータを表示し、上部バーでそれを示します。
 
 ---
 
@@ -47,7 +47,7 @@ GPL-3.0-or-later - see LICENSE
 | 成熟度 | 確立 |
 | 役割 | ファミリーの運用・設計コンソール |
 | 技術 | React 19, TypeScript, Vite, Three.js, Leaflet |
-| テスト | 2386 件（`npm test`、Vitest）とブラウザーテスト（Playwright） |
+| テスト | 2407 件（`npm test`、Vitest）とブラウザーテスト（Playwright） |
 | 契約 | ARMOR-SERVER とだけ通信（HttpOnly セッションの HTTP `/api/v1/*`、WebSocket `/api/v1/events`） |
 | 待ち受け | `127.0.0.1:5178`（`tools/serve.mjs`） |
 | 動作環境 | ブラウザー。ファイルは `tools/serve.mjs` またはコンテナの nginx が配信 |
@@ -65,7 +65,7 @@ GPL-3.0-or-later - see LICENSE
 | 領域 | 状態 | ここでの意味 |
 |---|---|---|
 | ソフトウェア | 🟢 | コンソールは CM5 テストベンチの実サーバーに対して動作しています。 |
-| テスト | 🟢 | 2386 件のユニットテストが通り（`npm test`）、ブラウザーテストも実行されます：設定、カメラの統合、太陽光のグラフ、デザイナーの図形と検査、警報アナウンス、アシスタントの辞書、8 言語すべてのメニュー。 |
+| テスト | 🟢 | 2407 件のユニットテストが通り（`npm test`）、ブラウザーテストも実行されます：設定、カメラの統合、太陽光のグラフ、デザイナーの図形と検査、警報アナウンス、アシスタントの辞書、8 言語すべてのメニュー。 |
 | インターフェース | 🟡 | ライブ映像と PTZ はすべてのカメラで確認したわけではなく、アクセシビリティやユーザビリティの正式なレビューもありません。ヘルプの画像はサンプルデータで作っています。 |
 | ハードウェア | 🟠 | 実サーバー、実 IP カメラ、実レーダーノード、実際の太陽光バッテリーと共に使用しています。電気・警報盤・タッチパネルのメニューは実ノード待ちです。 |
 | セキュリティ | 🟠 | セッション、ロール、アドレスにカメラのログイン情報を含めることの拒否はテストでカバーされています。独立したレビューはありません。 |
@@ -257,7 +257,7 @@ npm install                                                                    #
 npm run dev                                                                    # 127.0.0.1:18080 のサーバーに対して http://127.0.0.1:5178
 npm run typecheck                                                              # tsc -b --noEmit
 npm run locales                                                                # 文言を変えたら各言語の表を書き出す
-npm test                                                                       # 2386 件
+npm test                                                                       # 2407 件
 npm run build                                                                  # dist/
 $env:ARMOR_SERVER_ORIGIN = "http://192.168.0.180:18080"; node tools/serve.mjs  # ビルドを配信
 ```
