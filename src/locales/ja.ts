@@ -3758,6 +3758,7 @@ const catalogue: Record<string, string> = {
 "net_router": "ルーター",
 "net_router_ok": "応答あり",
 "net_router_no": "応答なし",
+"net_dhcp_not_checked": "2台目のDHCPサーバーがあるかどうか確認できませんでした。",
 "net_outages": "停止履歴",
 "net_no_outages": "サーバーが監視を始めてから停止はありません。",
 "net_outage_end": "終了",

@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- The Network menu says when a node could not look for a second DHCP server, instead of showing nothing.
+
 ## [0.8.5.0] - Screens that say what is not known and keep what is being edited
 
 ### Fixed

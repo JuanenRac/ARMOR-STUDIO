@@ -43,6 +43,7 @@ const ROWS: Record<string, Row> = {
   net_router: ["Router", "Router", "Router", "Routeur", "Router", "ルーター", "路由器"],
   net_router_ok: ["answers", "responde", "antwortet", "répond", "risponde", "応答あり", "有响应"],
   net_router_no: ["does not answer", "no responde", "antwortet nicht", "ne répond pas", "non risponde", "応答なし", "无响应"],
+  net_dhcp_not_checked: ["Whether there is a second DHCP server could not be checked.", "No se ha podido comprobar si hay un segundo servidor DHCP.", "Ob es einen zweiten DHCP-Server gibt, konnte nicht geprüft werden.", "Impossible de vérifier s'il y a un second serveur DHCP.", "Non è stato possibile verificare se c'è un secondo server DHCP.", "2台目のDHCPサーバーがあるかどうか確認できませんでした。", "无法检查是否存在第二台 DHCP 服务器。"],
   net_outages: ["Outages", "Cortes", "Ausfälle", "Coupures", "Interruzioni", "停止履歴", "中断记录"],
   net_no_outages: ["No outage since the server has been watching.", "Ningún corte desde que el servidor vigila.", "Kein Ausfall, seit der Server beobachtet.", "Aucune coupure depuis que le serveur surveille.", "Nessuna interruzione da quando il server osserva.", "サーバーが監視を始めてから停止はありません。", "自服务器开始监控以来没有中断。"],
   net_outage_end: ["Ended", "Terminó", "Ende", "Fin", "Fine", "終了", "结束"],
