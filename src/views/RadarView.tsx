@@ -36,30 +36,35 @@ type Props = {
 };
 
 const LIVE_MS = 800;
+/** With no answer for this long the picture is no longer what is happening: the targets are taken off the map. */
+export const RADAR_STALE_MS = 4000;
 const COLOR = { review: "#ffb020", high: "#ff4d5e", normal: "#00e5ff" } as const;
 
 /** The nodes as the server has them now: the view asks for them faster than the console does, so targets move smoothly. */
-function useLiveNodes(origin: string, fallback: NodeState[]): NodeState[] {
+function useLiveNodes(origin: string, fallback: NodeState[]): { nodes: NodeState[]; /** Seconds without an answer, once that is too long (0: the picture is current). */ silentFor: number } {
   const [live, setLive] = useState<NodeState[] | null>(null);
+  const [silentFor, setSilentFor] = useState(0);
   useEffect(() => {
-    let cancelled = false, busy = false;
+    let cancelled = false, busy = false, answered = Date.now();
     const pull = async () => {
+      const silent = Date.now() - answered;
+      if (silent >= RADAR_STALE_MS) setSilentFor(Math.round(silent / 1000));
       if (busy) return;
       busy = true;
-      try { const state = await readStatus(origin); if (!cancelled) setLive(Object.values(state.nodes).sort((a, b) => a.node_id.localeCompare(b.node_id))); } catch { /* the console's own refresh keeps the list */ }
+      try { const state = await readStatus(origin); if (!cancelled) { answered = Date.now(); setSilentFor(0); setLive(Object.values(state.nodes).sort((a, b) => a.node_id.localeCompare(b.node_id))); } } catch { /* the console's own refresh keeps the list */ }
       busy = false;
     };
     void pull();
     const timer = window.setInterval(() => void pull(), LIVE_MS);
     return () => { cancelled = true; window.clearInterval(timer); };
   }, [origin]);
-  return live ?? fallback;
+  return { nodes: live ?? fallback, silentFor };
 }
 
 export { panelUrl };
 
 export function RadarView({ nodes: consoleNodes, model, dimensions, origin, forget, openZones, setSensors, t, network = null, isAdmin = false, devices = [] }: Props) {
-  const nodes = useLiveNodes(origin, consoleNodes);
+  const { nodes, silentFor } = useLiveNodes(origin, consoleNodes);
   const tools = useNodeTools(origin, isAdmin);
   const [mapMode, setMapMode] = useMapMode("armor-studio-radar-map");
   const [rules, setRules] = useState<Rules | null>(null);
@@ -83,9 +88,11 @@ export function RadarView({ nodes: consoleNodes, model, dimensions, origin, forg
     return () => observer.disconnect();
   }, []);
 
-  const { placed, unmapped } = useMemo(() => placeTargets(nodes, model.sensors, dimensions), [nodes, model.sensors, dimensions]);
+  const drawnNodes = useMemo(() => (silentFor ? [] : nodes), [silentFor, nodes]);
+  const { placed, unmapped } = useMemo(() => placeTargets(drawnNodes, model.sensors, dimensions), [drawnNodes, model.sensors, dimensions]);
   const zones = useMemo(() => zonePolygons(rules?.zones ?? [], model.sensors, dimensions), [rules, model.sensors, dimensions]);
   useEffect(() => { setTrails(current => updateTrails(current, placed, Date.now())); }, [placed]);
+  useEffect(() => { if (silentFor) setTrails(new Map()); }, [silentFor]);
 
   // What to frame: the terrain, the buildings and everything a radar can see.
   const content = useMemo(() => {
@@ -117,7 +124,8 @@ export function RadarView({ nodes: consoleNodes, model, dimensions, origin, forg
         <div className="radar-map-stats"><MapModeToggle t={t} mode={mapMode} onChange={setMapMode} /><span><b>{placed.length}</b> {t("targetsLive")}</span><span><b>{counted}</b> {t("legendCounted").toLowerCase()}</span></div>
       </header>
       <p className="muted">{t("radarMapHelp")}</p>
-      {mapMode === "3d" && <div className="radar-map radar-map-3d"><SiteLive3D t={t} model={model} dimensions={dimensions} devices={devices} nodes={nodes} /></div>}
+      {silentFor > 0 && <p className="notice bad" role="alert" data-testid="radar-stale">{t("radar_stale").replace("{0}", String(silentFor))}</p>}
+      {mapMode === "3d" && <div className="radar-map radar-map-3d"><SiteLive3D t={t} model={model} dimensions={dimensions} devices={devices} nodes={drawnNodes} /></div>}
       <div ref={box} className="radar-map" style={mapMode === "3d" ? { display: "none" } : undefined} onWheel={event => { event.preventDefault(); const rect = box.current!.getBoundingClientRect(); zoom(event.deltaY < 0 ? 1.15 : 1 / 1.15, event.clientX - rect.left, event.clientY - rect.top); }}
         onPointerDown={event => { drag.current = { x: event.clientX, y: event.clientY, vx: current.x, vy: current.y }; event.currentTarget.setPointerCapture(event.pointerId); }}
         onPointerMove={event => { const start = drag.current; if (start) setView({ scale: current.scale, x: start.vx + event.clientX - start.x, y: start.vy + event.clientY - start.y }); }}

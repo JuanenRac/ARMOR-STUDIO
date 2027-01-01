@@ -66,6 +66,7 @@ export function BatteryMaintenance({ t, origin, isAdmin }: Props) {
   const [serialOps, setSerialOps] = useState(false);   // the operations that write a serial number are listed only when asked for
   const [acknowledged, setAcknowledged] = useState(false);
   const [again2, setAgain2] = useState("");   // the serial number typed once more, in front of the button that executes
+  const [reopened, setReopened] = useState(false);   // taken from the history: its serial number is not the one typed for the operation before it
   const [active, setActive] = useState<BatteryOperation | null>(null);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
@@ -145,7 +146,8 @@ export function BatteryMaintenance({ t, origin, isAdmin }: Props) {
     setBusy(true); setMessage("");
     try { setActive(await batteryRestore(origin, active.id, serial.trim())); setBusy(false); } catch (error) { fail(error); }
   };
-  const again = () => { setActive(null); setStep("choose"); setForm(emptyForm()); setSerial(""); setAcknowledged(false); setAgain2(""); setMessage(""); void refresh(); };
+  const again = () => { setActive(null); setReopened(false); setStep("choose"); setForm(emptyForm()); setSerial(""); setAcknowledged(false); setAgain2(""); setMessage(""); void refresh(); };
+  const serialInput = reopened ? <label>{t("bm_serial")}<input className="mono" data-testid="serial-reopened" value={serial} onChange={event => setSerial(event.target.value)} autoComplete="off" spellCheck={false} /></label> : null;
   const pick = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     event.target.value = "";
@@ -218,7 +220,8 @@ export function BatteryMaintenance({ t, origin, isAdmin }: Props) {
           <p className="login-notice" role="alert">{t("bm_serial_warning")}</p>
           <label>{t("bm_serial_again")}<input className="mono" data-testid="serial-again" value={again2} onChange={event => setAgain2(event.target.value)} autoComplete="off" spellCheck={false} /></label>
         </>}
-        <div className="confirm-actions"><button className="primary" disabled={busy || (dangerous && again2.trim() !== (expected || "NOSERIAL"))} onClick={() => void execute()}>{t("bm_execute")}</button><button disabled={busy} onClick={() => void stop()}>{t("bm_withdraw")}</button></div>
+        {serialInput}
+        <div className="confirm-actions"><button className="primary" disabled={busy || (reopened && !serial.trim()) || (dangerous && again2.trim() !== (expected || "NOSERIAL"))} onClick={() => void execute()}>{t("bm_execute")}</button><button disabled={busy} onClick={() => void stop()}>{t("bm_withdraw")}</button></div>
       </>}
       {running && <>
         <Bar percent={percentOf(operation)} />
@@ -233,7 +236,7 @@ export function BatteryMaintenance({ t, origin, isAdmin }: Props) {
         {operation.diff && operation.diff.length > 0
           ? operation.diff.map(item => <p key={item.label} className="mono"><strong>{item.label}</strong><br />{t("bm_before")}: {item.before || "—"}<br />{t("bm_after")}: {item.after || "—"}</p>)
           : <p className="muted">{t("bm_diff_none")}</p>}
-        {operation.restore && <button disabled={busy} onClick={() => void restore()}>{t("bm_restore_btn")}</button>}
+        {operation.restore && <>{serialInput}<button disabled={busy || (reopened && !serial.trim())} onClick={() => void restore()}>{t("bm_restore_btn")}</button></>}
         <Pre title={t("bm_read_title")} text={operation.before ?? operation.snapshot_before ?? ""} />
         <Pre title={t("bm_after")} text={operation.after ?? ""} />
         <Pre title={t("bm_transcript_title")} text={operation.transcript ?? ""} />
@@ -292,7 +295,7 @@ export function BatteryMaintenance({ t, origin, isAdmin }: Props) {
         <tbody>{history.slice(0, 20).map(item => <tr key={item.id}>
           <td>{new Date(item.updated_at).toLocaleString()}</td><td>{item.actor}</td><td>{item.node}/{item.port}</td><td>{t(`bm_op_${item.op}`)}</td>
           <td>{item.stage === "done" && item.outcome ? t(`bm_result_${item.outcome}`).split(":")[0].split(".")[0] : t(`bm_stage_${item.stage}`)}</td>
-          <td><button onClick={() => { setActive(item); }}>{t("bm_open")}</button></td>
+          <td><button onClick={() => { setSerial(""); setAgain2(""); setMessage(""); setReopened(true); setActive(item); }}>{t("bm_open")}</button></td>
         </tr>)}</tbody></table></div>}
     </article>
   </section>;

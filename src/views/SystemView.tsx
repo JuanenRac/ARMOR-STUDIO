@@ -62,6 +62,7 @@ export function SystemView({ t, origin, isAdmin }: { t: Translate; origin: strin
       <div className="log-head"><h3>{t("auditTitle")}</h3>{isAdmin && <CopyButton t={t} text={() => entries.map(entry => [entry.at, entry.outcome, entry.action, entry.actor ?? "", entry.target ?? "", entry.detail ?? ""].join(" | ")).join("\n")} />}</div>
       {!isAdmin ? <p className="muted">{t("auditOnlyAdmin")}</p> : <>
         <p className="muted">{t("auditHelp")}</p>
+        {audit && "unreadable" in audit && Number(audit.unreadable) > 0 && <p className="notice bad" role="status">{t("audit_unreadable").replace("{0}", String(audit.unreadable))}</p>}
         <div className="devices-filters"><input type="search" value={filter} placeholder={t("auditFilter")} onChange={event => setFilter(event.target.value)} /><button className={problems ? "on" : ""} onClick={() => setProblems(value => !value)}>{t("auditOnlyProblems")}</button></div>
         <div className="audit-table" role="table"><div className="audit-row head" role="row"><span>{t("auditWhen")}</span><span>{t("auditWho")}</span><span>{t("auditWhat")}</span><span>{t("auditResult")}</span></div>
           {entries.slice(0, 120).map((entry, index) => <div className={`audit-row ${entry.outcome}`} role="row" key={`${entry.at}-${index}`}>

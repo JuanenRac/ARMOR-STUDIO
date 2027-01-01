@@ -212,3 +212,18 @@ describe("keeping the site design on the server", () => {
     expect(names(handle.design)).toEqual(["server"]);
   });
 });
+
+describe("a site change the server did not take", () => {
+  it("is sent again until it arrives", async () => {
+    api.readSite.mockResolvedValue(doc(1, withPlacement("s")));
+    api.saveSite.mockRejectedValueOnce(new Error("down")).mockRejectedValueOnce(new Error("down")).mockResolvedValue({ revision: 2 });
+    const handle = await mount(base());
+    await advance(10);
+    await act(async () => { handle.setDesign(withPlacement("edited")); });
+    await advance(1600);
+    expect(handle.status).toBe("offline");
+    await advance(30_000);
+    expect(api.saveSite).toHaveBeenCalledTimes(3);
+    expect(handle.status).toBe("saved");
+  });
+});

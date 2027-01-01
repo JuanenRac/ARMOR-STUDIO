@@ -10,7 +10,7 @@
  * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
 import { cellFault, implausibleTemperature, type Fault } from "./solarFaults";
-import { cellStats, type SolarModuleReading } from "./solarModel";
+import { cellStats, type CellLimitsReading, type SolarModuleReading } from "./solarModel";
 import type { SolarLevels } from "./solarThresholds";
 
 export type VerifyTarget =
@@ -21,12 +21,12 @@ export type VerifyTarget =
 export type LiveCheck = { bad: boolean; value: number | null };
 
 /** Whether a new reading of the battery still shows the problem; null when it does not carry the figure at all. */
-export function checkLive(target: Extract<VerifyTarget, { kind: "live" }>, module: SolarModuleReading | undefined, levels: SolarLevels, lfp: boolean): LiveCheck | null {
+export function checkLive(target: Extract<VerifyTarget, { kind: "live" }>, module: SolarModuleReading | undefined, levels: SolarLevels, lfp: boolean, limits?: CellLimitsReading): LiveCheck | null {
   if (!module || !module.present) return null;
   if (target.cell !== undefined) {
     if (target.code === "cell_soh") return module.soh_abnormal === undefined ? null : { bad: module.soh_abnormal.includes(target.cell - 1), value: null };
     const volts = module.cells_v?.[target.cell - 1];
-    return volts === undefined ? null : { bad: cellFault(volts, lfp) !== null, value: volts };
+    return volts === undefined ? null : { bad: cellFault(volts, lfp, limits) !== null, value: volts };
   }
   if (target.code === "delta_high") { const stats = cellStats(module.cells_v); return stats ? { bad: stats.spreadMv > levels.cell_spread_mv, value: stats.spreadMv } : null; }
   if (target.code === "health_low") return module.health_percent === undefined ? null : { bad: module.health_percent < levels.health_low_percent, value: module.health_percent };

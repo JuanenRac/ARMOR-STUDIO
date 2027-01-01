@@ -81,7 +81,7 @@ function Vpn({ t, origin, state, reload }: Props & { state: RemoteSetupState; re
       {vpn.peers.length === 0 ? <p className="muted">{t("rem_vpn_none")}</p> : <ul className="plain-list">
         {vpn.peers.map(peer => <li key={peer.name}>
           <b>{peer.name}</b> <span className="muted">{peer.address}</span>{" "}
-          <button type="button" disabled={busy} onClick={() => void run(async () => { setView(await vpnShowPeer(origin, peer.name)); })}>{t("rem_vpn_show")}</button>{" "}
+          <button type="button" disabled={busy} onClick={() => void run(async () => { setView(await withTotp(headers => vpnShowPeer(origin, peer.name, headers), wrong => askTotp(t, wrong))); })}>{t("rem_vpn_show")}</button>{" "}
           <button type="button" className="danger" disabled={busy} onClick={() => void remove(peer.name)}>{t("rem_vpn_remove")}</button>
         </li>)}
       </ul>}
@@ -118,7 +118,7 @@ function Ddns({ t, origin, state, reload }: Props & { state: RemoteSetupState; r
       <p className="notice">{fill(t("rem_ddns_state"), dyn.name || "-", dyn.provider ?? "", dyn.last_address || "-")}</p>
       <p>
         <button type="button" disabled={busy} onClick={() => void run(async () => { await withTotp(headers => ddnsUpdate(origin, headers), wrong => askTotp(t, wrong)); })}>{t("rem_ddns_update")}</button>{" "}
-        <button type="button" className="danger" disabled={busy} onClick={() => void run(async () => { await ddnsRemove(origin); })}>{t("rem_ddns_stop")}</button>
+        <button type="button" className="danger" disabled={busy} onClick={() => void run(async () => { await withTotp(headers => ddnsRemove(origin, headers), wrong => askTotp(t, wrong)); })}>{t("rem_ddns_stop")}</button>
       </p>
     </> : <form onSubmit={save}>
       <p className="muted">{t("rem_ddns_off")}</p>

@@ -124,6 +124,7 @@ export function useSiteSync({ origin, enabled, design, apply, onConflict, onNoti
     setStatus("saving");
     let timer = 0;
     let cancelled = false;
+    let wait = 5000;
     // A save that comes due during a read or another save waits for it (dropped, the status would stay on "saving" until the next edit).
     const run = async () => {
       if (cancelled || revision.current === null) return;
@@ -134,7 +135,11 @@ export function useSiteSync({ origin, enabled, design, apply, onConflict, onNoti
         const saved = await saveSite(origin, revision.current, buildSiteDoc(latest.current.design));
         if ("revision" in saved) { revision.current = saved.revision; synced.current = savedKey; if (savedKey === keyRef.current) writeDraft(null); setStatus(savedKey === keyRef.current ? "saved" : "saving"); }
         else { take(saved.conflict); latest.current.onConflict(); setStatus("saved"); }
-      } catch { setStatus("offline"); }
+      } catch {
+        setStatus("offline");
+        // The change is still only here: it is tried again, less and less often, until the server takes it.
+        if (!cancelled) { timer = window.setTimeout(() => void run(), wait); wait = Math.min(wait * 2, 60_000); }
+      }
       busy.current = false;
     };
     timer = window.setTimeout(() => void run(), SAVE_DELAY_MS);

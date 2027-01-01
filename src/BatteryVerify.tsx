@@ -33,7 +33,7 @@ function LiveVerify({ t, target, stack, levels }: { t: Translate; target: Extrac
     if (stack.received_at === seen.current) return;
     seen.current = stack.received_at;
     const module = stack.reading.stack.find(item => item.n === target.module);
-    const check = checkLive(target, module, levels, module ? isLfp(module, stack.registered?.model) : false);
+    const check = checkLive(target, module, levels, module ? isLfp(module, stack.registered?.model) : false, stack.reading.cell_limits);
     if (check) setChecks(current => (current.length >= wanted ? current : [...current, check]));
   }, [stack, target, levels, wanted]);
   useEffect(() => {

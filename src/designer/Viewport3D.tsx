@@ -19,7 +19,7 @@ import { bounds, edgeOf, floorBottom, nearestOnOutline, pointInPolygon, roofFram
 import { ICON } from "./icons";
 import { verticalHalfDeg } from "../coverage/engine";
 import { CAMERA_HEIGHT_M, cameraLensDeg, cameraView, clamp, isMotorised, formatMetres, headingOf, radarView, SENSOR_HEIGHT_M, TOOL_GROUPS, toMetres, type Point, type Selection, type Tool } from "./model";
-import { FeatureBody, NEW_FEATURE_KINDS } from "./FeatureMeshes";
+import { FeatureBody, SCENE_DRAWN_KINDS } from "./FeatureMeshes";
 import { floorTexture } from "./floorLooks";
 import { wallPlan } from "./merge";
 import { FLOOR_LOOKS, floorAt, floorFinish } from "./floors";
@@ -300,7 +300,7 @@ function WallLampView({ lamp, building, selected, hover, hooks }: { lamp: SiteMo
 
 function FeatureView({ feature, selected, hover, hooks }: { feature: SiteFeature; selected: boolean; hover: boolean; hooks: Hooks }) {
   const glow = glowOf(selected, hover), w = feature.width, d = feature.depth, h = feature.height;
-  const body = NEW_FEATURE_KINDS.has(feature.kind) ? <FeatureBody feature={feature} glow={glow} /> : (() => {
+  const body = !SCENE_DRAWN_KINDS.has(feature.kind) ? <FeatureBody feature={feature} glow={glow} /> : (() => {
     switch (feature.kind) {
       case "road": return <>
         <mesh position={[0, h / 2, 0]} receiveShadow><boxGeometry args={[w, h, d]} /><meshStandardMaterial color={feature.color ?? "#1c252b"} roughness={0.95} {...glow} /></mesh>

@@ -68,7 +68,7 @@ export function BatteryCharts({ t, origin, stacks, current, now, history, minute
       {note && <p className="muted small" data-testid="battery-history-note">{note}</p>}
     </>}
     <p className="muted small">{t("solx_chart_help")}</p>
-    {scope === "cells" && small && <CellMultiples t={t} samples={samples} cells={module?.cells_v ?? []} from={from} to={now} thresholds={cellLevels} lfp={lfp} />}
+    {scope === "cells" && small && <CellMultiples t={t} samples={samples} cells={module?.cells_v ?? []} from={from} to={now} thresholds={cellLevels} lfp={lfp} limits={current.reading.cell_limits} />}
     <div className="bat-charts" key={`${scope}/${key}/${module?.n ?? 0}/${minutes}`}>
       {scope === "cells" ? <>
         <ProChart {...common} title={t("solarCells")} decimals={3} thresholds={cellLevels} csvName={name("cells")}

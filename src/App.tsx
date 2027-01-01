@@ -28,6 +28,7 @@ import { rememberUser, setStorageUser } from "./storageScope";
 import { cameraCoveringNode } from "./alerts/coverage";
 import { useConnectionAnnouncer } from "./alerts/useConnectionAnnouncer";
 import { ViewSlot, viewsToDraw } from "./viewSlots";
+import { ErrorBoundary } from "./components/ErrorBoundary";
 import { AboutDialog, HelpDialog, PinDialog, Sidebar, StatusBar, TopBar } from "./components/chrome";
 import { DesignVersionsDialog } from "./DesignVersionsDialog";
 import { SessionUserContext } from "./sessionContext";
@@ -417,8 +418,8 @@ function StudioConsole({ origin, setOrigin, onSignOut }: { origin: string; setOr
   const visitedViews = useRef(new Set<View>());
   const shownPanels = useRef(new Map<View, ReactNode>());
   const panels: Record<View, ReactNode> = {
-    overview: <Ticking>{now => <OverviewView t={t} origin={origin} mode={state.mode} toggleMode={toggleMode} demo={connectionState === "demo"} readOnly={cannotToggle} nodes={nodes} cameras={cameras} reachability={reachability} devices={devices} alarms={alarms} model={site} dimensions={dimensions} setView={setView} onDevice={() => setView("devices")} now={now} panels={alarmNodesPoll.data ?? null} solar={solarPoll.data ?? null} electrical={electricalPoll.data ?? null} network={networkPoll.data ?? null} census={census} />}</Ticking>,
-    alarms: <Ticking>{now => <AlarmsView t={t} origin={origin} alarms={alarms} reload={alarmPoll.reload} devices={devices} cameraNames={cameraNames} mode={state.mode} toggleMode={toggleMode} now={now} isAdmin={isAdmin} readOnly={isViewer} modeLocked={cannotToggle} ackLocked={cannotAcknowledge} />}</Ticking>,
+    overview: <Ticking>{now => <OverviewView t={t} origin={origin} mode={state.mode} toggleMode={toggleMode} demo={connectionState === "demo"} alarmsUnread={alarms === null || alarmPoll.failed} readOnly={cannotToggle} nodes={nodes} cameras={cameras} reachability={reachability} devices={devices} alarms={alarms} model={site} dimensions={dimensions} setView={setView} onDevice={() => setView("devices")} now={now} panels={alarmNodesPoll.data ?? null} solar={solarPoll.data ?? null} electrical={electricalPoll.data ?? null} network={networkPoll.data ?? null} census={census} />}</Ticking>,
+    alarms: <Ticking>{now => <AlarmsView t={t} origin={origin} alarms={alarms} failed={alarmPoll.failed} readAt={alarmPoll.at} reload={alarmPoll.reload} devices={devices} cameraNames={cameraNames} mode={state.mode} toggleMode={toggleMode} now={now} isAdmin={isAdmin} readOnly={isViewer} modeLocked={cannotToggle} ackLocked={cannotAcknowledge} />}</Ticking>,
     alarmPanels: <Ticking>{now => <AlarmPanelsView t={t} origin={origin} nodes={alarmNodesPoll.data ?? null} unreachable={alarmNodesPoll.failed} network={networkPoll.data ?? null} isAdmin={isAdmin} now={now} />}</Ticking>,
     electrical: <Ticking>{now => <ElectricalView isAdmin={isAdmin} openDevices={() => setView("devices")} t={t} origin={origin} readings={electricalPoll.data ?? null} unreachable={electricalPoll.failed} design={electrical} network={networkPoll.data} now={now} />}</Ticking>,
     inverters: <Ticking>{now => <InvertersView focus={solarFocus} isAdmin={isAdmin} t={t} origin={origin} devices={solarPoll.data?.devices ?? []} waiting={solarPoll.data?.waiting ?? []} catalog={solarPoll.data?.catalog ?? null} reload={solarPoll.reload} totals={solarPoll.data?.totals ?? null} now={now} unreachable={solarPoll.failed} network={networkPoll.data} />}</Ticking>,
@@ -467,7 +468,7 @@ function StudioConsole({ origin, setOrigin, onSignOut }: { origin: string; setOr
       {viewsToDraw(VIEW_ORDER, view, visitedViews.current).map(shown => {
         // a hidden menu keeps the last thing it was given (the same element: React does not draw it again every second); it is refreshed when it is shown
         if (shown === view) shownPanels.current.set(shown, panels[shown]);
-        return <ViewSlot key={shown} active={shown === view}><Suspense fallback={<p className="login-loading">{t("loading")}</p>}>{shownPanels.current.get(shown)}</Suspense></ViewSlot>;
+        return <ViewSlot key={shown} active={shown === view}><ErrorBoundary t={t}><Suspense fallback={<p className="login-loading">{t("loading")}</p>}>{shownPanels.current.get(shown)}</Suspense></ErrorBoundary></ViewSlot>;
       })}
     </section>
     {expandedCamera && <CameraFullscreen camera={expandedCamera} cameras={cameras} origin={origin} recording={recordingCameraIds.includes(expandedCamera.id)} t={t} close={() => setExpandedCameraId("")} fullScreen={fullScreen} step={stepExpanded} snapshot={() => void saveSnapshot(expandedCamera)} toggleRecording={() => void toggleRecording(expandedCamera)} invokePtz={command => commandPtz(expandedCamera, command)} />}
@@ -475,7 +476,7 @@ function StudioConsole({ origin, setOrigin, onSignOut }: { origin: string; setOr
     <RichTooltips t={t} />
     {helpOpen && <HelpDialog initial={view} close={() => setHelpOpen(false)} t={t} language={language} />}
     <Suspense fallback={null}><Assistant view={view} t={t} language={language} go={setView} openHelp={() => setHelpOpen(true)} /></Suspense>
-    <AlarmPopups popups={announcer.popups} open={announcer.open} dismiss={announcer.dismiss} dismissAll={announcer.dismissAll} acknowledge={signedIn && !capabilities.can("acknowledge") ? undefined : id => { void acknowledgeAlarm(origin, id).then(alarmPoll.reload, () => undefined); }} t={t} />
+    <AlarmPopups popups={announcer.popups} open={announcer.open} dismiss={announcer.dismiss} dismissAll={announcer.dismissAll} acknowledge={signedIn && !capabilities.can("acknowledge") ? undefined : async id => { await acknowledgeAlarm(origin, id); alarmPoll.reload(); }} t={t} />
     {aboutOpen && <AboutDialog version={studioVersion} revision={state.revision} close={() => setAboutOpen(false)} t={t} />}
     {versionsOf && <DesignVersionsDialog kind={versionsOf} origin={origin} t={t} close={() => setVersionsOf(null)}
       draft={versionsOf === "site" ? siteSync.draft : null} restoreDraft={siteSync.restoreDraft}

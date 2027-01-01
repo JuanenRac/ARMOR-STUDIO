@@ -7,6 +7,7 @@
 import { useEffect, useState } from "react";
 import { alarmCommandsStatus, listArmProfiles, listDevices, listZoneLinks, saveZoneLinks, sendAlarmCommand, ApiError, type AlarmNodeView, type AlarmNodes, type ArmProfile, type StudioDevice, type ZoneLink } from "../api";
 import { ArmProfilesEditor } from "./ArmProfilesEditor";
+import { ReadFailed } from "../components/ReadFailed";
 import { knownZones, profileName } from "../armProfilesModel";
 import { MenuLogo } from "../menuLogos";
 import { PinDialog } from "../components/chrome";
@@ -55,12 +56,16 @@ function ZoneLinks({ t, origin, nodes, isAdmin }: { t: Translate; origin: string
   const [links, setLinks] = useState<ZoneLink[] | null>(null);
   const [sensors, setSensors] = useState<StudioDevice[]>([]);
   const [message, setMessage] = useState<{ text: string; bad: boolean } | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     let live = true;
-    listZoneLinks(origin).then(answer => { if (live) setLinks(answer.links); }).catch(() => { if (live) setLinks([]); });
+    setLinks(null); setFailed(false);
+    listZoneLinks(origin).then(answer => { if (live) setLinks(answer.links); }).catch(() => { if (live) setFailed(true); });
     listDevices(origin).then(answer => { if (live) setSensors(answer.devices.filter(device => device.category === "sensor")); }).catch(() => undefined);
     return () => { live = false; };
-  }, [origin]);
+  }, [origin, attempt]);
+  if (failed) return <ReadFailed t={t} onRetry={() => setAttempt(value => value + 1)} />;
   if (links === null || (!isAdmin && links.length === 0)) return null;
   const zonesOf = (nodeId: string) => nodes.find(node => node.node_id === nodeId)?.state.zones ?? [];
   const change = (index: number, patch: Partial<ZoneLink>) => { setMessage(null); setLinks(links.map((link, at) => at === index ? { ...link, ...patch } : link)); };

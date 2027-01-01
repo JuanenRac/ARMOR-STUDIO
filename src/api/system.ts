@@ -45,7 +45,7 @@ export const readSystem = (origin: string) => userCall<SystemSummary>(origin, "G
 /** What the nodes sent that the server took, refused or partly ignored, per topic. */
 export type IngestTopic = { topic: string; accepted: number; rejected: number; ignored_fields: string[]; last_ok_at: string | null; last_error: string | null; last_error_at: string | null; last_payload: string | null };
 export const readIngest = (origin: string) => userCall<{ topics: IngestTopic[] }>(origin, "GET", "/api/v1/system/ingest");
-export const readAudit = (origin: string, limit = 100) => userCall<{ entries: AuditEntry[] }>(origin, "GET", `/api/v1/audit?limit=${limit}`);
+export const readAudit = (origin: string, limit = 100) => userCall<{ entries: AuditEntry[]; /** Lines of the trail the server could not read (absent: none). */ unreadable?: number }>(origin, "GET", `/api/v1/audit?limit=${limit}`);
 /** Name a device, note something, mark it as known (an administrator's decision) or give it a kind of the operator's own; an empty text removes what was there. */
 /** How the machine the server runs on is doing (see ARMOR-SERVER's system_metrics.ts). */
 export type MachineMetrics = {

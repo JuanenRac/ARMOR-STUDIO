@@ -115,9 +115,10 @@ describe("the detection zones of a camera, run for real", () => {
     await view.unmount();
   });
 
-  it("starts from no zones when the server cannot say, and draws a zone as many as a camera may have only up to sixteen", async () => {
+  it("says the zones could not be read instead of starting from none, and draws a zone only up to the sixteen a camera may have", async () => {
     const { view } = await open({});
-    expect(view.host.textContent).toContain(t("dz_none"));
+    expect(view.host.textContent).toContain(t("rs_read_failed"));
+    expect(byId(view, "dz-save")).toBeNull();
     await view.unmount();
     const sixteen = Array.from({ length: 16 }, (_, index) => zone(`z${index}`));
     const full = await open({ [`GET ${ZONES}`]: { camera_id: "cam-1", zones: sixteen, profiles: {} } });

@@ -130,17 +130,33 @@ function EventPanel({ origin, t }: { origin: string; t: Translate }) {
     }
     return all;
   };
-  const exportAs = async (format: "csv" | "json") => {
+  /** What a deletion is about to erase, whatever the screen is showing: every kind of event (or the one the deletion is limited to), as far back as the server hands them out. */
+  const collectDoomed = async (choice: PendingDelete): Promise<ArmorEvent[]> => {
+    const all: ArmorEvent[] = [];
+    const until = choice.kind === "older-than" ? new Date(Date.now() - choice.days * 86_400_000).toISOString() : undefined;
+    let before: number | undefined;
+    for (let page = 0; page < 1000; page += 1) {
+      const answer = await listHistory(origin, { type: scopedType, all: true, until, limit: 200, before });
+      all.push(...answer.events);
+      if (answer.events.length < 200 || answer.next_before === null) break;
+      before = answer.next_before;
+    }
+    return all;
+  };
+  const save = async (format: "csv" | "json", gather: () => Promise<ArmorEvent[]>, mayBeShort = false) => {
     setBusy(true);
     try {
-      const all = await collect();
+      const all = await gather();
       const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-");
       if (format === "csv") downloadText(`armor-history-${stamp}.csv`, eventsToCsv(all), "text/csv;charset=utf-8");
       else downloadText(`armor-history-${stamp}.json`, JSON.stringify(all, null, 2), "application/json");
-      setNotice({ kind: "info", text: `${t("exported")} ${all.length}` });
+      // the server keeps its latest 5000 events at hand: a deletion also erases the older ones it has stored
+      const short = mayBeShort && (all.length >= 5000 || (summary?.total ?? 0) >= 5000);
+      setNotice({ kind: short ? "error" : "info", text: `${t("exported")} ${all.length}${short ? `. ${t("his_export_partial")}` : ""}` });
     } catch { setNotice({ kind: "error", text: t("exportFailed") }); }
     finally { setBusy(false); }
   };
+  const exportAs = (format: "csv" | "json") => save(format, collect);
   const confirmDelete = async () => {
     if (!pending) return;
     setBusy(true);
@@ -205,9 +221,9 @@ function EventPanel({ origin, t }: { origin: string; t: Translate }) {
     </div>
 
     {pending && <div className="history-confirm" role="alertdialog" aria-label={t("clearHistory")}>
-      <p><strong>{t("confirmDeleteTitle")}</strong> {scopeText(pending)}{scopedType ? ` · ${t(`event_${scopedType}`)}` : ""}. {t("confirmDeleteBody")}</p>
+      <p><strong>{t("confirmDeleteTitle")}</strong> {scopeText(pending)}{scopedType ? ` · ${t(`event_${scopedType}`)}` : ""}. {t("confirmDeleteBody")}{(summary?.total ?? 0) >= 5000 ? ` ${t("his_export_partial")}` : ""}</p>
       <div>
-        <button disabled={busy} onClick={() => void exportAs("json")}>{t("exportFirst")}</button>
+        <button disabled={busy} onClick={() => void save("json", () => collectDoomed(pending), true)}>{t("exportFirst")}</button>
         <button className="danger-button" disabled={busy} onClick={() => void confirmDelete()}>{t("deleteNow")}</button>
         <button disabled={busy} onClick={() => setPending(null)}>{t("cancel")}</button>
       </div>

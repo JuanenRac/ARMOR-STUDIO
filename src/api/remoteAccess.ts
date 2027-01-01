@@ -21,7 +21,7 @@ export const vpnShowPeer = (origin: string, name: string, headers?: Record<strin
 export const vpnRemovePeer = (origin: string, name: string, headers?: Record<string, string>) => userCall<{ ok: true }>(origin, "DELETE", `/api/v1/admin/remote/wireguard/peers/${encodeURIComponent(name)}`, undefined, false, headers);
 export const ddnsSetup = (origin: string, input: DdnsInput, headers?: Record<string, string>) => userCall<RemoteSetupState>(origin, "POST", "/api/v1/admin/remote/ddns/setup", input, false, headers);
 export const ddnsUpdate = (origin: string, headers?: Record<string, string>) => userCall<RemoteSetupState>(origin, "POST", "/api/v1/admin/remote/ddns/update", {}, false, headers);
-export const ddnsRemove = (origin: string) => userCall<RemoteSetupState>(origin, "POST", "/api/v1/admin/remote/ddns/remove", {});
+export const ddnsRemove = (origin: string, headers?: Record<string, string>) => userCall<RemoteSetupState>(origin, "POST", "/api/v1/admin/remote/ddns/remove", {}, false, headers);
 export const listNodePanels = (origin: string) => userCall<{ panels: NodePanel[] }>(origin, "GET", "/api/v1/admin/node-panels");
 export const saveNodePanel = (origin: string, panel: { id: string; address: string; scheme: "http" | "https"; port?: number; label?: string }) => userCall<NodePanel>(origin, "PUT", `/api/v1/admin/node-panels/${encodeURIComponent(panel.id)}`, panel);
 export const removeNodePanel = (origin: string, id: string) => userCall<void>(origin, "DELETE", `/api/v1/admin/node-panels/${encodeURIComponent(id)}`);

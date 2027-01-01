@@ -4,6 +4,29 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Closing the battery write switch of one node** acts on that node at the first press.
+- **A battery operation opened from the history** asks for the serial number again before it executes or restores.
+- **Detection zones, counting lines, ignore zones and zone sensors that could not be read** say so and offer to read again, instead of showing an empty list that a save would write over the real one.
+- **The export offered before clearing the history** holds what is about to be erased, not what the screen happens to show, and says when the server cannot hand out all of it.
+- **The Alarms menu and the home screen never say all clear** when the alarms have not been read or are old; they say so, with the time of the last reading.
+- **Acknowledging from an alarm pop-up** keeps it open, with the reason, when the server refuses or does not answer.
+- **The camera is allowed to the Studio page** in the security headers, so the QR reader can open it.
+- **Large uploads pass through the nginx of the container** (firmware, update bundles, incident files) instead of being cut at 1 MB.
+- **Arming modes being edited** are no longer written over by the periodic reading, and are saved against the revision the edit started on.
+- **Editing a device** sends only what changed, so its state topic, mapping and command addresses are not replaced by those of a preset.
+- **A drawing or site change the server did not take** is sent again until it arrives.
+- **The radar map takes its targets off** and says so when the server stops answering.
+- **The cell limits set for a battery port** are used when a fault is verified again and in the small charts of the cells.
+- **The public connection figures of the Network menu** are shown in the right language.
+- **A late answer with an older system state** no longer replaces a newer one, and a chart or history is never shown under another battery or channel while it loads.
+- **Every kind of object of the site** is drawn in the 3D view.
+- **Numbers of the designers can be typed**: a limit is applied when the field is left, not on every key.
+- **Showing a VPN device and stopping the dynamic name** ask for the code of the authenticator when the server wants it.
+- **A menu that fails to draw** says so and the rest of the console and the alarm pop-ups keep working.
+- A camera changed while it was being searched, and lines of the audit trail that could not be read (in the System menu and in the incident file), are told.
+
 ### Changed
 
 - The test counts and figures of the README match what runs now.

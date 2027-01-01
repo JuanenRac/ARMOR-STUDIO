@@ -8,6 +8,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createCameraStreamUrl, readDetectionZones, saveDetectionZones, type DetectionProfile, type DetectionSensitivity, type DetectionZone, type DetectionZonesBody } from "./api";
 import { LiveImage } from "./components/camera";
+import { ReadFailed } from "./components/ReadFailed";
 
 type Props = { t: (key: string) => string; origin: string; cameraId: string; isAdmin: boolean };
 type Point = [number, number];
@@ -57,15 +58,18 @@ export function DetectionZonesEditor({ t, origin, cameraId, isAdmin }: Props) {
   const [corners, setCorners] = useState<Point[]>([]);
   const [message, setMessage] = useState<{ text: string; bad: boolean } | null>(null);
   const box = useRef<HTMLDivElement>(null);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     let live = true;
-    setBody(null); setMessage(null); setCorners([]);
-    readDetectionZones(origin, cameraId).then(answer => { if (live) setBody({ zones: answer.zones, profiles: answer.profiles }); }).catch(() => { if (live) setBody({ zones: [], profiles: {} }); });
+    setBody(null); setMessage(null); setCorners([]); setFailed(false);
+    readDetectionZones(origin, cameraId).then(answer => { if (live) setBody({ zones: answer.zones, profiles: answer.profiles }); }).catch(() => { if (live) setFailed(true); });
     createCameraStreamUrl(origin, cameraId).then(url => { if (live) setPicture(url); }).catch(() => undefined);
     return () => { live = false; };
-  }, [origin, cameraId]);
+  }, [origin, cameraId, attempt]);
 
+  if (failed) return <ReadFailed t={t} title={t("dz_title")} onRetry={() => setAttempt(value => value + 1)} />;
   if (body === null) return null;
   const { zones, profiles } = body;
   const update = (next: Partial<DetectionZonesBody>) => { setMessage(null); setBody({ ...body, ...next }); };

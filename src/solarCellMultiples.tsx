@@ -7,7 +7,7 @@ import { useState } from "react";
 import type { Translate } from "./components/camera";
 import { seriesStats, thresholdsInView, type Threshold } from "./solarChartData";
 import { cellFault } from "./solarFaults";
-import { niceScale, pathOf, seriesPoints, type SolarSample } from "./solarModel";
+import { niceScale, pathOf, seriesPoints, type CellLimitsReading, type SolarSample } from "./solarModel";
 
 export const SMALL_CHARTS_KEY = "armor-studio-solar-cell-charts";
 const BOX = { width: 200, height: 70 };
@@ -18,9 +18,9 @@ export function useSmallCellCharts(): [boolean, (value: boolean) => void] {
   return [on, (value: boolean) => { setOn(value); try { window.localStorage.setItem(SMALL_CHARTS_KEY, value ? "1" : "0"); } catch { /* Storage may be blocked. */ } }];
 }
 
-type Props = { t: Translate; samples: readonly SolarSample[]; cells: readonly number[]; from: number; to: number; thresholds: readonly Threshold[]; lfp: boolean };
+type Props = { t: Translate; samples: readonly SolarSample[]; cells: readonly number[]; from: number; to: number; thresholds: readonly Threshold[]; lfp: boolean; /** The limits the node's port has; they stand for the rule of thumb. */ limits?: CellLimitsReading };
 
-export function CellMultiples({ t, samples, cells, from, to, thresholds, lfp }: Props) {
+export function CellMultiples({ t, samples, cells, from, to, thresholds, lfp, limits }: Props) {
   const inside = samples.filter(sample => sample.t >= from && sample.t <= to);
   const keys = cells.map((_, index) => `cell${index + 1}`);
   const values = keys.flatMap(key => inside.map(sample => sample[key]).filter((value): value is number => typeof value === "number"));
@@ -32,7 +32,7 @@ export function CellMultiples({ t, samples, cells, from, to, thresholds, lfp }: 
     <div className="sl-multiples" data-testid="cell-multiples">
       {cells.map((now, index) => {
         const stats = seriesStats(inside, keys[index]);
-        const fault = cellFault(now, lfp);
+        const fault = cellFault(now, lfp, limits);
         const title = `${t("solarCellWord")} ${index + 1}`;
         return <figure key={keys[index]} className={`sl-multiple${fault ? " sl-blink-fault faulty" : ""}`} aria-label={title}>
           <figcaption><b>{title}</b> <span>{now.toFixed(3)} V</span>{fault && <em>✖ {t(`solx_fault_${fault}`)}</em>}</figcaption>

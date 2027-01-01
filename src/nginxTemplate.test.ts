@@ -63,3 +63,15 @@ describe("the nginx of the container", () => {
     expect(api).toContain("$connection_upgrade");
   });
 });
+
+describe("what the container lets through", () => {
+  it("passes on uploads larger than the default of nginx, without holding them first", () => {
+    const api = locations((template as string).replace(/\r\n/g, "\n")).get("/api/") ?? "";
+    expect(api).toMatch(/client_max_body_size \d{3,}m;/);
+    expect(api).toContain("proxy_request_buffering off;");
+  });
+  it("allows the camera to this page only, which the QR reader needs", () => {
+    expect(headers as string).toContain("camera=(self)");
+    expect(readFileSync(new URL("../tools/serve.mjs", import.meta.url), "utf8")).toContain("camera=(self)");
+  });
+});

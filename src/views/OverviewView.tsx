@@ -27,7 +27,7 @@ import { ModePill } from "./ModePill";
 
 type Props = {
   t: Translate; origin: string; mode: "armed" | "disarmed"; toggleMode: () => void; demo: boolean; /** A viewer cannot arm or disarm. */ readOnly?: boolean;
-  nodes: NodeState[]; cameras: readonly Camera[]; reachability: Record<string, Reachability>; devices: StudioDevice[]; alarms: { active: Alarm[]; recent: Alarm[] } | null;
+  /** The alarms have not been read, or the last reading failed. */ alarmsUnread?: boolean; nodes: NodeState[]; cameras: readonly Camera[]; reachability: Record<string, Reachability>; devices: StudioDevice[]; alarms: { active: Alarm[]; recent: Alarm[] } | null;
   model: SiteModel; dimensions: Dimensions; setView: (view: View) => void; onDevice: (id: string) => void; now: number;
   /** What the other parts of Studio last read (null: not read yet): the alarm panels, the solar equipment, the electrical nodes and the network node. */
   panels?: AlarmNodes | null; solar?: SolarOverview | null; electrical?: ElectricalReadings | null; network?: NetworkOverview | null;
@@ -44,7 +44,7 @@ function Tile({ colour, label, value, sub, onClick, alert, icon }: { colour: str
   </button>;
 }
 
-export function OverviewView({ t, origin, mode, toggleMode, demo, nodes, cameras, reachability, devices, alarms, model, dimensions, setView, onDevice, now, panels = null, solar = null, electrical = null, network = null, census = null, readOnly = false }: Props) {
+export function OverviewView({ t, origin, mode, toggleMode, demo, nodes, cameras, reachability, devices, alarms, model, dimensions, setView, onDevice, now, panels = null, solar = null, electrical = null, network = null, census = null, readOnly = false, alarmsUnread = alarms === null }: Props) {
   const system = usePolled(() => readSystem(origin), 6000, origin).data;
   const [mapMode, setMapMode] = useMapMode("armor-studio-overview-map");
   const feed = usePolled(() => listHistory(origin, { limit: 12 }), 5000, origin).data?.events ?? [];
@@ -83,7 +83,7 @@ export function OverviewView({ t, origin, mode, toggleMode, demo, nodes, cameras
     </header>
 
     <div className="ov-tiles" data-tour="ov-tiles">
-      <Tile colour={active.length ? (critical ? "#ff4d5e" : "#ffb020") : "#34d399"} alert={active.length > 0} icon="!" label={t("tileAlarms")} value={active.length} sub={active.length ? t("alarmsActive") : t("allClear")} onClick={() => setView("alarms")} />
+      <Tile colour={active.length ? (critical ? "#ff4d5e" : "#ffb020") : alarmsUnread ? "#94a3b8" : "#34d399"} alert={active.length > 0} icon="!" label={t("tileAlarms")} value={alarmsUnread && !active.length ? "—" : active.length} sub={active.length ? t("alarmsActive") : alarmsUnread ? t("al_unread") : t("allClear")} onClick={() => setView("alarms")} />
       <Tile colour="#f472b6" icon="▣" label={t("tilePanels")} value={panels ? `${panels.totals.armed}/${panels.totals.nodes}` : "—"} sub={panels && panels.totals.sounding > 0 ? `${panels.totals.sounding} ${t("tileSounding")}` : t("tileGuarding")} alert={(panels?.totals.sounding ?? 0) > 0} onClick={() => setView("alarmPanels")} />
       <Tile colour="#38bdf8" icon="◌" label={t("tileRadar")} value={`${nodesOnline}/${nodes.length}`} sub={`${tracks} ${t("tileTracks")}`} onClick={() => setView("radar")} />
       <Tile colour="#22d3ee" icon="▦" label={t("tileNodes")} value={census ? `${census.online}/${census.total}` : "—"}
@@ -105,11 +105,11 @@ export function OverviewView({ t, origin, mode, toggleMode, demo, nodes, cameras
       <div className="ov-side" data-tour="ov-side">
         <article className="ov-card">
           <header><h3>{t("alarms")}</h3><button className="link-button" title={t("alarms")} aria-label={t("alarms")} onClick={() => setView("alarms")}>▸</button></header>
-          {active.length === 0 ? <p className="ov-ok">✓ {t("allClearHelp")}</p> : <ul className="ov-list">{active.slice(0, 5).map(alarm => <li key={alarm.id} className={alarm.severity}><span className={`severity-dot ${alarm.severity}`} /><div><strong>{t(`alarm_${alarm.code}`)}</strong><small className="alarm-source"><AlarmSource alarm={alarm} devices={devices} cameraNames={Object.fromEntries(cameras.map(camera => [camera.id, camera.name]))} t={t} /> · {ago(alarm.raised_at, now, t)}</small></div></li>)}</ul>}
+          {active.length === 0 ? (alarmsUnread ? <p className="muted">{t("al_unread")}</p> : <p className="ov-ok">✓ {t("allClearHelp")}</p>) : <ul className="ov-list">{active.slice(0, 5).map(alarm => <li key={alarm.id} className={alarm.severity}><span className={`severity-dot ${alarm.severity}`} /><div><strong>{t(`alarm_${alarm.code}`)}</strong><small className="alarm-source"><AlarmSource alarm={alarm} devices={devices} cameraNames={Object.fromEntries(cameras.map(camera => [camera.id, camera.name]))} t={t} /> · {ago(alarm.raised_at, now, t)}</small></div></li>)}</ul>}
         </article>
         <article className="ov-card">
           <header><h3>{t("needsAttention")}</h3></header>
-          {attentionCount === 0 ? <p className="ov-ok">✓ {t("nothingToAttend")}</p> : <ul className="ov-list">
+          {attentionCount === 0 ? (alarmsUnread ? <p className="muted">{t("al_unread")}</p> : <p className="ov-ok">✓ {t("nothingToAttend")}</p>) : <ul className="ov-list">
             {silentNodes.slice(0, 3).map(node => <li key={`n-${node.node_id}`} className="warning" onClick={() => setView("radar")}><span className="ov-kind">◌</span><div><strong>{node.node_id}</strong><small>{t("alarm_node_down")}</small></div></li>)}
             {silentPanels.slice(0, 2).map(node => <li key={`p-${node.node_id}`} className="warning" onClick={() => setView("alarmPanels")}><span className="ov-kind">▣</span><div><strong>{node.node_id}</strong><small>{t("tileOffline")}</small></div></li>)}
             {silentOthers.slice(0, 3).map(node => <li key={`o-${node.node_id}`} className="warning" onClick={() => setView("system")}><span className="ov-kind">▦</span><div><strong>{node.node_id}</strong><small>{t(`nh_family_${node.family}`)} · {t("tileOffline")}</small></div></li>)}

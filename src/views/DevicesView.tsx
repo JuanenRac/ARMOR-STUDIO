@@ -20,8 +20,15 @@ type Filter = "all" | "sensor" | "actuator" | "problem";
 type Form = {
   id: string; name: string; kind: DeviceKind; protocol: DeviceProtocol; location: string; preset: PresetId; presetName: string; host: string; interval: string; risk: string;
   advanced: boolean; connection: PresetResult | null; mapText: string; urlOn: string; urlOff: string; urlToggle: string; touched: boolean;
+  /** What the device being edited has on the server (null for a new one), and which of its command addresses exist there: the server never shows them. */
+  saved: PresetResult | null; savedUrls: Array<"on" | "off" | "toggle">;
 };
-const emptyForm = (): Form => ({ id: "", name: "", kind: "door", protocol: "zigbee", location: "", preset: "zigbee2mqtt", presetName: "", host: "", interval: "0", risk: "", advanced: false, connection: null, mapText: "", urlOn: "", urlOff: "", urlToggle: "", touched: false });
+const emptyForm = (): Form => ({ id: "", name: "", kind: "door", protocol: "zigbee", location: "", preset: "zigbee2mqtt", presetName: "", host: "", interval: "0", risk: "", advanced: false, connection: null, mapText: "", urlOn: "", urlOff: "", urlToggle: "", touched: false, saved: null, savedUrls: [] });
+
+/** The same connection whatever the order of the keys and without the empty ones. */
+const canonical = (value: unknown): string => (value && typeof value === "object"
+  ? `{${Object.entries(value).filter(([, item]) => item !== undefined && item !== "" && item !== false).sort(([a], [b]) => a.localeCompare(b)).map(([key, item]) => `${key}:${canonical(item)}`).join(",")}}`
+  : JSON.stringify(value));
 
 export function DevicesView({ t, origin, devices, reload, placedIds, onPlace, now }: Props) {
   const [filter, setFilter] = useState<Filter>("all");
@@ -51,18 +58,22 @@ export function DevicesView({ t, origin, devices, reload, placedIds, onPlace, no
   const open = (device?: StudioDevice) => {
     if (!device) { setForm(emptyForm()); return; }
     const mqtt = device.source.type === "mqtt" ? device.source : undefined;
+    const saved: PresetResult = { source: device.source, commands: device.commands.mqtt ? { mqtt: device.commands.mqtt } : {} };
     setForm({
       ...emptyForm(), id: device.id, name: device.name, kind: device.kind, protocol: device.protocol, location: device.location, interval: String(device.expected_interval_s), risk: device.risk === defaultRiskOf(device.kind) ? "" : device.risk,
-      preset: mqtt ? "native" : "push", presetName: device.id, advanced: false, connection: null, mapText: mapToText(mqtt?.map), touched: false,
+      preset: mqtt ? "native" : "push", presetName: device.id, advanced: false, connection: saved, mapText: mapToText(mqtt?.map), touched: false,
+      saved, savedUrls: (["on", "off", "toggle"] as const).filter(key => device.commands.http?.[key]),
     });
   };
-  const edit = (patch: Partial<Form>, connection = false) => setForm(current => current ? { ...current, ...patch, ...(connection ? { touched: true, connection: null } : {}) } : current);
+  // Only a change of the connection itself builds a new one from the preset; another kind of device keeps the connection the server has.
+  const edit = (patch: Partial<Form>, connection = false) => setForm(current => current ? { ...current, ...patch, ...(connection && !(current.saved && patch.kind) ? { touched: true, connection: null } : {}) } : current);
+  const rewire = (connection: (current: PresetResult) => PresetResult) => setForm(current => current && ({ ...current, touched: true, connection: connection(currentConnection(current)) }));
   const generated = (f: Form): PresetResult => applyPreset(f.preset, f.kind, f.presetName || slug(f.name), f.host);
   const currentConnection = (f: Form): PresetResult => f.connection ?? generated(f);
   const openAdvanced = () => setForm(current => {
     if (!current) return current;
     const base = currentConnection(current), http = base.commands.http;
-    return { ...current, advanced: true, connection: base, mapText: mapToText(base.source.type === "mqtt" ? base.source.map : undefined), urlOn: http?.on ?? "", urlOff: http?.off ?? "", urlToggle: http?.toggle ?? "", touched: true };
+    return { ...current, advanced: true, connection: base, mapText: mapToText(base.source.type === "mqtt" ? base.source.map : undefined), urlOn: http?.on ?? "", urlOff: http?.off ?? "", urlToggle: http?.toggle ?? "" };
   });
   const save = async (event: FormEvent) => {
     event.preventDefault();
@@ -74,8 +85,15 @@ export function DevicesView({ t, origin, devices, reload, placedIds, onPlace, no
       const source = base.source.type === "mqtt" ? { ...base.source, map: form.advanced ? textToMap(form.mapText) : base.source.map } : base.source;
       const commands = { ...base.commands };
       if (form.advanced && (form.urlOn || form.urlOff || form.urlToggle)) commands.http = { ...(form.urlOn ? { on: form.urlOn } : {}), ...(form.urlOff ? { off: form.urlOff } : {}), ...(form.urlToggle ? { toggle: form.urlToggle } : {}) };
-      input.source = source; input.commands = commands; if (!form.id) input.protocol = form.protocol;
+      // For a device that exists only what changed is sent: the server replaces the whole of what it is given, and it never shows the command addresses.
+      if (!form.saved || canonical(source) !== canonical(form.saved.source)) input.source = source;
+      if (!form.saved || canonical(commands) !== canonical(form.saved.commands)) {
+        const lost = form.savedUrls.filter(key => !commands.http?.[key]);
+        if (lost.length && !(await askConfirm(t("dev_url_drop_confirm"), t))) return;
+        input.commands = commands;
+      }
     }
+    if (!form.id) input.protocol = form.protocol;
     try {
       if (form.id) await updateDevice(origin, form.id, input); else await createDevice(origin, input);
       say(t("deviceSaved")); setForm(null); reload();
@@ -124,18 +142,18 @@ export function DevicesView({ t, origin, devices, reload, placedIds, onPlace, no
         ? <button type="button" className="link-button" onClick={openAdvanced}>{t("advanced")} ▸</button>
         : <div className="device-form-grid advanced">
             {mqttConn && <>
-              <label>{t("stateTopic")}<input value={mqttConn.topic} onChange={event => setForm(current => current && ({ ...current, connection: { ...currentConnection(current), source: { ...mqttConn, topic: event.target.value } } }))} /></label>
-              <label>{t("availabilityTopic")}<input value={mqttConn.availability_topic ?? ""} onChange={event => setForm(current => current && ({ ...current, connection: { ...currentConnection(current), source: { ...mqttConn, availability_topic: event.target.value || undefined } } }))} /></label>
-              <label className="wide">{t("mappingLabel")}<textarea rows={3} value={form.mapText} onChange={event => edit({ mapText: event.target.value })} /></label>
+              <label>{t("stateTopic")}<input value={mqttConn.topic} onChange={event => rewire(base => ({ ...base, source: { ...mqttConn, topic: event.target.value } }))} /></label>
+              <label>{t("availabilityTopic")}<input value={mqttConn.availability_topic ?? ""} onChange={event => rewire(base => ({ ...base, source: { ...mqttConn, availability_topic: event.target.value || undefined } }))} /></label>
+              <label className="wide">{t("mappingLabel")}<textarea rows={3} value={form.mapText} onChange={event => edit({ mapText: event.target.value, touched: true })} /></label>
               <p className="muted small wide">{t("mappingHelp")}</p>
             </>}
             {form.kind && ACTUATOR_KINDS.includes(form.kind) && <>
-              <label>{t("commandTopic")}<input value={conn?.commands.mqtt?.topic ?? ""} onChange={event => setForm(current => current && ({ ...current, connection: { ...currentConnection(current), commands: { ...currentConnection(current).commands, mqtt: { ...(currentConnection(current).commands.mqtt ?? { topic: "" }), topic: event.target.value } } } }))} /></label>
-              {(["on", "off", "toggle"] as const).map(key => <label key={key}>{t(key === "on" ? "payloadOn" : key === "off" ? "payloadOff" : "payloadToggle")}<input value={conn?.commands.mqtt?.[key] ?? ""} onChange={event => setForm(current => current && ({ ...current, connection: { ...currentConnection(current), commands: { ...currentConnection(current).commands, mqtt: { ...(currentConnection(current).commands.mqtt ?? { topic: "" }), [key]: event.target.value || undefined } } } }))} /></label>)}
-              <label className="check wide"><input type="checkbox" checked={conn?.commands.mqtt?.assume_state === true} onChange={event => setForm(current => current && ({ ...current, connection: { ...currentConnection(current), commands: { ...currentConnection(current).commands, mqtt: { ...(currentConnection(current).commands.mqtt ?? { topic: "" }), assume_state: event.target.checked || undefined } } } }))} /> {t("assumeState")}</label>
-              <label>{t("urlOn")}<input value={form.urlOn} placeholder="http://192.168.0.50/relay/0?turn=on" onChange={event => edit({ urlOn: event.target.value })} /></label>
-              <label>{t("urlOff")}<input value={form.urlOff} onChange={event => edit({ urlOff: event.target.value })} /></label>
-              <label>{t("urlToggle")}<input value={form.urlToggle} onChange={event => edit({ urlToggle: event.target.value })} /></label>
+              <label>{t("commandTopic")}<input value={conn?.commands.mqtt?.topic ?? ""} onChange={event => rewire(base => ({ ...base, commands: { ...base.commands, mqtt: { ...(base.commands.mqtt ?? { topic: "" }), topic: event.target.value } } }))} /></label>
+              {(["on", "off", "toggle"] as const).map(key => <label key={key}>{t(key === "on" ? "payloadOn" : key === "off" ? "payloadOff" : "payloadToggle")}<input value={conn?.commands.mqtt?.[key] ?? ""} onChange={event => rewire(base => ({ ...base, commands: { ...base.commands, mqtt: { ...(base.commands.mqtt ?? { topic: "" }), [key]: event.target.value || undefined } } }))} /></label>)}
+              <label className="check wide"><input type="checkbox" checked={conn?.commands.mqtt?.assume_state === true} onChange={event => rewire(base => ({ ...base, commands: { ...base.commands, mqtt: { ...(base.commands.mqtt ?? { topic: "" }), assume_state: event.target.checked || undefined } } }))} /> {t("assumeState")}</label>
+              <label>{t("urlOn")}<input value={form.urlOn} placeholder={form.savedUrls.includes("on") ? t("dev_url_saved") : "http://192.168.0.50/relay/0?turn=on"} onChange={event => edit({ urlOn: event.target.value, touched: true })} /></label>
+              <label>{t("urlOff")}<input value={form.urlOff} placeholder={form.savedUrls.includes("off") ? t("dev_url_saved") : undefined} onChange={event => edit({ urlOff: event.target.value, touched: true })} /></label>
+              <label>{t("urlToggle")}<input value={form.urlToggle} placeholder={form.savedUrls.includes("toggle") ? t("dev_url_saved") : undefined} onChange={event => edit({ urlToggle: event.target.value, touched: true })} /></label>
             </>}
           </div>}
       <div className="users-actions"><button className="primary" type="submit" disabled={!form.name.trim()}>{t("saveDevice")}</button><button type="button" onClick={() => setForm(null)}>{t("cancel")}</button></div>

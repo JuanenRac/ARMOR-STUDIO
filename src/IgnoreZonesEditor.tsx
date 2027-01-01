@@ -7,6 +7,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createCameraStreamUrl, readIgnoreZones, saveIgnoreZones, type IgnoreZone } from "./api";
 import { LiveImage } from "./components/camera";
+import { ReadFailed } from "./components/ReadFailed";
 
 type Props = { t: (key: string) => string; origin: string; cameraId: string; isAdmin: boolean };
 
@@ -29,13 +30,16 @@ export function IgnoreZonesEditor({ t, origin, cameraId, isAdmin }: Props) {
   const [message, setMessage] = useState<{ text: string; bad: boolean } | null>(null);
   const box = useRef<HTMLDivElement>(null);
 
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+
   useEffect(() => {
     let live = true;
-    setZones(null); setMessage(null);
-    readIgnoreZones(origin, cameraId).then(answer => { if (live) setZones(answer.zones); }).catch(() => { if (live) setZones([]); });
+    setZones(null); setMessage(null); setFailed(false);
+    readIgnoreZones(origin, cameraId).then(answer => { if (live) setZones(answer.zones); }).catch(() => { if (live) setFailed(true); });
     createCameraStreamUrl(origin, cameraId).then(url => { if (live) setPicture(url); }).catch(() => undefined);
     return () => { live = false; };
-  }, [origin, cameraId]);
+  }, [origin, cameraId, attempt]);
 
   const point = (event: React.PointerEvent): { x: number; y: number } => {
     const rect = box.current?.getBoundingClientRect();
@@ -46,6 +50,7 @@ export function IgnoreZonesEditor({ t, origin, cameraId, isAdmin }: Props) {
     try { setZones((await saveIgnoreZones(origin, cameraId, next)).zones); setMessage({ text: t("iz_saved"), bad: false }); }
     catch { setMessage({ text: t("iz_error"), bad: true }); }
   };
+  if (failed) return <ReadFailed t={t} title={t("iz_title")} onRetry={() => setAttempt(value => value + 1)} />;
   if (zones === null) return null;
   const preview = drawing ? zoneBetween(drawing.from, drawing.to) : null;
   const show = (zone: IgnoreZone, key: string, className: string) =>

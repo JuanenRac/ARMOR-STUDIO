@@ -70,7 +70,8 @@ export function InstallationPanel({ t, origin, isAdmin }: Props) {
     try {
       const file = await incidentExport(origin, from.toISOString(), to.toISOString());
       downloadText(`armor-incident-${from.toISOString().slice(0, 16).replace(/[:T]/g, "-")}.json`, JSON.stringify(file, null, 2), "application/json");
-      setMessage(t("in_inc_done"));
+      const missing = Number((file as { audit_unreadable?: number } | null)?.audit_unreadable ?? 0);
+      setMessage(missing > 0 ? `${t("in_inc_done")} ${t("audit_unreadable").replace("{0}", String(missing))}` : t("in_inc_done"));
     } catch (error) { setMessage(explain(t, error)); } finally { setBusy(false); }
   };
   const choose = async (file: File | undefined) => {
