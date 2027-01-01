@@ -3761,6 +3761,7 @@ const catalogue: Record<string, string> = {
 "net_router": "路由器",
 "net_router_ok": "有响应",
 "net_router_no": "无响应",
+"net_dhcp_not_checked": "无法检查是否存在第二台 DHCP 服务器。",
 "net_outages": "中断记录",
 "net_no_outages": "自服务器开始监控以来没有中断。",
 "net_outage_end": "结束",

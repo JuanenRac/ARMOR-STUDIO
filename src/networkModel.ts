@@ -22,7 +22,7 @@ export type NetworkInternet = {
 /** What the internet sees of the connection, as the node asked a public service. */
 export type NetworkPublic = { ip: string; hostname?: string; city?: string; region?: string; country?: string; org?: string; timezone?: string; checked_ms: number; changed_ms?: number };
 export type NetworkNode = {
-  node_id: string; received_at: string; stale: boolean; public?: NetworkPublic; /** How many devices are hidden from the list. */ hidden?: number;
+  node_id: string; received_at: string; stale: boolean; public?: NetworkPublic; /** not_checked: the look for a second DHCP server could not be made. */ dhcp_check?: "checked" | "not_checked"; /** How many devices are hidden from the list. */ hidden?: number;
   interface: { name: string; ip: string; cidr: string; gateway?: string; rx_bps?: number; tx_bps?: number };
   internet: NetworkInternet; devices: NetworkDevice[]; scan?: { last_ms: number; hosts: number; duration_ms?: number };
 };

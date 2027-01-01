@@ -35,6 +35,13 @@ describe("the Network menu", () => {
     expect(html).toContain("2/3");
     expect(html).toMatch(/net-hero good/);
   });
+  it("says when a second DHCP server could not be looked for", () => {
+    const data = overview();
+    expect(view("en", data)).not.toContain("could not be checked");
+    data.nodes[0]!.dhcp_check = "not_checked";
+    expect(view("en", data)).toContain("could not be checked");
+    expect(view("es", data)).toContain("No se ha podido comprobar");
+  });
   it("says whose fault it is when the internet fails", () => {
     const down = view("en", overview("down"));
     expect(down).toContain("No internet: the router answers and nothing beyond it does");

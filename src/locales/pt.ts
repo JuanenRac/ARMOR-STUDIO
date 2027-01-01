@@ -5108,6 +5108,7 @@ const catalogue: Record<string, string> = {
 "net_probe_fail": "sem resposta",
 "net_router_ok": "responde",
 "net_router_no": "não responde",
+"net_dhcp_not_checked": "Não foi possível verificar se há um segundo servidor DHCP.",
 "net_outages": "Quedas",
 "net_no_outages": "Nenhuma queda desde que o servidor vigia.",
 "net_outage_end": "Terminou",

@@ -220,6 +220,7 @@ export function NetworkView({ t, origin, isAdmin, overview, reload, now, languag
           {node.scan ? ` · ${t("net_last_scan")}: ${formatTime(node.scan.last_ms)} (${node.scan.hosts} ${t("net_scan_hosts")})` : ""}</p>
         <button className="primary" disabled={node.stale || sweep?.status === "sending" || sweep?.status === "waiting"} onClick={() => give("scan_now", { type: "scan_now" })}>{t("no_scan_now")}</button>
       </div>
+      {node.dhcp_check === "not_checked" && <p className="net-order bad" role="status">{t("net_dhcp_not_checked")}</p>}
       {sweep && <p className={`net-order ${sweep.status === "failed" ? "bad" : sweep.status === "done" ? "good" : "wait"}`} role="status">
         {sweep.status === "failed" ? (sweep.error === "expired" ? t("no_order_expired") : orderError(t, sweep.error)) : sweep.status === "done" ? t("no_scan_done") : t("no_scan_waiting")}</p>}
       <ViewTabs tabs={[["devices", t("net_tab_devices")], ["services", t("no_tab_services")], ["internet", t("net_tab_internet")], ["traffic", t("net_tab_traffic")], ["events", t("net_tab_events")]] as const} active={tab} onChange={setTab} />

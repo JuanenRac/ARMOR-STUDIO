@@ -3669,6 +3669,7 @@ const catalogue: Record<string, string> = {
 "net_router": "Routeur",
 "net_router_ok": "répond",
 "net_router_no": "ne répond pas",
+"net_dhcp_not_checked": "Impossible de vérifier s'il y a un second serveur DHCP.",
 "net_outages": "Coupures",
 "net_no_outages": "Aucune coupure depuis que le serveur surveille.",
 "net_outage_end": "Fin",
