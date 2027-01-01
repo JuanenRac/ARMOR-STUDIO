@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.8.5.0] - Screens that say what is not known and keep what is being edited
+
 ### Fixed
 
 - **Closing the battery write switch of one node** acts on that node at the first press.
@@ -30,6 +32,7 @@ All notable changes to this project are documented here.
 ### Changed
 
 - The test counts and figures of the README match what runs now.
+- The copy of the HTTP contract matches the shared one (new security options and reserved notification options).
 
 ## [0.8.4.9] - Lost sensor shown, arming results in every view and network designer fixes
 
