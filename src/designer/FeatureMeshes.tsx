@@ -8,6 +8,7 @@ import * as THREE from "three";
 import type { SiteFeature } from "../domain";
 import { shade } from "./colors";
 import { ExtraBody } from "./ExtraFeatures";
+import { FEATURE_DEFAULTS } from "./ops";
 
 type Glow = { emissive: string; emissiveIntensity: number };
 type Props = { feature: SiteFeature; glow: Glow };
@@ -244,4 +245,6 @@ export function FeatureBody(props: Props) {
     default: return <ExtraBody {...props} />;
   }
 }
-export const NEW_FEATURE_KINDS: ReadonlySet<SiteFeature["kind"]> = new Set(["tree", "fence", "gate", "fountain", "kennel", "coop", "sidewalk", "pool", "planter", "terrace", "bench", "table", "barbecue", "pergola", "shed", "hedge", "mailbox", "bins", "tank", "ac-unit", "electrical-box", "car", "wall", "fireplace", "stairs", "kitchen", "bathroom", "bed", "wardrobe", "sofa", "armchair", "dining", "tv", "floor"]);
+/** The kinds the 3D view builds itself; every other kind of object is built here. */
+export const SCENE_DRAWN_KINDS: ReadonlySet<SiteFeature["kind"]> = new Set(["road", "path", "entrance", "solar", "canopy", "pillar", "lamp", "mast"]);
+export const NEW_FEATURE_KINDS: ReadonlySet<SiteFeature["kind"]> = new Set((Object.keys(FEATURE_DEFAULTS) as SiteFeature["kind"][]).filter(kind => !SCENE_DRAWN_KINDS.has(kind)));

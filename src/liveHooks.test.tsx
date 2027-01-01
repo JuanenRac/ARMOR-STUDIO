@@ -224,3 +224,21 @@ describe("the notices of the live channel", () => {
     await second.unmount();
   });
 });
+
+describe("the order of the states of the server", () => {
+  it("keeps the newer one when an older answer arrives late, and follows a server that started again", async () => {
+    api.readStatus.mockResolvedValue(state(5));
+    const hook = mount(() => useServerStatus("http://s", live));
+    await flush();
+    FakeSocket.all[0]!.open();
+    FakeSocket.all[0]!.say({ type: "state", state: state(9) });
+    const newest = hook.current().state.revision;
+    api.readStatus.mockResolvedValue(state(5));
+    await advance(40_000);
+    expect(hook.current().state.revision).toBe(newest);
+    api.readStatus.mockResolvedValue({ ...state(1), updated_at: "u" });
+    await advance(40_000);
+    expect(hook.current().state.revision).toBe(1);
+    await hook.unmount();
+  });
+});

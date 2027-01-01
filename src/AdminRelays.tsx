@@ -39,10 +39,10 @@ export function RelaysCard({ t, origin }: { t: Translate; origin: string }) {
   if (!state) return message.text ? <article className="stack-card adm-card"><h3>{t("adm_relays")}</h3><p className="notice bad" role="status">{message.text}</p></article> : null;
   if (!state.enabled) return <article className="stack-card adm-card" data-testid="relays-off"><h3>{t("adm_relays")}</h3><p className="muted">{t("adm_relays_off")}</p></article>;
 
-  const begin = async (kind: AdminRelayKind, target: "on" | "off") => {
-    const change: RelayChange = { kind, node: kind === "battery-write" ? node : "", state: target };
-    if (kind === "battery-write" && !NODE.test(node)) { setMessage({ text: t("adm_err_invalid_node_id"), bad: true }); return; }
-    if (!(await askConfirm(t(kind === "battery-write" ? "adm_relays_ask_battery" : "adm_relays_ask_alarm").replace("{node}", node).replace("{state}", t(target === "on" ? "adm_relays_open" : "adm_relays_close")), t))) return;
+  const begin = async (kind: AdminRelayKind, target: "on" | "off", who = node) => {
+    const change: RelayChange = { kind, node: kind === "battery-write" ? who : "", state: target };
+    if (kind === "battery-write" && !NODE.test(who)) { setMessage({ text: t("adm_err_invalid_node_id"), bad: true }); return; }
+    if (!(await askConfirm(t(kind === "battery-write" ? "adm_relays_ask_battery" : "adm_relays_ask_alarm").replace("{node}", who).replace("{state}", t(target === "on" ? "adm_relays_open" : "adm_relays_close")), t))) return;
     setTyped(""); setMessage({ text: "", bad: false }); setPending(change);
   };
   const send = async () => {
@@ -65,7 +65,7 @@ export function RelaysCard({ t, origin }: { t: Translate; origin: string }) {
     <p className="muted">{t("adm_relays_battery_help")}</p>
     <ul className="adm-list">{batteryNodes.length === 0 ? <li className="muted">{t("adm_relays_none")}</li> : batteryNodes.map(item => <li key={item} className="adm-account">
       <div className="adm-service-main"><strong className="mono">{item}</strong><small>{t("adm_relays_state_open")}</small></div>
-      <button disabled={busy} onClick={() => { setNode(item); void begin("battery-write", "off").catch(() => undefined); }}>{t("adm_relays_close")}</button></li>)}</ul>
+      <button disabled={busy} onClick={() => { setNode(item); void begin("battery-write", "off", item).catch(() => undefined); }}>{t("adm_relays_close")}</button></li>)}</ul>
     <div className="adm-form">
       <label>{t("adm_relays_node")}<input value={node} onChange={event => setNode(event.target.value.toLowerCase())} placeholder="solar-1" autoComplete="off" /></label>
       <button disabled={busy || !NODE.test(node)} onClick={() => void begin("battery-write", "on")}>{t("adm_relays_open")}</button>

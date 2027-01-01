@@ -51,6 +51,9 @@ server {
         proxy_set_header X-Forwarded-Proto $forwarded_proto;
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection $connection_upgrade;
+        # Uploads (firmware, update bundles, incident files) are far larger than the 1 MB nginx takes by default: the server sets the limit of each one, and the body is passed on as it arrives.
+        client_max_body_size 2048m;
+        proxy_request_buffering off;
         # Live video and recordings are long-lived streams.
         proxy_buffering off;
         proxy_read_timeout 1h;

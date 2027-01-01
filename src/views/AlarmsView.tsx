@@ -20,6 +20,8 @@ type Props = {
   modeLocked?: boolean;
   /** The permission to acknowledge is missing. */
   ackLocked?: boolean;
+  /** The last reading failed, and when what is shown was read. */
+  failed?: boolean; readAt?: number | null;
 };
 
 /** Where an alarm came from, in words and (for a device) as its icon. */
@@ -61,7 +63,7 @@ const summaryOf = (alarm: Alarm): string => [alarm.detail?.device, alarm.detail?
 
 type Confirming = { kind: "delete"; alarm: Alarm } | { kind: "clear" } | { kind: "unmark"; alarm: Alarm } | null;
 
-export function AlarmsView({ t, origin, alarms, reload, devices, cameraNames, mode, toggleMode, now, readOnly = false, modeLocked = false, ackLocked = false }: Props) {
+export function AlarmsView({ t, origin, alarms, reload, devices, cameraNames, mode, toggleMode, now, readOnly = false, modeLocked = false, ackLocked = false, failed = false, readAt = null }: Props) {
   const [message, setMessage] = useState<{ text: string; bad: boolean }>({ text: "", bad: false });
   const [confirming, setConfirming] = useState<Confirming>(null);
   const [open, setOpen] = useState<ReadonlySet<string>>(new Set());
@@ -73,6 +75,11 @@ export function AlarmsView({ t, origin, alarms, reload, devices, cameraNames, mo
   const pending = active.filter(alarm => !alarm.acknowledged_at).length;
   const stateOf = (alarm: Alarm) => !alarm.acknowledged_at ? (alarm.cleared_at ? "ended" : "active") : "going";
   const worst = active.some(alarm => alarm.severity === "critical" && !alarm.quiet) ? "critical" : active.some(alarm => !alarm.quiet) ? "warning" : "clear";
+
+  // With nothing read, or only something old, the menu never says that all is well.
+  const unread = alarms === null, unsure = unread || (failed && pending === 0);
+  const heroTitle = unread ? t(failed ? "al_unread" : "al_reading") : unsure ? t("al_unread") : pending === 0 ? t("allClear") : `${pending} ${t("alarmsActive")}`;
+  const heroHelp = unsure ? t("al_unread_help") : pending === 0 ? t("allClearHelp") : t("alarmsHelp");
 
   /** Do something to the alarms, then refresh the list; if it fails, say why (the real status), not one sentence for everything. */
   const act = async (work: () => Promise<unknown>, done?: (result: unknown) => string) => {
@@ -112,18 +119,19 @@ export function AlarmsView({ t, origin, alarms, reload, devices, cameraNames, mo
   </div>;
 
   return <section className="alarms-view">
-    <header className={`alarm-hero ${worst}`}>
-      <div className="alarm-hero-mark">{worst === "clear" ? "✓" : "!"}</div>
+    <header className={`alarm-hero ${unsure ? "warning" : worst}`}>
+      <div className="alarm-hero-mark">{unsure ? "?" : worst === "clear" ? "✓" : "!"}</div>
       <div className="alarm-hero-text">
         <p className="eyebrow">{t("alarmsTitle")}</p>
-        <h2>{pending === 0 ? t("allClear") : `${pending} ${t("alarmsActive")}`}</h2>
-        <p className="muted">{pending === 0 ? t("allClearHelp") : t("alarmsHelp")}</p>
+        <h2>{heroTitle}</h2>
+        <p className="muted">{heroHelp}</p>
       </div>
       <div className="alarm-hero-actions" data-tour="al-actions">
         <button className={`mode-big ${mode}`} onClick={toggleMode} disabled={readOnly || modeLocked}>{mode === "armed" ? t("disarmSystem") : t("armSystem")}<small>{mode === "armed" ? t("armed") : t("disarmed")}</small></button>
         {pending > 0 && <button className="primary" disabled={readOnly || ackLocked} onClick={() => void act(() => acknowledgeAllAlarms(origin))}>{t("acknowledgeAll")}</button>}
       </div>
     </header>
+    {failed && !unread && readAt !== null && <p className="notice bad" role="alert" data-testid="alarms-stale">{t("al_stale").replace("{0}", new Date(readAt).toLocaleTimeString())}</p>}
     {message.text && <p className={`notice ${message.bad ? "bad" : ""}`} role="status">{message.text}</p>}
 
     <div className="alarm-toolbar" data-tour="al-toolbar">

@@ -18,14 +18,22 @@ export function ArmProfilesEditor({ t, origin, current, zones, onSaved, onConfli
   const [draft, setDraft] = useState<ArmProfile[]>(current.profiles);
   const [message, setMessage] = useState<{ text: string; bad: boolean } | null>(null);
   const [busy, setBusy] = useState(false);
-  useEffect(() => { setDraft(current.profiles); }, [current.revision, current.profiles]);
+  // What the draft was made from. The list is read again every so often: that must not write over what is being edited, and a save must carry the revision the edit started on.
+  const [base, setBase] = useState(current);
+  const [changedElsewhere, setChangedElsewhere] = useState(false);
+  const takeSaved = (saved: ArmProfiles) => { setBase(saved); setDraft(saved.profiles); setChangedElsewhere(false); };
+  useEffect(() => {
+    if (current.revision === base.revision) return;
+    if (JSON.stringify(draft.map(cleaned)) === JSON.stringify(base.profiles.map(cleaned))) takeSaved(current);
+    else setChangedElsewhere(true);
+  }, [current.revision]);   // eslint-disable-line react-hooks/exhaustive-deps
   const change = (id: string, patch: Partial<ArmProfile>) => { setMessage(null); setDraft(draft.map(item => item.id === id ? { ...item, ...patch } : item)); };
   const changeZone = (id: string, index: number, patch: Partial<ArmProfileZone>) =>
     change(id, { zones: (draft.find(item => item.id === id)?.zones ?? []).map((zone, at) => at === index ? { ...zone, ...patch } : zone) });
   const problems = problemsOf(draft.map(cleaned));
   const save = async () => {
     setBusy(true); setMessage(null);
-    try { const saved = await saveArmProfiles(origin, draft.map(cleaned), current.revision); onSaved(saved); setMessage({ text: t("apm_saved"), bad: false }); }
+    try { const saved = await saveArmProfiles(origin, draft.map(cleaned), base.revision); takeSaved(saved); onSaved(saved); setMessage({ text: t("apm_saved"), bad: false }); }
     catch (error) {
       if (error instanceof ApiError && error.code === "conflict") { setMessage({ text: t("apm_conflict"), bad: true }); onConflict(); }
       else setMessage({ text: t("apm_invalid"), bad: true });
@@ -38,6 +46,7 @@ export function ArmProfilesEditor({ t, origin, current, zones, onSaved, onConfli
     <p className="muted small">{t("apm_help")}</p>
     <ul className="apm-summary">{current.profiles.map(item => <li key={item.id}><b>{profileName(item, t)}</b> <span className="muted">{summaryOf(item, t)}</span></li>)}</ul>
     {open && <div className="apm-editor">
+      {changedElsewhere && <div className="solar-notice bad" role="alert"><p>{t("apm_changed_elsewhere")}</p><button type="button" onClick={() => { setMessage(null); takeSaved(current); }}>{t("apm_take_saved")}</button></div>}
       {draft.map(item => <fieldset key={item.id} className="apm-profile">
         <legend>{profileName(item, t)}</legend>
         <div className="apm-fields">

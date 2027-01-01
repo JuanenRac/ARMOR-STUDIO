@@ -40,13 +40,19 @@ export function useServerStatus(origin: string, options: StatusOptions = {}): { 
   const wantLive = options.live === true, openSocket = options.socket ?? browserSocket;
   useEffect(() => {
     let cancelled = false, failures = 0, busy = false, open = false, attempts = 0, socket: LiveSocket | null = null, retry = 0, timer = 0;
+    // A late answer must not put an older state over a newer one. A server that has started again counts its revisions from zero: its newer time says so.
+    let first = true;
+    const take = (next: SystemState) => {
+      const replace = first; first = false;
+      setState(current => replace || next.revision >= current.revision || next.updated_at > current.updated_at ? next : current);
+    };
     // One answer that is late or lost is not a lost server (a browser shares a few connections between the camera pictures and these calls): the console says it is offline after three in a row.
     const refresh = async () => {
       if (busy || document.hidden) return;   // a slow server is not asked again while it has not answered, and a tab nobody is looking at does not ask at all
       busy = true;
       const started = performance.now();
-      try { const next = await readStatus(origin); failures = 0; if (!cancelled) { setState(next); setConnection("synced"); setLatencyMs(Math.round(performance.now() - started)); } }
-      catch { failures += 1; if (!cancelled && failures >= 3) { setConnection("demo"); setLatencyMs(null); } }
+      try { const next = await readStatus(origin); failures = 0; if (!cancelled) { take(next); setConnection("synced"); setLatencyMs(Math.round(performance.now() - started)); } }
+      catch { failures += 1; if (!cancelled && failures >= 3) { first = true; setConnection("demo"); setLatencyMs(null); } }
       finally { busy = false; }
     };
     // The asking goes on while the live channel is open, only far less often: it is the net under a channel that may be cut by a proxy without anybody telling.
@@ -62,7 +68,7 @@ export function useServerStatus(origin: string, options: StatusOptions = {}): { 
         const next = stateOf(event.data);
         if (!next) { const notice = noticeOf(event.data); if (notice && !cancelled) emitNotice(notice); return; }
         if (cancelled) return;
-        failures = 0; setState(next); setConnection("synced");
+        failures = 0; take(next); setConnection("synced");
       };
       const lost = () => {
         if (socket !== current) return;
@@ -204,9 +210,9 @@ export function useClock(): Date {
  * against a viewer. `always` is for what the whole console needs even when nobody is looking at it (the alarms are announced from a background tab).
  * Asking starts again at once - with an immediate read - when the menu is shown or the tab comes back.
  */
-export function usePolled<T>(load: () => Promise<T>, everyMs: number, key: unknown, options: { always?: boolean; topics?: readonly NoticeType[] } = {}): { data: T | null; reload: () => void; failed: boolean } {
-  const [data, setData] = useState<T | null>(null);
-  const [failed, setFailed] = useState(false);
+export function usePolled<T>(load: () => Promise<T>, everyMs: number, key: unknown, options: { always?: boolean; topics?: readonly NoticeType[] } = {}): { data: T | null; reload: () => void; failed: boolean; /** When what `data` holds was read (null: nothing yet). */ at: number | null } {
+  // What was read is kept with the key it was read for: the answer about one thing is never shown as the answer about another while the new one is on its way.
+  const [answer, setAnswer] = useState<{ key: unknown; data: T | null; failed: boolean; at: number | null }>({ key, data: null, failed: false, at: null });
   const [tick, setTick] = useState(0);
   const viewActive = useViewActive();
   const [tabVisible, setTabVisible] = useState(() => typeof document === "undefined" || document.visibilityState !== "hidden");
@@ -231,14 +237,16 @@ export function usePolled<T>(load: () => Promise<T>, everyMs: number, key: unkno
     const pull = async () => {
       if (busy) return;
       busy = true;
-      try { const next = await load(); if (!cancelled) { setData(next); setFailed(false); } } catch { if (!cancelled) setFailed(true); }
+      try { const next = await load(); if (!cancelled) setAnswer({ key, data: next, failed: false, at: Date.now() }); }
+      catch { if (!cancelled) setAnswer(current => Object.is(current.key, key) ? { ...current, failed: true } : { key, data: null, failed: true, at: null }); }
       busy = false;
     };
     void pull();
     const timer = window.setInterval(() => void pull(), everyMs);
     return () => { cancelled = true; window.clearInterval(timer); };
   }, [key, everyMs, tick, running]);   // eslint-disable-line react-hooks/exhaustive-deps
-  return { data, reload: () => setTick(value => value + 1), failed };
+  const mine = Object.is(answer.key, key);
+  return { data: mine ? answer.data : null, reload: () => setTick(value => value + 1), failed: mine && answer.failed, at: mine ? answer.at : null };
 }
 
 /**

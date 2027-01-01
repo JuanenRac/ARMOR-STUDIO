@@ -17,6 +17,7 @@ import { mergeBuildings, mergeCandidates, partnersOf, separateBuildings } from "
 import { addFloor, moveBuilding, moveEdge, moveSide, addMastPart, removeMastPart, updateMastPart, deleteBuilding, insertBuildingVertex, insertVertex, isRectangle, moveVertex, removeBuildingVertex, removeFloor, resizeRectangle, setFootprint, setSideLength, updateBuilding, type SiteModel, FLOOR_HEIGHT_M } from "./ops";
 import type { Point } from "../domain";
 import { FeatureLinkField, type LinkSources } from "./FeatureLink";
+import { NumberDraft } from "../components/NumberDraft";
 import { BLOCK_LIMITS, blockFits, generateApartmentBlock } from "./block";
 
 /** A colour of an object: the picker starts from what is on screen, and "default" goes back to the object's own look. */
@@ -28,7 +29,7 @@ type Edit = (change: (model: SiteModel) => SiteModel, key?: string) => void;
 type FieldProps = { label: string; unit?: string; value: number; min?: number; max?: number; step?: number; onChange: (value: number) => void };
 
 function NumberField({ label, unit, value, min, max, step = 0.05, onChange }: FieldProps) {
-  return <label>{label}<input type="number" min={min} max={max} step={step} value={Number.isFinite(value) ? value : 0} onChange={event => { const next = Number(event.target.value); if (event.target.value !== "" && Number.isFinite(next)) onChange(next); }} />{unit && <small>{unit}</small>}</label>;
+  return <label>{label}<NumberDraft min={min} max={max} step={step} value={value} onCommit={onChange} />{unit && <small>{unit}</small>}</label>;
 }
 
 export type InspectorProps = {

@@ -146,3 +146,22 @@ describe("keeping a drawing on the server", () => {
     expect(state.reads).toBe(1);
   });
 });
+
+describe("a change the server did not take", () => {
+  beforeEach(() => { (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true; window.localStorage.clear(); vi.useFakeTimers(); });
+  afterEach(async () => { await act(async () => { root?.unmount(); }); root = null; vi.useRealTimers(); });
+  it("is sent again until it arrives", async () => {
+    const { state, adapter } = fakeServer({ revision: 1, doc: { text: "server" } });
+    const real = adapter.save;
+    let failures = 2;
+    adapter.save = async (...args) => { if (failures-- > 0) throw new Error("down"); return real(...args); };
+    const handle = await mount(adapter, "http://a", true);
+    await advance(10);
+    await act(async () => { handle.setDesign({ text: "edited" }); });
+    await advance(1600);
+    expect(handle.status).toBe("offline");
+    await advance(30_000);
+    expect(state.remote.doc).toEqual({ text: "edited" });
+    expect(handle.status).toBe("saved");
+  });
+});

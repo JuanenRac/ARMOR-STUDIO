@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from "react";
 import { createCameraStreamUrl, readCountLines, readLineCounts, saveCountLines, type CountLine } from "./api";
 import { errorText } from "./apiErrorText";
 import { LiveImage } from "./components/camera";
+import { ReadFailed } from "./components/ReadFailed";
 
 type Props = { t: (key: string) => string; origin: string; cameraId: string; isAdmin: boolean };
 type Point = { x: number; y: number };
@@ -45,14 +46,17 @@ export function CountLinesEditor({ t, origin, cameraId, isAdmin }: Props) {
     readLineCounts(origin).then(answer => setCounts(answer.cameras[cameraId] ?? {})).catch(error => setCountsFailure(error));
   };
 
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+
   useEffect(() => {
     let live = true;
-    setLines(null); setMessage(null); setCounts(null); setCountsFailure(null);
-    readCountLines(origin, cameraId).then(answer => { if (live) setLines(answer.lines); }).catch(() => { if (live) setLines([]); });
+    setLines(null); setMessage(null); setCounts(null); setCountsFailure(null); setFailed(false);
+    readCountLines(origin, cameraId).then(answer => { if (live) setLines(answer.lines); }).catch(() => { if (live) setFailed(true); });
     createCameraStreamUrl(origin, cameraId).then(url => { if (live) setPicture(url); }).catch(() => undefined);
     readLineCounts(origin).then(answer => { if (live) setCounts(answer.cameras[cameraId] ?? {}); }).catch(error => { if (live) setCountsFailure(error); });
     return () => { live = false; };
-  }, [origin, cameraId]);
+  }, [origin, cameraId, attempt]);
 
   const point = (event: React.PointerEvent): Point => {
     const rect = box.current?.getBoundingClientRect();
@@ -63,6 +67,7 @@ export function CountLinesEditor({ t, origin, cameraId, isAdmin }: Props) {
     try { setLines((await saveCountLines(origin, cameraId, next)).lines); setMessage({ text: t("lc_saved"), bad: false }); }
     catch { setMessage({ text: t("lc_error"), bad: true }); }
   };
+  if (failed) return <ReadFailed t={t} title={t("lc_title")} onRetry={() => setAttempt(value => value + 1)} />;
   if (lines === null) return null;
   const preview = drawing ? lineBetween("draft", drawing.from, drawing.to) : null;
   const draw = (line: CountLine, key: string, className: string) =>

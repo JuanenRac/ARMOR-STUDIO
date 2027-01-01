@@ -9,6 +9,7 @@ import { CableHandles, CableLine, CableNotes } from "./cable/Cable";
 import { cableHandles, dragCable, removeCablePoint, type CableHandle } from "./cable/geometry";
 import type { WireEnds } from "./cable/wire";
 import { useViewActive } from "./viewSlots";
+import { NumberDraft } from "./components/NumberDraft";
 import { askConfirm } from "./askConfirm";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { FRAME_COLOURS, type FrameColour } from "./electrical/model";
@@ -476,7 +477,7 @@ export function AlarmDesigner({ t, design, setDesign, status, panels, openVersio
   const propField = (element: Element, prop: PropDef): ReactNode => {
     const value = element.props[prop.key];
     const title = t(`adp_${prop.key}`);
-    if (prop.type === "number") return <label key={prop.key}>{title}<input type="number" min={prop.min} max={prop.max} step={prop.step ?? 1} value={typeof value === "number" ? value : 0} onChange={event => { const next = Number(event.target.value); if (event.target.value !== "" && Number.isFinite(next)) commit(setProp(designRef.current, element.id, prop.key, next), `prop:${element.id}:${prop.key}`); }} /></label>;
+    if (prop.type === "number") return <label key={prop.key}>{title}<NumberDraft key={`${element.id}:${prop.key}`} min={prop.min} max={prop.max} step={prop.step ?? 1} value={typeof value === "number" ? value : 0} onCommit={next => commit(setProp(designRef.current, element.id, prop.key, next), `prop:${element.id}:${prop.key}`)} /></label>;
     if (prop.type === "choice") return <label key={prop.key}>{title}<select value={String(value)} onChange={event => commit(setProp(designRef.current, element.id, prop.key, event.target.value))}>{prop.choices.map(choice => <option key={choice} value={choice}>{choiceText(choice)}</option>)}</select></label>;
     return <label key={prop.key}>{title}<input type="text" autoComplete="off" maxLength={prop.max} value={String(value ?? "")} onChange={event => commit(setProp(designRef.current, element.id, prop.key, event.target.value.trim()), `prop:${element.id}:${prop.key}`)} /></label>;
   };

@@ -37,7 +37,7 @@ test.describe("the nginx of the image", () => {
       expect(headers["x-content-type-options"], `${name}: nosniff`).toBe("nosniff");
       expect(headers["referrer-policy"], `${name}: referrer`).toBe("no-referrer");
       expect(headers["cross-origin-opener-policy"], `${name}: opener`).toBe("same-origin");
-      expect(headers["permissions-policy"], `${name}: permissions`).toContain("camera=()");
+      expect(headers["permissions-policy"], `${name}: permissions`).toContain("camera=(self)");
     }
     expect(page.headers()["cache-control"]).toBe("no-cache");
     expect(script.headers()["cache-control"]).toContain("immutable");

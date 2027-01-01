@@ -13,7 +13,7 @@ import { useEffect, useRef, useState } from "react";
 import { readLocalCopy, writeLocalCopy } from "./designLocal";
 
 export type SyncStatus = "idle" | "saved" | "saving" | "offline";
-const SAVE_DELAY_MS = 1500, POLL_MS = 6000, RETRY_MS = 5000, BUSY_RETRY_MS = 400;
+const SAVE_DELAY_MS = 1500, POLL_MS = 6000, RETRY_MS = 5000, RETRY_MAX_MS = 60_000, BUSY_RETRY_MS = 400;
 
 /** A drawing as the server holds it, whatever the field is called there. */
 export type RemoteDesign = { revision: number; doc: Record<string, unknown> | null };
@@ -118,6 +118,7 @@ export function useDesignSync<D>(adapter: DesignAdapter<D>, { origin, enabled, p
     setStatus("saving");
     let timer = 0;
     let cancelled = false;
+    let wait = RETRY_MS;
     const run = async () => {
       if (cancelled || revision.current === null) return;
       if (busy.current) { timer = window.setTimeout(() => void run(), BUSY_RETRY_MS); return; }
@@ -128,7 +129,11 @@ export function useDesignSync<D>(adapter: DesignAdapter<D>, { origin, enabled, p
         const saved = await kind.save(origin, revision.current, kind.build(current));
         if ("revision" in saved) { revision.current = saved.revision; synced.current = savedKey; setStatus(keyRef.current === savedKey ? "saved" : "saving"); }
         else { take(saved.conflict); latest.current.onConflict(); setStatus("saved"); }
-      } catch { setStatus("offline"); }
+      } catch {
+        setStatus("offline");
+        // The change is still only here: it is tried again, less and less often, until the server takes it.
+        if (!cancelled) { timer = window.setTimeout(() => void run(), wait); wait = Math.min(wait * 2, RETRY_MAX_MS); }
+      }
       busy.current = false;
     };
     timer = window.setTimeout(() => void run(), SAVE_DELAY_MS);
