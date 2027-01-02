@@ -10,7 +10,7 @@ export const defaultCameraPosition = (index: number): { x: number; y: number } =
 /**
  * Replace the local list by what the server reports, keeping what only Studio
  * knows: whether a camera is switched on and where it sits on the plan.
- * An empty server list changes nothing (the server may simply be unreachable).
+ * An empty list changes nothing here: the caller knows whether the server answered, and empties the list itself when it did.
  */
 /** The parts of a camera that belong to the design and not to the server (how it looks and where it points): kept from the local camera when the server list is read again. */
 const DESIGN_KEYS = ["heading", "tilt", "z", "fov", "range", "kind", "pan", "tiltSweep", "mount", "nightRange", "lens", "opticalZoom", "digitalZoom"] as const;

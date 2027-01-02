@@ -159,6 +159,9 @@ describe("Configuration > MQTT broker, run for real", () => {
     const calls = fakeServer(base());
     const view = await mount(createElement(BrokerPanel, { t, origin: O, isAdmin: true }));
     const confirm = vi.spyOn(window, "confirm").mockReturnValue(false);
+    await view.click(view.host.querySelector(".adm-service .svc-act.pause"));
+    expect(confirm).toHaveBeenCalledTimes(1);
+    expect(calls.some(call => call.path.endsWith("/mosquitto/pause"))).toBe(false);
     await view.click(view.host.querySelector(".adm-service .svc-act.restart"));
     expect(calls.some(call => call.path.endsWith("/mosquitto/restart"))).toBe(false);
     confirm.mockReturnValue(true);

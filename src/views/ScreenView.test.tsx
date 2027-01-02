@@ -33,6 +33,21 @@ describe("the touch panel menu", () => {
   beforeEach(() => { (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true; });
   afterEach(async () => { await act(async () => { root?.unmount(); }); host?.remove(); root = null; host = null; });
 
+  it("asks before forgetting a panel and says when the server does not do it", async () => {
+    health.nodes = [item("hmi-2", "hmi", true)];
+    const calls: string[] = [];
+    vi.stubGlobal("fetch", vi.fn(async (url: string, init: RequestInit = {}) => { calls.push(`${init.method ?? "GET"} ${url}`); return new Response("{}", { status: 500, headers: { "Content-Type": "application/json" } }); }));
+    const view = await draw();
+    const confirm = vi.spyOn(window, "confirm").mockReturnValue(true);
+    await act(async () => { view.querySelector<HTMLElement>(`[aria-label="${t("forgetNode")}"]`)!.click(); });
+    await act(async () => { await new Promise(resolve => setTimeout(resolve, 20)); });
+    expect(confirm).toHaveBeenCalledTimes(1);
+    expect(calls.some(call => call.startsWith("DELETE"))).toBe(true);
+    expect(view.textContent).toContain(t("guard_node_forget_failed"));
+    confirm.mockRestore();
+    vi.unstubAllGlobals();
+  });
+
   it("says that no wall panel has reported yet", async () => {
     health.nodes = [item("radar-x", "radar"), item("s1", "solar")];
     const view = await draw();

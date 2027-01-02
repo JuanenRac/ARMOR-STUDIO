@@ -4,6 +4,7 @@
  * (it is not kept in the browser's storage). A token reads the health, the package and the log of the nodes it covers and can never give an order.
  * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
+import { copyToClipboard } from "./components/CopyButton";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   ApiError, controlNode, downloadDiagnosticLog, downloadDiagnosticPackage, issueDiagnosticToken, listDiagnosticTokens, readNodeControlOperation, readNodeDiagnostics, readNodeHealth, revokeDiagnosticToken,
@@ -46,9 +47,7 @@ export function TokenRules({ t }: { t: Translate }) {
 export function TokenSecret({ t, created, close }: { t: Translate; created: DiagnosticTokenCreated; close: () => void }) {
   const [copy, setCopy] = useState<"idle" | "done" | "failed">("idle");
   const copySecret = () => {
-    const clipboard = typeof navigator !== "undefined" ? navigator.clipboard : undefined;
-    if (!clipboard) { setCopy("failed"); return; }
-    clipboard.writeText(created.token).then(() => setCopy("done"), () => setCopy("failed"));
+    void copyToClipboard(created.token).then(ok => setCopy(ok ? "done" : "failed"));
   };
   return <section className="notice adm-secret dg-secret" role="alert" data-testid="dg-secret">
     <h4>{t("dg_created_title")}{created.label ? ` · ${created.label}` : ""}</h4>

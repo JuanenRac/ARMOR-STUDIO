@@ -355,7 +355,7 @@ export function SolarDesigner({ t, origin, design, setDesign, status, solarDevic
     if (!file) return;
     try {
       const parsed = parseSolarDoc(JSON.parse(await file.text()));
-      if (!parsed) { say(t("elImportBad")); return; }
+      if (!parsed) throw new Error("not a design");
       commit(parsed); select(null); window.setTimeout(fit, 0); say(t("elImported"));
     } catch { say(t("elImportBad")); }
     if (fileInput.current) fileInput.current.value = "";

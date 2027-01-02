@@ -6,6 +6,29 @@ All notable changes to this project are documented here.
 
 - The Network menu says when a node could not look for a second DHCP server, instead of showing nothing.
 
+### Added
+
+- **Putting a backup back from Studio**, shown to an administrator only when the server offers it: it asks first, takes the old passphrase if needed and can be cancelled while it waits.
+
+### Fixed
+
+- **Things that cannot be undone ask first**: importing an installation (which now needs a dry run of the same file), lowering how long evidence is kept, new limits for a battery port, removing the dynamic name, pausing the message broker, clearing somebody's PIN and going back to the default alarm levels.
+- **A list of recordings that could not be read** says so, and keeping a piece of evidence from outside the house asks for the password again instead of failing.
+- **Copy buttons work on plain http** and say when they cannot copy.
+- **File names with letters outside Latin** can be uploaded, and a signature file that is not one is refused instead of being dropped.
+- **Alarm pop-ups** drop the least severe first when there is no room for all.
+- **The full screen view of a camera** no longer calls it online when it is off or nothing says it answers, and the demo cameras leave when the server has none.
+- **Figures that were not reported** are shown as "--" instead of zero (load, battery and heat sink of an inverter, unread cells of a bank).
+- **Weather of the place before** is no longer shown after the place changes.
+- **A schedule with every day unticked** is refused instead of running every day, and an empty alarm level is not saved as zero.
+- **Electrical and network drawings**: breaker checks use the voltage of the drawn grid, roof panels are brought over in their exact number, and found devices never share a switch port.
+- **The designers** keep spaces while a name is typed, and the same refused file can be chosen again.
+- **The 2D plan** does not move a corner on a trembling click, adds corners only with the main button, ignores the repeated corner of a double click, does not turn objects while an outline is drawn and keeps the colour of the ground.
+- **The wall panel** keeps its state and buttons when one reading of the alarms fails, and a new version no longer reuses the cached copy of the old one.
+- **The services menu** counts paused programs, and forgetting a node asks first and says when it could not be done.
+- **Wording**: the battery write option is named where only its variable was, and several translations of the assistant use the same words as the buttons.
+- **Time left** never reads as sixty minutes, and the port saved from Studio is not applied to a public https address.
+
 ## [0.8.5.0] - Screens that say what is not known and keep what is being edited
 
 ### Fixed

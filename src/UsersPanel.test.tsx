@@ -221,6 +221,9 @@ describe("creating and editing users", () => {
     const clearLabel = t("pinClear");
     expect([...rows[0]!.querySelectorAll("button")].some(item => item.textContent === clearLabel)).toBe(false);
     api.clearUserPin.mockResolvedValue({});
+    confirm.ask.mockResolvedValueOnce(false).mockResolvedValueOnce(true);
+    await click([...rows[1]!.querySelectorAll("button")].find(item => item.textContent === clearLabel)!);
+    expect(api.clearUserPin).not.toHaveBeenCalled();
     await click([...rows[1]!.querySelectorAll("button")].find(item => item.textContent === clearLabel)!);
     expect(api.clearUserPin).toHaveBeenCalledWith("http://s", "u2");
   });

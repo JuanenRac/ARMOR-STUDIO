@@ -87,10 +87,17 @@ export function addRoofArray(design: Design, roofItems: readonly RoofItem[], nam
   const bottom = design.elements.reduce((most, element) => Math.max(most, element.y + (kindDef(element.kind)?.h ?? 0)), 0);
   const placed = addElement(design, "pv-array", 40, design.elements.length ? bottom + 80 : 40, name);
   if (!placed) return undefined;
-  const series = Math.min(60, found.panels);
+  // equal strings of at most 60 panels that add up to the count, as few as can be; when no such split keeps 10 panels a string, the rest goes in a second array
+  const fewest = Math.ceil(found.panels / 60);
+  let strings = fewest;
+  while (found.panels % strings && found.panels / (strings + 1) >= 10) strings += 1;
+  if (found.panels % strings) strings = fewest;
+  const series = Math.floor(found.panels / strings), rest = found.panels - series * strings;
   let next = setProp(placed.design, placed.id, "series", series);
-  next = setProp(next, placed.id, "strings", Math.max(1, Math.round(found.panels / series)));
+  next = setProp(next, placed.id, "strings", strings);
   next = setProp(next, placed.id, "module_wp", found.moduleWp);
+  const other = rest ? addElement(next, "pv-array", 260, design.elements.length ? bottom + 80 : 40, `${name} 2`) : undefined;
+  if (other) next = setProp(setProp(setProp(other.design, other.id, "series", rest), other.id, "strings", 1), other.id, "module_wp", found.moduleWp);
   return { design: next, id: placed.id };
 }
 

@@ -7,8 +7,7 @@ import { useId, useMemo, useState } from "react";
 import type { Translate } from "./components/camera";
 import {
   areaOf, cellFill, cellStats, type CellLimitsReading, cellTone, flowSeconds, flowsOf, formatPower, levelTone, nearestSample, niceScale, pathOf, seriesPoints, timeTicks,
-  type ChartSeries, type SolarInverterReading, type SolarSample, type Tone,
-} from "./solarModel";
+  type ChartSeries, type SolarInverterReading, type SolarSample, type Tone, reported } from "./solarModel";
 
 export const SOLAR_COLOURS = { pv: "#ffb020", load: "#00e5ff", battery: "#5df0c4", grid: "#9b8cff", bad: "#ff7a85", muted: "#6b8792" } as const;
 const TONE_COLOUR: Record<Tone, string> = { ok: "#5df0c4", warn: "#ffb020", bad: "#ff7a85" };
@@ -91,7 +90,7 @@ export function FlowDiagram({ inverter, t }: { inverter: SolarInverterReading; t
       <rect x="-58" y="-46" width="116" height="92" rx="14" fill="#0b202a" stroke={inverter.mode === "fault" ? SOLAR_COLOURS.bad : "#00e5ff"} strokeWidth="2.6" className="sl-node" />
       <path className="sl-wave-line" d="M-34 4 q8.5 -18 17 0 t17 0 t17 0 t17 0" fill="none" stroke="#00e5ff" strokeWidth="3.4" strokeLinecap="round" />
       <text y="-24" textAnchor="middle" className="sl-node-label">{t(`solarMode_${inverter.mode}`)}</text>
-      <text y="34" textAnchor="middle" className="sl-node-value" fill="#00e5ff">{Math.round(inverter.heatsink_c)} °C</text>
+      <text y="34" textAnchor="middle" className="sl-node-value" fill="#00e5ff">{reported(inverter, "heatsink_c") ? `${Math.round(inverter.heatsink_c)} °C` : "--"}</text>
     </g>
     <NodeBadge at={NODES.pv} colour={SOLAR_COLOURS.pv} label={t("solarPv")} value={formatPower(flow.pvW)}
       detail={detailOf([numberOf(inverter, "pv_v", 0, "V"), pvAmps && inverter.pv_a_source === "calculated" ? `${pvAmps} (${t("solx_calculated")})` : pvAmps])}>

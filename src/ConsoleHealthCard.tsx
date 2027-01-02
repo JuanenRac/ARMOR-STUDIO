@@ -3,6 +3,7 @@
  * here in the browser by the one function every call goes through. Nothing is sent anywhere: a person helping from afar can ask for the copied text.
  * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
+import { copyToClipboard } from "./components/CopyButton";
 import { useEffect, useState } from "react";
 import { callReport, clearCalls, summarizeCalls, type CallSummary } from "./callStats";
 import type { Translate } from "./components/camera";
@@ -15,7 +16,9 @@ export function ConsoleHealthCard({ t }: { t: Translate }) {
     return () => window.clearInterval(timer);
   }, []);
   const copy = async () => {
-    try { await navigator.clipboard.writeText(callReport(summary)); setCopied(true); window.setTimeout(() => setCopied(false), 2000); } catch { setCopied(false); }
+    const ok = await copyToClipboard(callReport(summary));
+    setCopied(ok);
+    if (ok) window.setTimeout(() => setCopied(false), 2000);
   };
   return <article className="stack-card" data-testid="ch-card">
     <h3>{t("ch_title")}</h3>

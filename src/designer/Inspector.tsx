@@ -201,11 +201,11 @@ export function Inspector(p: InspectorProps) {
       <WallMover t={t} points={model.terrain.points} onMove={(edge, distance) => edit(m => ({ ...m, terrain: { ...m.terrain, points: moveEdge(m.terrain.points, edge, distance) } }))} />
       <CornerTable t={t} points={model.terrain.points} selected={selection.vertex} keyPrefix="terrain"
         onSelect={index => p.onSelect({ kind: "terrain", vertex: index })}
-        onMove={(index, axis, value, key) => edit(m => ({ ...m, terrain: { points: moveVertex(m.terrain.points, index, { ...m.terrain.points[index], [axis]: value }) } }), key)}
-        onInsert={edge => { edit(m => ({ ...m, terrain: { points: insertVertex(m.terrain.points, edge).points } })); p.onSelect({ kind: "terrain", vertex: edge + 1 }); }}
-        onRemove={index => edit(m => { const points = m.terrain.points.filter((_, i) => i !== index); return points.length >= 3 && isSimplePolygon(points) ? { ...m, terrain: { points } } : m; })} />
+        onMove={(index, axis, value, key) => edit(m => ({ ...m, terrain: { ...m.terrain, points: moveVertex(m.terrain.points, index, { ...m.terrain.points[index], [axis]: value }) } }), key)}
+        onInsert={edge => { edit(m => ({ ...m, terrain: { ...m.terrain, points: insertVertex(m.terrain.points, edge).points } })); p.onSelect({ kind: "terrain", vertex: edge + 1 }); }}
+        onRemove={index => edit(m => { const points = m.terrain.points.filter((_, i) => i !== index); return points.length >= 3 && isSimplePolygon(points) ? { ...m, terrain: { ...m.terrain, points } } : m; })} />
       <div className="inspector-actions">
-        <button onClick={() => { const longest = model.terrain.points.reduce((best, _, i) => edgeOf(model.terrain.points, i).length > edgeOf(model.terrain.points, best).length ? i : best, 0); edit(m => ({ ...m, terrain: { points: insertVertex(m.terrain.points, longest).points } })); p.onSelect({ kind: "terrain", vertex: longest + 1 }); }}>{t("addCornerButton")}</button>
+        <button onClick={() => { const longest = model.terrain.points.reduce((best, _, i) => edgeOf(model.terrain.points, i).length > edgeOf(model.terrain.points, best).length ? i : best, 0); edit(m => ({ ...m, terrain: { ...m.terrain, points: insertVertex(m.terrain.points, longest).points } })); p.onSelect({ kind: "terrain", vertex: longest + 1 }); }}>{t("addCornerButton")}</button>
         <button onClick={() => p.onTool?.("terrain-poly")}>{t("redrawTerrain")}</button>
       </div>
       <ul className="inspector-hints"><li>{t("hintCorners")}</li></ul>

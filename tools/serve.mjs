@@ -65,8 +65,13 @@ export function pickServerOrigin(origins, hostHeader) {
   return origins.find(origin => new URL(origin).hostname.toLowerCase() === asked) ?? origins[0];
 }
 
-const serverOrigins = parseServerOrigins(process.env.ARMOR_SERVER_ORIGIN).map(origin => {
-  if (savedConnection.port === undefined) return origin;
+/** Whether the port saved from Studio is for this address: never for a public https one that has a plain http one of the house next to it. */
+export function takesSavedPort(origin, all, port) {
+  return port !== undefined && !(origin.startsWith("https:") && all.some(other => other.startsWith("http:")));
+}
+
+const serverOrigins = parseServerOrigins(process.env.ARMOR_SERVER_ORIGIN).map((origin, _index, all) => {
+  if (!takesSavedPort(origin, all, savedConnection.port)) return origin;
   const url = new URL(origin);
   url.port = String(savedConnection.port);
   return url.origin;

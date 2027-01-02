@@ -5,6 +5,8 @@
 import { useEffect, useState } from "react";
 import { CHEMISTRY_LIMITS, limitsInOrder, readPortSettings, sendPortSettings, type PortChemistry, type PortLimits, type PortSettingsOrder, type PortSettingsRequest } from "./api/portSettings";
 import type { Translate } from "./components/camera";
+import { askConfirm } from "./askConfirm";
+import { errorText } from "./apiErrorText";
 
 type Current = { chemistry?: PortChemistry; nominal_v?: number; cell_limits?: { low_alarm_v: number; low_warn_v: number; high_warn_v: number; high_alarm_v: number } };
 
@@ -23,6 +25,13 @@ export function PortSettingsForm({ t, origin, node, device, reading }: { t: Tran
   const [order, setOrder] = useState<PortSettingsOrder | null>(null);
   const [error, setError] = useState("");
   const waiting = order?.state === "waiting";
+  const [touched, setTouched] = useState(false);
+  const told = JSON.stringify([reading.chemistry, reading.nominal_v, reading.cell_limits]);
+  // what the node says arrives after the form is drawn: it is taken while the person has not chosen anything
+  useEffect(() => {
+    if (touched) return;
+    setChemistry(reading.chemistry ?? "lfp"); setNominal(reading.nominal_v ?? 0); setLimits(limitsOf(reading));
+  }, [told, touched]);   // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (!waiting) return;
@@ -32,25 +41,27 @@ export function PortSettingsForm({ t, origin, node, device, reading }: { t: Tran
     return () => clearInterval(timer);
   }, [waiting, order?.id, origin]);
 
-  const send = () => {
+  const send = async () => {
+    const now = limitsOf(reading), line = (kind: string, values: PortLimits) => `${kind}: ${LIMIT_KEYS.map(key => values[key]).join(" / ")} mV`;
+    if (!(await askConfirm(`${t("guard_port_ask")}\n\n${line((reading.chemistry ?? "-").toUpperCase(), now)}\n${line(chemistry.toUpperCase(), limits)}`, t))) return;
     setError(""); setOrder(null);
     sendPortSettings(origin, { node, device, chemistry, nominal_v: nominal as PortSettingsRequest["nominal_v"], cell_limits: limits })
       .then(setOrder)
-      .catch((why: { code?: string; message?: string }) => setError(why.code === "port_settings_disabled" ? t("sxp_ps_off") : why.message ?? String(why)));
+      .catch((why: { code?: string; message?: string }) => setError(why.code === "port_settings_disabled" ? t("sxp_ps_off") : errorText(t, why, "sxp_ps_err_")));
   };
 
   return <details className="bat-port-settings">
     <summary>{t("sxp_ps_title")}</summary>
     <p className="muted">{t("sxp_ps_help")}</p>
-    <label>{t("solx_chemistry")} <select value={chemistry} onChange={event => { const next = event.target.value as PortChemistry; setChemistry(next); setLimits(CHEMISTRY_LIMITS[next]); }}>
+    <label>{t("solx_chemistry")} <select value={chemistry} onChange={event => { const next = event.target.value as PortChemistry; setTouched(true); setChemistry(next); setLimits(CHEMISTRY_LIMITS[next]); }}>
       <option value="lfp">LiFePO4</option><option value="lto">LTO</option><option value="li-ion">Li-ion</option>
     </select></label>
-    <label>{t("sxp_ps_nominal")} <select value={nominal} onChange={event => setNominal(Number(event.target.value))}>
+    <label>{t("sxp_ps_nominal")} <select value={nominal} onChange={event => { setTouched(true); setNominal(Number(event.target.value)); }}>
       <option value={0}>–</option><option value={12}>12 V</option><option value={24}>24 V</option><option value={48}>48 V</option>
     </select></label>
-    {LIMIT_KEYS.map(key => <label key={key}>{t(`sxp_ps_${key}`)} <input type="number" min={1500} max={4500} step={10} value={limits[key]} onChange={event => setLimits({ ...limits, [key]: Number(event.target.value) })} /></label>)}
+    {LIMIT_KEYS.map(key => <label key={key}>{t(`sxp_ps_${key}`)} <input type="number" min={1500} max={4500} step={10} value={limits[key]} onChange={event => { setTouched(true); setLimits({ ...limits, [key]: Number(event.target.value) }); }} /></label>)}
     {!limitsInOrder(limits) && <p className="solar-notice bad" role="alert">{t("sxp_ps_order")}</p>}
-    <button type="button" disabled={waiting || !limitsInOrder(limits)} onClick={send}>{t("sxp_ps_send")}</button>
+    <button type="button" disabled={waiting || !limitsInOrder(limits)} onClick={() => void send()}>{t("sxp_ps_send")}</button>
     {error && <p className="solar-notice bad" role="alert">{error}</p>}
     {order && <p className={`solar-notice ${order.state === "refused" || order.state === "no_answer" ? "bad" : ""}`} role="status">{t(`sxp_ps_${order.state}`)}{order.refusal ? ` (${order.refusal})` : ""}</p>}
   </details>;

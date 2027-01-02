@@ -43,6 +43,7 @@ function useWeather(place: Place | null, enabled: boolean) {
   const [loading, setLoading] = useState(false);
   const [updated, setUpdated] = useState(0);
   const [tick, setTick] = useState(0);
+  useEffect(() => { setForecast(null); setAir(null); setFailed(false); setUpdated(0); }, [place?.latitude, place?.longitude]);
   useEffect(() => {
     if (!place || !enabled) return;
     const control = new AbortController();

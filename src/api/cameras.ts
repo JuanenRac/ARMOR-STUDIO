@@ -112,8 +112,7 @@ export async function deleteMedia(origin: string, item: MediaItem): Promise<void
 /** Keeps a piece of evidence out of the automatic pruning (30 days or 20 GB), or lets it go back in. */
 export async function setMediaProtected(origin: string, item: MediaItem, protect: boolean): Promise<void> {
   const kind = item.kind === "snapshot" ? "snapshots" : "recordings";
-  const response = await timedFetch(endpoint(origin, `/api/v1/media/${encodeURIComponent(item.cameraId)}/${kind}/${encodeURIComponent(item.file)}/protected`), { method: "PUT", headers: { Accept: "application/json", "Content-Type": "application/json" }, ...localSession, body: JSON.stringify({ protected: protect }) });
-  if (!response.ok) throw new Error("Media protection returned " + response.status);
+  await userCall(origin, "PUT", `/api/v1/media/${encodeURIComponent(item.cameraId)}/${kind}/${encodeURIComponent(item.file)}/protected`, { protected: protect });
 }
 /** The signed proof of custody of one piece of evidence (its digest now and the audit lines about it), as the text of a JSON file to hand over with it. */
 export async function readMediaProof(origin: string, item: MediaItem): Promise<string> {

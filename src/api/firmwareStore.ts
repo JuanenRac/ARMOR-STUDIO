@@ -3,7 +3,7 @@
  * archiving and restoring a version and reading the folder of the machine. Administrators only.
  * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
-import { ApiError, askElevation, endpoint, localSession, refusal, timedFetch, userCall } from "./transport";
+import { ApiError, askElevation, endpoint, headerName, localSession, refusal, timedFetch, userCall } from "./transport";
 
 export type StoreType = "radar" | "solar" | "electrical" | "alarm" | "hmi" | "solar-hmi" | "c6";
 export const STORE_TYPES: readonly StoreType[] = ["radar", "solar", "electrical", "alarm", "hmi", "solar-hmi", "c6"];
@@ -22,7 +22,7 @@ export const scanStoreFolder = (origin: string) => userCall<{ results: StoreScan
 export async function uploadStorePackage(origin: string, file: File, signature: File | null, retried = false): Promise<StoreAdded> {
   const signed = signature ? (await signature.text()).trim() : "";
   const response = await timedFetch(endpoint(origin, "/api/v1/admin/firmware/store/uploads"), {
-    method: "POST", headers: { Accept: "application/json", "Content-Type": "application/octet-stream", "X-Firmware-Name": file.name, ...(signed ? { "X-Firmware-Signature": signed } : {}) }, ...localSession, body: file,
+    method: "POST", headers: { Accept: "application/json", "Content-Type": "application/octet-stream", "X-Firmware-Name": headerName(file.name), ...(signed ? { "X-Firmware-Signature": signed } : {}) }, ...localSession, body: file,
     signal: AbortSignal.timeout(5 * 60_000),
   });
   if (response.ok) return await response.json() as StoreAdded;

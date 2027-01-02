@@ -107,9 +107,9 @@ export function drawFound(current: Design, devices: readonly NetworkDevice[], ne
     const hasEth = kindDef(element.kind)?.ports.some(port => port.id === "eth");
     if (wireless || !hasEth) {
       design = link(design, accessPoint ? accessPoint.id : routerId, "wifi", r.id, "wifi");
-    } else if (switchElement) {
+    } else if (switchElement && switchPort < 8) {
       switchPort += 1;
-      design = link(design, switchElement.id, `p${((switchPort - 1) % 8) + 1}`, r.id, "eth");
+      design = link(design, switchElement.id, `p${switchPort}`, r.id, "eth");
     } else if (freeLan.length > 0) {
       design = link(design, routerId, freeLan.shift()!, r.id, "eth");
     } else {

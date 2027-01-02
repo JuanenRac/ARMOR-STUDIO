@@ -13,7 +13,7 @@ export function removeSelected(model: SiteModel, selection: Selection): SiteMode
     case "terrain": {
       if (selection.vertex === undefined || model.terrain.points.length <= 3) return model;
       const points = model.terrain.points.filter((_, index) => index !== selection.vertex);
-      return isSimplePolygon(points) ? { ...model, terrain: { points } } : model;
+      return isSimplePolygon(points) ? { ...model, terrain: { ...model.terrain, points } } : model;
     }
     case "opening": return { ...model, openings: model.openings.filter(item => item.id !== selection.id) };
     case "roofItem": return { ...model, roofItems: model.roofItems.filter(item => item.id !== selection.id) };

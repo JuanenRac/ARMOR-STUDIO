@@ -243,6 +243,17 @@ describe("the cameras of the server", () => {
     await hook.unmount();
   });
 
+  it("takes the demo cameras away when the server has none", async () => {
+    api.listCameraViews.mockResolvedValue([]);
+    api.listConfiguredCameras.mockResolvedValue([]);
+    let cameras = [{ id: "demo" }] as unknown as Camera[];
+    const setCameras = vi.fn((update: Camera[] | ((current: Camera[]) => Camera[])) => { cameras = typeof update === "function" ? update(cameras) : update; });
+    const hook = mount(() => useServerCameras("http://s", setCameras as never));
+    await flush();
+    expect(cameras).toEqual([]);
+    await hook.unmount();
+  });
+
   it("an unreachable server leaves the list alone", async () => {
     api.listCameraViews.mockRejectedValue(new Error("down"));
     api.listConfiguredCameras.mockRejectedValue(new Error("down"));

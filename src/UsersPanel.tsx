@@ -148,7 +148,7 @@ export function UsersPanel({ t, origin }: Props) {
                   : <>
                       <div className="user-main"><strong>{user.username}</strong>{user.current && <small className="user-chip">{t("youLabel")}</small>}<span className={`role-badge ${user.role}`}>{roleName(user.role)}</span><small className="user-chip">{user.hasPin ? t("userHasPin") : t("userNoPin")}</small></div>
                       <small className="muted">{t("createdOn")} {day(user.createdAt)}</small>
-                      <div className="users-actions"><button onClick={() => startEdit(user)}>{t("editUser")}</button>{user.hasPin && <button onClick={() => void clearUserPin(origin, user.id).then(() => { say(t("pinCleared")); return reload(); }).catch(explain)}>{t("pinClear")}</button>}<button className="danger-button" disabled={user.current} onClick={() => void remove(user)}>{t("deleteUser")}</button></div>
+                      <div className="users-actions"><button onClick={() => startEdit(user)}>{t("editUser")}</button>{user.hasPin && <button onClick={() => void askConfirm(`${t("guard_pin_clear_ask")}\n\n${user.username}`, t).then(yes => { if (yes) void clearUserPin(origin, user.id).then(() => { say(t("pinCleared")); return reload(); }).catch(explain); })}>{t("pinClear")}</button>}<button className="danger-button" disabled={user.current} onClick={() => void remove(user)}>{t("deleteUser")}</button></div>
                     </>}
               </li>)}
             </ul>

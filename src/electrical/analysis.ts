@@ -165,12 +165,14 @@ export function analyse(design: Design): { issues: Issue[]; totals: Totals } {
     }
     return total;
   };
+  const grid = design.elements.find(element => element.kind === "grid");
+  const acVolts = (grid && numberProp(grid, "voltage_v")) || 230;
   const below = (element: Element, entry: string): number => sumFrom(exitsOf(element, entry).flatMap(exit => linksAt({ element: element.id, port: exit }).map(link => link.other)));
   for (const element of design.elements) {
     if (!BREAKERS.has(element.kind) || isOpen(element)) continue;
     const entry = entryOf.get(element.id);
     if (!entry) continue;
-    const amps = currentOf(below(element, entry));
+    const amps = currentOf(below(element, entry), acVolts);
     const limit = numberProp(element, "rating_a");
     if (amps > limit && limit > 0) issues.push({ level: "warn", code: "breaker_small", element: element.id, args: [name(element), limit, Math.round(amps * 10) / 10] });
   }

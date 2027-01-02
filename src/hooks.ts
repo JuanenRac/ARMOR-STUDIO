@@ -131,14 +131,14 @@ export function useServerCameras(origin: string, setCameras: Dispatch<SetStateAc
   useEffect(() => {
     let cancelled = false;
     void listCameraViews(origin)
-      .then(reported => { if (!cancelled) setCameras(current => mergeServerCameras(current, reported)); })
+      .then(reported => { if (!cancelled) setCameras(current => (reported.length ? mergeServerCameras(current, reported) : [])); })
       .catch(() => { /* The server may not be running while Studio starts. */ });
     const restore = async () => {
       try {
         const configured = await listConfiguredCameras(origin);
         if (cancelled) return;
         setOperatorUnlocked(true);
-        setCameras(current => mergeServerCameras(current, configured));
+        setCameras(current => (configured.length ? mergeServerCameras(current, configured) : []));
       } catch { if (!cancelled) setOperatorUnlocked(false); }
     };
     void restore();

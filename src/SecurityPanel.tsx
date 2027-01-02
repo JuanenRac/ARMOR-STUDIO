@@ -556,6 +556,8 @@ function RetentionLimits({ t, state, apply, busy }: { t: (key: string) => string
     }
     setInvalid(false);
     if (!Object.keys(change).length) return;
+    const lower = keys.some(key => key in change && change[key] < Number(state.settings[key]));
+    if (lower && !(await askConfirm(t("guard_retention_ask"), t))) return;
     if (await apply(change as Partial<SecurityOptions>, false)) setTyped({});
   };
   const locked = state.locked.some(key => keys.includes(key as RetentionKey));

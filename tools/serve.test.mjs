@@ -1,3 +1,5 @@
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { execFileSync } from "node:child_process";
 import { mkdtemp, mkdir, readFile, writeFile } from "node:fs/promises";
@@ -212,5 +214,16 @@ describe("readSavedConnection", () => {
     expect(readSavedConnection(file)).toEqual({ port: undefined, studioPort: undefined });
     writeFileSync(file, "{ broken");
     expect(readSavedConnection(file)).toEqual({});
+  });
+});
+
+describe("the saved port and a public address", () => {
+  it("is not given to a public https address that has a plain one of the house next to it", async () => {
+    const { takesSavedPort } = await import("./serve.mjs");
+    const all = ["http://192.168.0.10:8080", "https://home.example"];
+    expect(takesSavedPort("https://home.example", all, 9000)).toBe(false);
+    expect(takesSavedPort("http://192.168.0.10:8080", all, 9000)).toBe(true);
+    expect(takesSavedPort("https://home.example", ["https://home.example"], 9000)).toBe(true);
+    expect(takesSavedPort("http://192.168.0.10:8080", all, undefined)).toBe(false);
   });
 });
