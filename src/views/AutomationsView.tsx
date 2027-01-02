@@ -55,6 +55,7 @@ export function AutomationsView({ t, origin, automations, reload, devices, now }
     event.preventDefault();
     if (!form) return;
     const { id, ...input } = form;
+    if (input.trigger?.type === "schedule" && input.trigger.days && input.trigger.days.length === 0) { say(t("guard_days_none")); return; }
     try { if (id) await updateAutomation(origin, id, input); else await createAutomation(origin, input); say(t("automationSaved")); setForm(null); reload(); }
     catch (error) { explain(error); }
   };
@@ -113,7 +114,7 @@ export function AutomationsView({ t, origin, automations, reload, devices, now }
         {trigger?.type === "schedule" && <>
           <label>{t("sched_time")}<input type="time" value={trigger.at} onChange={event => setTrigger({ ...trigger, at: event.target.value || "20:00" })} /></label>
           <label>{t("sched_jitter")}<input type="number" min={0} max={120} step={1} value={trigger.jitter_min ?? 0} onChange={event => setTrigger({ ...trigger, jitter_min: Math.max(0, Math.min(120, Math.round(Number(event.target.value) || 0))) })} /></label>
-          <fieldset><legend>{t("sched_days")}</legend>{[0, 1, 2, 3, 4, 5, 6].map(day => <label key={day}><input type="checkbox" checked={!trigger.days || trigger.days.includes(day)} onChange={event => { const now = trigger.days ?? [0, 1, 2, 3, 4, 5, 6]; const next = event.target.checked ? [...new Set([...now, day])].sort() : now.filter(item => item !== day); setTrigger({ ...trigger, days: next.length === 7 || next.length === 0 ? undefined : next }); }} />{t(`sched_day${day}`)}</label>)}</fieldset>
+          <fieldset><legend>{t("sched_days")}</legend>{[0, 1, 2, 3, 4, 5, 6].map(day => <label key={day}><input type="checkbox" checked={!trigger.days || trigger.days.includes(day)} onChange={event => { const now = trigger.days ?? [0, 1, 2, 3, 4, 5, 6]; const next = event.target.checked ? [...new Set([...now, day])].sort() : now.filter(item => item !== day); setTrigger({ ...trigger, days: next.length === 7 ? undefined : next }); }} />{t(`sched_day${day}`)}</label>)}</fieldset>
           <p className="muted">{t("sched_help")}</p>
         </>}
         {trigger?.type === "presence" && <>

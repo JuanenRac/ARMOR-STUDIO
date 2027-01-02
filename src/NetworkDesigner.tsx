@@ -339,7 +339,7 @@ export function NetworkDesigner({ t, design, setDesign, status, overview, camera
     if (!file) return;
     try {
       const parsed = parseNetworkDoc(JSON.parse(await file.text()));
-      if (!parsed) { say(t("elImportBad")); return; }
+      if (!parsed) throw new Error("not a design");
       commit(parsed); setSelection(null); fitted.current = false; window.setTimeout(fit, 0); say(t("elImported"));
     } catch { say(t("elImportBad")); }
     if (fileInput.current) fileInput.current.value = "";
@@ -466,7 +466,7 @@ export function NetworkDesigner({ t, design, setDesign, status, overview, camera
     const title = t(`ndp_${prop.key}`);
     if (prop.type === "number") return <label key={prop.key}>{title}<NumberDraft key={`${element.id}:${prop.key}`} min={prop.min} max={prop.max} step={prop.step ?? 1} value={typeof value === "number" ? value : 0} onCommit={next => commit(setProp(designRef.current, element.id, prop.key, next), `prop:${element.id}:${prop.key}`)} /></label>;
     if (prop.type === "choice") return <label key={prop.key}>{title}<select value={String(value)} onChange={event => commit(setProp(designRef.current, element.id, prop.key, event.target.value))}>{prop.choices.map(choice => <option key={choice} value={choice}>{choiceText(choice)}</option>)}</select></label>;
-    return <label key={prop.key}>{title}<PasswordInput t={t} secret={prop.secret} autoComplete="off" maxLength={prop.max} value={String(value ?? "")} onChange={event => commit(setProp(designRef.current, element.id, prop.key, event.target.value.trim()), `prop:${element.id}:${prop.key}`)} /></label>;
+    return <label key={prop.key}>{title}<PasswordInput t={t} secret={prop.secret} autoComplete="off" maxLength={prop.max} value={String(value ?? "")} onChange={event => commit(setProp(designRef.current, element.id, prop.key, prop.key === "node_id" || prop.key === "ip" ? event.target.value.trim() : event.target.value), `prop:${element.id}:${prop.key}`)} /></label>;
   };
   const elementPanel = (element: Element): ReactNode => {
     const def = kindDef(element.kind)!;

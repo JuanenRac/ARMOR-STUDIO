@@ -151,7 +151,7 @@ export function SiteDesignerInteractive(props: Props) {
   const finishPolygon = (kind: "terrain" | "building", points: Point[]) => {
     if (!isSimplePolygon(points)) { props.setNotice(t("polygonInvalid")); return; }
     if (kind === "terrain") {
-      commit({ ...modelRef.current, terrain: { points: points.map(point => ({ x: round2(point.x), y: round2(point.y) })) } });
+      commit({ ...modelRef.current, terrain: { ...modelRef.current.terrain, points: points.map(point => ({ x: round2(point.x), y: round2(point.y) })) } });
       select({ kind: "terrain" }); setFitSignal(value => value + 1); props.setNotice(t("terrainCreated"));
     } else {
       const created = createBuilding(modelRef.current, points, `${t("building")} ${modelRef.current.buildings.length + 1}`);
@@ -167,7 +167,7 @@ export function SiteDesignerInteractive(props: Props) {
     const current = modelRef.current;
     if (owner.kind === "terrain") {
       const points = [...current.terrain.points.slice(0, edge + 1), { x: round2(at.x), y: round2(at.y) }, ...current.terrain.points.slice(edge + 1)];
-      commit({ ...current, terrain: { points } }); setSelection({ kind: "terrain", vertex: edge + 1 });
+      commit({ ...current, terrain: { ...current.terrain, points } }); setSelection({ kind: "terrain", vertex: edge + 1 });
     } else {
       const inserted = insertBuildingVertex(current, owner.id, edge, at);
       commit(inserted.model); setSelection({ kind: "building", id: owner.id, vertex: inserted.index });
@@ -245,7 +245,7 @@ export function SiteDesignerInteractive(props: Props) {
     const current = modelRef.current;
     let next = current;
     switch (kind) {
-      case "terrain": next = { ...current, terrain: { points: translatePoints(current.terrain.points, delta.x, delta.y) } }; break;
+      case "terrain": next = { ...current, terrain: { ...current.terrain, points: translatePoints(current.terrain.points, delta.x, delta.y) } }; break;
       case "building": next = moveBuilding(current, id, delta.x, delta.y); break;
       case "feature": {
         // The strips of one sidewalk move together.
@@ -287,9 +287,9 @@ export function SiteDesignerInteractive(props: Props) {
   const dragPlan = (target: DragTarget, point: Point, delta: Point) => {
     const current = modelRef.current;
     switch (target.kind) {
-      case "terrain-vertex": commit({ ...current, terrain: { points: moveVertex(current.terrain.points, target.index, point) } }, { history: false }); break;
+      case "terrain-vertex": commit({ ...current, terrain: { ...current.terrain, points: moveVertex(current.terrain.points, target.index, point) } }, { history: false }); break;
       case "feature-side": commit(resizeFeatureSide(current, target.id, target.side, point), { history: false }); break;
-      case "terrain-edge": { const e = edgeOf(current.terrain.points, target.edge); commit({ ...current, terrain: { points: moveEdge(current.terrain.points, target.edge, (point.x - e.a.x) * e.nx + (point.y - e.a.y) * e.ny) } }, { history: false }); break; }
+      case "terrain-edge": { const e = edgeOf(current.terrain.points, target.edge); commit({ ...current, terrain: { ...current.terrain, points: moveEdge(current.terrain.points, target.edge, (point.x - e.a.x) * e.nx + (point.y - e.a.y) * e.ny) } }, { history: false }); break; }
       case "building-edge": { const building = current.buildings.find(item => item.id === target.id); if (building && target.edge < building.points.length) { const e = edgeOf(building.points, target.edge); commit(moveSide(current, target.id, target.edge, (point.x - e.a.x) * e.nx + (point.y - e.a.y) * e.ny), { history: false }); } break; }
       case "building-vertex": { const building = current.buildings.find(item => item.id === target.id); if (building) commit(setFootprint(current, target.id, moveVertex(building.points, target.index, point)), { history: false }); break; }
       case "building-rotate": {
@@ -380,7 +380,7 @@ export function SiteDesignerInteractive(props: Props) {
         return;
       }
       const turnKey: Record<string, [TurnAxis, number]> = { "[": ["yaw", TURN_STEP], "]": ["yaw", -TURN_STEP], ",": ["pitch", -TURN_STEP], ".": ["pitch", TURN_STEP], ";": ["roll", TURN_STEP], "'": ["roll", -TURN_STEP] };
-      if (turnKey[event.key]) { event.preventDefault(); turn(turnKey[event.key][0], turnKey[event.key][1]); return; }
+      if (turnKey[event.key] && !(tool.endsWith("poly") || tool.endsWith("rect"))) { event.preventDefault(); turn(turnKey[event.key][0], turnKey[event.key][1]); return; }
       const chosen = event.key.length === 1 ? toolForKey(event.key, view) : undefined;
       if (chosen) setTool(chosen);
     };

@@ -4,7 +4,7 @@
  * It never keeps anything the server answers: every request to /api/ (and the address and health files) goes straight to the network, so no state of the house is ever read from a copy.
  * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
-const CACHE = "armor-studio-shell-v1";
+const CACHE = `armor-studio-shell-${new URLSearchParams(self.location.search || "").get("v") || "v1"}`;
 const SHELL = ["/", "/manifest.webmanifest", "/icon.svg"];
 const NEVER = ["/api/", "/armor-config.json", "/healthz"];
 

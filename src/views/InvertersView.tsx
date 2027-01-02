@@ -9,6 +9,7 @@ import type { Translate } from "../components/camera";
 import { usePolled } from "../hooks";
 import { EnergyBars, FlowDiagram, Gauge, InverterLogo, LineChart, SOLAR_COLOURS } from "../solarGraphics";
 import { figure, gridLine, hasAcSide, houseSupply, outputLine, pvFields } from "../solarSupply";
+import { askConfirm } from "../askConfirm";
 import { displayName, makerText, phaseText, flowsOf, formatEnergy, formatPower, humanize, levelTone, niceScale, ratingRows, reported, type SolarCatalog, type SolarDeviceView, type SolarInverterReading, type SolarRegistration, type SolarTotals } from "../solarModel";
 import { SolarEquipment } from "../SolarEquipment";
 import { SolarNodes } from "../SolarNodes";
@@ -87,10 +88,10 @@ function InvFleet({ t, inverters, current, choose }: { t: Translate; inverters: 
           <span>{hasAcSide(r) ? outputLine(r) : "--"}</span>
           <span className="inv-fields">{pvFields(r).map(field => <small key={field.field}>{field.field}: {field.volts.toFixed(1)} V · {field.amps.toFixed(1)} A</small>)}</span>
           <span>{formatPower(r.pv_w)}</span>
-          <span className="bat-soc"><span className="solar-bar"><i style={{ width: `${Math.min(100, Math.round(r.load_percent))}%`, background: r.load_percent > 85 ? SOLAR_COLOURS.bad : SOLAR_COLOURS.load }} /></span><b>{formatPower(r.out_w)}</b></span>
-          <span>{Math.round(r.battery_percent)} % · {r.battery_v.toFixed(1)} V</span>
+          <span className="bat-soc"><span className="solar-bar"><i style={{ width: `${reported(r, "load_percent") ? Math.min(100, Math.round(r.load_percent)) : 0}%`, background: r.load_percent > 85 ? SOLAR_COLOURS.bad : SOLAR_COLOURS.load }} /></span><b>{formatPower(r.out_w)}</b></span>
+          <span>{reported(r, "battery_percent") ? `${Math.round(r.battery_percent)} %` : "--"} · {reported(r, "battery_v") ? `${r.battery_v.toFixed(1)} V` : "--"}</span>
           <span>{hasAcSide(r) ? `${r.grid_v.toFixed(0)} V` : "--"}</span>
-          <span className={r.heatsink_c > 80 ? "bad" : r.heatsink_c > 60 ? "warn" : ""}>{Math.round(r.heatsink_c)} °C</span>
+          <span className={r.heatsink_c > 80 ? "bad" : r.heatsink_c > 60 ? "warn" : ""}>{reported(r, "heatsink_c") ? `${Math.round(r.heatsink_c)} °C` : "--"}</span>
           <span className={r.warnings.length > 0 ? "warn" : ""}>{r.warnings.length > 0 ? r.warnings.length : "–"}</span>
         </button>;
       })}
@@ -120,9 +121,9 @@ function InverterPanel({ t, inverter, now, history, minutes, setMinutes }: { t: 
       <FlowDiagram inverter={r} t={t} />
       <div className="solar-gauges" data-tour="inv-gauges">
         <Gauge value={r.pv_w} max={niceScale([0, seen]).high || 1000} label={t("solarPv")} display={formatPower(r.pv_w)} colour={SOLAR_COLOURS.pv} />
-        <Gauge value={r.load_percent} max={100} label={t("solarLoad")} display={`${Math.round(r.load_percent)} %`} colour={r.load_percent > 85 ? SOLAR_COLOURS.bad : SOLAR_COLOURS.load} />
+        <Gauge value={reported(r, "load_percent") ? r.load_percent : 0} max={100} label={t("solarLoad")} display={reported(r, "load_percent") ? `${Math.round(r.load_percent)} %` : "--"} colour={r.load_percent > 85 ? SOLAR_COLOURS.bad : SOLAR_COLOURS.load} />
         <Gauge value={reported(r, "battery_percent") ? r.battery_percent : 0} max={100} label={t("solarBattery")} display={reported(r, "battery_percent") ? `${Math.round(r.battery_percent)} %` : "--"} colour={TONE[levelTone(r.battery_percent)]} />
-        <Gauge value={r.heatsink_c} max={100} label={t("solarHeatsink")} display={`${Math.round(r.heatsink_c)} °C`} colour={r.heatsink_c > 80 ? SOLAR_COLOURS.bad : r.heatsink_c > 60 ? SOLAR_COLOURS.pv : SOLAR_COLOURS.battery} />
+        <Gauge value={reported(r, "heatsink_c") ? r.heatsink_c : 0} max={100} label={t("solarHeatsink")} display={reported(r, "heatsink_c") ? `${Math.round(r.heatsink_c)} °C` : "--"} colour={r.heatsink_c > 80 ? SOLAR_COLOURS.bad : r.heatsink_c > 60 ? SOLAR_COLOURS.pv : SOLAR_COLOURS.battery} />
       </div>
       </div>
     </section>
@@ -228,7 +229,8 @@ export function EnergyAlarmsCard({ t, origin }: { t: Translate; origin: string }
   const [draft, setDraft] = useState<EnergyAlarmSettings | null>(null);
   const [state, setState] = useState<"" | "saved" | "failed">("");
   const current = draft ?? loaded.data?.settings ?? null;
-  if (!current) return null;
+  if (!current) return loaded.failed ? <section className="solar-card energy-alarms"><p className="solar-notice bad" role="alert">{t("guard_levels_unread")}</p></section> : null;
+  const empty = ALARM_FIELDS.some(field => current[field.key] !== undefined && Number.isNaN(current[field.key]));
   const save = async (settings: Partial<EnergyAlarmSettings>) => {
     try { const answer = await saveEnergyAlarms(origin, settings); setDraft(answer.settings); setState("saved"); } catch { setState("failed"); }
   };
@@ -236,9 +238,10 @@ export function EnergyAlarmsCard({ t, origin }: { t: Translate; origin: string }
     <div className="solar-card-head"><h3>{t("eaTitle")}</h3></div>
     <p className="muted small">{t("eaHelp")}</p>
     <div className="inspector-grid">
-      {ALARM_FIELDS.filter(field => current[field.key] !== undefined).map(field => <label key={field.key}>{t(field.label)}<input type="number" min={field.min} max={field.max} value={current[field.key]} onChange={event => { setState(""); setDraft({ ...current, [field.key]: Number(event.target.value) }); }} /></label>)}
+      {ALARM_FIELDS.filter(field => current[field.key] !== undefined).map(field => <label key={field.key}>{t(field.label)}<input type="number" min={field.min} max={field.max} value={Number.isNaN(current[field.key]) ? "" : current[field.key]} onChange={event => { setState(""); setDraft({ ...current, [field.key]: event.target.value.trim() === "" ? Number.NaN : Number(event.target.value) }); }} /></label>)}
     </div>
-    <div className="inspector-actions"><button className="primary" onClick={() => void save(current)}>{t("eaSave")}</button><button onClick={() => void save({})}>{t("eaDefaults")}</button></div>
+    <div className="inspector-actions"><button className="primary" disabled={empty} onClick={() => void save(current)}>{t("eaSave")}</button><button onClick={() => void askConfirm(t("guard_defaults_ask"), t).then(yes => { if (yes) void save({}); })}>{t("eaDefaults")}</button></div>
+    {empty && <p className="solar-notice bad" role="alert">{t("guard_levels_empty")}</p>}
     {state === "saved" && <p className="muted small" role="status">{t("eaSaved")}</p>}
     {state === "failed" && <p className="solar-notice bad" role="alert">{t("eaFailed")}</p>}
   </section>;

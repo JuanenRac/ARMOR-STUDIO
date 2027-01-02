@@ -38,7 +38,7 @@ export function KioskScreen({ origin, onSignOut }: { origin: string; onSignOut: 
   const [asking, setAsking] = useState(false);
   const [failed, setFailed] = useState(false);
 
-  const connected = connection === "synced" && !alarms.failed;
+  const connected = connection === "synced";
   const shown = alarmsToShow(alarms.data?.active);
   const resting = isResting(now, lastTouch, KIOSK_CONFIG.idle_after_s, alarmWaiting(alarms.data?.active));
   const canArm = capabilities.can("arm"), canDisarm = capabilities.can("disarm"), canAcknowledge = capabilities.can("acknowledge");
@@ -77,6 +77,7 @@ export function KioskScreen({ origin, onSignOut }: { origin: string; onSignOut: 
   return <main className={`kiosk${resting ? " resting" : ""}${armed === null ? " unknown" : armed ? " armed" : " disarmed"}`} aria-label={t("kiosk_title")}>
     {!connected && <p className="kiosk-banner" role="status">{t("kiosk_offline")}</p>}
     {failed && <p className="kiosk-banner failed" role="alert">{t("kiosk_failed")}</p>}
+    {connected && alarms.failed && <p className="kiosk-banner" role="status">{t("guard_alarms_old")}</p>}
     <p className="kiosk-clock" aria-hidden={!resting}>{clock}</p>
     {resting ? <p className="kiosk-wake">{t("kiosk_wake")}</p> : <>
       <h1 className="kiosk-state">{armed === null ? t("kiosk_unknown") : armed ? t("kiosk_armed") : t("kiosk_disarmed")}</h1>

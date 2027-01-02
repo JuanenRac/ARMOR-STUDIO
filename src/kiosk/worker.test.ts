@@ -6,11 +6,11 @@ import { describe, expect, it, vi } from "vitest";
 type Handler = (event: Record<string, unknown>) => void;
 
 /** Runs public/sw.js against a small fake of the worker scope and gives the handlers it registered. */
-function loadWorker() {
+function loadWorker(search = "") {
   const handlers: Record<string, Handler> = {};
   const cache = { addAll: vi.fn(async () => undefined), put: vi.fn(async () => undefined) };
   const caches = { open: vi.fn(async () => cache), match: vi.fn(async () => undefined), keys: vi.fn(async () => ["armor-studio-shell-v0", "armor-studio-shell-v1", "other"]), delete: vi.fn(async () => true) };
-  const scope = { addEventListener: (type: string, handler: Handler) => { handlers[type] = handler; }, location: { origin: "https://panel.example" }, skipWaiting: vi.fn(async () => undefined), clients: { claim: vi.fn(async () => undefined) } };
+  const scope = { addEventListener: (type: string, handler: Handler) => { handlers[type] = handler; }, location: { origin: "https://panel.example", search }, skipWaiting: vi.fn(async () => undefined), clients: { claim: vi.fn(async () => undefined) } };
   const source = readFileSync(new URL("../../public/sw.js", import.meta.url), "utf8");
   new Function("self", "caches", "fetch", source)(scope, caches, vi.fn(async () => new Response("ok")));
   return { handlers, caches, cache };
@@ -57,5 +57,15 @@ describe("the service worker of the wall panel", () => {
     await waited;
     expect(caches.delete).toHaveBeenCalledTimes(1);
     expect(caches.delete).toHaveBeenCalledWith("armor-studio-shell-v0");
+  });
+});
+
+describe("the copy of a new version", () => {
+  it("is kept apart from the one of the version before", async () => {
+    const { handlers, caches } = loadWorker("?v=9.9.9.0");
+    let waited: Promise<unknown> = Promise.resolve();
+    handlers.install({ waitUntil: (promise: Promise<unknown>) => { waited = promise; } });
+    await waited;
+    expect(caches.open).toHaveBeenCalledWith("armor-studio-shell-9.9.9.0");
   });
 });

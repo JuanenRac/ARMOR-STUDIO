@@ -4,6 +4,7 @@
  * The work is done by the maintenance helper; this only asks for it and says what happened in plain words.
  * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
+import { copyToClipboard } from "./components/CopyButton";
 import { PasswordInput } from "./components/PasswordInput";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { ddnsRemove, ddnsSetup, ddnsUpdate, listNodePanels, remoteTls, nodePanelFingerprint, remoteSetupState, removeNodePanel, saveNodePanel, vpnAddPeer, vpnRemovePeer,
@@ -30,6 +31,7 @@ const Notice = ({ message }: { message: { text: string; bad: boolean } }) => (me
 /** The configuration of a device: the QR code to scan (drawn from the SVG the machine made) and the text to copy. It holds a private key, so it is shown once and closed. */
 function PeerConfig({ t, view, qr, onClose }: { t: T; view: VpnPeerConfig; qr: boolean; onClose: () => void }) {
   const [copied, setCopied] = useState(false);
+  const [failed, setFailed] = useState(false);
   const picture = view.qr_svg ? `data:image/svg+xml;utf8,${encodeURIComponent(view.qr_svg)}` : null;
   return <section className="notice" data-testid="vpn-config">
     <h4>{t("rem_vpn_config_title")}: {view.name}</h4>
@@ -37,7 +39,8 @@ function PeerConfig({ t, view, qr, onClose }: { t: T; view: VpnPeerConfig; qr: b
     {picture ? <img src={picture} alt="WireGuard QR" width={240} height={240} style={{ background: "#fff", padding: 8 }} /> : !qr && <p className="muted">{t("rem_vpn_qr_missing")}</p>}
     <textarea readOnly rows={9} value={view.config} onFocus={event => event.currentTarget.select()} style={{ width: "100%", fontFamily: "monospace" }} />
     <p>
-      <button type="button" onClick={() => { void navigator.clipboard?.writeText(view.config).then(() => setCopied(true)).catch(() => undefined); }}>{copied ? t("rem_copied") : t("rem_copy")}</button>
+      <button type="button" onClick={() => { void copyToClipboard(view.config).then(ok => { setCopied(ok); setFailed(!ok); }); }}>{copied ? t("rem_copied") : t("rem_copy")}</button>
+      {failed && <span className="notice bad" role="alert">{t("copyFailed")}</span>}
       {" "}<button type="button" className="primary" onClick={onClose}>{t("rem_close")}</button>
     </p>
   </section>;
@@ -118,7 +121,7 @@ function Ddns({ t, origin, state, reload }: Props & { state: RemoteSetupState; r
       <p className="notice">{fill(t("rem_ddns_state"), dyn.name || "-", dyn.provider ?? "", dyn.last_address || "-")}</p>
       <p>
         <button type="button" disabled={busy} onClick={() => void run(async () => { await withTotp(headers => ddnsUpdate(origin, headers), wrong => askTotp(t, wrong)); })}>{t("rem_ddns_update")}</button>{" "}
-        <button type="button" className="danger" disabled={busy} onClick={() => void run(async () => { await withTotp(headers => ddnsRemove(origin, headers), wrong => askTotp(t, wrong)); })}>{t("rem_ddns_stop")}</button>
+        <button type="button" className="danger" disabled={busy} onClick={() => void askConfirm(t("guard_ddns_stop_ask"), t).then(yes => { if (yes) void run(async () => { await withTotp(headers => ddnsRemove(origin, headers), wrong => askTotp(t, wrong)); }); })}>{t("rem_ddns_stop")}</button>
       </p>
     </> : <form onSubmit={save}>
       <p className="muted">{t("rem_ddns_off")}</p>
@@ -142,7 +145,7 @@ function PhonePairing({ t, origin }: Props) {
   const [message, say] = useMessage();
   const [busy, setBusy] = useState(false);
   const show = async () => { say(""); setBusy(true); try { setFound(await remoteTls(origin, host.trim().toLowerCase())); } catch (error) { setFound(null); say(explain(t, error), true); } finally { setBusy(false); } };
-  const copy = async () => { try { await navigator.clipboard.writeText(found?.text ?? ""); say(t("rem_pair_copied")); } catch { say(""); } };
+  const copy = async () => { if (await copyToClipboard(found?.text ?? "")) say(t("rem_pair_copied")); else say(t("copyFailed"), true); };
   return <article className="stack-card sec-card" data-testid="remote-pairing">
     <h3>{t("rem_pair_title")}</h3>
     <p className="muted">{t("rem_pair_help")}</p>

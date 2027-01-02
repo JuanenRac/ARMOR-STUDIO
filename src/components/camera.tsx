@@ -67,7 +67,7 @@ export function CameraTile({ camera, selected, select, toggle, snapshot, record,
   return <article className={`camera-tile ${selected ? "selected" : ""}`} onClick={select} onDoubleClick={expand}>
     <div className="camera-image">
       {powered && camera.liveVideoAvailable && streamUrl ? lensWindows(camera, () => <LiveImage src={streamUrl} alt={`${t("cameraMonitor")}: ${camera.name}`} onLost={() => renewStream(camera.id)} />, t) : powered && camera.snapshotUrl && !blockedOnSecurePage(streamUrl || camera.snapshotUrl) ? <img src={streamUrl || camera.snapshotUrl} alt={`${t("snapshot")}: ${camera.name}`} /> : <div className="camera-placeholder"><span>◉</span><p>{configured ? t("noStream") : t("selectCameraFirst")}</p></div>}
-      <span className={`live-chip ${powered && !unreachable ? "online" : "offline"}`}>{unreachable ? t("unreachable") : powered ? t("online") : t("powerOff")}</span>
+      <span className={`live-chip ${powered && reachability === "online" ? "online" : "offline"}`}>{!powered ? t("powerOff") : unreachable ? t("unreachable") : reachability === "online" ? t("online") : t("guard_camera_nodata")}</span>
       <div className="camera-overlay-actions" aria-label={`${t("cameraMonitor")}: ${camera.name}`}>
         <button className={powered ? "" : "power-off"} title={powered ? t("powerOff") : t("powerOn")} aria-label={powered ? t("powerOff") : t("powerOn")} disabled={!powered && !configured} onClick={event => { event.stopPropagation(); toggle(); }}>⏻</button>
         <button title={t("snapshot")} aria-label={t("snapshot")} disabled={!powered || !camera.liveVideoAvailable} onClick={event => { event.stopPropagation(); snapshot(); }}>◉</button>
@@ -147,8 +147,8 @@ export function CameraPtz({ enabled: wanted, invoke, t, pan = true, zoom = true 
   </div>;
 }
 
-export function CameraFullscreen({ camera, cameras, origin, recording, t, close, fullScreen, step, snapshot, toggleRecording, invokePtz }: {
-  camera: Camera; cameras: readonly Camera[]; origin: string; recording: boolean; t: Translate; close: () => void; fullScreen: () => void;
+export function CameraFullscreen({ camera, cameras, origin, recording, reachability, t, close, fullScreen, step, snapshot, toggleRecording, invokePtz }: {
+  camera: Camera; cameras: readonly Camera[]; origin: string; recording: boolean; reachability?: Reachability; t: Translate; close: () => void; fullScreen: () => void;
   step: (offset: number) => void; snapshot: () => void; toggleRecording: () => void; invokePtz: (command: string) => Promise<void>;
 }) {
   const [ptzOpen, setPtzOpen] = useState(false);
@@ -178,7 +178,7 @@ export function CameraFullscreen({ camera, cameras, origin, recording, t, close,
   }, [close, step]);
   return <div className="camera-fullscreen" role="dialog" aria-modal="true" aria-label={camera.name}>
     <header>
-      <div><button className="icon-button camera-back" onClick={close}>‹ {t("cam_back_grid")}</button><span className="live-chip online">{t("online")}</span><h2>{camera.name}</h2><small>{camera.host}</small></div>
+      <div><button className="icon-button camera-back" onClick={close}>‹ {t("cam_back_grid")}</button><span className={`live-chip ${camera.enabled && reachability === "online" ? "online" : "offline"}`}>{!camera.enabled ? t("powerOff") : reachability === "online" ? t("online") : reachability === "offline" ? t("unreachable") : t("guard_camera_nodata")}</span><h2>{camera.name}</h2><small>{camera.host}</small></div>
       <div>{hasMovement(camera) && <button className={ptzOpen ? "icon-button ptz-toggle active" : "icon-button ptz-toggle"} title={ptzOpen ? t("ptzHide") : t("ptzShow")} aria-pressed={ptzOpen} disabled={!camera.enabled || !camera.hasCredentials} onClick={() => setPtzOpen(open => !open)}>PTZ</button>}<button className="icon-button" title={t("fullscreen")} onClick={fullScreen}>⛶</button><button className="icon-button" title={t("close")} onClick={close}>×</button></div>
     </header>
     <div className="camera-fullscreen-video">

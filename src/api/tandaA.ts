@@ -2,7 +2,7 @@
  * The calls of the backup card, the load shedding card and the energy balance card (all behind security options that are off by default).
  * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
-import type { BackupResult, BackupSettingsRequest, BackupState, EnergyBalance, EnergyBalanceSettings, LoadShedding, LoadSheddingSettings } from "./contract/armor-rest";
+import type { BackupRestoreAccepted, BackupRestoreCancelled, BackupResult, BackupSettingsRequest, BackupState, EnergyBalance, EnergyBalanceSettings, LoadShedding, LoadSheddingSettings } from "./contract/armor-rest";
 import { userCall } from "./transport";
 
 export type { BackupResult, BackupSettingsRequest, BackupState, EnergyBalance, EnergyBalanceSettings, LoadShedding, LoadSheddingSettings };
@@ -10,6 +10,8 @@ export type { BackupResult, BackupSettingsRequest, BackupState, EnergyBalance, E
 export const readBackup = (origin: string) => userCall<BackupState>(origin, "GET", "/api/v1/admin/backup");
 export const saveBackup = (origin: string, settings: BackupSettingsRequest) => userCall<BackupState>(origin, "PUT", "/api/v1/admin/backup", settings);
 export const runBackup = (origin: string) => userCall<BackupResult>(origin, "POST", "/api/v1/admin/backup/run", {});
+export const restoreBackup = (origin: string, name: string, passphrase?: string) => userCall<BackupRestoreAccepted>(origin, "POST", "/api/v1/admin/backup/restore", { name, confirm: "RESTORE", ...(passphrase ? { passphrase } : {}) });
+export const cancelBackupRestore = (origin: string) => userCall<BackupRestoreCancelled>(origin, "DELETE", "/api/v1/admin/backup/restore");
 export const verifyBackup = (origin: string, name?: string) => userCall<BackupResult>(origin, "POST", "/api/v1/admin/backup/verify", name ? { name } : {});
 
 export const readLoadShedding = (origin: string) => userCall<LoadShedding>(origin, "GET", "/api/v1/electrical/load-shedding");

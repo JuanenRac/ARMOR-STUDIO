@@ -5,7 +5,8 @@
  */
 import { useCallback, useEffect, useState } from "react";
 import { PasswordInput } from "./components/PasswordInput";
-import { ApiError, readBackup, readEnergyBalance, readLoadShedding, runBackup, saveBackup, saveEnergyBalance, saveLoadShedding, verifyBackup, type BackupResult, type BackupState, type EnergyBalance, type LoadShedding } from "./api";
+import { askConfirm } from "./askConfirm";
+import { ApiError, cancelBackupRestore, restoreBackup, readBackup, readEnergyBalance, readLoadShedding, runBackup, saveBackup, saveEnergyBalance, saveLoadShedding, verifyBackup, type BackupResult, type BackupState, type EnergyBalance, type LoadShedding } from "./api";
 
 type Translate = (key: string) => string;
 type Message = { text: string; bad: boolean };
@@ -30,6 +31,8 @@ export function BackupCard({ t, origin, isAdmin }: { t: Translate; origin: strin
     setForm(current => ({ ...current, schedule: next.settings.schedule, every_h: String(next.settings.every_h), keep: String(next.settings.keep), destination: next.settings.destination, require_mount: next.settings.require_mount, include_media: next.settings.include_media, passphrase: "" }));
   }, []);
   useEffect(() => { void readBackup(origin).then(adopt, () => setState(null)); }, [origin, adopt]);
+  const [chosen, setChosen] = useState("");
+  const [oldPass, setOldPass] = useState("");
   if (!state) return null;
   if (!state.enabled) return <article className="stack-card adm-card" data-testid="backup-off"><h3>{t("bk_title")}</h3><p className="muted">{t("scr_off")}</p></article>;
   const act = async (work: () => Promise<unknown>, done: string) => {
@@ -37,6 +40,13 @@ export function BackupCard({ t, origin, isAdmin }: { t: Translate; origin: strin
     try { await work(); setMessage({ text: done, bad: false }); adopt(await readBackup(origin)); } catch (error) { setMessage({ text: tandaError(t, error), bad: true }); } finally { setBusy(false); }
   };
   const save = () => act(() => saveBackup(origin, { schedule: form.schedule, every_h: whole(form.every_h), keep: whole(form.keep), destination: form.destination.trim(), require_mount: form.require_mount, include_media: form.include_media, ...(form.passphrase ? { passphrase: form.passphrase } : {}) }), t("scr_saved"));
+  const restore = state.restore;
+  const target = state.backups.find(item => item.name === chosen)?.name ?? state.backups[0]?.name ?? "";
+  const askRestore = async () => {
+    if (!(await askConfirm(`${t("bk_restore_ask")}\n\n${target}`, t))) return;
+    await act(() => restoreBackup(origin, target, oldPass || undefined), t("scr_saved"));
+    setOldPass("");
+  };
   return <article className="stack-card adm-card" data-testid="backup-on"><h3>{t("bk_title")}</h3><p className="muted">{t("bk_help")}</p>
     <p className={`notice ${state.key_set ? "" : "bad"}`} role="note">{t(state.key_set ? "bk_pass_set" : "bk_pass_none")}</p>
     <small data-testid="backup-last">{t("bk_last")}: {resultLine(t, state.last)}</small><br /><small data-testid="backup-proof">{t("bk_proof")}: {resultLine(t, state.last_verify)}</small>
@@ -56,6 +66,14 @@ export function BackupCard({ t, origin, isAdmin }: { t: Translate; origin: strin
     {message.text && <p className={`notice ${message.bad ? "bad" : ""}`} role="status">{message.text}</p>}
     <h4>{t("bk_list")}</h4>
     {state.backups.length === 0 ? <p className="muted">{t("bk_none")}</p> : <ul>{state.backups.slice(0, 8).map(item => <li key={item.name}><small>{item.name} - {Math.round(item.bytes / 1024)} KiB</small></li>)}</ul>}
+    {isAdmin && restore?.enabled && <div data-testid="backup-restore"><h4>{t("bk_restore_title")}</h4><p className="muted">{t("bk_restore_help")}</p>
+      {restore.last && <p className={`notice ${restore.last.ok ? "" : "bad"}`} role="note">{t(restore.last.ok ? "bk_restore_last_ok" : "bk_restore_last_bad")} - {restore.last.file}</p>}
+      {restore.pending ? <><p className="notice" role="status">{t("bk_restore_pending")} {restore.pending.file}</p>
+        <button disabled={busy} data-testid="backup-restore-cancel" onClick={() => void act(() => cancelBackupRestore(origin), t("scr_saved"))}>{t("bk_restore_cancel")}</button></>
+        : state.backups.length > 0 && <><label>{t("bk_restore_pick")}<select value={target} onChange={event => setChosen(event.target.value)}>{state.backups.map(item => <option key={item.name} value={item.name}>{item.name}</option>)}</select></label>
+          <label>{t("bk_restore_other_pass")}<PasswordInput t={t} autoComplete="off" value={oldPass} onChange={event => setOldPass(event.target.value)} /></label>
+          <button className="danger" disabled={busy} data-testid="backup-restore-do" onClick={() => void askRestore()}>{t("bk_restore_do")}</button></>}
+    </div>}
   </article>;
 }
 

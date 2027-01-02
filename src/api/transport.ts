@@ -23,6 +23,8 @@ export const timedFetch = (url: string, init: RequestInit = {}): Promise<Respons
 };
 /** Who the refusal says has the group busy: the text of `busy_by`, or nothing when it is missing or empty. */
 export const busyByOf = (parsed: { busy_by?: unknown }): string | undefined => (typeof parsed.busy_by === "string" && parsed.busy_by.trim() ? parsed.busy_by.trim().slice(0, 80) : undefined);
+/** A file name as a header can carry it: a browser refuses to send a header with letters outside Latin-1, and that used to look like a lost network. */
+export const headerName = (name: string): string => name.replace(/[^\x20-\x7e]/g, "_");
 /** An answer the server refused, with the stable `code` that says why. */
 export class ApiError extends Error {
   /** `busyBy` is who has the group of a battery in the service mode busy (the `busy_by` of the refusal), when the server names them. */

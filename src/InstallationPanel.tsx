@@ -5,6 +5,7 @@
  */
 import { useRef, useState } from "react";
 import { downloadText } from "./download";
+import { askConfirm } from "./askConfirm";
 import { incidentExport, installationExport, installationImport, type InstallationReport } from "./api";
 import { errorText } from "./apiErrorText";
 
@@ -53,6 +54,8 @@ export function InstallationPanel({ t, origin, isAdmin }: Props) {
   const [incidentTo, setIncidentTo] = useState("");
   const [dry, setDry] = useState(false);   // the report on screen is a dry run: nothing was changed
   const input = useRef<HTMLInputElement>(null);
+  const [proven, setProven] = useState("");   // the file and boxes the last dry run that answered was made with
+  const [chosenFile, setChosenFile] = useState(0);
   if (!isAdmin) return <article className="stack-card"><h3>{t("in_title")}</h3><p className="muted">{t("cs_admin_only")}</p></article>;
 
   const download = async () => {
@@ -75,7 +78,7 @@ export function InstallationPanel({ t, origin, isAdmin }: Props) {
     } catch (error) { setMessage(explain(t, error)); } finally { setBusy(false); }
   };
   const choose = async (file: File | undefined) => {
-    setReport(null); setMessage("");
+    setReport(null); setMessage(""); setProven(""); setChosenFile(count => count + 1);
     if (!file) return;
     try {
       const parsed = JSON.parse(await file.text()) as unknown;
@@ -85,10 +88,12 @@ export function InstallationPanel({ t, origin, isAdmin }: Props) {
       setTicked(new Set(parts.filter(item => item.part !== "users").map(item => item.part)));   // everything but the users, which are never imported
     } catch { setBundle(null); setTicked(new Set()); setMessage(t("in_not_bundle")); }
   };
+  const wanted = `${chosenFile}|${[...ticked].sort().join()}`;
   const run = async (dryRun = false) => {
     if (ticked.size === 0) { setMessage(t("in_nothing_ticked")); return; }
+    if (!dryRun && !(await askConfirm(`${t("guard_import_ask")}\n\n${[...ticked].map(part => t(`in_part_${part}`)).join(", ")}`, t))) return;
     setBusy(true); setMessage(""); setReport(null); setDry(dryRun);
-    try { setReport(await installationImport(origin, bundle, [...ticked], dryRun)); } catch (error) { setMessage(explain(t, error)); } finally { setBusy(false); }
+    try { setReport(await installationImport(origin, bundle, [...ticked], dryRun)); setProven(dryRun ? wanted : ""); } catch (error) { setMessage(explain(t, error)); } finally { setBusy(false); }
   };
   const available = partsOf(bundle);
 
@@ -115,7 +120,8 @@ export function InstallationPanel({ t, origin, isAdmin }: Props) {
             <label><input type="checkbox" disabled={part === "users"} checked={ticked.has(part)} onChange={event => setTicked(current => { const next = new Set(current); if (event.target.checked) next.add(part); else next.delete(part); return next; })} /> {t(`in_part_${part}`)} <small className="muted">{t("in_count", count)}</small></label>
           </li>)}</ul>
           <button disabled={busy} onClick={() => void run(true)}>{t("in_dry_run")}</button>{" "}
-          <button disabled={busy} onClick={() => void run()}>{t("in_run")}</button>
+          <button disabled={busy || proven !== wanted} onClick={() => void run()}>{t("in_run")}</button>
+          {proven !== wanted && <p className="muted small">{t("guard_dry_first")}</p>}
         </>}
         {message && <p className="muted" role="status">{message}</p>}
         {report && <><h4>{t(dry ? "in_dry_result" : "in_result")}</h4><ReportView t={t} report={report} /></>}

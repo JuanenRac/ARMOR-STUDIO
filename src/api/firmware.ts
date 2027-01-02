@@ -1,6 +1,6 @@
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // GPL-3.0-or-later - see LICENSE
-import { ApiError, endpoint, localSession, timedFetch, userCall } from "./transport";
+import { ApiError, endpoint, headerName, localSession, timedFetch, userCall } from "./transport";
 // ---- Firmware of the field nodes (the server updates them, one at a time, with the login of their own panel) --------------------------------------------
 
 export type FirmwareKind = "radar" | "solar" | "electrical" | "hmi" | "alarm";
@@ -24,8 +24,9 @@ export const firmwareJob = (origin: string, id: string) => userCall<FirmwareJob>
 /** Hands the server an image (the .bin of a node project) to send to the nodes, with the signature of its release (the text of the .sig2 file). */
 export async function firmwareUpload(origin: string, file: File, signature?: File | null): Promise<FirmwareUpload> {
   const signed = signature ? (await signature.text()).trim() : "";
+  if (signed && !/^[0-9a-fA-F]{128}$/.test(signed)) throw new ApiError(422, "bad_signature_file");
   const response = await timedFetch(endpoint(origin, "/api/v1/admin/firmware/uploads"), {
-    method: "POST", headers: { Accept: "application/json", "Content-Type": "application/octet-stream", "X-Firmware-Name": file.name, ...(/^[0-9a-fA-F]{128}$/.test(signed) ? { "X-Firmware-Signature": signed } : {}) }, ...localSession, body: file, signal: AbortSignal.timeout(120_000),
+    method: "POST", headers: { Accept: "application/json", "Content-Type": "application/octet-stream", "X-Firmware-Name": headerName(file.name), ...(signed ? { "X-Firmware-Signature": signed } : {}) }, ...localSession, body: file, signal: AbortSignal.timeout(120_000),
   });
   const parsed = await response.json().catch(() => ({})) as FirmwareUpload & { error?: string };
   if (!response.ok) throw new ApiError(response.status, typeof parsed.error === "string" && /^[a-z_]+$/.test(parsed.error) ? parsed.error : "generic");

@@ -66,6 +66,13 @@ describe("the wall panel screen", () => {
     expect(buttons()).not.toContain("Arm");
     expect(buttons()).not.toContain("Disarm");
   });
+  it("keeps the state and its button when one reading of the alarms fails, and says the list may be old", async () => {
+    fake.failed = true;
+    await show();
+    expect(host.querySelector("h1")?.textContent).toBe("ARMED");
+    expect(buttons()).toContain("Disarm");
+    expect(host.textContent).toContain("may be old");
+  });
   it("offers nothing to change to a session that can only look", async () => {
     fake.role = "viewer";
     fake.alarms = [alarm("a1")];

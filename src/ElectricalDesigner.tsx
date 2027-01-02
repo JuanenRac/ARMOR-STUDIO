@@ -336,7 +336,7 @@ export function ElectricalDesigner({ t, design, setDesign, status, nodeIds, sola
     if (!file) return;
     try {
       const parsed = parseElectricalDoc(JSON.parse(await file.text()));
-      if (!parsed) { say(t("elImportBad")); return; }
+      if (!parsed) throw new Error("not a design");
       commit(parsed); setSelection(null); fitted.current = false; window.setTimeout(fit, 0); say(t("elImported"));
     } catch { say(t("elImportBad")); }
     if (fileInput.current) fileInput.current.value = "";
@@ -498,7 +498,7 @@ export function ElectricalDesigner({ t, design, setDesign, status, nodeIds, sola
     const title = t(`elp_${prop.key}`);
     if (prop.type === "number") return <label key={prop.key}>{title}<NumberDraft key={`${element.id}:${prop.key}`} min={prop.min} max={prop.max} step={prop.step ?? 1} value={typeof value === "number" ? value : 0} onCommit={next => commit(setProp(designRef.current, element.id, prop.key, next), `prop:${element.id}:${prop.key}`)} /></label>;
     if (prop.type === "choice") return <label key={prop.key}>{title}<select value={String(value)} onChange={event => commit(setProp(designRef.current, element.id, prop.key, event.target.value))}>{prop.choices.map(choice => <option key={choice} value={choice}>{choiceText(choice)}</option>)}</select></label>;
-    return <label key={prop.key}>{title}<input type="text" maxLength={prop.max} value={String(value ?? "")} list={prop.key === "node_id" ? "electrical-node-ids" : undefined} onChange={event => commit(setProp(designRef.current, element.id, prop.key, event.target.value.trim().toLowerCase()), `prop:${element.id}:${prop.key}`)} /></label>;
+    return <label key={prop.key}>{title}<input type="text" maxLength={prop.max} value={String(value ?? "")} list={prop.key === "node_id" ? "electrical-node-ids" : undefined} onChange={event => commit(setProp(designRef.current, element.id, prop.key, prop.key === "node_id" ? event.target.value.trim().toLowerCase() : event.target.value), `prop:${element.id}:${prop.key}`)} /></label>;
   };
   const elementPanel = (element: Element): ReactNode => {
     const def = kindDef(element.kind)!;

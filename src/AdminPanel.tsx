@@ -18,6 +18,7 @@ import { BackupCard } from "./TandaCards";
 import { NodeKeyCard } from "./NodeKeyCard";
 import { ActionIcon, actionsFor, type ServiceAction } from "./views/ServicesView";
 import { askConfirm } from "./askConfirm";
+import { copyToClipboard } from "./components/CopyButton";
 import { readConnection, type MqttTlsView, type ServiceState } from "./api";
 
 type Translate = (key: string) => string;
@@ -211,7 +212,7 @@ export function BrokerPanel({ t, origin, isAdmin }: Props) {
 
   const act = async (action: ServiceAction) => {
     // Stopping the broker leaves every node blind, and restarting it cuts them off for a few seconds: the Services menu asks first, and so does this one.
-    if ((action === "stop" || action === "restart") && !(await askConfirm(t(action === "stop" ? "bk_confirm_stop" : "bk_confirm_restart"), t))) return;
+    if ((action === "stop" || action === "restart" || action === "pause") && !(await askConfirm(t(action === "stop" ? "bk_confirm_stop" : action === "pause" ? "guard_pause_broker_ask" : "bk_confirm_restart"), t))) return;
     setBusy(true);
     try { await adminServiceAction(origin, "mosquitto", action); setMessage({ text: t("adm_done"), bad: false }); } catch (error) { setMessage({ text: explain(t, error), bad: true }); }
     window.setTimeout(() => { void reload(); setBusy(false); }, 2000);
@@ -248,7 +249,7 @@ export function BrokerPanel({ t, origin, isAdmin }: Props) {
       {made && <div className="notice adm-secret" role="status"><strong>{t("adm_account_made")}</strong>
         <dl className="kv"><dt>{t("adm_user")}</dt><dd className="mono">{made.user}</dd><dt>{t("adm_password")}</dt><dd className="mono">{made.password}</dd></dl>
         <p className="hint">{t("adm_password_once")}</p>
-        <div className="adm-foot"><button onClick={() => void navigator.clipboard?.writeText(made.password)}>{t("no_copy")}</button><button onClick={() => setMade(null)}>{t("close")}</button></div></div>}
+        <div className="adm-foot"><button onClick={() => void copyToClipboard(made.password).then(ok => setMessage({ text: t(ok ? "copied" : "copyFailed"), bad: !ok }))}>{t("no_copy")}</button><button onClick={() => setMade(null)}>{t("close")}</button></div></div>}
       <ul className="adm-list">{accounts.map(account => <li key={account.user} className="adm-account">
         <div className="adm-service-main"><strong className="mono">{account.user}</strong><small>{account.manageable ? t(`adm_role_${account.role === "field-node" ? "node" : account.role === "alarm" ? "consumer" : account.role}`) : t("adm_role_system")}</small></div>
         <button onClick={() => setOpened(opened === account.user ? "" : account.user)}>{opened === account.user ? t("alarmHideDetails") : t("alarmDetails")}</button>

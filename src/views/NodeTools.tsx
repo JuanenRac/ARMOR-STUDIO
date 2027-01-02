@@ -28,7 +28,13 @@ export function useNodeTools(origin: string, isAdmin: boolean) {
   const [settingsOf, setSettingsOf] = useState<{ id: string; ip: string } | null>(null);
   const registeredOf = (id: string): NodePanel | null => panels.data?.find(item => item.id === id.toLowerCase()) ?? null;
   const healthOf = (id: string): NodeHealthItem | null => health.data?.nodes.find(item => item.node_id === id) ?? null;
-  return { origin, isAdmin, health, detailsOf, setDetailsOf, dialog, setDialog, order, setOrder, healthOf, panels, editing, setEditing, settingsOf, setSettingsOf, registeredOf };
+  const [forgetFailed, setForgetFailed] = useState(false);
+  const forget = async (id: string, t: Translate): Promise<void> => {
+    if (!(await askConfirm(`${t("confirmForgetNode")} ${id}`, t))) return;
+    setForgetFailed(false);
+    try { await forgetNodeHealth(origin, id); setDetailsOf(null); health.reload(); } catch { setForgetFailed(true); }
+  };
+  return { forget, forgetFailed, origin, isAdmin, health, detailsOf, setDetailsOf, dialog, setDialog, order, setOrder, healthOf, panels, editing, setEditing, settingsOf, setSettingsOf, registeredOf };
 }
 
 /** Where the own panel of a node is, from what the network node found (a node answers to "armor-" and its id, or to its id): null when it has not found it. */
@@ -48,18 +54,18 @@ export function NodeToolsBar({ t, tools, id, panel = null, silent, forget }: { t
   const item = tools.healthOf(id);
   const registered = tools.registeredOf(id);
   const effective = registered ? { ip: registered.address, port: registered.port, scheme: registered.scheme } : panel;   // the registered address wins over the one the node told
-  const usual = async () => { if (await askConfirm(`${t("confirmForgetNode")} ${id}`, t)) void forgetNodeHealth(tools.origin, id).then(() => tools.health.reload()); };
   return <NodeToolbar t={t} id={id} panel={effective} silent={silent} editAddress={() => tools.setEditing({ id, ip: effective?.ip ?? "", port: effective?.port ?? 80 })} settings={effective ? () => tools.setSettingsOf({ id, ip: effective.ip }) : undefined} health={item} isAdmin={tools.isAdmin} detailsOpen={tools.detailsOf === id}
     toggleDetails={() => tools.setDetailsOf(tools.detailsOf === id ? null : id)}
-    control={action => { if (item) tools.setDialog({ operation: action.operation, scope: "node", node: item, label: action.label }); }} forget={forget ?? (() => void usual())} />;
+    control={action => { if (item) tools.setDialog({ operation: action.operation, scope: "node", node: item, label: action.label }); }} forget={forget ?? (() => void tools.forget(id, t))} />;
 }
 
 /** The dialog of an order, the order under way and the health card of the node whose details are open. */
 export function NodeToolsFooter({ t, tools, details = true }: { t: Translate; tools: NodeTools; /** False when the list shows the health card of each node itself. */ details?: boolean }) {
   const open = details && tools.detailsOf ? tools.healthOf(tools.detailsOf) : null;
   return <>
+    {tools.forgetFailed && <p className="solar-notice bad" role="alert">{t("guard_node_forget_failed")}</p>}
     {open && tools.health.data && <div className="nt-detail"><NodeCard t={t} node={open} levels={tools.health.data.levels} now={Date.now()} opened toggle={() => tools.setDetailsOf(null)} origin={tools.origin} isAdmin={tools.isAdmin}
-      forget={() => void forgetNodeHealth(tools.origin, open.node_id).then(() => { tools.setDetailsOf(null); tools.health.reload(); })}
+      forget={() => void tools.forget(open.node_id, t)}
       control={tools.isAdmin ? action => tools.setDialog({ operation: action.operation, scope: "node", node: open, label: action.label }) : undefined} /></div>}
     {tools.isAdmin && tools.editing && <NodeAddressDialog t={t} origin={tools.origin} id={tools.editing.id} address={tools.editing.ip} port={tools.editing.port} close={() => tools.setEditing(null)} saved={() => { tools.setEditing(null); tools.panels.reload(); }} />}
     {tools.isAdmin && tools.settingsOf && <NodeSettingsDialog t={t} origin={tools.origin} id={tools.settingsOf.id} address={tools.settingsOf.ip} close={() => tools.setSettingsOf(null)} />}

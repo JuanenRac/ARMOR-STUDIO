@@ -72,6 +72,7 @@ export function ServicesView({ t, origin }: { t: Translate; origin: string }) {
     inactive: services.filter(service => service.state === "stopped" || service.state === "offline").length,
     failed: services.filter(service => service.state === "failed").length,
     other: services.filter(service => service.state === "not_installed" || service.state === "unknown" || service.state === "starting").length,
+    paused: services.filter(service => service.state === "paused").length,
   }), [services]);
   const families = useMemo(() => [...new Set(services.map(service => service.family))], [services]);
   const grouped = useMemo(() => {
@@ -115,6 +116,7 @@ export function ServicesView({ t, origin }: { t: Translate; origin: string }) {
       <div className="red"><small>{t("svcInactive")}</small><strong>{summary.inactive}</strong></div>
       <div className="amber"><small>{t("svcFailed")}</small><strong>{summary.failed}</strong></div>
       <div className="slate"><small>{t("svcOther")}</small><strong>{summary.other}</strong></div>
+      {summary.paused > 0 && <div className="amber" data-testid="svc-paused"><small>{t("guard_svc_paused")}</small><strong>{summary.paused}</strong></div>}
       <div><small>{t("svcFamilies")}</small><strong>{families.length}</strong></div>
     </div>
 

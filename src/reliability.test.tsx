@@ -297,6 +297,11 @@ describe("remote access", () => {
     });
     const view = await mount(createElement("div", null, createElement(RemoteAccessSetup, { t, origin: O } as never), createElement(TotpHost)));
     await view.settle();
+    const confirm = vi.spyOn(window, "confirm").mockReturnValue(false);
+    await view.click(byText(view.host, t("rem_ddns_stop")));
+    expect(confirm).toHaveBeenCalledTimes(1);
+    expect(view.host.querySelector("[data-testid=totp-code]")).toBeNull();
+    confirm.mockReturnValue(true);
     for (const label of [t("rem_vpn_show"), t("rem_ddns_stop")]) {
       await view.click(byText(view.host, label));
       expect(view.host.querySelector("[data-testid=totp-code]"), label).not.toBeNull();

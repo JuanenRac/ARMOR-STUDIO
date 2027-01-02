@@ -22,15 +22,16 @@ export function MediaLibrary({ origin, cameras, t }: { origin: string; cameras: 
   const [filter, setFilter] = useState<Filter>("all");
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(true);
+  const [listFailed, setListFailed] = useState(false);
   const refresh = useCallback(async () => {
     try {
       const result = await listMedia(origin);
       setItems(result.items); setActiveCameraIds(result.activeCameraIds);
       setSelectedId(current => result.items.some(item => item.id === current) ? current : result.items[0]?.id ?? "");
-      setMessage("");
-    } catch { setMessage(t("recordingFailed")); }
+      setListFailed(false);
+    } catch { setListFailed(true); }
     finally { setLoading(false); }
-  }, [origin, t]);
+  }, [origin]);
   useEffect(() => {
     if (!active) return;   // a hidden menu does not ask; it asks as soon as it is shown
     void refresh();
@@ -64,10 +65,11 @@ export function MediaLibrary({ origin, cameras, t }: { origin: string; cameras: 
   };
   return <section className="media-workspace">
     <header className="media-heading">
-      <MenuTitle kind="record"><p className="eyebrow">EVIDENCE ARCHIVE</p><h2>{t("mediaLibrary")}</h2><p className="muted">{t("mediaLibraryHelp")}</p></MenuTitle>
+      <MenuTitle kind="record"><p className="eyebrow">{t("mediaLibrary")}</p><h2>{t("mediaLibrary")}</h2><p className="muted">{t("mediaLibraryHelp")}</p></MenuTitle>
       <div className="media-toolbar" data-tour="rec-filters"><div className="media-filters" role="tablist" aria-label={t("mediaLibrary")}>{(["all", "snapshot", "recording"] as Filter[]).map(value => <button key={value} className={filter === value ? "active" : ""} onClick={() => setFilter(value)}>{value === "all" ? t("allMedia") : value === "snapshot" ? t("snapshots") : t("recordings")}</button>)}</div><button className="danger-button" disabled={!visible.length} onClick={() => void clearVisible()}>{t("deleteAllMedia")}</button></div>
     </header>
-    <div className="media-status" data-tour="rec-status">{activeCameraIds.length ? <><span className="record-dot" /> {t("recording")}: {activeCameraIds.map(cameraName).join(", ")}</> : <>{items.length} {t("allMedia").toLowerCase()}</>} {message && <strong>{message}</strong>}</div>
+    <div className="media-status" data-tour="rec-status">{activeCameraIds.length ? <><span className="record-dot" /> {t("recording")}: {activeCameraIds.map(cameraName).join(", ")}</> : <>{items.length} {t("allMedia").toLowerCase()}</>} {message && <strong role="status">{message}</strong>}</div>
+    {listFailed && <p className="notice bad" role="alert">{t("guard_media_list_failed")}</p>}
     <div className="media-library">
       <aside data-tour="rec-list" className="media-list" aria-label={t("mediaLibrary")}>
         {loading && <p className="muted">…</p>}

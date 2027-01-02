@@ -3,8 +3,6 @@
  * reported its health and gives each the buttons of a field node: its own page, its parameters through the server, the details of its health, the orders and forgetting.
  * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
-import { forgetNodeHealth } from "../api";
-import { askConfirm } from "../askConfirm";
 import type { Translate } from "../components/camera";
 import { MenuLogo } from "../menuLogos";
 import type { NetworkOverview } from "../networkModel";
@@ -31,7 +29,7 @@ export function ScreenView({ t, origin, isAdmin, network = null }: { t: Translat
       {data && screens.map(node => <div className="scr-node" key={node.node_id} data-tour="scr-node">
         <div data-tour="scr-tools"><NodeToolsBar t={t} tools={tools} id={node.node_id} panel={panelFromNetwork(network, node.node_id)} silent={node.stale} /></div>
         <NodeCard t={t} node={node} levels={data.levels} now={Date.now()} opened={tools.detailsOf === node.node_id} toggle={() => tools.setDetailsOf(tools.detailsOf === node.node_id ? null : node.node_id)}
-          origin={origin} isAdmin={isAdmin} forget={async () => { if (await askConfirm(`${t("confirmForgetNode")} ${node.node_id}`, t)) void forgetNodeHealth(origin, node.node_id).then(() => tools.health.reload()); }}
+          origin={origin} isAdmin={isAdmin} forget={() => void tools.forget(node.node_id, t)}
           control={isAdmin ? action => tools.setDialog({ operation: action.operation, scope: "node", node, label: action.label }) : undefined} />
       </div>)}
     </div>

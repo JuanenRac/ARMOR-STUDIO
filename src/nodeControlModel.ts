@@ -131,7 +131,8 @@ export function leftText(seconds: number, t: Translate): string {
   const total = Math.max(0, Math.round(seconds));
   if (total < 90) return `${total} s`;
   if (total < 5400) return `${Math.round(total / 60)} ${t("minutesShort")}`;
-  return `${Math.floor(total / 3600)} ${t("hoursShort")} ${String(Math.round((total % 3600) / 60)).padStart(2, "0")} ${t("minutesShort")}`;
+  const minutes = Math.round(total / 60);
+  return `${Math.floor(minutes / 60)} ${t("hoursShort")} ${String(minutes % 60).padStart(2, "0")} ${t("minutesShort")}`;
 }
 /** What is left of a window the node reported `until` seconds for when it reported, `now` being later. */
 export const secondsLeft = (until: number, receivedAt: string, now: number): number => Math.max(0, Math.round(until - (now - Date.parse(receivedAt)) / 1000));

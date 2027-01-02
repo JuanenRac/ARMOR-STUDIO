@@ -88,6 +88,13 @@ function segmentsCross(a: Point, b: Point, c: Point, d: Point): boolean {
   return o1 * o2 < -1e-12 && o3 * o4 < -1e-12;
 }
 
+/** The corners without one that repeats the corner before it (the two clicks of a double click add the same one). */
+export function withoutRepeats(points: readonly Point[]): Point[] {
+  const corners = points.filter((point, index) => index === 0 || point.x !== points[index - 1].x || point.y !== points[index - 1].y);
+  if (corners.length > 1 && corners[0].x === corners[corners.length - 1].x && corners[0].y === corners[corners.length - 1].y) corners.pop();
+  return corners;
+}
+
 /** A polygon is usable when it has at least three points, a real area and does not cross itself. */
 export function isSimplePolygon(points: readonly Point[], minimumArea = 0.5): boolean {
   if (points.length < 3 || area(points) < minimumArea) return false;

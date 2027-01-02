@@ -137,3 +137,35 @@ describe("the energy balance card", () => {
     expect(seen.find(call => call.method === "PUT")?.body).toEqual({ allow_export: false, export_alert_w: 300, hold_s: 120, watch_channels: ["electrical-1/fridge"] });
   });
 });
+
+describe("putting a backup back", () => {
+  const restore = (extra: Record<string, unknown> = {}) => ({ enabled: true, pending: null, last: null, ...extra });
+  const press = async (view: HTMLElement, id: string) => { await act(async () => { view.querySelector<HTMLButtonElement>(`[data-testid=${id}]`)!.click(); }); await settle(); };
+
+  it("is not offered when the server does not allow it, or to somebody who is not an administrator", async () => {
+    routes["GET /api/v1/admin/backup"] = () => json(200, backup(true, { restore: restore({ enabled: false }) }));
+    let view = await show(createElement(BackupCard, { t, origin: O, isAdmin: true }));
+    expect(view.querySelector("[data-testid=backup-restore]")).toBeNull();
+    await act(async () => { root?.unmount(); });
+    routes["GET /api/v1/admin/backup"] = () => json(200, backup(true, { restore: restore() }));
+    view = await show(createElement(BackupCard, { t, origin: O, isAdmin: false }));
+    expect(view.querySelector("[data-testid=backup-restore]")).toBeNull();
+  });
+  it("asks first, then sends the chosen file, and can be cancelled while it waits", async () => {
+    let pending: unknown = null;
+    routes["GET /api/v1/admin/backup"] = () => json(200, backup(true, { restore: restore({ pending }) }));
+    routes["POST /api/v1/admin/backup/restore"] = () => { pending = { file: "armor-backup-20260101T100000Z.armorbk", at: "2026-01-01T11:00:00Z" }; return json(202, { accepted: true }); };
+    routes["DELETE /api/v1/admin/backup/restore"] = () => { pending = null; return json(200, { cancelled: true }); };
+    const confirm = vi.spyOn(window, "confirm").mockReturnValue(false);
+    const view = await show(createElement(BackupCard, { t, origin: O, isAdmin: true }));
+    await press(view, "backup-restore-do");
+    expect(seen.filter(call => call.method === "POST")).toHaveLength(0);
+    confirm.mockReturnValue(true);
+    await press(view, "backup-restore-do");
+    expect(seen.find(call => call.method === "POST")?.body).toEqual({ name: "armor-backup-20260101T100000Z.armorbk", confirm: "RESTORE" });
+    await press(view, "backup-restore-cancel");
+    expect(seen.some(call => call.method === "DELETE")).toBe(true);
+    expect(view.querySelector("[data-testid=backup-restore-do]")).not.toBeNull();
+    confirm.mockRestore();
+  });
+});

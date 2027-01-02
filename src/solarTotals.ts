@@ -105,7 +105,9 @@ export function bankSummary(devices: readonly SolarDeviceView[]): BankSummary {
     let cellsSeen = false;
     for (const module of reading.stack) {
       if (!module.present) continue;
+      const unread = new Set(module.cells_unread ?? []);
       module.cells_v?.forEach((value, index) => {
+        if (unread.has(index)) return;
         cellsSeen = true;
         const at = { value, stack: key, module: module.n, cell: index + 1 };
         sum.cell_min = lower(sum.cell_min, at); sum.cell_max = higher(sum.cell_max, at);

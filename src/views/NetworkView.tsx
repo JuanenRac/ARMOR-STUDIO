@@ -5,6 +5,7 @@
  * devices, hide them from the list and ask to be told when one comes back; an administrator marks the ones that are known, which quiets the alarm of a new device.
  * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
+import { copyToClipboard } from "../components/CopyButton";
 import { PasswordInput } from "../components/PasswordInput";
 import { useEffect, useMemo, useState } from "react";
 import { forgetDeviceLogin, forgetDeviceNote, listNetwork, readNetworkHistory, saveDeviceLogin, saveDeviceNote } from "../api";
@@ -59,7 +60,7 @@ function OrderResult({ t, state, label }: { t: Translate; state: OrderState | un
 }
 
 function copyText(text: string): Promise<boolean> {
-  return navigator.clipboard?.writeText(text).then(() => true, () => false) ?? Promise.resolve(false);
+  return copyToClipboard(text);
 }
 
 function DeviceDetail({ t, origin, node, device, isAdmin, reload, now, close, states, give }: {

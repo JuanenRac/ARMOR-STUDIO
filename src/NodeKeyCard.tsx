@@ -4,6 +4,7 @@
  * `commands.require_sig` is on; it is shown for a minute and then forgotten by the screen, never stored, and the master key of the server is never in it.
  * Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
  */
+import { copyToClipboard } from "./components/CopyButton";
 import { useEffect, useState } from "react";
 import { ApiError, readNodeKey } from "./api";
 
@@ -31,7 +32,7 @@ export function NodeKeyCard({ t, origin, isAdmin }: { t: Translate; origin: stri
       if (answer.command_key) setKey(answer.command_key); else setAbsent(true);
     } catch (error) { setMessage(error instanceof ApiError && error.status === 422 ? t("nk_bad_id") : t("adm_err_generic")); }
   };
-  const copy = async () => { try { await navigator.clipboard.writeText(key ?? ""); setCopied(true); } catch { setMessage(t("adm_err_generic")); } };
+  const copy = async () => { if (await copyToClipboard(key ?? "")) setCopied(true); else setMessage(t("copyFailed")); };
   return <article className="stack-card adm-card" data-testid="nodekey"><h3>{t("nk_title")}</h3><p className="muted">{t("nk_help")}</p>
     <label>{t("nk_id")}<input value={id} placeholder="alarm-1" autoComplete="off" onChange={event => setId(event.target.value.trim())} /></label>
     <div className="adm-foot"><button data-testid="nodekey-read" disabled={!NODE_ID.test(id)} onClick={() => void read()}>{t("nk_read")}</button></div>

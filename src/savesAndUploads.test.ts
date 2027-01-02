@@ -86,10 +86,12 @@ describe("the upload of a firmware image", () => {
     let fetch = server(answer(201, { id: "u1" }));
     await firmwareUpload(origin, image, new File([`${signature}\n`], "node.bin.sig2"));
     expect(headers(fetch).get("X-Firmware-Signature")).toBe(signature);
-    fetch = server(answer(201, { id: "u1" }));
-    await firmwareUpload(origin, image, new File(["not a signature"], "node.bin.sig2"));
-    expect(headers(fetch).has("X-Firmware-Signature")).toBe(false);
     expect(headers(fetch).get("X-Firmware-Name")).toBe("node.bin");
+    fetch = server(answer(201, { id: "u1" }));
+    await expect(firmwareUpload(origin, image, new File(["not a signature"], "node.bin.sig2"))).rejects.toMatchObject({ code: "bad_signature_file" });
+    expect(fetch).not.toHaveBeenCalled();
+    await firmwareUpload(origin, new File(["x"], "\u56fa\u4ef6.bin"));
+    expect(headers(fetch).get("X-Firmware-Name")).toBe("__.bin");
   });
 
   it("says the code of the refusal, or nothing particular for an answer that is not from the server", async () => {

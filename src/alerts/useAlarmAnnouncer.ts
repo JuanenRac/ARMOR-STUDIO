@@ -14,6 +14,12 @@ const ORDER: Record<Severity, number> = { critical: 0, high: 1, warning: 2 };
 export type Popup = { id: string; alarm: Alarm; shownAt: number };
 
 /** The alarms that are new since the last look and still wait for a person (the first look only learns what is there). */
+const WEIGHT: Record<Severity, number> = { critical: 2, high: 1, warning: 0 };
+/** The pop-ups that stay when there is no room for all (newest first): the least severe go before the worse ones, and among equals the oldest. */
+export function keepWorst(list: readonly Popup[], room: number): Popup[] {
+  const kept = list.map((popup, index) => ({ popup, index })).sort((a, b) => WEIGHT[b.popup.alarm.severity] - WEIGHT[a.popup.alarm.severity] || a.index - b.index).slice(0, Math.max(0, room));
+  return kept.sort((a, b) => a.index - b.index).map(item => item.popup);
+}
 export function freshAlarms(known: Set<string> | null, active: readonly Alarm[]): { fresh: Alarm[]; known: Set<string> } {
   const ids = new Set(active.map(alarm => alarm.id));
   if (known === null) return { fresh: [], known: ids };
@@ -61,7 +67,7 @@ export function useAlarmAnnouncer(options: Options): { popups: Popup[]; dismiss:
     if (!enabled || fresh.length === 0) return;
     const now = latest.current;
     if (settings.popups.enabled && (!settings.popups.onlyWhileArmed || now.armed)) {
-      setPopups(list => [...fresh.map(alarm => ({ id: alarm.id, alarm, shownAt: Date.now() })), ...list].slice(0, settings.popups.maxOnScreen));
+      setPopups(list => keepWorst([...fresh.map(alarm => ({ id: alarm.id, alarm, shownAt: Date.now() })), ...list], settings.popups.maxOnScreen));
     }
     // one sound for the batch (the one of its most severe alarm) and one sentence, so a burst does not become a wall of noise
     const first = fresh[0];

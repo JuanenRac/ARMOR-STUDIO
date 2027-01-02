@@ -13,7 +13,7 @@ import { deviceProblem, KIND_COLOUR, kindGlyph, MAIN_FIELD } from "../deviceKind
 import { extraShape, SMALL_EXTRA_KINDS } from "./extraShapes";
 import { floorPatternDefs } from "./floorLooks";
 import { floorAt, floorColourOf, floorFinish, floorPatternId, isFloorStyle } from "./floors";
-import { bounds, centroid, edgeOf, nearestOnOutline, offsetPolygon, pointInPolygon, roofLines, signedArea } from "./geometry";
+import { bounds, centroid, edgeOf, nearestOnOutline, offsetPolygon, pointInPolygon, roofLines, signedArea, withoutRepeats } from "./geometry";
 import { ICON } from "./icons";
 import {
   arcPoints, cameraLensDeg, cameraTeleDeg, cameraTeleRangeM, cameraZoom, cameraView, clamp, isMotorised, fitTransform, formatMetres, headingOf, niceScaleLength, radarView, round2, sectorPoints, snapTo, toMetres, type Selection, type Tool,
@@ -192,8 +192,10 @@ export function Plan2D(props: PlanProps) {
     }
   };
   const finishPolygon = () => {
-    if (draft.length < 3) { props.onNotice(t("polygonNeedsThree")); return; }
-    props.onFinishPolygon(tool === "terrain-poly" ? "terrain" : "building", draft);
+    // the two clicks of a double click add the same corner twice
+    const corners = withoutRepeats(draft);
+    if (corners.length < 3) { props.onNotice(t("polygonNeedsThree")); return; }
+    props.onFinishPolygon(tool === "terrain-poly" ? "terrain" : "building", corners);
     setDraft([]); setTyped("");
   };
 
@@ -206,6 +208,7 @@ export function Plan2D(props: PlanProps) {
     props.onSelect(selectionOf);
     props.onDragStart();
     const start = toSite(event.clientX, event.clientY);
+    downAt.current = { x: event.clientX, y: event.clientY };
     drag.current = { target, last: start };
     drag.current.last = snapTargetPoint(target, start);
     moved.current = false;
@@ -237,6 +240,7 @@ export function Plan2D(props: PlanProps) {
     }
     const active = drag.current;
     if (!active) return;
+    if (!moved.current && downAt.current && Math.hypot(event.clientX - downAt.current.x, event.clientY - downAt.current.y) <= 3) return;
     const now = snapTargetPoint(active.target, raw), delta = { x: now.x - active.last.x, y: now.y - active.last.y };
     if (Math.abs(delta.x) + Math.abs(delta.y) > 1e-9) moved.current = true;
     props.onDrag(active.target, now, delta);
@@ -339,7 +343,7 @@ export function Plan2D(props: PlanProps) {
     {dimsOn && (terrainSelected || draft.length === 0) && model.terrain.points.map((p, index) => <g key={index}>{sideLabel(p, model.terrain.points[(index + 1) % model.terrain.points.length], "p-dim terrain", 10)}</g>)}
     {terrainSelected && <>
       {model.terrain.points.map((_, index) => { const { a, b } = edgeOf(model.terrain.points, index); const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
-        return <circle key={`m${index}`} cx={mid.x} cy={Y(mid.y)} r={6 * inv} className="p-add-handle" onPointerDown={event => { event.stopPropagation(); consumed.current = true; props.onInsertVertex({ kind: "terrain" }, index, mid); }}><title>{t("addCorner")}</title></circle>; })}
+        return <circle key={`m${index}`} cx={mid.x} cy={Y(mid.y)} r={6 * inv} className="p-add-handle" onPointerDown={event => { if (event.button !== 0 || isPlacing(tool)) return; event.stopPropagation(); consumed.current = true; props.onInsertVertex({ kind: "terrain" }, index, mid); }}><title>{t("addCorner")}</title></circle>; })}
       {model.terrain.points.map((_, index) => wallHandle(index, model.terrain.points, "terrain-edge", { kind: "terrain-edge", edge: index }, { kind: "terrain" }))}
       {model.terrain.points.map((p, index) => <circle key={`v${index}`} cx={p.x} cy={Y(p.y)} r={7 * inv} className={`p-vertex ${selection.kind === "terrain" && selection.vertex === index ? "on" : ""}`}
         onPointerDown={event => beginDrag({ kind: "terrain-vertex", index }, { kind: "terrain", vertex: index }, event)} />)}
@@ -514,7 +518,7 @@ export function Plan2D(props: PlanProps) {
       {chosen && <>
         <path d={path(building.points)} className="p-selection" pointerEvents="none" />
         {building.points.map((_, index) => { const { a, b } = edgeOf(building.points, index), mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
-          return <circle key={`m${index}`} cx={mid.x} cy={Y(mid.y)} r={4 * inv} className="p-add-handle" onPointerDown={event => { event.stopPropagation(); consumed.current = true; props.onInsertVertex({ kind: "building", id: building.id }, index, mid); }}><title>{t("addCorner")}</title></circle>; })}
+          return <circle key={`m${index}`} cx={mid.x} cy={Y(mid.y)} r={4 * inv} className="p-add-handle" onPointerDown={event => { if (event.button !== 0 || isPlacing(tool)) return; event.stopPropagation(); consumed.current = true; props.onInsertVertex({ kind: "building", id: building.id }, index, mid); }}><title>{t("addCorner")}</title></circle>; })}
         {building.points.map((_, index) => wallHandle(index, building.points, "building-edge", { kind: "building-edge", id: building.id, edge: index }, { kind: "building", id: building.id }))}
         {building.points.map((p, index) => <circle key={`v${index}`} cx={p.x} cy={Y(p.y)} r={5.5 * inv} className={`p-vertex ${selection.kind === "building" && selection.vertex === index ? "on" : ""}`}
           onPointerDown={event => beginDrag({ kind: "building-vertex", id: building.id, index }, { kind: "building", id: building.id, vertex: index }, event)} />)}
