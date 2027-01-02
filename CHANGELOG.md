@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Security
+
+- A test now recognises the weather service by the host name of the address, not by a piece of text inside it.
+
 - The Network menu says when a node could not look for a second DHCP server, instead of showing nothing.
 
 ### Added
