@@ -22,7 +22,7 @@ import { ApiError } from "./api";
 import { setElevationAsker, headerName } from "./api/transport";
 import { setMediaProtected } from "./api/cameras";
 import { keepWorst, type Popup } from "./alerts/useAlarmAnnouncer";
-import { CameraFullscreen } from "./components/camera";
+import { CameraFullscreen, CameraTile } from "./components/camera";
 import { removeSelected } from "./designer/ops/removal";
 import { withoutRepeats } from "./designer/geometry";
 import { addElement, connect, setProp } from "./electrical/ops";
@@ -153,6 +153,14 @@ describe("what the readings do not say", () => {
     const html = renderToStaticMarkup(createElement(CameraFullscreen, { camera: camera as never, cameras: [camera as never], origin: O, recording: false, t, close: noop, fullScreen: noop, step: noop, snapshot: noop, toggleRecording: noop, invokePtz: async () => undefined }));
     expect(html).toContain("live-chip offline");
     expect(html).not.toContain("live-chip online");
+  });
+  it("says there is no data in the grid for a camera nobody has checked", () => {
+    const camera = { id: "c", name: "Door", host: "h", enabled: true, hasCredentials: true, username: "u", liveVideoAvailable: false };
+    const noop = () => undefined;
+    const tile = (reachability?: "online") => renderToStaticMarkup(createElement(CameraTile, { camera: camera as never, selected: false, select: noop, toggle: noop, snapshot: noop, record: noop, expand: noop, recording: false, reachability, invokePtz: async () => undefined, t }));
+    expect(tile()).not.toContain("live-chip online");
+    expect(tile()).toContain(t("guard_camera_nodata"));
+    expect(tile("online")).toContain("live-chip online");
   });
 });
 

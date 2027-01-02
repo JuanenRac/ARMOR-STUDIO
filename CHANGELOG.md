@@ -17,7 +17,7 @@ All notable changes to this project are documented here.
 - **Copy buttons work on plain http** and say when they cannot copy.
 - **File names with letters outside Latin** can be uploaded, and a signature file that is not one is refused instead of being dropped.
 - **Alarm pop-ups** drop the least severe first when there is no room for all.
-- **The full screen view of a camera** no longer calls it online when it is off or nothing says it answers, and the demo cameras leave when the server has none.
+- **A camera** is no longer called online, in the grid or full screen, when it is off or nothing says it answers, and the demo cameras leave when the server has none.
 - **Figures that were not reported** are shown as "--" instead of zero (load, battery and heat sink of an inverter, unread cells of a bank).
 - **Weather of the place before** is no longer shown after the place changes.
 - **A schedule with every day unticked** is refused instead of running every day, and an empty alarm level is not saved as zero.

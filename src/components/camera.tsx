@@ -67,7 +67,7 @@ export function CameraTile({ camera, selected, select, toggle, snapshot, record,
   return <article className={`camera-tile ${selected ? "selected" : ""}`} onClick={select} onDoubleClick={expand}>
     <div className="camera-image">
       {powered && camera.liveVideoAvailable && streamUrl ? lensWindows(camera, () => <LiveImage src={streamUrl} alt={`${t("cameraMonitor")}: ${camera.name}`} onLost={() => renewStream(camera.id)} />, t) : powered && camera.snapshotUrl && !blockedOnSecurePage(streamUrl || camera.snapshotUrl) ? <img src={streamUrl || camera.snapshotUrl} alt={`${t("snapshot")}: ${camera.name}`} /> : <div className="camera-placeholder"><span>◉</span><p>{configured ? t("noStream") : t("selectCameraFirst")}</p></div>}
-      <span className={`live-chip ${powered && !unreachable ? "online" : "offline"}`}>{unreachable ? t("unreachable") : powered ? t("online") : t("powerOff")}</span>
+      <span className={`live-chip ${powered && reachability === "online" ? "online" : "offline"}`}>{!powered ? t("powerOff") : unreachable ? t("unreachable") : reachability === "online" ? t("online") : t("guard_camera_nodata")}</span>
       <div className="camera-overlay-actions" aria-label={`${t("cameraMonitor")}: ${camera.name}`}>
         <button className={powered ? "" : "power-off"} title={powered ? t("powerOff") : t("powerOn")} aria-label={powered ? t("powerOff") : t("powerOn")} disabled={!powered && !configured} onClick={event => { event.stopPropagation(); toggle(); }}>⏻</button>
         <button title={t("snapshot")} aria-label={t("snapshot")} disabled={!powered || !camera.liveVideoAvailable} onClick={event => { event.stopPropagation(); snapshot(); }}>◉</button>
