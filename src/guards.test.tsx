@@ -262,7 +262,7 @@ describe("screens that say what is going on", () => {
     vi.stubGlobal("fetch", vi.fn(async (input: string) => {
       const url = String(input);
       if (url.includes("preferences")) return new Promise<Response>(resolve => { answerPreferences = resolve; });
-      if (url.includes("latitude=40") && url.includes("api.open-meteo.com")) return refused(200, { latitude: 40, longitude: -3, current: { time: "2026-01-01T10:00", temperature_2m: 21.7, weather_code: 0 } });
+      if (url.includes("latitude=40") && new URL(url, window.location.href).hostname === "api.open-meteo.com") return refused(200, { latitude: 40, longitude: -3, current: { time: "2026-01-01T10:00", temperature_2m: 21.7, weather_code: 0 } });
       return refused(500, {});
     }));
     const view = await mount(createElement(WeatherView, { t, locale: "en", origin: O }));
