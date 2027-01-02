@@ -4,22 +4,16 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
-### Changed
+## [0.8.5.1] - Honest figures and lists, steadier 2D plan and corrected help
 
+- ### Changed
 - The help of "PIN to disarm by voice" says that the server now delivers it on, in the eight languages.
-
-### Security
-
+- ### Security
 - A test now recognises the weather service by the host name of the address, not by a piece of text inside it.
-
 - The Network menu says when a node could not look for a second DHCP server, instead of showing nothing.
-
-### Added
-
+- ### Added
 - **Putting a backup back from Studio**, shown to an administrator only when the server offers it: it asks first, takes the old passphrase if needed and can be cancelled while it waits.
-
-### Fixed
-
+- ### Fixed
 - **Things that cannot be undone ask first**: importing an installation (which now needs a dry run of the same file), lowering how long evidence is kept, new limits for a battery port, removing the dynamic name, pausing the message broker, clearing somebody's PIN and going back to the default alarm levels.
 - **A list of recordings that could not be read** says so, and keeping a piece of evidence from outside the house asks for the password again instead of failing.
 - **Copy buttons work on plain http** and say when they cannot copy.
