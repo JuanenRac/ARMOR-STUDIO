@@ -1095,7 +1095,7 @@ const catalogue: Record<string, string> = {
 "sec_opt_pin_never": "Mai (a nessuno viene chiesto un PIN)",
 "sec_opt_pin_warn": "Con questo, chiunque abbia effettuato l'accesso e possa disarmare lo fa senza PIN.",
 "sec_opt_voicedisarm": "PIN per disinserire a voce",
-"sec_opt_voicedisarm_help": "Disattivata (come fornita): basta dire di disinserire e poi sì, sul pannello a parete, sul telefono o con un comando scritto. Attivata: il pannello rimanda allo schermo e un comando richiede il PIN di chi ha effettuato l'accesso. Con il PIN per disarmare su Sempre viene chiesto comunque.",
+"sec_opt_voicedisarm_help": "Attivata (come fornita): il pannello rimanda allo schermo e un comando richiede il PIN di chi ha effettuato l'accesso. Disattivata: basta dire di disinserire e poi sì, sul pannello a parete, sul telefono o con un comando scritto. Con il PIN per disarmare su Sempre viene chiesto comunque.",
 "sec_opt_voicedisarm_warn": "Chiunque si faccia sentire vicino a un microfono del sistema, anche da fuori una finestra, può disinserirlo.",
 "sec_opt_voice": "Silenziare l'allarme a voce",
 "sec_opt_voice_help": "Cosa chiede l'assistente vocale prima di silenziare l'allarme. Il server lo comunica al servizio vocale a ogni scambio.",

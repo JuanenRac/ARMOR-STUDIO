@@ -6554,7 +6554,7 @@ const catalogue: Record<string, string> = {
 "sec_opt_pin_never": "Nunca (a ninguém se pede PIN)",
 "sec_opt_pin_warn": "Com isto, qualquer pessoa com sessão iniciada que possa desarmar fá-lo sem PIN.",
 "sec_opt_voicedisarm": "PIN para desarmar por voz",
-"sec_opt_voicedisarm_help": "Desligado (como vem): basta dizer para desarmar e depois sim, no painel de parede, no telemóvel ou num comando escrito. Ligado: o painel manda usar o ecrã e um comando precisa do PIN de quem tem sessão iniciada. Com o PIN para desarmar em Sempre, é pedido de qualquer forma.",
+"sec_opt_voicedisarm_help": "Ligado (como vem): o painel manda usar o ecrã e um comando precisa do PIN de quem tem sessão iniciada. Desligado: basta dizer para desarmar e depois sim, no painel de parede, no telemóvel ou num comando escrito. Com o PIN para desarmar em Sempre, é pedido de qualquer forma.",
 "sec_opt_voicedisarm_warn": "Quem se fizer ouvir perto de um microfone do sistema, mesmo de fora de uma janela, pode desarmá-lo.",
 "sec_opt_voice": "Silenciar o alarme por voz",
 "sec_opt_voice_help": "O que o assistente de voz pede antes de silenciar o alarme. O servidor comunica-o ao serviço de voz em cada turno.",
