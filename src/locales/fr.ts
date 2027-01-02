@@ -1089,7 +1089,7 @@ const catalogue: Record<string, string> = {
 "sec_opt_pin_never": "Jamais (personne n'a de PIN à saisir)",
 "sec_opt_pin_warn": "Avec ceci, toute personne connectée qui peut désarmer le fait sans PIN.",
 "sec_opt_voicedisarm": "Code PIN pour désarmer à la voix",
-"sec_opt_voicedisarm_help": "Désactivé (à la livraison) : il suffit de demander le désarmement puis de dire oui, sur le panneau mural, le téléphone ou par commande écrite. Activé : le panneau renvoie à l'écran et une commande exige le PIN de l'utilisateur connecté. Avec le PIN de désarmement sur Toujours, il est demandé dans tous les cas.",
+"sec_opt_voicedisarm_help": "Activé (à la livraison) : le panneau renvoie à l'écran et une commande exige le PIN de l'utilisateur connecté. Désactivé : il suffit de demander le désarmement puis de dire oui, sur le panneau mural, le téléphone ou par commande écrite. Avec le PIN de désarmement sur Toujours, il est demandé dans tous les cas.",
 "sec_opt_voicedisarm_warn": "Toute personne que l'on entend près d'un micro du système, même de l'extérieur par une fenêtre, peut le désarmer.",
 "sec_opt_voice": "Couper l'alarme à la voix",
 "sec_opt_voice_help": "Ce que l'assistant vocal demande avant de couper l'alarme. Le serveur le communique au service vocal à chaque échange.",

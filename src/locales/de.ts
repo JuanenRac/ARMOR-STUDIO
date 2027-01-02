@@ -1082,7 +1082,7 @@ const catalogue: Record<string, string> = {
 "sec_opt_pin_never": "Nie (niemand wird nach einem PIN gefragt)",
 "sec_opt_pin_warn": "Damit entschärft jeder angemeldete Benutzer, der das darf, ohne PIN.",
 "sec_opt_voicedisarm": "PIN zum Unscharfschalten per Sprache",
-"sec_opt_voicedisarm_help": "Aus (Auslieferung): Es genügt, das Unscharfschalten und danach Ja zu sagen, am Wandpanel, am Handy oder als geschriebener Befehl. Ein: Das Panel verweist auf den Bildschirm, und ein Befehl braucht die PIN des angemeldeten Benutzers. Steht die PIN zum Entschärfen auf Immer, wird sie ohnehin verlangt.",
+"sec_opt_voicedisarm_help": "Ein (Auslieferung): Das Panel verweist auf den Bildschirm, und ein Befehl braucht die PIN des angemeldeten Benutzers. Aus: Es genügt, das Unscharfschalten und danach Ja zu sagen, am Wandpanel, am Handy oder als geschriebener Befehl. Steht die PIN zum Entschärfen auf Immer, wird sie ohnehin verlangt.",
 "sec_opt_voicedisarm_warn": "Wer in der Nähe eines Mikrofons der Anlage zu hören ist, auch durch ein Fenster von außen, kann sie unscharf schalten.",
 "sec_opt_voice": "Alarm per Sprache stummschalten",
 "sec_opt_voice_help": "Was der Sprachassistent verlangt, bevor er den Alarm stummschaltet. Der Server teilt es dem Sprachdienst bei jedem Durchgang mit.",

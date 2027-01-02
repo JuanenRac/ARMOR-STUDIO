@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- The help of "PIN to disarm by voice" says that the server now delivers it on, in the eight languages.
+
 ### Security
 
 - A test now recognises the weather service by the host name of the address, not by a piece of text inside it.
